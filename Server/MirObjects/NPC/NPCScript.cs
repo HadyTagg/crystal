@@ -139,11 +139,11 @@ namespace Server.MirObjects
 
             if (!Directory.Exists(Settings.NPCPath)) return;
 
-            string fileName = Path.Combine(Settings.NPCPath, FileName + ".txt");
+            string fileName = Path.Combine(Settings.NPCPath, FileName.Replace('\\', '/') + ".txt");
 
             if (File.Exists(fileName))
             {
-                List<string> lines = File.ReadAllLines(fileName).ToList();
+                List<string> lines = BichonPatches.ReadNpc(fileName);
 
                 lines = ParseInsert(lines);
                 lines = ParseInclude(lines);

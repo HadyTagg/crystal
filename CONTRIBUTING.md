@@ -1,5 +1,11 @@
 # Contributing
 
+## Server updates for this fork
+
+Ship gameplay fixes in the server source. The normal Windows build and publish must include them. For data fixes, follow [BichonPatches](Server/MirEnvir/BichonPatches.cs) and embed the required resources in Server.Library. Recognise the stock data and any supported earlier releases, preserve operator edits and make repeated loads safe. Avoid manual patch steps and writes to a running installation during the build.
+
+Test both a fresh Jev copy and an upgrade. Include regression coverage and update [the setup guide](Bichon/README.md) if installation or migration behaviour changes.
+
 ## Licence of contributions
 
 Read the component mapping in [LICENSE](LICENSE) before contributing:

@@ -2935,6 +2935,7 @@ namespace Server.MirEnvir
                     if (LoadVersion > 67)
                         RespawnTick = new RespawnTimer(reader);
                 }
+                BichonPatches.ApplyWorld(this);
                 Settings.LinkGuildCreationItems(ItemInfoList);
             }
 

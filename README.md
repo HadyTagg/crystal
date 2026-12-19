@@ -2,9 +2,9 @@
 Crystal server for Mir 2 Remaster
 </h1>
 
-This is HadyTagg’s server development fork of [Suprcode/Crystal](https://github.com/Suprcode/Crystal). It includes guild territory purchases, regression tests and a fresh Bichon installation tool with the NPC fixes.
+This is HadyTagg’s server development fork of [Suprcode/Crystal](https://github.com/Suprcode/Crystal). The server build includes guild territory purchases, Bichon NPC fixes and the HD town start at (328, 264).
 
-**[Install the server and Bichon NPC fixes on Windows](Bichon/README.md)** · [Territory tests](Tests/GuildTerritory/Program.cs) · [Contributing](CONTRIBUTING.md)
+**[Install or upgrade the server on Windows](Bichon/README.md)** · [Territory tests](Tests/GuildTerritory/Program.cs) · [Contributing](CONTRIBUTING.md)
 
 <h3 align="center">
   
