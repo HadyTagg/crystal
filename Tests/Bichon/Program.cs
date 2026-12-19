@@ -5,8 +5,9 @@ using System.Text.Json;
 using Server;
 using Server.MirEnvir;
 
-if (args.Length != 1) throw new ArgumentException("Supply the original Jev directory.");
-var jev = Path.GetFullPath(args[0]);
+if (args.Length > 1) throw new ArgumentException("Run from the repository root with an optional external Jev directory.");
+var jev = Path.GetFullPath(args.Length == 0 ? "Jev" : args[0]);
+if (args.Length == 0) Seed.Verify(jev);
 var root = Directory.GetCurrentDirectory();
 var fixes = Path.Combine(root, "Bichon");
 var temp = Directory.CreateTempSubdirectory("crystal-bichon-");
@@ -28,6 +29,8 @@ try
     var world = Envir.Edit;
     Check(world.LoadDB(), "Read original Jev");
     var town = world.MapInfoList.Single(m => m.FileName == "0");
+    Check(!world.MapInfoList.Any(m => m.FileName.Contains("Unused", StringComparison.OrdinalIgnoreCase)),
+        "A database map now references a previously unused file");
     var border = town.SafeZones.Single(s => s.Location == new Point(288, 616));
     var townStart = town.SafeZones.Single(s => s.Location == new Point(328, 264));
     Check(world.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint) == townStart,

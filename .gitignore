@@ -364,3 +364,18 @@ FodyWeavers.xsd
 /Build
 /.idea/.idea.Legend of Mir/.idea
 /.idea/config
+
+# Keep runtime worlds, credentials, backups and published binaries outside source.
+*.MirADB
+*.MirDB
+!Jev/Server.MirDB
+/Back Up/
+/Guilds/
+/Conquests/
+/Envir/
+/Maps/
+/Configs/
+/Server.exe
+/Mir2.exe
+/approval.bin
+/local-password

@@ -61,3 +61,8 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+# Preserve Jev database, maps, legacy scripts and preview bytes on Windows.
+Jev/** -text -diff -whitespace
+Jev/Configs/*.ini -text diff
+Jev/Envir/**/*.txt -text diff
