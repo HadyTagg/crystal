@@ -1,20 +1,16 @@
 # Crystal server for Mir 2 Remaster
 
-This fork runs the private Bichon world for **[HadyTagg/mir · test](https://github.com/HadyTagg/mir/tree/test)**. The remaster requires that custom Godot client. Its repository is private and requires access. The upstream C# client in this solution is a reference implementation.
+**[Install or upgrade on Windows](Bichon/README.md)** · [Connect Godot](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) · [Development guides](docs/README.md) · [Agent instructions](AGENTS.md)
 
-**[Install or update on Windows](Bichon/README.md)** · [Client setup](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md) · [Agent guide](AGENTS.md) · [Contributing](CONTRIBUTING.md)
+This is the custom, authoritative server for the online [Mir 2 Remaster](https://github.com/HadyTagg/mir/tree/main). Install `main` from both repositories. Develop and verify changes together on `test`. Specify the branch explicitly when cloning. Access to the private Godot client is required.
 
-The repository includes [Jev world data](Jev/), the Windows host and the server library. A standard publish includes the Bichon start at **328, 264**, James at **339, 186**, eight NPC dialogue corrections, ten guild court menus and guild territory purchase handling. Existing characters retain their saved positions.
+## What runs the world
 
-| Task | Source |
-| --- | --- |
-| Run the Windows server | [Server.MirForms](Server.MirForms/Server.csproj) |
-| Change world rules, persistence or NPC loading | [Server](Server/) and [Bichon loader](Server/MirEnvir/BichonPatches.cs) |
-| Check packet definitions | [Shared](Shared/) |
-| Update corrected dialogue | [Reviewed scripts](Bichon/NPCs/) and [manifest](Bichon/scripts.json) |
-| Verify seed or gameplay changes | [Tests](Tests/README.md) |
+Publish [Server.MirForms](Server.MirForms/Server.csproj) with .NET 8. The host runs the [server library](Server/) with [Shared](Shared/) packet definitions. The C# client, patchers and library editors in this solution are reference tools. Godot is the player client.
 
-Keep the world you run **outside the checkout**. Use the bundled seed only for a new installation. An update publishes binaries into a stopped, backed-up server.
+For a new world copy [Jev](Jev/) once to a private runtime directory outside Git. The standard build includes the Bichon start at **328, 264**, James at **339, 186**, eight NPC dialogue corrections, ten guild court menus and territory purchases. Existing characters retain their saved positions. For upgrades stop the host, back up the entire runtime and update the binaries.
+
+Start with [project direction](docs/project-vision.md) for gameplay and appearance decisions, [repository layout](docs/project-layout.md) for ownership and [server checks](Tests/README.md) for verification.
 
 ## Origins and licensing
 

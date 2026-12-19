@@ -1,6 +1,6 @@
 # Install or update Crystal on Windows
 
-Use Windows x64, PowerShell, [Git for Windows](https://git-scm.com/downloads/win), the [.NET 8 SDK and .NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) and access to **[HadyTagg/mir on test](https://github.com/HadyTagg/mir/tree/test)**. This private Godot client is required for the remaster. A GitHub 404 can mean your account lacks access. The client’s `main` branch is offline.
+Use Windows x64, PowerShell, [Git for Windows](https://git-scm.com/downloads/win), the [.NET 8 SDK and .NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) and access to **[HadyTagg/mir](https://github.com/HadyTagg/mir/tree/main)**. Use `main` in both repositories for the online release. For development use `test` in both and follow the [paired checks](../Tests/README.md). A GitHub 404 for the private client can mean your account lacks access.
 
 Already running Crystal? Use [Updating an existing server](#updating-an-existing-server). The steps below create a new world. The fork includes Jev and all Bichon corrections. No separate database download, Python patcher or stock client build is needed.
 
@@ -18,7 +18,7 @@ Already running Crystal? Use [Updating an existing server](#updating-an-existing
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force C:\Mir2 | Out-Null
 Set-Location C:\Mir2
-git clone --branch master --single-branch https://github.com/HadyTagg/Crystal.git Crystal
+git clone --branch main https://github.com/HadyTagg/Crystal.git Crystal
 if ($LASTEXITCODE) { throw 'Clone failed' }
 Set-Location C:\Mir2\Crystal
 dotnet --list-sdks
@@ -27,7 +27,7 @@ dotnet run -c Release --project Tests\Bichon
 if ($LASTEXITCODE) { throw 'Check the Jev seed and SDK before continuing' }
 ```
 
-Look for SDK 8.x, Microsoft.WindowsDesktop.App 8.x and the successful seed and Bichon checks. Alternatively extract the [source ZIP](https://github.com/HadyTagg/Crystal/archive/refs/heads/master.zip) with its contents directly under `C:\Mir2\Crystal`, skip the clone and run the same checks.
+Look for SDK 8.x, Microsoft.WindowsDesktop.App 8.x and the successful seed and Bichon checks. Alternatively extract the [source ZIP](https://github.com/HadyTagg/Crystal/archive/refs/heads/main.zip) with its contents directly under `C:\Mir2\Crystal`, skip the clone and run the same checks.
 
 ### 2. Create the runtime directory once
 
@@ -69,12 +69,14 @@ Set-Location C:\Mir2\Server
 
 1. Wait for **Network Started**. If stopped, select **Control → Start Server**. Always start from the runtime folder.
 2. Choose **Account → Accounts → Create**. Select the new record, assign a unique alphanumeric account ID (3–15 characters) and choose **Set Password** (5–15 letters or digits). Clear **Require Change** after setting it. Leave **Administrator** off.
-3. Follow [Godot setup and verification](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md). Enter the version and map values separately. The client includes read-only checks for rooms, dialogue and courts. Enable only options you have verified.
+3. Follow [Godot setup and verification](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md). Enter the version and map values separately. The client includes read-only checks for rooms, dialogue and courts. Enable only options you have verified.
 4. Create a test Warrior, enter Bichon and check the minimap for **328, 264**. Move a few tiles, log out and back in to confirm the saved position. After NPC verification, try Merchant Bull’s item links. Luke and the portal require flags 951 and 542. Damian visits from 09:30 to 10:30 server time.
 
 ## Updating an existing server
 
-Stop through **Control → Stop Server**, wait for shutdown and close the window. Back up the whole runtime directory together. Never copy the seed over a populated world. This includes installations previously prepared with Python.
+Stop through **Control → Stop Server**, wait for shutdown and close the window. Back up the whole runtime directory together. Never copy the seed over a populated world. Keep the source checkout separate from the runtime.
+
+For an older single-branch checkout without a local `main`, run `git remote set-branches --add origin main test`, then `git fetch origin` before the update. If local `main` contains unpublished commits, use a fresh source checkout to publish the release. ZIP users should unpack the release into a separate source directory and skip the Git commands.
 
 ```powershell
 Set-Location C:\Mir2\Crystal
@@ -83,8 +85,15 @@ if (!(Test-Path "$server\Server.MirDB")) { throw 'Check the runtime directory' }
 $backup = "C:\Mir2\Backup-$(Get-Date -Format yyyyMMdd-HHmmss)"
 if (Test-Path $backup) { throw 'Choose a unique backup folder' }
 Copy-Item -LiteralPath $server -Destination $backup -Recurse -ErrorAction Stop
-git pull --ff-only origin master
+if (git status --porcelain) { throw 'Save your source changes before updating' }
+if ($LASTEXITCODE) { throw 'Check the source checkout' }
+git fetch origin refs/heads/main:refs/remotes/origin/main
+if ($LASTEXITCODE) { throw 'Could not fetch the release' }
+git switch main
+if ($LASTEXITCODE) { throw 'Check the release branch' }
+git merge --ff-only origin/main
 if ($LASTEXITCODE) { throw 'Update the source checkout before publishing' }
+if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'Local main differs from the release' }
 dotnet run -c Release --project Tests\Bichon
 if ($LASTEXITCODE) { throw 'Bichon checks failed' }
 dotnet publish .\Server.MirForms\Server.csproj -c Release -r win-x64 --self-contained false -o $server
@@ -93,14 +102,14 @@ Set-Location $server
 .\Server.exe
 ```
 
-ZIP users should unpack the updated source to a separate directory and omit the Git pull. Existing network, version, account and world settings stay in the runtime directory. If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
+Existing network, version, account and world settings stay in the runtime directory. If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
 
 ## Troubleshooting
 
-- **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-master`, `server` or `Jev` level. Launch from the directory containing the working database.
+- **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-main`, `server` or `Jev` level. Launch from the directory containing the working database.
 - **Cannot connect** — confirm the bound IPv4 and port in the server log and run `Test-NetConnection 127.0.0.1 -Port 7001` with the actual endpoint. On a second machine use the server’s LAN address.
 - **Version rejected** — recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
 - **Outside the HD view** — new characters use the town safe zone when (288, 616) was the only stock start. Check **Database → Map → Bichon Province → Safe Zones**. Existing characters keep their saved tile. Try a new test account. An authorised GM with a compatible command-capable client can use `@MAPMOVE 0 328 264` on their own character.
 - **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. The eight corrected NPC scripts and ten court menus load from Server.Library in memory. Do not expect the seed files to change. Review warnings before enabling client options.
 
-[Developer checks](../Tests/README.md) · [Client repository](https://github.com/HadyTagg/mir/tree/test) · [Data provenance](../THIRD-PARTY-NOTICES.md)
+[Developer checks](../Tests/README.md) · [Client repository](https://github.com/HadyTagg/mir/tree/main) · [Data provenance](../THIRD-PARTY-NOTICES.md)

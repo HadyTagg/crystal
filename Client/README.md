@@ -1,4 +1,6 @@
-# Crystal client
+# Crystal C# reference client
+
+The online remaster uses [HadyTagg/mir](https://github.com/HadyTagg/mir/tree/main). This project remains useful for tracing packet handling, image selection and animation frames. See [server setup](../Bichon/README.md) to run the world.
 
 The original client code in this directory is licensed under the
 [MIT License](../LICENSE-MIT.txt). Its shared project dependency is also MIT.
