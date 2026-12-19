@@ -2,10 +2,12 @@
 
 Read the [direction](docs/project-vision.md), [layout](docs/project-layout.md) and [guide index](docs/README.md). This is the custom server for [HadyTagg/mir](https://github.com/HadyTagg/mir/tree/test). Both repositories develop one online game. Check recent commits and the relevant source before relying on earlier reports.
 
+Prioritise **Warrior, Wizard and Taoist** for connected Bichon work. Defer Archer and Assassin development while preserving existing compatibility. See [class priorities](docs/project-vision.md#class-priorities).
+
 ## Workflow
 
 1. Fetch the current `test` branch explicitly. Start a local feature branch from it. Preserve unrelated work. Agree on the player outcome, ownership and changes to the client/server contract before parallel work.
-2. Customise this fork whenever gameplay, persistence, world data or the protocol requires it. Coordinate with the [client guide](https://github.com/HadyTagg/mir/blob/test/AGENTS.md). Keep changes in the repository that owns each responsibility.
+2. Get Hady’s agreement before customising gameplay, persistence, world data or the protocol in this fork. Coordinate with the [client guide](https://github.com/HadyTagg/mir/blob/test/AGENTS.md). Keep changes in the repository that owns each responsibility.
 3. Run [affected checks](Tests/README.md) and inspect the staged diff. Recheck remote heads, integrate on `test`, push normally and verify the remote revision. Promote the tested commit to `main` by fast-forward for release. Reconcile and retest diverged work. Keep feature branches local and avoid history rewrites.
 
 ## Ownership

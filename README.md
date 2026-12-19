@@ -4,6 +4,8 @@
 
 This is the custom, authoritative server for the online [Mir 2 Remaster](https://github.com/HadyTagg/mir/tree/main). Install `main` from both repositories. Develop and verify changes together on `test`. Specify the branch explicitly when cloning. Access to the private Godot client is required.
 
+The [current class priorities](docs/project-vision.md#class-priorities) are Warrior, Wizard and Taoist. Archer and Assassin development is deferred.
+
 ## What runs the world
 
 Publish [Server.MirForms](Server.MirForms/Server.csproj) with .NET 8. The host runs the [server library](Server/) with [Shared](Shared/) packet definitions. The C# client, patchers and library editors in this solution are reference tools. Godot is the player client.
