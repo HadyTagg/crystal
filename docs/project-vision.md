@@ -4,9 +4,9 @@ The goal is a fully connected Mir 2 remaster. Bichon is the benchmark for the wh
 
 ## Class priorities
 
-Focus connected Bichon development on **Warrior, Wizard and Taoist**. Defer Archer and Assassin work. Preserve all five classes in saved characters, Jev records and the protocol. Keep [MirClass identifiers and RequiredClass flags](../Shared/Enums.cs) separate. In particular, replacing `RequiredClass.None` with `WarWizTao` would restrict who can wear existing items.
+Finish one class at a time, starting with the **male Warrior** in connected Bichon. Defer dedicated work on the female Warrior, Wizard, Taoist, Archer and Assassin. Preserve all five classes in saves, Jev data and the protocol. Keep [MirClass identifiers and RequiredClass flags](../Shared/Enums.cs) separate. Replacing `RequiredClass.None` with `WarWizTao` would restrict who can wear existing items.
 
-The [Godot client](https://github.com/HadyTagg/mir/blob/test/docs/project-vision.md#class-priorities) already shows five classes at selection. Its test creation flow and verified equipment rendering currently cover the male Warrior. For Wizard and Taoist, check creation, requirements, stats, casting, effects, observer updates and reconnect against existing server behaviour. Ask Hady before customising Crystal.
+Use the [client baseline](https://github.com/HadyTagg/mir/blob/test/docs/project-vision.md#class-priorities) to distinguish selection portraits from playable forms. Check [Warrior training](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md#warrior-training) through ordinary player requests, observer updates and reconnects. Crystal decides book consumption, learned skills, training XP, readiness and hit outcomes.
 
 ## Gameplay authority
 

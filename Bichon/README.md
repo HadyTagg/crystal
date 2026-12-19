@@ -69,8 +69,8 @@ Set-Location C:\Mir2\Server
 
 1. Wait for **Network Started**. If stopped, select **Control → Start Server**. Always start from the runtime folder.
 2. Choose **Account → Accounts → Create**. Select the new record, assign a unique alphanumeric account ID (3–15 characters) and choose **Set Password** (5–15 letters or digits). Clear **Require Change** after setting it. Leave **Administrator** off.
-3. Follow [Godot setup and verification](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md). Enter the version and map values separately. The client includes read-only checks for rooms, dialogue and courts. Enable only options you have verified.
-4. Create a test Warrior, enter Bichon and check the minimap for **328, 264**. Move a few tiles, log out and back in to confirm the saved position. After NPC verification, try Merchant Bull’s item links. Luke and the portal require flags 951 and 542. Damian visits from 09:30 to 10:30 server time.
+3. Use the client setup for the same branch, [main](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) or [test](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md). Verify the deployment, then enter the version digest and map hash separately. Enable rooms and guild courts only after checking them.
+4. Create a male Warrior, enter Bichon and check the minimap for **328, 264**. Move a few tiles, log out and back in to confirm the saved position. On `test`, supported NPCs work by default. Try Merchant Bull’s item links within two tiles. Manual NPC filters are under Developer diagnostics. Luke and the portal require flags 951 and 542. Damian visits from 09:30 to 10:30 server time.
 
 ## Updating an existing server
 
@@ -110,12 +110,12 @@ Existing network, version, account and world settings stay in the runtime direct
 - **Cannot connect** — confirm the bound IPv4 and port in the server log and run `Test-NetConnection 127.0.0.1 -Port 7001` with the actual endpoint. On a second machine use the server’s LAN address.
 - **Version rejected** — recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
 - **Outside the HD view** — new characters use the town safe zone when (288, 616) was the only stock start. Check **Database → Map → Bichon Province → Safe Zones**. Existing characters keep their saved tile. Try a new test account. An authorised GM with a compatible command-capable client can use `@MAPMOVE 0 328 264` on their own character.
-- **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. The 44 Bichon dialogue replacements and ten court menus load from Server.Library in memory. Do not expect the seed files to change. Review warnings before enabling client options.
+- **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. See [Bichon dialogue](#bichon-dialogue) for the in-memory replacements and custom file rules. Review warnings before enabling client options.
 
 [Developer checks](../Tests/README.md) · [Client repository](https://github.com/HadyTagg/mir/tree/main) · [Data provenance](../THIRD-PARTY-NOTICES.md)
 
 ## Bichon dialogue
 
-A normal server build embeds the approved British-English dialogue for 44 Bichon town and interior scripts. The [manifest](scripts.json) pins the stock and replacement bytes. Crystal applies the replacement in memory when the disk file matches the stock script. No ZIP, post-build patch or write to the live Envir folder is required. Existing custom files, including text installed from an earlier pack, take precedence.
+The `test` build embeds the approved British-English dialogue for 44 Bichon town and interior scripts in Server.Library alongside the ten court menus. The [manifest](scripts.json) pins the stock and replacement bytes. Crystal applies the replacement in memory when the disk file matches the stock script. No ZIP, post-build patch or write to the live Envir folder is required. Existing custom files, including text installed from an earlier pack, take precedence.
 
 The 46-entry roster includes the unchanged Crafting Village Portal and Damian's travelling merchant script. Damian shares his script with spawns outside Bichon, so that optional rewrite is not a default. The alternate Jamie variant is not interchangeable with the bundled script. The server leaves that custom file alone. The wording changes do not alter menu links, prices, quest actions or quoted memorial text. Follow [paired verification](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) on a disposable instance. The files alone cannot establish which library is running.

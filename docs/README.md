@@ -2,7 +2,8 @@
 
 | Task | Canonical reference |
 | --- | --- |
-| Run or upgrade the world | [Windows installation](../Bichon/README.md) · [Godot connection](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) |
+| Run or upgrade the world | [Windows installation](../Bichon/README.md) · [Release client](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) · [Development client](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md) |
+| Check NPC scripts and display names | [Bundled dialogue](../Bichon/README.md#bichon-dialogue) · [Ownership](project-vision.md#bichon-dialogue-and-labels) · [Layout checks](https://github.com/HadyTagg/mir/blob/test/docs/crystal-shops.md#dialogue-window-wrapping) |
 | Plan a change | [Project direction](project-vision.md) · [Client priorities](https://github.com/HadyTagg/mir/blob/test/docs/project-vision.md) |
 | Locate a system or change the protocol | [Repository layout](project-layout.md) · [Appearance and item data](project-vision.md#appearance-and-item-data) |
 | Work on a branch | [Workflow](../AGENTS.md#workflow) · [Contributions](../CONTRIBUTING.md) |
