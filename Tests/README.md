@@ -1,8 +1,18 @@
-# Crystal server tests
+# Server checks
 
-Original tests in this directory are licensed under GPL v3 only
-(`GPL-3.0-only`), matching the server they exercise. See the
-[server distribution guidance](../Server/README.md), the
-[full licence text](../LICENSE-GPL-3.0.txt), and the root
-[licensing scope](../LICENSE), including its historical and contributor
-permission qualifications.
+Run from the repository root with the .NET 8 SDK. The tests use temporary files or in-memory records. No listener or real account is needed.
+
+```powershell
+dotnet run -c Release --project Tests/Bichon
+dotnet run -c Release --project Tests/GuildTerritory
+dotnet run -c Release --project Tests/ItemSecurity
+dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contained false -o "$env:TEMP\Crystal-BuildCheck"
+```
+
+- [Bichon](Bichon/Program.cs) checks the [bundled seed](Bichon/Seed.cs), database upgrade, repeat loads, custom starts, James, all 46 Bichon scripts and ten court menus. It copies the required inputs to a temporary workspace. An explicit external Jev argument tests compatibility without the complete seed checksum.
+- [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks.
+- For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
+
+The [seed hashes](Bichon/Seed.cs) cover exact database bytes and one hash per directory. Each directory hash covers sorted UTF-8 records of lowercase file SHA-256, two spaces, slash-separated path relative to Jev and LF. A mismatch requires review of the data change or checkout settings.
+
+Original tests here use [GPL-3.0-only](../LICENSE-GPL-3.0.txt). See [server distribution guidance](../Server/README.md) and [licensing scope](../LICENSE).

@@ -1,63 +1,106 @@
 # Install or update Crystal on Windows
 
-The Windows server build includes the Bichon fixes. Crystal applies them when loading the database and NPC scripts. You need the .NET 8 SDK, the x64 .NET 8 Desktop Runtime, [the fork's source](https://github.com/HadyTagg/Crystal) and the Jev game data. Python is optional.
+Use Windows x64, PowerShell, [Git for Windows](https://git-scm.com/downloads/win), the [.NET 8 SDK and .NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) and access to **[HadyTagg/mir on test](https://github.com/HadyTagg/mir/tree/test)**. This private Godot client is required for the remaster. A GitHub 404 can mean your account lacks access. The client’s `main` branch is offline.
 
-## Update an existing server
+Already running Crystal? Use [Updating an existing server](#updating-an-existing-server). The steps below create a new world. The fork includes Jev and all Bichon corrections. No separate database download, Python patcher or stock client build is needed.
 
-1. Stop the server, close Server.exe and back up the whole server directory, including accounts, guilds, configuration and world data.
-2. Update the source in `C:\Mir2\Crystal`. For a Git clone, use `git pull --ff-only` on `master`. For a [source ZIP](https://github.com/HadyTagg/Crystal/archive/refs/heads/master.zip), extract the updated source separately and run the publish command from the directory containing `Server.MirForms`.
-3. In PowerShell, publish to the existing server directory. Keep its Jev data in place.
+| Folder | Purpose |
+| --- | --- |
+| `C:\Mir2\Crystal` | This repository. Contains `Server.MirForms\Server.csproj` and the read-only `Jev` seed. |
+| `C:\Mir2\Server` | Runtime binaries, working database, accounts, guilds and private settings. |
+| `C:\Mir2\mir` | Separate Godot client checkout. It can run on another private machine. |
+
+## Fresh installation
+
+### 1. Get and check the source
 
 ```powershell
-dotnet publish .\Server.MirForms\Server.csproj -c Release -r win-x64 --self-contained false -o "C:\Mir2\Server"
-if ($LASTEXITCODE) { throw 'Server build failed.' }
+$ErrorActionPreference = 'Stop'
+New-Item -ItemType Directory -Force C:\Mir2 | Out-Null
+Set-Location C:\Mir2
+git clone --branch master --single-branch https://github.com/HadyTagg/Crystal.git Crystal
+if ($LASTEXITCODE) { throw 'Clone failed' }
+Set-Location C:\Mir2\Crystal
+dotnet --list-sdks
+dotnet --list-runtimes
+dotnet run -c Release --project Tests\Bichon
+if ($LASTEXITCODE) { throw 'Check the Jev seed and SDK before continuing' }
+```
+
+Look for SDK 8.x, Microsoft.WindowsDesktop.App 8.x and the successful seed and Bichon checks. Alternatively extract the [source ZIP](https://github.com/HadyTagg/Crystal/archive/refs/heads/master.zip) with its contents directly under `C:\Mir2\Crystal`, skip the clone and run the same checks.
+
+### 2. Create the runtime directory once
+
+Run in the same PowerShell window. Allow at least 2 GB free for the checkout, build and working data, plus space for backups.
+
+```powershell
+Set-Location C:\Mir2\Crystal
+$server = 'C:\Mir2\Server'
+if (Test-Path -LiteralPath $server) { throw 'Destination exists. Use the update steps.' }
+Copy-Item -LiteralPath .\Jev -Destination $server -Recurse -ErrorAction Stop
+dotnet publish .\Server.MirForms\Server.csproj -c Release -r win-x64 --self-contained false -o $server
+if ($LASTEXITCODE) { throw 'Publish failed' }
+```
+
+Check that `Server.exe`, `Server.Library.dll`, `Server.MirDB`, `Maps`, `Configs` and `Envir` sit directly inside `C:\Mir2\Server`. Keep all runtime changes there.
+
+### 3. Configure version checking and network access
+
+Use your approved client executable as the version reference. With a source project you can use the approved executable that runs it. Enter its path when prompted. The server only reads its bytes. Keep this copy private.
+
+```powershell
+Set-Location C:\Mir2\Server
+$approved = Read-Host 'Full path of approved client executable, without quotes'
+Copy-Item -LiteralPath $approved -Destination .\Mir2.exe -ErrorAction Stop
+(Get-FileHash .\Mir2.exe -Algorithm MD5).Hash
+(Get-FileHash .\Maps\0.map -Algorithm SHA256).Hash
+```
+
+Record the **32 hexadecimal characters** of the version value and **64 hexadecimal characters** of the map hash for Godot. The map hash must be `ed4783215ffa989658f79892c2dd6720753fb111e1102cb14da8e6182d88d7f6`. Crystal’s MD5 comparison is a compatibility check. It does not authenticate a build or secure the network.
+
+In `C:\Mir2\Server\Configs\Setup.ini` set a unique private GM password locally. Keep `CheckVersion=True`, `VersionPath=.\Mir2.Exe`, `TestServer=False` and `StartHTTPService=False`. The seed binds to `127.0.0.1` on TCP `7001`. For LAN play change `IPAddress` to this computer’s private IPv4 and allow that port only from trusted devices on the private network. Keep the server off the public internet. Use disposable account credentials.
+
+### 4. Start and create an account
+
+```powershell
 Set-Location C:\Mir2\Server
 .\Server.exe
 ```
 
-4. In **Database → Map → Bichon Province → Safe Zones**, check that (328, 264) is the start. Create a test character and check its position after logging out and back in. An existing character keeps its saved location. To relocate one from (288, 616), sign in as that character with GM privileges in the original Crystal client and use `@MAPMOVE 0 328 264`. Log out before connecting with the remaster.
+1. Wait for **Network Started**. If stopped, select **Control → Start Server**. Always start from the runtime folder.
+2. Choose **Account → Accounts → Create**. Select the new record, assign a unique alphanumeric account ID (3–15 characters) and choose **Set Password** (5–15 letters or digits). Clear **Require Change** after setting it. Leave **Administrator** off.
+3. Follow [Godot setup and verification](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md). Enter the version and map values separately. The client includes read-only checks for rooms, dialogue and courts. Enable only options you have verified.
+4. Create a test Warrior, enter Bichon and check the minimap for **328, 264**. Move a few tiles, log out and back in to confirm the saved position. After NPC verification, try Merchant Bull’s item links. Luke and the portal require flags 951 and 542. Damian visits from 09:30 to 10:30 server time.
 
-To roll back, shut down the server and restore the complete backup together. Crystal may upgrade database formats as part of normal operation.
+## Updating an existing server
 
-## First installation
-
-1. Extract [the pinned Crystal.Database archive](https://github.com/Suprcode/Crystal.Database/archive/a19f6dca8f5e238d4ed79801820777abbf0a9ca4.zip) so that `C:\Mir2\Jev` contains `Server.MirDB`, `Configs`, `Maps` and `Envir`. Use the original file bytes and line endings. Keep this source copy untouched.
-2. From the fork's source directory, create a separate runtime directory once. Allow about 1.5 GB.
-
-```powershell
-if (Test-Path C:\Mir2\Server) { throw 'Use the update instructions for an existing server.' }
-Copy-Item C:\Mir2\Jev C:\Mir2\Server -Recurse -ErrorAction Stop
-```
-
-3. Run the publish and start commands above. Keep testing private, configure the approved client version and use disposable characters until you verify the installation.
-4. Try Merchant Bull’s five item links or Mir Guide Peter’s Assassin pages. For territories, ask Jamie for the list. An eligible guild leader can rent, visit the court and speak to the transporter to list or cancel a sale. A second eligible guild leader can review the listing and buy it.
-
-The [older preparation tool](../Tools/prepare_bichon.py) can still verify and stage a fresh data copy. Existing installations prepared with it can use the normal update steps.
-
-## How the built-in fixes work
-
-The [server loader](../Server/MirEnvir/BichonPatches.cs) checks the Bichon map file and database records before changing world defaults. The editor and game server both see the result. Crystal saves the changes through its normal database save process. NPC replacements are embedded in Server.Library and read in memory for matching stock scripts. A customised script keeps its own contents and generates a server log entry. The scripts on disk stay untouched.
-
-## Installed changes
-
-| Location | What changes |
-| --- | --- |
-| Bichon Province (map file 0) | If (288, 616) is the only stock start, move the start flag to the existing safe zone at (328, 264). Both safe zones remain. Other configured starts take precedence. |
-| Bichon Wall | [Eight corrected scripts](NPCs/BichonProvince/BichonWall) cover Bull, Peter, Jamie, Edward, Steven, Mogu, Joffrey and Luke. The [manifest](scripts.json) also lists 38 unchanged scripts. |
-| NPCInfo 54 | Subjugation Manager James moves off the blocked tile (343, 182) to (339, 186). Trust Merchant James is a separate NPC. |
-| GA0 through GA9 | The [court transporter menu](NPCs/GTTeleporter.txt) adds sale and cancellation while preserving travel. |
-| Server and shared library | The packet reader now routes C148 to Crystal’s purchase handler. The server verifies one active lease, the seller, price, leader and balances before moving gold. Both guilds are marked for saving. |
-
-Luke and the portal still require flags 951 and 542 respectively. Damian visits from 09:30 to 10:30 server time. The purchase request identifies the seller only. The server charges the current price at execution and retains Crystal’s 24-hour delay for buyer access.
-
-## Development checks
-
-Run from the repository root. The Bichon suite uses temporary copies of Jev files to test fresh installs, upgrades, customisations and all ten court menus. The other suites run in memory. None starts a listener.
+Stop through **Control → Stop Server**, wait for shutdown and close the window. Back up the whole runtime directory together. Never copy the seed over a populated world. This includes installations previously prepared with Python.
 
 ```powershell
-dotnet run -c Release --project Tests/Bichon -- C:\Mir2\Jev
-dotnet run -c Release --project Tests/GuildTerritory
-dotnet run -c Release --project Tests/ItemSecurity
+Set-Location C:\Mir2\Crystal
+$server = 'C:\Mir2\Server'
+if (!(Test-Path "$server\Server.MirDB")) { throw 'Check the runtime directory' }
+$backup = "C:\Mir2\Backup-$(Get-Date -Format yyyyMMdd-HHmmss)"
+if (Test-Path $backup) { throw 'Choose a unique backup folder' }
+Copy-Item -LiteralPath $server -Destination $backup -Recurse -ErrorAction Stop
+git pull --ff-only origin master
+if ($LASTEXITCODE) { throw 'Update the source checkout before publishing' }
+dotnet run -c Release --project Tests\Bichon
+if ($LASTEXITCODE) { throw 'Bichon checks failed' }
+dotnet publish .\Server.MirForms\Server.csproj -c Release -r win-x64 --self-contained false -o $server
+if ($LASTEXITCODE) { throw 'Publish failed' }
+Set-Location $server
+.\Server.exe
 ```
 
-The server fork starts from [Suprcode/Crystal 82ddafd](https://github.com/Suprcode/Crystal/commit/82ddafd57ca75b1430742365bfe1aae8da1af73a). The NPC files adapt [Jev a19f6dca](https://github.com/Suprcode/Crystal.Database/tree/a19f6dca8f5e238d4ed79801820777abbf0a9ca4/Jev) under its [public domain dedication](License-Jev.txt). See [Crystal licences](../LICENSE) for the server, shared library and test code. Keep account files, live data and credentials outside source control.
+ZIP users should unpack the updated source to a separate directory and omit the Git pull. Existing network, version, account and world settings stay in the runtime directory. If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
+
+## Troubleshooting
+
+- **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-master`, `server` or `Jev` level. Launch from the directory containing the working database.
+- **Cannot connect** — confirm the bound IPv4 and port in the server log and run `Test-NetConnection 127.0.0.1 -Port 7001` with the actual endpoint. On a second machine use the server’s LAN address.
+- **Version rejected** — recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
+- **Outside the HD view** — new characters use the town safe zone when (288, 616) was the only stock start. Check **Database → Map → Bichon Province → Safe Zones**. Existing characters keep their saved tile. Try a new test account. An authorised GM with a compatible command-capable client can use `@MAPMOVE 0 328 264` on their own character.
+- **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. The eight corrected NPC scripts and ten court menus load from Server.Library in memory. Do not expect the seed files to change. Review warnings before enabling client options.
+
+[Developer checks](../Tests/README.md) · [Client repository](https://github.com/HadyTagg/mir/tree/test) · [Data provenance](../THIRD-PARTY-NOTICES.md)
