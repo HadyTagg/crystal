@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-I will not help an evil person like you...
+I will not practise my art for a killer.
  
  
 <Close/@exit>
@@ -11,34 +11,34 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Welcome <$USERNAME>, I am the Awakening Master.
-<Awaken/@Awakening> Item.
-<Disassemble/@Disassemble> Item.
+Well met, <$USERNAME>. I am the Awakening Master.
+<Awaken/@Awakening> an item.
+<Disassemble/@Disassemble> an item.
  
 === Resetting Features ===
-<Downgrade/@Downgrade> Item <Reset/@Reset> Item.
+<Downgrade/@Downgrade> or <Reset/@Reset> an item.
 
 [@Disassemble]
 #SAY
-Choose which Item you wish to Disassemble.
+Choose an item to disassemble.
  
 <Back/@Main>
 
 [@Downgrade]
 #SAY
-Choose which Item you wish to Downgrade.
+Choose an item to downgrade.
  
 <Back/@Main>
 
 [@Reset]
 #SAY
-Choose which Item you wish to Reset.
+Choose an item to reset.
  
 <Back/@Main>
 
 
 [@Awakening]
 #SAY
-Choose an item to awaken. Failure destroys the item.
+Choose an item. A failed awakening destroys it.
 
 <Back/@Main>

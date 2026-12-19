@@ -1,0 +1,171 @@
+[@MAIN]
+#IF
+CHECKPKPOINT >= 100
+#ACT
+GOTO @YOUREAPKER
+#ELSEACT
+GOTO @NPCNUMBER
+
+[@YOUREAPKER]
+#SAY
+I won't take a killer's gold.
+ 
+Your PK POINTS: <$PKPOINT>
+ 
+<Exit/@Exit>
+
+[@NPCNUMBER]
+#IF
+RANDOM 10
+#ACT
+MOV B3 1
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER1
+
+[@NPCNUMBER1]
+#IF
+RANDOM 9
+#ACT
+MOV B3 2
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER2
+
+[@NPCNUMBER2]
+#IF
+RANDOM 8
+#ACT
+MOV B3 3
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER3
+
+[@NPCNUMBER3]
+#IF
+RANDOM 7
+#ACT
+MOV B3 4
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER4
+
+[@NPCNUMBER4]
+#IF
+RANDOM 6
+#ACT
+MOV B3 5
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER5
+
+[@NPCNUMBER5]
+#IF
+RANDOM 5
+#ACT
+MOV B3 6
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER6
+
+[@NPCNUMBER6]
+#IF
+RANDOM 4
+#ACT
+MOV B3 7
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER7
+
+[@NPCNUMBER7]
+#IF
+RANDOM 3
+#ACT
+MOV B3 8
+GOTO @MainPage
+#ELSEACT
+GOTO @NPCNUMBER
+
+[@FailedNumber]
+#SAY
+No number was chosen.
+
+[@MainPage]
+#SAY
+Do you trust your luck?
+Try to guess my number.
+Guess right to win 100,000 {Gold/GOLD}.
+Guess wrong and you'll lose 10,000 {Gold/GOLD}.
+ 
+Would you like to <Play/@PLAY>?
+ 
+ 
+<Close/@EXIT>
+
+[@Play]
+I've chosen a number.
+Which one do you think it is?
+<[ 1 ]/@Guess(1)>
+<[ 2 ]/@Guess(2)>
+<[ 3 ]/@Guess(3)>
+<[ 4 ]/@Guess(4)>
+<[ 5 ]/@Guess(5)>
+<[ 6 ]/@Guess(6)>
+<[ 7 ]/@Guess(7)>
+<[ 8 ]/@Guess(8)>
+
+
+[@Guess()]
+#IF
+CHECKCALC %B3 == %ARG(0)
+#ACT
+GOTO @WIN
+#ELSEACT
+GOTO @LOSE
+
+[@WIN]
+#IF
+CHECKGOLD < 10000
+#ACT
+GOTO @NotEnoughGold
+#ELSESAY
+You won 100,000 {Gold/GOLD}. Congratulations!
+ 
+ 
+ 
+ 
+ 
+ 
+<Play again/@NPCNUMBER> - <Close/@EXIT>
+#ELSEACT
+GIVEGOLD 100000
+
+[@LOSE]
+#IF
+CHECKGOLD < 10000
+#ACT
+GOTO @NotEnoughGold
+#ELSESAY
+You lost. Luck's a fickle thing.
+ 
+ 
+ 
+ 
+ 
+ 
+<Play again/@NPCNUMBER> - <Close/@EXIT>
+#ELSEACT
+TAKEGOLD 10000
+
+[@NotEnoughGold]
+You don't have 10,000 {Gold/GOLD}.
+Come back when you have enough to play.
+ 
+ 
+ 
+<Close/@EXIT>
+
+[Trade]
+
+[Quests]
+

@@ -90,8 +90,8 @@ try
 
     using var manifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixes, "scripts.json")));
     var entries = manifest.RootElement.EnumerateObject().ToArray();
-    Check(entries.Length == 46 && entries.Count(e => e.Value.TryGetProperty("updated", out _)) == 8,
-        "Expected 46 scripts with eight replacements");
+    Check(entries.Length == 46 && entries.Count(e => e.Value.TryGetProperty("updated", out _)) == 44,
+        "Expected 46 scripts with 44 Bichon dialogue replacements");
     foreach (var entry in entries)
         CheckScript(entry.Name, entry.Value.TryGetProperty("updated", out _) ? entry.Name : null);
     for (int i = 0; i < 10; i++)

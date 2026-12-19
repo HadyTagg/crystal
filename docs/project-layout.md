@@ -12,7 +12,7 @@
 
 ## World changes
 
-Use [BichonPatches](../Server/MirEnvir/BichonPatches.cs) for recognised world corrections. Check the original record or script before changing it. Preserve custom starts, operator edits, saved positions and unrelated scripts. Test against a fresh copy, a supported upgrade and a second load. Inspect manifest changes and the compiled resources together. Only refresh [seed hashes](../Tests/Bichon/Seed.cs) after reviewing an intentional seed change and its provenance.
+Use [BichonPatches](../Server/MirEnvir/BichonPatches.cs) for recognised world corrections. Check the original record or script before changing it. Preserve custom starts, operator edits, saved positions and unrelated scripts. Test against a fresh copy, a supported upgrade and a second load. Inspect manifest changes and compiled resources together. [Bichon dialogue](../Bichon/README.md#bichon-dialogue) ships in the normal build and does not rewrite the seed or custom scripts. Only refresh [seed hashes](../Tests/Bichon/Seed.cs) after reviewing an intentional seed change and its provenance.
 
 The live directory contains mutable maps, database, accounts, guilds, private settings and logs. Keep it and backups outside Git. Use a separate disposable copy for integration tests.
 

@@ -1,0 +1,28 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't share my wine with you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+This is good wine.
+It tastes better after work.
+There's no wine like {snakeWine/LightSteelBlue}.
+The brew with a {Red Snake/Crimson} and a {Tiger Snake/Crimson}
+is the best of the lot.
+That was about... 20... 48... years ago...
+ 
+(He's drunk. Let's leave him be.)
+ 
+<Close/@exit>
+
+[Quests]
+-27
+35
+-37

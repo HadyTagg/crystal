@@ -14,6 +14,10 @@ Crystal validates requests and owns accounts, saves, movement, collision, transi
 
 Prioritise gaps observed in connected play. Check trade interruptions, shared loot and harvesting, full inventories, settlement and eligibility with ordinary player permissions. Verify quest prerequisites and territory access against the actual server clock and saved state. Consult [connected evidence](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) before treating an untested case as a defect.
 
+## Bichon dialogue and labels
+
+Crystal supplies [Bichon dialogue](../Bichon/README.md#bichon-dialogue), item identities and actor names. Godot owns wrapping and readable labels. Do not change server IDs, names or dialogue action keys to improve display. Recheck the [paired verifier](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) when reviewed dialogue bytes change.
+
 ## Appearance and item data
 
 The [client artwork coverage guide](https://github.com/HadyTagg/mir/blob/test/docs/artwork-fallback.md#current-coverage) gives compatible remastered art first priority, followed by exact original Mir 2 art, then matching Crystal art, with placeholders last. The client selects and packages art. Preserve the following distinctions when adding custom content.

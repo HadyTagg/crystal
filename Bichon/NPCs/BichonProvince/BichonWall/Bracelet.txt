@@ -1,0 +1,50 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't trade with the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Are those gloves or bracelets worn out?
+Bracelets: {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> bracelets or gloves.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+Which item would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Which bracelets or gloves need repairing?
+  
+<Back/@main>
+
+[Types]
+6
+
+[Trade]
+IronBracelet
+ThinBracelet
+LeatherGlove
+SilverBracelet
+SteelBracelet
+LargeBracelet

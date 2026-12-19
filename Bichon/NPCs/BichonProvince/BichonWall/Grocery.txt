@@ -3,7 +3,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-I will not help an evil person like you...
+I won't sell to the likes of you.
  
  
 <Close/@exit>
@@ -12,82 +12,82 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Hello traveller, How may I help you?
+What do you need for the road?
 
-I see you're holding: {<$TORCH>/CORAL}
-I see you're holding: {<$AMULET>/CORAL}
+Your torch: {<$TORCH>/CORAL}
+Your amulet: {<$AMULET>/CORAL}
 <View/@BuySell> Store. 
-<Ask/@Ask> about Item.
+<Ask/@Ask> about an item.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
-What Item would you like to buy or sell?
+What would you like to buy or sell?
 <BuyBack/@BuyBack>
  
 <Back/@Main>
 
 [@BuyBack]
 #SAY
-These are the items still available to purchase back.
+These are the items you can still buy back.
  
 <Back/@Main>
 
 [@Ask]
 #SAY
-I deal with <Candle/@candle>,<Dungeonescape/@dungeonescape>,
-<RandomTeleport/@randomteleport>,<RepairOil/@repairoil> and so on forth.
-I have heard that there are <Townteleport/@townteleport> which come
-from monsters only
+I stock <Candle/@candle>, <Dungeonescape/@dungeonescape>,
+<RandomTeleport/@randomteleport>, <RepairOil/@repairoil> and more.
+<Townteleport/@townteleport> scrolls only come
+from monsters, or so I've heard.
  
 <Back/@Main>
 
 [@candle]
 #SAY
-Candles are needed when it's dark. without a Candle
-you can not see anything-even your foot for darkness.
+Take a candle when night falls.
+Without one, you're blind in the dark.
  
 <Back/@Ask>
 
 [@dungeonescape]
 #SAY
-A Dungeonescape scroll is a magic paper that moves you promptly
-to certain fields near the last village you visited.
-The power of Dungeonescape scroll is weak compared with
-TownTeleport scrolls but it could still save your life.
+A Dungeonescape scroll takes you to the fields
+near the last village you visited.
+It's not as powerful as a TownTeleport scroll,
+but it might stave off death.
  
 <Back/@Ask>
 
 [@randomteleport]
 #SAY
-A Randomteleport scroll is a magic paper that can
-make you randonly move to another place in the same map.
-For example if you were in a dungeon 1st floor, you will
-move to another place on that floor by using the RT.
-If situation is dangerous but you still have potions, use this
-to help you out of a tight situation.
+A Randomteleport scroll sends you
+to a random spot on the same map.
+On the 1st floor of a dungeon,
+you'll end up somewhere else on that floor.
+If you've potions left but danger closing in,
+a scroll can get you clear.
  
 <Back/@Ask>
 
 [@repairoil]
 #SAY
-A RepairOil makes the durabillity of you hand weapon rise,
-but this oil doesn't special repair your weapon, so
-remember that then maximum durabillity of the weapon
-goes down as time goes by.
-If the weapon at your hand was not expensive,
-repair with this oil sometimes during hunting.
-This will make hunts last longer.
+RepairOil restores some durability
+but isn't the same as a special repair.
+Your weapon's maximum durability
+will still go down over time.
+It'll do for a cheap weapon.
+Use a little now and then on the hunt,
+and you can hunt for longer.
  
 <Back/@Ask>
 
 [@townteleport]
 #SAY
-TownTeleport scrolls carn't be made now because the ancient
-skill is lost.... however....
-I have heard that it may come randomly from Monsters
-and you can return to a village promptly by using it...
+No one makes TownTeleport scrolls any more.
+The craft has died out.
+I've heard monsters sometimes drop them.
+Use one to get back to a village at once.
  
 <Back/@Ask>
 
@@ -121,16 +121,16 @@ GOTO @MAIN1-2
 #ACT
 SET [540] 0
 #SAY
-Ah your the traveler.. Ive been hearing about.
-Well I refuse to tell anyone about the Emperor!
+Ah, you're the traveller I've heard about.
+I'll not speak a word to you of the Emperor.
  
 <Close/exit>
 
 [@MAIN1-2]
 #SAY
-Have you ever heard about the Emperor? 
-Hes such a lazy good for nothing fool. Sooner we remove him
-from the throne the better. Its time for the free folk to 
+What have you heard about the Emperor? 
+He's a useless fool warming a throne.
+Get him off the throne and let the free folk 
 govern these lands.
  
 <Close/@exit>

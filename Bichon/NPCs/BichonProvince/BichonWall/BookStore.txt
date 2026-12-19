@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-I will not help an evil person like you...
+I won't put knowledge in wicked hands.
  
  
 <Close/@exit>
@@ -11,24 +11,24 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Welcome, How many i help you?
+What have you come to learn?
  
 <View/@BuySell> Store.
-Listen to the <explanation/@helpbooks> about skills.
-Seeking <Information/@information>
+Read the <explanation/@helpbooks> of each class's skills.
+Ask for <Information/@information>.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
-Please select the Book you either want to Buy or Sell.
+Which book would you like to buy or sell?
 <Buy Back/@BuyBack>
  
 <Back/@Main>
 
 [@helpbooks]
 #SAY
-What kind of Books are you interested in?
+Which class are you interested in?
  
 Warrior:  <Skill List/@War1>
 Wizard:   <Skill List/@Wiz1>
@@ -84,7 +84,7 @@ Level 32: TurnUndead
 [@Wiz3]
 #SAY
 Level 33: Vampirism
-Level 35: IceStrom
+Level 35: IceStorm
 Level 38: FlameDisruptor
 Level 41: Mirroring
 Level 42: FlameField
@@ -99,7 +99,7 @@ Level  7: Healing
 Level  9: SpiritSword
 Level 14: Poisoning
 Level 18: SoulFireBall
-Level 19: SummonSkeletonton
+Level 19: SummonSkeleton
 Level 20: Hiding
 <More/@Tao2> <Back/@helpbooks>
 
@@ -189,9 +189,9 @@ CHECKQUEST 152 1
 #ACT
 SET [533] 1
 #SAY
-Hmm... Think ive seen those symbols before...
-Sir Mogu was asking about that language many years ago.
-Travel to the Tavern and talk to him about it.
+Those marks stir a memory.
+Sir Mogu asked after that tongue long ago.
+He's at the tavern. Ask him about it.
 <Thank You/@exit>
 
 
@@ -213,5 +213,5 @@ StraightShot
 
 [@BuyBack]
 #SAY
-Review your available books.
+Books you can buy back:
 <Back/@Main>

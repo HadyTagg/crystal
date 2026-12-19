@@ -1,0 +1,91 @@
+[@MAIN]
+#SAY
+Have you come for a haircut?
+I was sent to see how the townsfolk fared.
+Many have barely enough to live on,
+let alone coin to spare for a haircut.
+A cut costs 20,000 gold.
+
+Log out and back in to see your new hair.
+
+<Haircut/@Haircut>
+
+[@Haircut]
+#SAY
+What haircut would you like?
+
+<Brown Hair/@Brown>
+<Long Blue Hair/@Blue>
+<Long Red Hair/@Red>
+<Brown Afro/@BAfro>
+<Red Afro/@RAfro>
+<Blue Afro/@BlAfro>
+
+
+<Exit/@exit>         <Back/@Main>
+
+[@Brown]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 0
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.
+
+[@Blue]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 1
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.
+
+[@Red]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 2
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.
+
+[@BAfro]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 3
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.
+
+[@RAfro]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 4
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.
+
+[@BlAfro]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+CHANGEHAIR 5
+BREAK
+#ELSESAY
+You lack the {Gold/Gold} for a haircut.
+Come back with the coin.

@@ -1,0 +1,53 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't trade with the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Can I mend or sell you a ring?
+Rings: {L: <$RING_L> R: <$RING_R>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> a ring.
+ 
+<Close/@Exit>
+
+[@BuySell]
+#SAY
+Which ring would you like to buy or sell?
+<Buy Back/@BuyBack>. 
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@Main>
+
+[@Repair]
+#SAY
+Which ring shall I put right?
+ 
+ 
+ 
+<Back/@Main>
+
+[Types]
+7
+
+[Trade]
+CopperRing
+HexagonalRing
+GlassRing
+HornRing
+IronRing
+WhiteJadeRing
+BlueRing

@@ -1,0 +1,56 @@
+[@MAIN]
+#IF
+CHECKITEM Wine 1
+#ACT
+GOTO @MAIN-1
+#ELSEACT
+GOTO @MAIN-2
+
+[@MAIN-1]
+#IF
+CHECK [537] 1
+#ACT
+TAKEITEM Wine 1
+#SAY
+Mogu sent you, did he?
+Those marks are from a tongue we barely know.
+The stone gives us this much. 
+      "{Dungeon of the Ancient Ones./Gray}"
+ 
+Thank you, <Emperor Far/@THX2>.
+#ELSEACT
+GOTO @MAIN-3
+
+[@MAIN-2]
+#IF
+CHECK [534] 1
+#SAY
+I helped Sir Mogu with those marks once.
+We barely know the old tongue.
+The stone gives us this much. 
+      "{Dungeon of the Ancient Ones./Gray}"
+ 
+Thank you, <Emperor Far/@THX>.
+#ELSEACT
+GOTO @MAIN-3
+
+[@THX]
+#ACT
+SET [535] 1
+#SAY
+Hmm... I've seen those marks before.
+Sir Mogu asked after them long ago.
+Ask him at the tavern.
+<Thank You/@exit>
+
+[@THX2]
+#ACT
+SET [535] 1
+SET [538] 1
+
+[@MAIN-3]
+#SAY
+More to come.
+
+[Quests]
+-154

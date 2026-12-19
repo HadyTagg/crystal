@@ -1,0 +1,53 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't open my shop to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+What have you brought for my block?
+ 
+<View/@BuySell> Store.
+<Ask/@Meathelp> how to collect meat.
+ 
+<Close/@Exit>
+
+
+[@BuySell]
+#SAY
+I pay well for good meat.
+If it's dirty or fire-blackened,
+I won't pay as much for it.
+<Buy Back/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@Main>
+
+[@Meathelp]
+#SAY
+You can collect meat from {Hens/Crimson}, {Deer/Crimson}, {Sheep/Crimson} and {Wolves/Crimson}.
+First, kill the animal.
+Hold ALT and left-click
+the carcass for a few seconds.
+Look for the meat in your bag.
+Magic burns the meat and leaves it at quality 0.
+ 
+<Back/@Main>
+
+[Types]
+15
+
+[Trade]
+Chicken
+Meat

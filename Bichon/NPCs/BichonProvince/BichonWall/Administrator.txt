@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-I will not help an evil person like you...
+I will not aid a murderer.
  
  
 <Close/@exit>
@@ -11,11 +11,11 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-This is the palace of Bichon wall.
-I am the Administrator. How may I help you ?
+You stand in Bichon Wall Palace.
+I am the Administrator. How may I help you?
 <Request Guild creation/@CREATEGUILD>
 <Request Guild war/@REQUESTWAR>
-Required {Gold/Gold}: <$GUILDWARFEE> Last's for <$GUILDWARTIME> Minutes.
+It costs {Gold/Gold} <$GUILDWARFEE> and lasts <$GUILDWARTIME> minutes.
 <Request Sabuk conquest war/@requestcastlewar>
 <Ask how to create a Guild/@buildguildexp> || <Ask about Guild war/@guildwarexp>
 
@@ -23,55 +23,55 @@ Required {Gold/Gold}: <$GUILDWARFEE> Last's for <$GUILDWARTIME> Minutes.
 
 [@buildguildexp]
 #SAY
-In order to qualify for guild creation
-you need to bring me several items:-
-One million {Gold/Gold} & the Horn of WoomaTaurus, who lives
-in deep in the Wooma Temple in Woomyon Woods.
-Please keep in mind that no special characters
-are allowed in guild names.
-Guilds made by using alt codes or spaces in the name
-will be deleted and no refund made.
+If you wish to found a guild,
+you will need two things:
+One million {Gold/Gold} and the Horn of WoomaTaurus, who lives
+deep within the Wooma Temple in Woomyon Woods.
+Guild names cannot contain special characters.
+Choose yours with care.
+Any guild named with alt codes or spaces
+will be deleted without a refund.
 <Back/@main>
 
 [@guildwarexp]
 #SAY
-<Guild war/@guildwar2> means war done by legal request.  
-Actually, due to the number of guilds and struggles between 
-them, the government approve <legal/@warrule> guild war. 
-When <requested/@propose>, war will be allowed for 3 hours. 
-You'll have to pay <$GUILDWARFEE> {Gold/Gold} as request fee. 
+<Guild war/@guildwar2> is a formal declaration of war.  
+To curb bloodshed between guilds, 
+the government permits <legal/@warrule> guild wars. 
+Once <requested/@propose>, a guild war lasts 3 hours. 
+The fee is <$GUILDWARFEE> {Gold/Gold}. 
  
 <Back/@main>
 
 [@guildwar2]
 #SAY
-When you request guild war, names of allies will appear in blue,
-on the other side, enemy names will appear orange.
-If you are connected during a Guild War, the message:
-'War with {nnn} guild' will appear in chatting window and
-if you kill a member of the enemy guild you will not
-be regarded as PK.
+When you request a guild war, allies' names turn blue.
+Enemy names turn orange.
+If you're online during a guild war, the message
+'War with {nnn} guild' appears in the chat window.
+Killing a member of the enemy guild does not
+count as player killing.
 <Back/@guildwarexp>
 
 [@warrule]
 #SAY
-Guildwar cannot take place in village.
-It can be executed out of certain ranges from the 
-village or inside contest area (like inside some buildings).
-However, if you are PK your ID will be red in colour,
+Do not wage war in the village.
+Fight a certain distance from the village 
+or in a contest area, such as certain buildings.
+A player killer's ID stays red,
 even during war.
  
 <Back/@guildwarexp>
 
 [@propose]
 #SAY
-Proposal of guild war only can be requested
-by Guildchief.
+Only the guild chief may
+request a guild war.
 <Back/@guildwarexp>
 
 [@donate]
 #SAY
-We are not collecting donation money yet.
+We are not accepting donations yet.
  
  <Back/@main>
 
@@ -79,8 +79,8 @@ We are not collecting donation money yet.
 #SAY
 Sabuk Wall conquest
 <$CONQUESTSCHEDULE(1)>
-To apply, bring a ZumaRelic and have permission to manage guild ranks.
-Only one guild may apply at a time.
+To apply, bring a ZumaRelic. You must be able to manage guild ranks.
+Only one guild may apply at a time.
 <Apply for Sabuk conquest/@requestcastlewarnow>
 <Back/@main>
 
@@ -90,7 +90,7 @@ CONQUESTOWNER 1
 #ACT
 BREAK
 #SAY
-Your guild already holds Sabuk Wall.
+Your guild already holds Sabuk Wall.
 <Back/@main>
 #IF
 CONQUESTAVAILABLE 1
@@ -100,11 +100,11 @@ CHECKITEM ZumaRelic 1
 #ACT
 SCHEDULECONQUEST 1
 #SAY
-Sabuk Wall attacking guild
+Attacking guild for Sabuk Wall
 <$CONQUESTSCHEDULE(1)>
 <Back/@main>
 #ELSESAY
-Check your guild permissions and your ZumaRelic.
-Applications also close during a battle or while a challenge is pending.
+Check your permissions and ZumaRelic.
+You cannot apply during a battle or while a challenge is pending.
 <$CONQUESTSCHEDULE(1)>
 <Back/@main>

@@ -9,7 +9,7 @@ dotnet run -c Release --project Tests/ItemSecurity
 dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contained false -o "$env:TEMP\Crystal-BuildCheck"
 ```
 
-- [Bichon](Bichon/Program.cs) checks the [bundled seed](Bichon/Seed.cs), all database map filenames using Windows case-insensitive lookup, database upgrade, repeat loads, custom starts, James, all 46 Bichon scripts and ten court menus. It copies the required inputs to a temporary workspace. An explicit external Jev argument tests compatibility without the complete seed checksum.
+- [Bichon](Bichon/Program.cs) checks the [bundled seed](Bichon/Seed.cs), all database map filenames using Windows case-insensitive lookup, database upgrade, repeat loads, custom starts, James, all 46 Bichon bindings, 44 embedded dialogue replacements and ten court menus. It copies the required inputs to a temporary workspace. An explicit external Jev argument tests compatibility without the complete seed checksum.
 - [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks.
 - For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
 

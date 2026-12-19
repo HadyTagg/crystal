@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-I will not help an evil person like you...
+I won't pour for a killer.
  
  
 <Close/@exit>
@@ -11,15 +11,15 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-How can i help you? 
+What can I do for you? 
  
-<Purchase/@Buy> Wine.
+<Purchase/@Buy> wine.
 <Talk/@talk>
 <Close/@exit>
 
 [@Buy]
 #SAY
-Here's the list of wines i have available. 
+Here are the wines I have in stock. 
  
 <Close/@exit>
 
@@ -41,14 +41,14 @@ BloodWine
 CHECK [533] 1
 CHECK [534] 1
 #SAY
-Rumours... Rumours... What have people have saying about me now?
+Rumours have sharp teeth. What did you hear?
  
-"You once researched a Ancient <Language/@Lang>."
+"You studied an ancient <Language/@Lang>."
 "You are a crazy old <fool/@Fool>."
-"Would rather not say.. Have you seen this <before?/@Before1>"
+"I'd rather not. Seen it <before?/@Before1>"
 "Never <Mind/@exit>
 #ELSESAY
-Sorry, I dont have anything to tell you.
+I've no tale for you today.
  
 <Close/@exit> 
 
@@ -56,27 +56,27 @@ Sorry, I dont have anything to tell you.
 #ACT
 SET [537] 1
 #SAY
-Well guess the rumours are true this time.. 
-Yes I researched a Ancient Language... I didn't have much luck
-though. The most helpful information i found was at the Palace.
-Speak with Emperor Far, he is crazy though but also lazy... I would take
-him some Wine to motivate him.
+Some rumours carry a grain of truth. 
+I studied an old tongue.
+I had little luck until I visited the palace.
+Ask Emperor Far. He can be slow to stir.
+Take wine to loosen his tongue.
 <Close/@exit>
 
 [@fool]
 #SAY
-What a crazy old fool, I would like to know told you that. 
-I will show them a crazy old fool.
-"Have you seen this Language <Before/@before1>?"
+A crazy old fool, am I? Who told you that? 
+I'll give them tales to tell.
+"Seen this language <Before/@before1>?"
 <Close/@exit>
 
 [@before1]
 #ACT
 SET [537] 1
 #SAY
-Oh yes... I have seen that language before... I spent years 
-researching it. Go speak to Emperor Far in the Palace he knows
-quite alot about it.
+Oh yes. I spent years studying 
+that tongue. See Emperor Far at the palace.
+He knows quite a lot about it.
 <Close/@exit>
 
 [Quests]

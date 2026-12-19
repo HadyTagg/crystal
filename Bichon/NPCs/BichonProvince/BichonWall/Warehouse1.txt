@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll not keep goods for the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+What will you leave with me?
+ 
+<Access/@Storage> your storage.
+
+Parcels waiting for you: <$PARCELAMOUNT>
+See Mary in the inn.
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What would you like to store or withdraw?
+ 
+<Back/@Main> - <Close/@exit>
+
