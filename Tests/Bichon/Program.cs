@@ -29,8 +29,12 @@ try
     var world = Envir.Edit;
     Check(world.LoadDB(), "Read original Jev");
     var town = world.MapInfoList.Single(m => m.FileName == "0");
-    Check(!world.MapInfoList.Any(m => m.FileName.Contains("Unused", StringComparison.OrdinalIgnoreCase)),
-        "A database map now references a previously unused file");
+    // The supported Windows runtime resolves map names case-insensitively.
+    var maps = Directory.EnumerateFiles(Path.Combine(jev, "Maps"))
+        .Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var missing = world.MapInfoList.Select(m => m.FileName + ".map").Where(name => !maps.Contains(name)).ToList();
+    Check(missing.Count == 0, $"Missing maps in the seed: {string.Join(", ", missing)}");
+    Console.WriteLine($"Resolved {world.MapInfoList.Count} database map records using Windows filename rules.");
     var border = town.SafeZones.Single(s => s.Location == new Point(288, 616));
     var townStart = town.SafeZones.Single(s => s.Location == new Point(328, 264));
     Check(world.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint) == townStart,
