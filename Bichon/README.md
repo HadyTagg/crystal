@@ -18,7 +18,7 @@ Already running Crystal? Use [Updating an existing server](#updating-an-existing
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force C:\Mir2 | Out-Null
 Set-Location C:\Mir2
-git clone --branch main https://github.com/HadyTagg/Crystal.git Crystal
+git clone --branch main https://github.com/HadyTagg/crystal.git Crystal
 if ($LASTEXITCODE) { throw 'Clone failed' }
 Set-Location C:\Mir2\Crystal
 dotnet --list-sdks
@@ -27,7 +27,7 @@ dotnet run -c Release --project Tests\Bichon
 if ($LASTEXITCODE) { throw 'Check the Jev seed and SDK before continuing' }
 ```
 
-Look for SDK 8.x, Microsoft.WindowsDesktop.App 8.x and the successful seed and Bichon checks. Alternatively extract the [source ZIP](https://github.com/HadyTagg/Crystal/archive/refs/heads/main.zip) with its contents directly under `C:\Mir2\Crystal`, skip the clone and run the same checks.
+Look for SDK 8.x, Microsoft.WindowsDesktop.App 8.x and the successful seed and Bichon checks. Alternatively extract the [source ZIP](https://github.com/HadyTagg/crystal/archive/refs/heads/main.zip) with its contents directly under `C:\Mir2\Crystal`, skip the clone and run the same checks.
 
 ### 2. Create the runtime directory once
 
@@ -76,7 +76,7 @@ Set-Location C:\Mir2\Server
 
 Stop through **Control → Stop Server**, wait for shutdown and close the window. Back up the whole runtime directory together. Never copy the seed over a populated world. Keep the source checkout separate from the runtime.
 
-For an older single-branch checkout without a local `main`, run `git remote set-branches --add origin main test`, then `git fetch origin` before the update. If local `main` contains unpublished commits, use a fresh source checkout to publish the release. ZIP users should unpack the release into a separate source directory and skip the Git commands.
+For a checkout that tracks only the former `master` branch, run `git remote set-branches --add origin main test` and `git fetch origin` before the update. The source folder can keep its existing name. Use the current remote URL `https://github.com/HadyTagg/crystal.git` or its SSH equivalent. If local `main` contains unpublished commits, use a fresh source checkout to publish the release. ZIP users should unpack the release into a separate source directory and skip the Git commands.
 
 ```powershell
 Set-Location C:\Mir2\Crystal

@@ -1,4 +1,4 @@
-# Working on HadyTagg/Crystal
+# Working on HadyTagg/crystal
 
 Read the [direction](docs/project-vision.md), [layout](docs/project-layout.md) and [guide index](docs/README.md). This is the custom server for [HadyTagg/mir](https://github.com/HadyTagg/mir/tree/test). Both repositories develop one online game. Check recent commits and the relevant source before relying on earlier reports.
 
