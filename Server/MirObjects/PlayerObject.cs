@@ -10563,21 +10563,27 @@ namespace Server.MirObjects
 
         public void PurchaseGuildTerritory(string owner)
         {
+            // C148 identifies the seller by its displayed name. The rental placeholder
+            // also carries a price, so require a unique matching lease before any debit.
             var gt = Envir.GTMapList.FirstOrDefault(x => x.Owner == owner);
-
-            if (gt == null)
+            var seller = Envir.Guilds.FirstOrDefault(x => x.Name == owner);
+            if (string.IsNullOrWhiteSpace(owner) || owner == "None" || gt == null || seller == null ||
+                Envir.GTMapList.Count(x => x.Owner == owner) != 1 ||
+                Envir.Guilds.Count(x => x.Name == owner) != 1)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.OwnerGuildNotFound), ChatType.System);
                 return;
             }
 
-            if (gt.Price == 0)
+            if (!seller.HasGT || seller.GTBegin > DateTime.Now || seller.GTIndex != gt.Index ||
+                seller.GTKey != gt.Key || seller.GTPrice != gt.Price || gt.Price < 2_000_000)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.TerritoryNoLongerForSale), ChatType.System);
                 return;
             }
 
-            if (MyGuild == null || MyGuildRank.Index != 0)
+            if (MyGuild == null || MyGuildRank?.Index != 0 || MyGuild.Ranks.Count == 0 ||
+                MyGuild.Ranks[0] != MyGuildRank || MyGuildRank.Members.Count == 0)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.GuildLeaderToPurchaseTerritory), ChatType.System);
                 return;
@@ -10601,28 +10607,33 @@ namespace Server.MirObjects
                 return;
             }
 
+            if (seller.Gold > uint.MaxValue - (uint)gt.Price)
+            {
+                ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.GuildGoldLimitReached), ChatType.System);
+                return;
+            }
+
             MyGuild.Gold -= (uint)gt.Price;
             MyGuild.SendServerPacket(new S.GuildStorageGoldChange { Type = 2, Amount = (uint)gt.Price });
             ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.GuildTerritoryPurchaseProcess24Hrs), ChatType.System);
 
-            GuildObject guild = Envir.GetGuild(gt.Owner);
-            if (guild != null)
+            seller.Gold += (uint)gt.Price;
+            seller.SendServerPacket(new S.GuildStorageGoldChange { Type = 3, Amount = (uint)gt.Price });
+            seller.EndGT();
+            seller.GTPrice = 0;
+            seller.NeedSave = true;
+            seller.SendServerPacket(new S.Chat
             {
-                guild.Gold += (uint)gt.Price;
-                guild.SendServerPacket(new S.GuildStorageGoldChange { Type = 3, Amount = (uint)gt.Price });
-                guild.EndGT();
-                guild.SendServerPacket(new S.Chat
-                {
-                    Message = GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.TerritorySold),
-                    Type = ChatType.System
-                });
-            }
+                Message = GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.TerritorySold),
+                Type = ChatType.System
+            });
 
             MyGuild.GTIndex = gt.Index;
             MyGuild.GTRent = DateTime.Now.AddDays(Settings.GTDays + 1);
             MyGuild.GTBegin = DateTime.Now.AddDays(1);
             MyGuild.GTKey = Envir.Random.Next(100, int.MaxValue - 100);
             MyGuild.GTPrice = 0;
+            MyGuild.NeedSave = true;
             gt.Owner = MyGuild.Name;
             gt.Leader = MyGuild.Ranks[0].Members[0].Name;
             if (MyGuild.Ranks[0].Members.Count > 1)
