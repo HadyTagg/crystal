@@ -1,10 +1,13 @@
 <h1 align="center">
-Legend of Mir 2 - Official Public Crystal Source
-</h2>
+Crystal server for Mir 2 Remaster
+</h1>
+
+This is HadyTagg’s server development fork of [Suprcode/Crystal](https://github.com/Suprcode/Crystal). It includes guild territory purchases, regression tests and a fresh Bichon installation tool with the NPC fixes.
+
+**[Install the server and Bichon NPC fixes on Windows](Bichon/README.md)** · [Territory tests](Tests/GuildTerritory/Program.cs) · [Contributing](CONTRIBUTING.md)
 
 <h3 align="center">
   
-[![Latest Release](https://img.shields.io/github/v/release/JevLOMCN/mir4?label=release&style=flat-square)](https://github.com/Suprcode/Crystal/releases/latest)
 [![Client and shared: MIT](https://img.shields.io/badge/Client%20%26%20shared-MIT-blue.svg?style=flat-square)](LICENSE-MIT.txt)
 [![Server: GPL v3 only](https://img.shields.io/badge/Server-GPL--3.0--only-blue.svg?style=flat-square)](LICENSE-GPL-3.0.txt)
 ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)

@@ -1,0 +1,2 @@
+# NPC files must match the installed Jev scripts byte-for-byte on Windows.
+NPCs/**/*.txt -text -whitespace

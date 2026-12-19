@@ -1,0 +1,76 @@
+[@Main]
+#SAY
+How are you? Mirian <$USERNAME>!
+I am the Guild Territory Merchant and
+I'm in charge of guild territory rent and sales.
+ 
+<What is/@info> a guild territory?
+I want to <rent/@rent> a guild territory.
+I want to <go/@move> to my guild territory.
+I want to check the <list/@GuildTerritory> of guild territories.
+I want to <trade/@trade> my guild territory.
+
+[@info]
+#SAY
+Guild territory is an exclusive space for a guild,
+where the members stay for privacy. Members of the
+guild that has its own territory do not have
+to have secret meeting at the hidden corners of villages,
+where privacy is still not guaranteed. Guild members may
+have private conversations and socialize with other members.
+In short, it is a residence for clans.
+ 
+<Back/@main>
+
+[@rent]
+#SAY
+Rent costs <$GUILDRENTFEE> gold from the guild bank.
+Only a guild leader can rent an available territory.
+<Rent/@agitreg>
+<Back/@main>
+
+[@agitreg]
+#IF
+CHECKPERMISSION 0
+#ACT
+BUYGT
+#SAY
+Check your messages for the rental result.
+<View territories/@GuildTerritory>
+<Back/@main>
+#ELSESAY
+You must be in a guild to rent a territory.
+<Back/@main>
+
+[@move]
+#SAY
+Travel to the safe zone in your guild territory?
+<Travel/@agitmove>
+<Back/@main>
+
+[@agitmove]
+#ACT
+TELEPORTGT
+#SAY
+Check your messages if you are still here.
+<Back/@main>
+
+[@GuildTerritory]
+#SAY
+Choose an available listing to review the current asking price.
+<Back/@main>
+
+[@trade]
+#SAY
+Buy a listed territory or visit your guild territory to sell.
+<Trading options/@agittrade>
+<Back/@main>
+
+[@agittrade]
+#SAY
+Only a guild leader can purchase a listed territory.
+To offer your own territory for sale, your guild leader
+must be inside that territory.
+<View territories/@GuildTerritory>
+<Travel to our territory/@move>
+<Back/@main>

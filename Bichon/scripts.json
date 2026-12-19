@@ -1,0 +1,148 @@
+{
+  "BichonProvince/BichonWall/Administrator.txt": {
+    "source": "79fa1499c31afdfc95d3cefe02960c646ee74f6b1088b271b774915cccda9ebd",
+    "updated": "47fb65fd378c1f11c6365faef1585f8a5f45c75eee03194676c354fcb87c9d25"
+  },
+  "BichonProvince/BichonWall/Awakening.txt": {
+    "source": "b7842f3fe17441d09467b0b647e948db1d2fc03ea03f10455d1ca2be1daa44c9",
+    "updated": "b2c2f01d1479407a5d4a987da45e04f98be17e4766fcdd0366b83d1ebe405484"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport1.txt": {
+    "source": "aa810e76d5e78353ba8f44ac2f34ba6f37600ffd8ae69b59b3f26c052134e9e8"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport2.txt": {
+    "source": "2311fb342df41003b37d2d68ab11ca69056bbff614a779c4227591a3605fddea"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport3.txt": {
+    "source": "f2abf922347282c868395a50196a9cf36fad52637b01fb3fd36caf2c35fac0fb"
+  },
+  "BichonProvince/BichonWall/Blacksmith.txt": {
+    "source": "77e7ce06d05d5756f5dcbe76e975b581818616563120bb095d2e91a5b458ba57"
+  },
+  "BichonProvince/BichonWall/Blacksmith1.txt": {
+    "source": "3b3238c694ec033b6d806e6f3344d0e7661dc11cb3a6ac07a2a2e8c89c55a430"
+  },
+  "BichonProvince/BichonWall/Board.txt": {
+    "source": "3d72eb2bf72fec1a95a0698e2ff5a055fc326045e309bec0a759ebf4dc5d990a"
+  },
+  "BichonProvince/BichonWall/BookStore.txt": {
+    "source": "93198654e09fc6cb36399c9722f5c836c46392371cb78bed920e5ac9278beae5",
+    "updated": "0cbd78b344f5fed1fdcae7d5e90158b90e6f5ec1fef91901d4cbb01f9837dead"
+  },
+  "BichonProvince/BichonWall/Bracelet.txt": {
+    "source": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53"
+  },
+  "BichonProvince/BichonWall/Butcher1.txt": {
+    "source": "5f08ca3058ed577183714f0677b58d0827efe20a4acf5365e7acd2c01b40bb8e"
+  },
+  "BichonProvince/BichonWall/Butcher2.txt": {
+    "source": "5f6cdff45c758953cf9c08b7fed6fa7d3a762ffc7fb591e8b70f00364cc2c5f4"
+  },
+  "BichonProvince/BichonWall/Clothing.txt": {
+    "source": "1558a2b66b06588fc0b4868a8a67b9baa29f2dce0e5648c089d9194ffcbae363"
+  },
+  "BichonProvince/BichonWall/CraftsLady.txt": {
+    "source": "e7be9119abfe5f41e8970cb35fc95180492d5f55e95312e11573b7b34414bccf"
+  },
+  "BichonProvince/BichonWall/Downgrade.txt": {
+    "source": "34d235bd8e1704ab7ab28ebe1b0683be2f7e749145a0089f53e653b66aac495c"
+  },
+  "BichonProvince/BichonWall/Examiner.txt": {
+    "source": "df0fede63a33b472a6d607ce787c21532a060e6e1deebb214e963ba99b053c05"
+  },
+  "BichonProvince/BichonWall/Far.txt": {
+    "source": "94e3b882fed21f3a27bea45eb2379cf4142855e002068de7c2bc8ef62e8a3b7c"
+  },
+  "BichonProvince/BichonWall/GTMerchant.txt": {
+    "source": "1124d70aeb669cd4d3c569a03cd5bb2f922ddec10d5d948ecffeb4dbb075a0df",
+    "updated": "ae55909eda32636d17f11b6a5ed88c91306669b984ba63bac70488972d8630b2"
+  },
+  "BichonProvince/BichonWall/Grocery.txt": {
+    "source": "4fc782fe811392213cc2691c5f90bc5e0e5bbfb6a6965a343ead45d86abc9dac",
+    "updated": "148d5808f52f902921ef71953fcc8f5b07b9a0aee1bb13a52ccc9496557b0541"
+  },
+  "BichonProvince/BichonWall/Hairdresser.txt": {
+    "source": "fc8dfb7a08ab29fcc513f691a39681e4387034a07f3c92843c51917ac10ea1ca"
+  },
+  "BichonProvince/BichonWall/IcemanStatue.txt": {
+    "source": "2f2ad009833b9e4e286aedc819ea0bc287461e5508f9c1930050b14b3a83966f"
+  },
+  "BichonProvince/BichonWall/Lottery.txt": {
+    "source": "eb0190bc92a166d2109f3f9cdbda97891e9c7d862da989dab4b1eac929e8092b"
+  },
+  "BichonProvince/BichonWall/Luke.txt": {
+    "source": "b2ba6988f8591e6e8de872848c3c139e82b29db1b5b22cf189fecc797024b81d",
+    "updated": "4ae474c79173f8a752c03b8666dba61afa173ab71b00b86fe03c9d34d496b3cb"
+  },
+  "BichonProvince/BichonWall/LukeStatue.txt": {
+    "source": "bd56cdbec96f82e34d7c132e357976800f311c911ad59717f522de94f6fa0d06"
+  },
+  "BichonProvince/BichonWall/Materials.txt": {
+    "source": "f9efb2734a9928b2c1698f8c012623074084d4c40e544133f4ef33ee30c496be"
+  },
+  "BichonProvince/BichonWall/MirGuide.txt": {
+    "source": "e1b5e11b3cf73937c88c6c87b08a5feb09849a54b2919ccaf720143eef1bdb7b",
+    "updated": "570064904e1cb8b838df77ecc4fea9921122fc4b3160165782c84e34b8a7df29"
+  },
+  "BichonProvince/BichonWall/MongchonScout.txt": {
+    "source": "48be947d822a83397dc20d440b038583b01c842e72037f3568fad91360b4c8d3"
+  },
+  "BichonProvince/BichonWall/Necklace.txt": {
+    "source": "04852041fcba79210fdaf1795cbde8101f2bd295546d70c4e3a07e83c1d1bc36"
+  },
+  "BichonProvince/BichonWall/OldmanInfinity.txt": {
+    "source": "8214843ed986560b981b1b75d8662718efbcf18767ae0cf9d778d42e4fd4edc2"
+  },
+  "BichonProvince/BichonWall/PearlStore.txt": {
+    "source": "f18e33b15cb5a4046e45ee5ca2734cef3b0007016298fe7c7f8f3f430a084725"
+  },
+  "BichonProvince/BichonWall/PetStore.txt": {
+    "source": "4a87dc53cfb07d284a21247f0c352396167473eef89d5898c45a91da35732f45"
+  },
+  "BichonProvince/BichonWall/Potion1.txt": {
+    "source": "27dc1c2b130cc16f740be69856d669f9c3c80527616cc0076752ac1485585355"
+  },
+  "BichonProvince/BichonWall/Potion2.txt": {
+    "source": "127ac50d9433cb5fba34979dec1ab39b4255e46d2b755cbec870fd2f820049da"
+  },
+  "BichonProvince/BichonWall/Potion3.txt": {
+    "source": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17"
+  },
+  "BichonProvince/BichonWall/Premium.txt": {
+    "source": "41d9a3ab85b36e6516f3f9607035afc45b5d3fb4a6ed1d50ac0f527d56bc22d2"
+  },
+  "BichonProvince/BichonWall/Ring.txt": {
+    "source": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b"
+  },
+  "BichonProvince/BichonWall/Sir.Mogu.txt": {
+    "source": "cf577a630913e4266d4d77ff676b8bbdc2f4ffca4557590ba2baa99785fceeac",
+    "updated": "8af1b511e8b6c698e6aab35821e683094272ed6f579b06ceb7dafad3f85c76c6"
+  },
+  "BichonProvince/BichonWall/Solider.txt": {
+    "source": "a7a3b6af2590a7de67344724f775c706e268cb1de57a22571544c54c6916067b"
+  },
+  "BichonProvince/BichonWall/StableGirl.txt": {
+    "source": "f9e564e69e841d4b10410cc399e915de99b3143ffa75a4929e1f87455103f30a"
+  },
+  "BichonProvince/BichonWall/SubjagationManager.txt": {
+    "source": "6aea34395cb90b081f4120785b91553bcb94338ddd5df22c09827b3d3637a2f4"
+  },
+  "BichonProvince/BichonWall/TrustMerchant.txt": {
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f"
+  },
+  "BichonProvince/BichonWall/Warehouse1.txt": {
+    "source": "bca6d7740cea07bdd271b4de233853e56ed34986f42c744a2a47eb68d9b1120a"
+  },
+  "BichonProvince/BichonWall/Warehouse2.txt": {
+    "source": "4c5f98dd8880b8cbbed43ba24fdaca4a32c705ba542096035e76b1ec7622d832"
+  },
+  "BichonProvince/BichonWall/WiseFisher.txt": {
+    "source": "b73b42eb97719ea9cbaf23c074e4ad815643138ece39d8e4b05f7f75a7b9abba"
+  },
+  "CraftingPortal/Bichon.txt": {
+    "source": "bce53bd14140da6fc858f9cb92a449d56ce951e9472f612e03e5a6d17b43eb3d"
+  },
+  "TravellingMerchant.txt": {
+    "source": "26b43b4a9150b465668e70cacc4f55a14ca7f45acfe8b4fbac19f39631439c5a"
+  }
+}
