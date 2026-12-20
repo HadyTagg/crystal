@@ -331,6 +331,57 @@ try
     for (int i = 0; i < 10; i++)
         CheckScript($"GuildTerritory/GA{i}/GTTeleporter-GA{i}.txt", "GTTeleporter.txt");
 
+    // Check the normal parser as well as stock, pre-installed and custom copies.
+    // An external Jev installation may predate these five script paths.
+    if (args.Length == 0)
+    {
+        using var repairs = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixes, "world-scripts.json")));
+        var names = new[] {
+            "MongchonProvince/SabukWall/Potion.txt", "BichonProvince/OmaCave/Grim.txt",
+            "SerpentValley/Village/MirGuide.txt", "MongchonProvince/MudWall/MirGuide.txt", "PrajnaIsland/MirGuide.txt"
+        };
+        Check(repairs.RootElement.EnumerateObject().Count() == names.Length, "Unexpected world dialogue repair");
+        foreach (var name in names)
+        {
+            var relative = repairs.RootElement.GetProperty(name).GetProperty("resource").GetString();
+            CheckScript(name, relative);
+            var path = Path.Combine(Settings.NPCPath, name);
+            var source = Path.Combine(jev, "Envir", "NPCs", name);
+            File.Copy(source, path, true);
+            var stock = File.ReadAllBytes(source);
+            var updated = File.ReadAllBytes(Path.Combine(fixes, "NPCs", relative));
+            var script = NPCScript.GetOrAdd(0, name[..^4], NPCScriptType.Normal);
+            script.LoadInfo();
+            var pages = script.NPCPages.ToDictionary(page => page.Key, StringComparer.OrdinalIgnoreCase);
+            Check(pages[NPCScript.MainKey].SegmentList.Count > 0, $"Opening missing for {name}");
+            if (name.EndsWith("/Potion.txt"))
+            {
+                Check(stock[0] == '1' && stock.Skip(1).SequenceEqual(updated), "Only fix Harry's opening");
+                Check(pages.ContainsKey(NPCScript.BuySellKey) && pages.ContainsKey(NPCScript.BuyBackKey)
+                    && script.Types.SequenceEqual(new[] { ItemType.Potion }) && script.Goods.Count == 18,
+                    "Harry must keep the Jev potion counter");
+                continue;
+            }
+
+            var grim = name.EndsWith("/Grim.txt");
+            // ParseGoods takes shop UIDs from line indices. Append Grim's topic after Trade.
+            var offset = grim ? stock.Length : stock.AsSpan().IndexOf("[Quests]"u8);
+            Check(offset >= 0 && updated.Take(offset).SequenceEqual(stock.Take(offset))
+                && updated.TakeLast(stock.Length - offset).SequenceEqual(stock.Skip(offset)),
+                $"Keep original dialogue, stock and quest records for {name}");
+            var topics = grim ? new[] { "talk" }
+                : new[] { "combattech", "34678", "37894", "37682", "54678", "46783", "54768" };
+            foreach (var topic in topics)
+            {
+                var segment = pages[$"[@{topic}]"].SegmentList.Single();
+                Check(segment.Say.Count > 1 && segment.CheckList.Count == 0
+                    && segment.ActList.Count == 0 && segment.ElseActList.Count == 0
+                    && segment.Buttons.Count == 2 && segment.Buttons[1] == "[@exit]"
+                    && pages.ContainsKey(segment.Buttons[0]), $"Expected help only at {name} {topic}");
+            }
+        }
+    }
+
     Console.WriteLine($"Bichon checks passed ({checks})");
 }
 finally

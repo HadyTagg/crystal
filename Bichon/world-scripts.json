@@ -1,0 +1,27 @@
+{
+  "BichonProvince/OmaCave/Grim.txt": {
+    "resource": "World/OmaGrim.txt",
+    "source": "36448e1dad9eed5c41a73495014132401605ba291a280df9c9f906ed43bd56be",
+    "updated": "88a02faaf4298c12652311d662e1607727206a7cb2769bc2bb31cf69677b2250"
+  },
+  "MongchonProvince/MudWall/MirGuide.txt": {
+    "resource": "World/ProvinceGuide.txt",
+    "source": "9aac1239bf64553c7edb7a241906597ddc8729603dcaad06dafbdca5a9cb7c7d",
+    "updated": "3c4ee3c88b132626b4ddfb83b52228879d167b3ec0e4b52b53f08f25701076f4"
+  },
+  "MongchonProvince/SabukWall/Potion.txt": {
+    "resource": "World/SabukPotion.txt",
+    "source": "b214d7b2d3857820dfb00f3035b4908bcada1f78736d38adfc12dd06be326cd4",
+    "updated": "127ac50d9433cb5fba34979dec1ab39b4255e46d2b755cbec870fd2f820049da"
+  },
+  "PrajnaIsland/MirGuide.txt": {
+    "resource": "World/ProvinceGuide.txt",
+    "source": "9aac1239bf64553c7edb7a241906597ddc8729603dcaad06dafbdca5a9cb7c7d",
+    "updated": "3c4ee3c88b132626b4ddfb83b52228879d167b3ec0e4b52b53f08f25701076f4"
+  },
+  "SerpentValley/Village/MirGuide.txt": {
+    "resource": "World/SerpentGuide.txt",
+    "source": "40b1dc76ec23c565a46cd7741c2c7fe1e40ba0e54a1c5654e1c0347cf36c105e",
+    "updated": "dcc6c4d7f08a54dfaef2ba6cf2fd9059c33e4eb1fcdc4c04bf8bbc895731f4dc"
+  }
+}

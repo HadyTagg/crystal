@@ -139,13 +139,18 @@ internal static class BichonPatches
     private static Dictionary<string, Script> LoadScripts()
     {
         var scripts = new Dictionary<string, Script>(StringComparer.OrdinalIgnoreCase);
-        using var manifest = Resource("scripts.json");
-        using var document = JsonDocument.Parse(manifest);
-        foreach (var entry in document.RootElement.EnumerateObject())
+        foreach (var name in new[] { "scripts.json", "world-scripts.json" })
         {
-            if (entry.Value.TryGetProperty("updated", out var updated))
+            using var manifest = Resource(name);
+            using var document = JsonDocument.Parse(manifest);
+            foreach (var entry in document.RootElement.EnumerateObject())
+            {
+                if (!entry.Value.TryGetProperty("updated", out var updated)) continue;
+                // Several maps use the same script filename with different content.
+                var resource = entry.Value.TryGetProperty("resource", out var file) ? file.GetString() : entry.Name;
                 scripts.Add(entry.Name, new Script(entry.Value.GetProperty("source").GetString(),
-                    updated.GetString(), Path.GetFileName(entry.Name)));
+                    updated.GetString(), Path.GetFileName(resource)));
+            }
         }
 
         var transporter = new Script(
