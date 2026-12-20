@@ -25,6 +25,12 @@ godot --headless --script tests/crystal_loopback.gd
 
 The Python command generates an optional dialogue fixture for the Godot replay. Run the Crystal Bichon and Guild Territory checks above for server-side data and court coverage. The Godot replay uses a local test peer. For a changed protocol or rule, run the relevant [isolated sessions](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with version checking enabled. For equipment, verify equip, refusal, removal, appearance, requirements, stats and reconnect. For harvesting, check the gain and ownership on the server even when the client hides its panel. Test fresh and upgraded worlds when persistence changes.
 
+## Bichon door closes
+
+On the [paired native town map](../Bichon/README.md#updating-an-existing-server), groups 22, 55, 60 and 61 each span distant entrances. They share one state and timer per ID. After five seconds [Map.Process](../Server/MirEnvir/Map.cs) sends one existing `S.Opendoor` close to each viewer within 16 tiles of any flagged cell of that group. Single-site doors and other layouts retain the original first-cell broadcast. Open requests, movement, packets and saves are unchanged.
+
+Run the Bichon suite above to check both sites, overlapping ranges, the 16/17-tile boundary and the original targeting on unrelated maps. For a connected check, station a second ordinary player nearby. From (295,252) step east once at Warehouse 55, or from (404,223) step north once at Academy 60. Stop before crossing into the room. Both players should see the door open and close once on the first server tick after five seconds. Repeat at Contest 45 from (415,245) facing north as a single-site control.
+
 ## Actor and ground-drop presentation range
 
 Crystal streams visible players, monsters, NPCs, dropped items and ground gold to 24 tiles for the wider Mir view. Packet formats are unchanged. The existing 16-tile gameplay constant, aggro, interactions, spell sight and authoritative collision are unchanged. Hidden and GM observer actors do not gain an outer broadcast band. NPC presentation still obeys each viewer’s quest flags, level, class, schedule and conquest state. The wider ground range sends only the existing drop appearance and removal packets. Pickup still requires the player’s own tile and existing ownership, group and capacity rules. Ordinary range and passive observation continue on the stock path for other object types.

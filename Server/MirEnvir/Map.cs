@@ -27,6 +27,7 @@ namespace Server.MirEnvir
         public List<Point> WalkableCells;
         public Door[,] DoorIndex;
         public List<Door> Doors = new List<Door>();
+        private Dictionary<Door, List<Point>> _sharedTownDoorCells;
         public MineSpot[,] Mine;
         public long LightningTime, FireTime;
         public int MonsterCount;
@@ -111,6 +112,7 @@ namespace Server.MirEnvir
 
         private void LoadMapCellsv0(byte[] fileBytes, bool useNativeDoorField)
         {
+            var townDoors = useNativeDoorField ? new Dictionary<Door, List<Point>>() : null;
             int offSet = 0;
             Width = BitConverter.ToInt16(fileBytes, offSet);
             offSet += 2;
@@ -141,7 +143,16 @@ namespace Server.MirEnvir
 
                     byte door = fileBytes[offSet - (useNativeDoorField ? 2 : 0)];
                     if (door > 0)
-                        DoorIndex[x, y] = AddDoor(door, new Point(x, y));
+                    {
+                        var location = new Point(x, y);
+                        var group = DoorIndex[x, y] = AddDoor(door, location);
+                        if (townDoors != null && group.index != 0)
+                        {
+                            if (!townDoors.TryGetValue(group, out var cells))
+                                townDoors[group] = cells = new List<Point>();
+                            cells.Add(location);
+                        }
+                    }
 
                     offSet += 3;
 
@@ -150,6 +161,12 @@ namespace Server.MirEnvir
                     if (light >= 100 && light <= 119)
                         Cells[x, y].FishingAttribute = (sbyte)(light - 100);
                 }
+
+            // The paired Bichon map reuses some IDs at distant entrances.
+            // Keep stock targeting when the first cell covers the whole door.
+            _sharedTownDoorCells = townDoors?
+                .Where(pair => pair.Value.Exists(cell => !Functions.InRange(pair.Key.Location, cell, Globals.DataRange)))
+                .ToDictionary(pair => pair.Key, pair => pair.Value);
         }
         
         private void LoadMapCellsv1(byte[] fileBytes)
@@ -438,6 +455,7 @@ namespace Server.MirEnvir
                 if (File.Exists(fileName))
                 {
                     byte[] fileBytes = File.ReadAllBytes(fileName);
+                    _sharedTownDoorCells = null;
                     switch(FindType(fileBytes))
                     {
                         case 0:
@@ -651,6 +669,28 @@ namespace Server.MirEnvir
             return true;
         }
 
+        private void BroadcastDoorClose(Door door)
+        {
+            var packet = new S.Opendoor { DoorIndex = door.index, Close = true };
+            if (_sharedTownDoorCells == null || !_sharedTownDoorCells.TryGetValue(door, out var cells))
+            {
+                Broadcast(packet, door.Location);
+                return;
+            }
+
+            // One shared state and timer. Send once even where several cells overlap.
+            for (int i = Players.Count - 1; i >= 0; i--)
+            {
+                var player = Players[i];
+                foreach (var cell in cells)
+                {
+                    if (!Functions.InRange(cell, player.CurrentLocation, Globals.DataRange)) continue;
+                    player.Enqueue(packet);
+                    break;
+                }
+            }
+        }
+
         public void Process()
         {
             ProcessRespawns();
@@ -661,7 +701,7 @@ namespace Server.MirEnvir
                 {
                     Doors[i].DoorState = 0;
 
-                    Broadcast(new S.Opendoor() { DoorIndex = Doors[i].index, Close = true }, Doors[i].Location);
+                    BroadcastDoorClose(Doors[i]);
                 }
             }
 

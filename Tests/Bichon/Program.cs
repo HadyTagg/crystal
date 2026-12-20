@@ -76,7 +76,8 @@ try
         foreach (var door in new[] {
             (new Point(326, 288), (byte)3), (new Point(354, 319), (byte)4),
             (new Point(271, 256), (byte)7), (new Point(283, 268), (byte)9),
-            (new Point(278, 239), (byte)22), (new Point(414, 243), (byte)45),
+            (new Point(278, 239), (byte)22), (new Point(285, 237), (byte)23),
+            (new Point(414, 243), (byte)45),
             (new Point(295, 251), (byte)55), (new Point(396, 230), (byte)58),
             (new Point(400, 225), (byte)59), (new Point(404, 221), (byte)60)
         })
@@ -88,6 +89,49 @@ try
                 originalTown.CheckDoorOpen(door.Item1), $"Crystal opens native Bichon door {door.Item2}");
         }
         Check(originalTown.DoorIndex[328, 267] == null, "Decorative animation does not create a door");
+
+        // Map.Process uses the same stopped test clock throughout these ticks.
+        // Exercise the real close dispatch, including overlapping cell ranges.
+        void CheckClose(Map map, byte id, Point second, Point edge, bool shared)
+        {
+            var group = map.Doors.Single(d => d.index == id);
+            RecordingSightPlayer Watch(Point tile)
+            {
+                var player = new RecordingSightPlayer { Info = new CharacterInfo(), CurrentMap = map, CurrentLocation = tile };
+                map.Players.Add(player);
+                return player;
+            }
+            var first = Watch(group.Location);
+            var nearby = Watch(second);
+            var boundary = Watch(edge);
+            var outside = Watch(new Point(edge.X + 1, edge.Y));
+            Check(map.OpenDoor(id), $"Open group {id} before testing close");
+            group.LastTick = Envir.Main.Time - 5000;
+            map.Process();
+            Check(group.DoorState == DoorState.Open && new[] { first, nearby, boundary, outside }.All(p => p.Packets.Count == 0),
+                $"No early close for group {id}");
+            group.LastTick--;
+            map.Process();
+            map.Process();
+            bool ClosedOnce(RecordingSightPlayer player) =>
+                player.Packets.Count == 1 && player.Packets[0] is S.Opendoor { Close: true } packet && packet.DoorIndex == id;
+            Check(group.DoorState != DoorState.Open && ClosedOnce(first) && outside.Packets.Count == 0 &&
+                (shared ? ClosedOnce(nearby) && ClosedOnce(boundary) : nearby.Packets.Count == 0 && boundary.Packets.Count == 0),
+                $"Close group {id} once per viewer within stock range at eligible sites");
+            map.Players.Clear();
+        }
+
+        CheckClose(originalTown, 22, new Point(307, 627), new Point(324, 628), true);
+        CheckClose(originalTown, 55, new Point(295, 251), new Point(312, 256), true);
+        CheckClose(originalTown, 60, new Point(404, 221), new Point(421, 222), true);
+        CheckClose(originalTown, 61, new Point(307, 614), new Point(326, 616), true);
+        // A single entrance retains the stock first-cell radius even on this map.
+        CheckClose(originalTown, 45, new Point(433, 242), new Point(433, 243), false);
+        var customMap = new Map(new MapInfo { Index = 2, FileName = "0" });
+        customMap.AddDoor(55, new Point(106, 315));
+        customMap.AddDoor(55, new Point(295, 251));
+        CheckClose(customMap, 55, new Point(295, 251), new Point(311, 251), false);
+
         Check(originalTown.ValidPoint(new Point(328, 264)) &&
             originalTown.ValidPoint(new Point(288, 616)) &&
             originalTown.ValidPoint(new Point(339, 186)), "Recognized starts and moved James are walkable");
