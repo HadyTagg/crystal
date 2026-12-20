@@ -1,0 +1,83 @@
+[@main]
+#SAY
+How are you? Mirian <$USERNAME>!
+I am the Guild Territory Merchant and
+I'm in charge of guild territory rent and sales.
+
+<What is/@info> a guild territory?
+I want to <rent/@rent> a guild territory.
+I want to <go/@move> to my guild territory.
+I want to check the <list/@agitbuy> of guild territories.
+I want to <trade/@trade> my guild territory.
+
+[@info]
+#SAY
+Guild territory is an exclusive space for a guild,
+where the members stay for privacy. Members of the
+guild that has its own territory do not have
+to have secret meeting at the hidden corners of villages,
+where privacy is still not guaranteed. Guild members may
+have private conversations and socialize with other members.
+In short, it is a residence for clans.
+
+<Back/@main>
+
+[@rent]
+#SAY
+Rent costs <$GUILDRENTFEE> gold from the guild bank.
+Only the guild leader can rent an available territory.
+<Rent/@agitreg>
+<Back/@main>     <Cancel/@exit>
+
+[@agitreg]
+#IF
+INGUILD
+#ACT
+BUYGT
+#SAY
+Check your messages for the result of your request.
+<View territories/@GuildTerritory>
+<Back/@main>
+#ELSESAY
+You must belong to a guild to rent a territory.
+<Back/@main>
+
+[@move]
+#SAY
+I can take guild members to their own territory.
+Speak to the transporter there to return to Bichon.
+<Move/@agitmove>
+<Back/@main>     <Cancel/@exit>
+
+[@agitmove]
+#ACT
+TELEPORTGT
+#SAY
+Still here? Check your messages.
+<Back/@main>
+
+[@agitbuy]
+#SAY
+The list shows who owns each territory and which are for sale.
+<View territories/@GuildTerritory>
+<Back/@main>
+
+[@trade]
+#SAY
+A guild leader can buy a listed territory.
+To put your own territory up for sale, visit it first.
+<Trading options/@agittrade>
+<Back/@main>     <Cancel/@exit>
+
+[@agittrade]
+#SAY
+Choose a listing to review its price before buying.
+To list or withdraw a sale, speak to your territory's transporter.
+<View territories/@GuildTerritory>
+<Travel to our territory/@move>
+<Back/@main>
+
+[@GuildTerritory]
+#SAY
+Select a territory to see the asking price.
+<Back/@main>

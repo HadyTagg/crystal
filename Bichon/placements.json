@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "file": "0",
+    "title": "BichonProvince",
+    "sha256": "146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d",
+    "spawns": [
+      {"id": 3, "monster": 502, "name": "Royal_Guard", "image": 0, "ai": 6, "x": 331, "y": 215, "count": 0, "spread": 0, "delay": 0, "direction": 0, "to_x": 331, "to_y": 215, "to_count": 1}
+    ]
+  },
+  {
+    "id": 150,
+    "file": "D422",
+    "title": "S_ValleyDeadMine",
+    "sha256": "61271cdd1495f6a944bc15839152ab5e41afe997c013130f896005b47e5ff843",
+    "spawns": [],
+    "npc": {"id": 140, "name": "OldSkull", "script": "SerpentValley/SDeadMine/OldSkull", "image": 51, "x": 97, "y": 320, "to_x": 96, "to_y": 319}
+  },
+  {
+    "id": 203,
+    "file": "D714",
+    "title": "B4_AngledStoneTomb",
+    "sha256": "deb553cb790c76f53cfcdf7a3490f7b729dd3e14c1c623f8cda002a3b70b8992",
+    "spawns": [
+      {"id": 2704, "monster": 168, "name": "RedBoar", "image": 45, "ai": 0, "x": 309, "y": 19, "count": 7, "spread": 40, "delay": 5, "direction": 0, "to_x": 309, "to_y": 80, "to_count": 7},
+      {"id": 2721, "monster": 171, "name": "BlackBoar", "image": 46, "ai": 0, "x": 309, "y": 19, "count": 5, "spread": 40, "delay": 5, "direction": 0, "to_x": 302, "to_y": 81, "to_count": 5},
+      {"id": 2742, "monster": 150, "name": "BlackMaggot", "image": 38, "ai": 0, "x": 309, "y": 19, "count": 5, "spread": 40, "delay": 5, "direction": 0, "to_x": 262, "to_y": 69, "to_count": 5}
+    ]
+  },
+  {
+    "id": 254,
+    "file": "D501",
+    "title": "ZumaTemple_1F",
+    "sha256": "401e6f1251301f78554c1f7160b30ac639b2501807f9ff35cac0e4c002cc0d31",
+    "spawns": [
+      {"id": 3276, "monster": 192, "name": "GiantRat", "image": 63, "ai": 0, "x": 100, "y": 660, "count": 20, "spread": 120, "delay": 3, "direction": 0, "to_x": 206, "to_y": 310, "to_count": 20},
+      {"id": 3277, "monster": 192, "name": "GiantRat", "image": 63, "ai": 0, "x": 660, "y": 100, "count": 20, "spread": 120, "delay": 3, "direction": 0, "to_x": 348, "to_y": 182, "to_count": 20},
+      {"id": 3279, "monster": 192, "name": "GiantRat", "image": 63, "ai": 0, "x": 660, "y": 660, "count": 20, "spread": 120, "delay": 3, "direction": 0, "to_x": 297, "to_y": 249, "to_count": 20}
+    ]
+  },
+  {
+    "id": 278,
+    "file": "D501A",
+    "title": "AncientZuma_1F",
+    "sha256": "401e6f1251301f78554c1f7160b30ac639b2501807f9ff35cac0e4c002cc0d31",
+    "spawns": [
+      {"id": 3979, "monster": 207, "name": "Ancient_GiantRat", "image": 63, "ai": 0, "x": 100, "y": 660, "count": 20, "spread": 120, "delay": 3, "direction": 0, "to_x": 206, "to_y": 310, "to_count": 20},
+      {"id": 3980, "monster": 207, "name": "Ancient_GiantRat", "image": 63, "ai": 0, "x": 660, "y": 100, "count": 20, "spread": 120, "delay": 3, "direction": 0, "to_x": 348, "to_y": 182, "to_count": 20},
+      {"id": 3982, "monster": 207, "name": "Ancient_GiantRat", "image": 63, "ai": 0, "x": 660, "y": 660, "count": 20, "spread": 100, "delay": 3, "direction": 0, "to_x": 297, "to_y": 249, "to_count": 20}
+    ]
+  },
+  {
+    "id": 308,
+    "file": "D2075",
+    "title": "PrajnaTemple(E)_5F",
+    "sha256": "626985c41e4e177808eb79c3ddd189d7408beb98cfb1cf0595be24565114358f",
+    "spawns": [
+      {"id": 4786, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 50, "y": 350, "count": 15, "spread": 100, "delay": 3, "direction": 0, "to_x": 32, "to_y": 190, "to_count": 15},
+      {"id": 4787, "monster": 367, "name": "WindMinotaur", "image": 97, "ai": 0, "x": 50, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 46, "to_y": 188, "to_count": 8},
+      {"id": 4796, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 150, "y": 350, "count": 11, "spread": 100, "delay": 3, "direction": 0, "to_x": 157, "to_y": 188, "to_count": 11},
+      {"id": 4797, "monster": 367, "name": "WindMinotaur", "image": 97, "ai": 0, "x": 150, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 162, "to_y": 184, "to_count": 8},
+      {"id": 4806, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 250, "y": 350, "count": 13, "spread": 100, "delay": 3, "direction": 0, "to_x": 167, "to_y": 179, "to_count": 13},
+      {"id": 4807, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 250, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 157, "to_y": 183, "to_count": 8},
+      {"id": 4808, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 50, "count": 10, "spread": 100, "delay": 5, "direction": 0, "to_x": 191, "to_y": 31, "to_count": 10},
+      {"id": 4809, "monster": 365, "name": "ElectricMinotaur", "image": 96, "ai": 0, "x": 350, "y": 50, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 188, "to_y": 76, "to_count": 8},
+      {"id": 4810, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 150, "count": 9, "spread": 100, "delay": 5, "direction": 0, "to_x": 185, "to_y": 145, "to_count": 9},
+      {"id": 4811, "monster": 365, "name": "ElectricMinotaur", "image": 96, "ai": 0, "x": 350, "y": 150, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 182, "to_y": 162, "to_count": 8},
+      {"id": 4812, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 250, "count": 10, "spread": 100, "delay": 8, "direction": 0, "to_x": 179, "to_y": 167, "to_count": 10},
+      {"id": 4813, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 350, "y": 250, "count": 7, "spread": 100, "delay": 3, "direction": 0, "to_x": 174, "to_y": 172, "to_count": 7},
+      {"id": 4814, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 350, "count": 15, "spread": 100, "delay": 8, "direction": 0, "to_x": 169, "to_y": 174, "to_count": 15},
+      {"id": 4815, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 350, "y": 350, "count": 11, "spread": 100, "delay": 3, "direction": 0, "to_x": 177, "to_y": 162, "to_count": 11},
+      {"id": 4816, "monster": 373, "name": "LeftGuard", "image": 100, "ai": 32, "x": 350, "y": 350, "count": 3, "spread": 100, "delay": 3, "direction": 0, "to_x": 178, "to_y": 157, "to_count": 3},
+      {"id": 4818, "monster": 366, "name": "ElectricMinotaur0", "image": 96, "ai": 0, "x": 50, "y": 350, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 67, "to_y": 186, "to_count": 1},
+      {"id": 4823, "monster": 368, "name": "WindMinotaur0", "image": 97, "ai": 0, "x": 350, "y": 50, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 186, "to_y": 36, "to_count": 1},
+      {"id": 4824, "monster": 364, "name": "IceMinotaur0", "image": 95, "ai": 0, "x": 350, "y": 350, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 152, "to_y": 183, "to_count": 1}
+    ]
+  },
+  {
+    "id": 309,
+    "file": "D2076",
+    "title": "PrajnaTemple(W)_5F",
+    "sha256": "fc1c02570fb9f01941f74337bf8eb35c1af7a2e44ea7e0b3e6bb58c4f53a05e7",
+    "spawns": [
+      {"id": 4832, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 50, "y": 350, "count": 15, "spread": 100, "delay": 3, "direction": 0, "to_x": 36, "to_y": 188, "to_count": 15},
+      {"id": 4833, "monster": 367, "name": "WindMinotaur", "image": 97, "ai": 0, "x": 50, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 61, "to_y": 186, "to_count": 8},
+      {"id": 4842, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 150, "y": 350, "count": 11, "spread": 100, "delay": 3, "direction": 0, "to_x": 134, "to_y": 186, "to_count": 11},
+      {"id": 4843, "monster": 367, "name": "WindMinotaur", "image": 97, "ai": 0, "x": 150, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 129, "to_y": 182, "to_count": 8},
+      {"id": 4852, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 250, "y": 350, "count": 13, "spread": 100, "delay": 3, "direction": 0, "to_x": 168, "to_y": 180, "to_count": 13},
+      {"id": 4853, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 250, "y": 350, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 173, "to_y": 175, "to_count": 8},
+      {"id": 4854, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 50, "count": 10, "spread": 100, "delay": 5, "direction": 0, "to_x": 190, "to_y": 56, "to_count": 10},
+      {"id": 4855, "monster": 365, "name": "ElectricMinotaur", "image": 96, "ai": 0, "x": 350, "y": 50, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 191, "to_y": 69, "to_count": 8},
+      {"id": 4856, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 150, "count": 9, "spread": 100, "delay": 5, "direction": 0, "to_x": 191, "to_y": 133, "to_count": 9},
+      {"id": 4857, "monster": 365, "name": "ElectricMinotaur", "image": 96, "ai": 0, "x": 350, "y": 150, "count": 8, "spread": 100, "delay": 3, "direction": 0, "to_x": 186, "to_y": 138, "to_count": 8},
+      {"id": 4858, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 250, "count": 10, "spread": 100, "delay": 8, "direction": 0, "to_x": 182, "to_y": 166, "to_count": 10},
+      {"id": 4859, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 350, "y": 250, "count": 7, "spread": 100, "delay": 3, "direction": 0, "to_x": 177, "to_y": 170, "to_count": 7},
+      {"id": 4860, "monster": 361, "name": "Minotaur", "image": 94, "ai": 0, "x": 350, "y": 350, "count": 15, "spread": 100, "delay": 8, "direction": 0, "to_x": 168, "to_y": 175, "to_count": 15},
+      {"id": 4861, "monster": 369, "name": "FireMinotaur", "image": 98, "ai": 0, "x": 350, "y": 350, "count": 11, "spread": 100, "delay": 3, "direction": 0, "to_x": 177, "to_y": 165, "to_count": 11},
+      {"id": 4862, "monster": 373, "name": "LeftGuard", "image": 100, "ai": 32, "x": 350, "y": 350, "count": 3, "spread": 100, "delay": 3, "direction": 0, "to_x": 163, "to_y": 176, "to_count": 3},
+      {"id": 4864, "monster": 366, "name": "ElectricMinotaur0", "image": 96, "ai": 0, "x": 50, "y": 350, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 31, "to_y": 184, "to_count": 1},
+      {"id": 4869, "monster": 368, "name": "WindMinotaur0", "image": 97, "ai": 0, "x": 350, "y": 50, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 189, "to_y": 31, "to_count": 1},
+      {"id": 4870, "monster": 364, "name": "IceMinotaur0", "image": 95, "ai": 0, "x": 350, "y": 350, "count": 1, "spread": 100, "delay": 10, "direction": 0, "to_x": 178, "to_y": 160, "to_count": 1}
+    ]
+  },
+  {
+    "id": 343,
+    "file": "HELL206",
+    "title": "IceHellTemple_KR",
+    "sha256": "1946e16a54be43553b27887c49c42adf601f85904ce5e974e50b2b5068309fb2",
+    "spawns": [
+      {"id": 241, "monster": 398, "name": "ManectricStaff", "image": 224, "ai": 0, "x": 156, "y": 232, "count": 15, "spread": 50, "delay": 2, "direction": 0, "to_x": 108, "to_y": 173, "to_count": 15},
+      {"id": 258, "monster": 398, "name": "ManectricStaff", "image": 224, "ai": 0, "x": 360, "y": 208, "count": 15, "spread": 50, "delay": 8, "direction": 0, "to_x": 184, "to_y": 97, "to_count": 15}
+    ]
+  },
+  {
+    "id": 427,
+    "file": "GA31",
+    "title": "GT3F",
+    "sha256": "0cb2aff3d8a0aaeb305230fbeec8eb5ef07af800fbf7d518e21281843857f4fa",
+    "spawns": [
+      {"id": 731, "monster": 4, "name": "Guard1", "image": 1, "ai": 58, "x": 12, "y": 73, "count": 1, "spread": 0, "delay": 0, "direction": 4, "to_x": 12, "to_y": 23, "to_count": 1}
+    ]
+  }
+]

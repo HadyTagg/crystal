@@ -3148,6 +3148,7 @@ namespace Server.MirObjects
                             GTmap.Leader = player.MyGuild.Ranks[0].Members[1].Name;
                         GTmap.Price = 0;
                         GTmap.Key = player.MyGuild.GTKey;
+                        player.MyGuild.NeedSave = true;
 
                         break;
 

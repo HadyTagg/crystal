@@ -86,6 +86,7 @@ try
             "Use a walkable second floor landing next to the return trigger");
         BichonPatches.ApplyWorld(world);
         CheckRoutes(world);
+        PlacementChecks.Run(world, jev, Check);
     }
 
     var canonicalTownBytes = File.ReadAllBytes("Maps/0.map");
@@ -238,6 +239,7 @@ try
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read saved world");
     CheckRoutes(Envir.Main);
+    if (args.Length == 0) PlacementChecks.Verify(Envir.Main, Check);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Spawn survived database upgrade");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 54).Location == james.Location, "James survived reload");
@@ -340,7 +342,7 @@ try
             "MongchonProvince/SabukWall/Potion.txt", "BichonProvince/OmaCave/Grim.txt",
             "SerpentValley/Village/MirGuide.txt", "MongchonProvince/MudWall/MirGuide.txt", "PrajnaIsland/MirGuide.txt"
         };
-        Check(repairs.RootElement.EnumerateObject().Count() == names.Length, "Unexpected world dialogue repair");
+        Check(repairs.RootElement.EnumerateObject().Count() == names.Length + 5, "Unexpected world dialogue repair");
         foreach (var name in names)
         {
             var relative = repairs.RootElement.GetProperty(name).GetProperty("resource").GetString();
@@ -382,6 +384,7 @@ try
         }
     }
 
+    if (args.Length == 0) ServiceChecks.Run(jev, fixes, Check);
     Console.WriteLine($"Bichon checks passed ({checks})");
 }
 finally

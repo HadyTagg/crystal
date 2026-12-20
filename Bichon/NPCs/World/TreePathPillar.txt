@@ -1,0 +1,25 @@
+[@main]
+#SAY
+A warning is carved above the door to Lunar 1F.
+Those who enter cannot return through this pillar.
+<Inspect the passage/@next>
+<Examine the Ancient Post Piece socket/@next2>
+<Leave/@exit>
+
+[@next2]
+#SAY
+The socket is worn smooth. The passage beside it is open.
+You can enter without placing anything on the pillar.
+<Inspect the passage/@next>
+<Back/@main>     <Leave/@exit>
+
+[@next]
+#SAY
+The passage leads to Lunar 1F.
+This is a one-way journey. Are you ready to go?
+<Move/@move1>
+<Back/@main>     <Leave/@exit>
+
+[@move1]
+#ACT
+MOVE hell301s 272 275

@@ -4,6 +4,11 @@
     "source": "36448e1dad9eed5c41a73495014132401605ba291a280df9c9f906ed43bd56be",
     "updated": "88a02faaf4298c12652311d662e1607727206a7cb2769bc2bb31cf69677b2250"
   },
+  "MongchonProvince/MudWall/GT.txt": {
+    "resource": "World/TerritoryMerchant.txt",
+    "source": "a5882a3d356191e7f5e6be36bde4d3bd35640739212774a0570fb70186f3b0e0",
+    "updated": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a"
+  },
   "MongchonProvince/MudWall/MirGuide.txt": {
     "resource": "World/ProvinceGuide.txt",
     "source": "9aac1239bf64553c7edb7a241906597ddc8729603dcaad06dafbdca5a9cb7c7d",
@@ -14,14 +19,34 @@
     "source": "b214d7b2d3857820dfb00f3035b4908bcada1f78736d38adfc12dd06be326cd4",
     "updated": "127ac50d9433cb5fba34979dec1ab39b4255e46d2b755cbec870fd2f820049da"
   },
+  "PastBichon/GTMerchant.txt": {
+    "resource": "World/TerritoryMerchant.txt",
+    "source": "1c4946b557af6639d0273025f259d023d62b048b068f1e3ed11eab8f1fdabe7d",
+    "updated": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a"
+  },
+  "PrajnaIsland/GTMerchant.txt": {
+    "resource": "World/TerritoryMerchant.txt",
+    "source": "1c4946b557af6639d0273025f259d023d62b048b068f1e3ed11eab8f1fdabe7d",
+    "updated": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a"
+  },
   "PrajnaIsland/MirGuide.txt": {
     "resource": "World/ProvinceGuide.txt",
     "source": "9aac1239bf64553c7edb7a241906597ddc8729603dcaad06dafbdca5a9cb7c7d",
     "updated": "3c4ee3c88b132626b4ddfb83b52228879d167b3ec0e4b52b53f08f25701076f4"
   },
+  "PrajnaIsland/OddOldMan.txt": {
+    "resource": "World/OddOldMan.txt",
+    "source": "5f50ee1fb82c93ebcb7ed9908792288868300f93a005cd3e48f704a9a3a4b41b",
+    "updated": "7602e75610d078c488ec6512fc6b4c6dbf09890999d486716e3bbbc5c7119d5e"
+  },
   "SerpentValley/Village/MirGuide.txt": {
     "resource": "World/SerpentGuide.txt",
     "source": "40b1dc76ec23c565a46cd7741c2c7fe1e40ba0e54a1c5654e1c0347cf36c105e",
     "updated": "dcc6c4d7f08a54dfaef2ba6cf2fd9059c33e4eb1fcdc4c04bf8bbc895731f4dc"
+  },
+  "WoomyonWoods/TaoistVillage/TreePath/Pillar.txt": {
+    "resource": "World/TreePathPillar.txt",
+    "source": "87d77847459c250a9c8b49c643e98f90949a7f932772f08c9957209d8e17715b",
+    "updated": "05a22ca5553b1608daf03cc6304057177b796cba00b3869fb7d4152aaba2efa9"
   }
 }

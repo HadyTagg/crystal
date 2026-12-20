@@ -8125,7 +8125,7 @@ namespace Server.MirObjects
 
                 NPCScript script = NPCScript.Get(NPCScriptID);
 
-                if (script.Types.Count != 0 && !script.Types.Contains(temp.Info.Type))
+                if (!script.AcceptsSale(temp.Info))
                 {
                     ReceiveChat(GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.CannotSellItemHere), ChatType.System);
                     Enqueue(p);
@@ -12644,25 +12644,11 @@ namespace Server.MirObjects
 
             S.DepositRefineItem p = new S.DepositRefineItem { From = from, To = to, Success = false };
 
-            if (NPCPage == null || !String.Equals(NPCPage.Key, NPCScript.RefineKey, StringComparison.CurrentCultureIgnoreCase))
+            if (!IsAtNPC(NPCScript.RefineKey) || Info.CurrentRefine != null)
             {
                 Enqueue(p);
                 return;
             }
-            NPCObject ob = null;
-            for (int i = 0; i < CurrentMap.NPCs.Count; i++)
-            {
-                if (CurrentMap.NPCs[i].ObjectID != NPCObjectID) continue;
-                ob = CurrentMap.NPCs[i];
-                break;
-            }
-
-            if (ob == null || !Functions.InRange(ob.CurrentLocation, CurrentLocation, Globals.DataRange))
-            {
-                Enqueue(p);
-                return;
-            }
-
 
             if (from < 0 || from >= Info.Inventory.Length)
             {
@@ -12691,6 +12677,9 @@ namespace Server.MirObjects
                 RefreshBagWeight();
 
                 Report.ItemMoved(temp, MirGridType.Inventory, MirGridType.Refine, from, to);
+                // C.DepositRefineItem only has slots. Identify the accepted
+                // material before confirming the move so the client can verify it.
+                Enqueue(new S.RefreshItem { Item = temp });
 
                 p.Success = true;
                 Enqueue(p);
@@ -12743,46 +12732,39 @@ namespace Server.MirObjects
             for (int t = 0; t < Info.Refine.Length; t++)
             {
                 UserItem temp = Info.Refine[t];
-
                 if (temp == null) continue;
 
-                for (int i = 0; i < Info.Inventory.Length; i++)
+                int slot = Array.FindIndex(Info.Inventory, item => item == null);
+                if (slot >= 0)
                 {
-                    if (Info.Inventory[i] != null) continue;
-
-                    //Put item back in inventory
-                    if (CanGainItem(temp))
-                    {
-                        RetrieveRefineItem(t, i);
-                    }
-                    else //Send item via mail if it can no longer be stored
-                    {
-                        Enqueue(new S.DeleteItem { UniqueID = temp.UniqueID, Count = temp.Count });
-
-                        MailInfo mail = new MailInfo(Info.Index)
-                        {
-                            MailID = ++Envir.NextMailID,
-                            Sender = "Refiner",
-                            Message = GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.RefiningCancelledItemNotReturned),
-                            Items = new List<UserItem> { temp },
-                        };
-
-                        mail.Send();
-                    }
-
-                    Info.Refine[t] = null;
-
-                    break;
+                    RetrieveRefineItem(t, slot);
+                    continue;
                 }
+
+                // The tray is transient. A full Bag must not leave an item
+                // behind on cancel or disconnect. Keep its original unique ID.
+                var mail = new MailInfo(Info.Index)
+                {
+                    RecipientInfo = Info,
+                    Sender = "Refiner",
+                    Message = GameLanguage.ServerTextMap.GetLocalization(ServerTextKeys.RefiningCancelledItemNotReturned),
+                    Items = new List<UserItem> { temp }
+                };
+                mail.Send();
+                Info.Refine[t] = null;
+                Enqueue(new S.DeleteItem { UniqueID = temp.UniqueID, Count = temp.Count });
             }
+            Enqueue(new S.RefineCancel { Unlock = true });
         }
+
         public void RefineItem(ulong uniqueID)
         {
-            Enqueue(new S.RepairItem { UniqueID = uniqueID }); //CHECK THIS.
+            if (!TryStartRefine(uniqueID)) RefineCancel();
+        }
 
-            if (Dead) return;
-
-            if (!IsAtNPC(NPCScript.RefineKey) || Info.CurrentRefine != null) return;
+        private bool TryStartRefine(ulong uniqueID)
+        {
+            if (!IsAtNPC(NPCScript.RefineKey) || Info.CurrentRefine != null) return false;
 
             int index = -1;
 
@@ -12793,45 +12775,39 @@ namespace Server.MirObjects
                 break;
             }
 
-            if (index == -1) return;
+            if (index == -1) return false;
 
             if (Info.Inventory[index].RefineAdded != 0)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.CheckBeforeRefine), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
             if ((Info.Inventory[index].Info.Type != ItemType.Weapon) && (Settings.OnlyRefineWeapon))
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemCannotBeRefined), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
             if (Info.Inventory[index].Info.Bind.HasFlag(BindMode.DontUpgrade))
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemCannotBeRefined), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
             if (Info.Inventory[index].RentalInformation != null && Info.Inventory[index].RentalInformation.BindingFlags.HasFlag(BindMode.DontUpgrade))
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemCannotBeRefined), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
 
-            if (index == -1) return;
-
-
-
-
-            //CHECK GOLD HERE
             uint cost = (uint)((Info.Inventory[index].Info.RequiredAmount * 10) * Settings.RefineCost);
 
             if (cost > Account.Gold)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.NotEnoughGoldToRefine), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
             Account.Gold -= cost;
@@ -12842,6 +12818,7 @@ namespace Server.MirObjects
             Info.CurrentRefine = Info.Inventory[index];
             Info.Inventory[index] = null;
             Info.CollectTime = (Envir.Time + (Settings.RefineTime * Settings.Minute));
+            RefreshBagWeight();
             Enqueue(new S.RefineItem { UniqueID = uniqueID });
 
 
@@ -12903,7 +12880,7 @@ namespace Server.MirObjects
                     ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemRefiningCheckLater), Info.CurrentRefine.FriendlyName, Settings.RefineTime), ChatType.System);
                 }
 
-                return;
+                return true;
             }
 
             if (oreAmount == 0)
@@ -12919,7 +12896,7 @@ namespace Server.MirObjects
                 {
                     ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemRefiningCheckLater), Info.CurrentRefine.FriendlyName, Settings.RefineTime), ChatType.System);
                 }
-                return;
+                return true;
             }
 
 
@@ -12992,7 +12969,9 @@ namespace Server.MirObjects
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ItemRefiningCheckLater), Info.CurrentRefine.FriendlyName, Settings.RefineTime), ChatType.System);
             }
+            return true;
         }
+
         public void CollectRefine()
         {
             S.NPCCollectRefine p = new S.NPCCollectRefine { Success = false };
@@ -13038,9 +13017,13 @@ namespace Server.MirObjects
         }
         public void CheckRefine(ulong uniqueID)
         {
-            if (Dead) return;
+            if (!TryCheckRefine(uniqueID)) RefineCancel();
+        }
 
-            if (!IsAtNPC(NPCScript.RefineCheckKey)) return;
+        private bool TryCheckRefine(ulong uniqueID)
+        {
+
+            if (!IsAtNPC(NPCScript.RefineCheckKey)) return false;
 
             int index = -1;
 
@@ -13052,12 +13035,12 @@ namespace Server.MirObjects
                 break;
             }
 
-            if (index == -1) return;
+            if (index == -1) return false;
 
             if (Info.Inventory[index].RefineAdded == 0)
             {
                 ReceiveChat(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.NoCheckNotRefined), Info.Inventory[index].FriendlyName), ChatType.System);
-                return;
+                return false;
             }
 
             if (Envir.Random.Next(1, 100) > Info.Inventory[index].RefineSuccessChance)
@@ -13102,11 +13085,12 @@ namespace Server.MirObjects
                 Enqueue(new S.RefineItem { UniqueID = Info.Inventory[index].UniqueID });
                 Info.Inventory[index].RefineSuccessChance = 0;
                 Info.Inventory[index] = null;
-                return;
+                RefreshBagWeight();
+                return true;
             }
 
             Enqueue(new S.ItemUpgraded { Item = Info.Inventory[index] });
-            return;
+            return true;
         }
 
         #endregion

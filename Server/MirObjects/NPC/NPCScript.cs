@@ -75,6 +75,7 @@ namespace Server.MirObjects
             TradeKey = "[TRADE]",
             RecipeKey = "[RECIPE]",
             TypeKey = "[TYPES]",
+            SellItemsKey = "[SELLITEMS]",
             UsedTypeKey = "[USEDTYPES]",
             QuestKey = "[QUESTS]",
             SpeechKey = "[SPEECH]",
@@ -82,6 +83,13 @@ namespace Server.MirObjects
 
 
         public List<ItemType> Types = new List<ItemType>();
+        // Optional restriction by internal item name. An empty explicit section
+        // accepts nothing. Existing scripts without the section retain type rules.
+        public HashSet<string> SellItems { get; private set; }
+        public bool AcceptsSale(ItemInfo item) =>
+            (Types.Count == 0 || Types.Contains(item.Type)) &&
+            (SellItems == null || SellItems.Contains(item.Name));
+
         public List<ItemType> UsedTypes = new List<ItemType>();
         public List<UserItem> Goods = new List<UserItem>();
         public List<RecipeInfo> CraftGoods = new List<RecipeInfo>();
@@ -168,6 +176,7 @@ namespace Server.MirObjects
         {
             Goods = new List<UserItem>();
             Types = new List<ItemType>();
+            SellItems = null;
             UsedTypes = new List<ItemType>();
             NPCPages = new List<NPCPage>();
             CraftGoods = new List<RecipeInfo>();
@@ -621,6 +630,20 @@ namespace Server.MirObjects
 
         private void ParseTypes(IList<string> lines)
         {
+            for (int i = 0; i < lines.Count; i++)
+            {
+                if (!lines[i].Trim().Equals(SellItemsKey, StringComparison.OrdinalIgnoreCase)) continue;
+
+                SellItems = new HashSet<string>(StringComparer.Ordinal);
+                while (++i < lines.Count)
+                {
+                    var name = lines[i].Trim();
+                    if (name.StartsWith("[")) break;
+                    if (name.Length != 0) SellItems.Add(name);
+                }
+                break;
+            }
+
             for (int i = 0; i < lines.Count; i++)
             {
                 if (!lines[i].ToUpper().StartsWith(TypeKey)) continue;

@@ -109,6 +109,8 @@ Crystal reads native doors only for the exact original Bichon file and the stand
 
 If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
 
+See [stock placements](PLACEMENTS.md) for OldSkull, the Bichon Royal Guard and 48 blocked spawn centres. The editor and server match the layout and stock records on load. Normal saves persist these corrections.
+
 ### Stock map routes
 
 On database load the editor and server apply [the same corrections](../Server/MirEnvir/BichonPatches.cs) to fresh and existing worlds. Normal saves persist them. Keep your working database. The checks run independently of the installed Bichon layout.
@@ -136,8 +138,13 @@ The 46-entry roster includes the unchanged Crafting Village Portal and Damian's 
 
 ### World dialogue repairs
 
-The [world manifest](world-scripts.json) applies the same in-memory checks to five additional Jev scripts on `test`. Publish the updated server and use the matching client. Both fresh and existing installations keep their NPC files. Only the original bytes at each listed path select the embedded version. A custom file takes precedence, even if only the line endings differ. Review any **keeping custom NPC script** messages with the operator before relying on these choices.
+The [world manifest](world-scripts.json) applies the same in-memory checks to ten additional Jev scripts on `test`. Publish the updated server and use the matching client. Both fresh and existing installations keep their NPC files. Only the original bytes at each listed path select the embedded version. A custom file takes precedence, even if only the line endings differ. Review any **keeping custom NPC script** messages with the operator before relying on these choices.
 
 - Merchant Harry in Sabuk’s Reagent Store (map 248, tile 14, 7) can now greet players. Removing one stray digit restores his existing eligibility check, potion sales and buyback. His goods, quantities and accepted item types are unchanged.
 - Mir Guides James in Serpent Valley, Stephen in Mongchon and Edward on Prajna Island each answer seven existing links. Ask about combat techniques, item shops, special structures, special NPCs, chat, groups or guilds. The pages explain the topics and offer **Back** and **Close**. They grant no services or permissions.
 - Mysterious Grim in the Hidden Room at Oma Cave (map 41, tile 4, 6) answers **Talk** about Bichon Castle. His new page follows the trade list to preserve the line numbers Crystal uses for shop item IDs.
+- GT merchants Graeme in Mongchon, Robert on Prajna Island and Roger in Past Bichon offer rental, travel and trading options. Check the displayed guild bank fee before confirming rent. The existing guild rules govern leadership, funds, availability, ownership and access. **Trading options** opens the route to the territory directory. Listings and withdrawals still require the guild leader to visit their own territory.
+- On Tree Path (map 120, tile 50, 52), examine the Ancient Post Piece socket or inspect the passage directly. Jev defines no matching item. Inspection explains the open passage without consuming anything or granting a reward. Only **Move** leads to the original one-way destination on Lunar 1F (map 135, tile 272, 275).
+- OddOldMan on Prajna Island (map 289, tile 343, 597) buys TimeStonePiece. His existing purchase offer costs 20,000 gold. Selling an ordinary piece returns 12,500 gold under Crystal’s half-price resale rule. The usual eligibility and wallet checks apply.
+
+OddOldMan’s script uses `[SellItems]` to restrict sales to exact internal names, one per line, alongside the existing `[Types]` filter. A present but empty list rejects all offers. Scripts without this section retain their existing type rules. The [service checks](../Tests/Bichon/ServiceChecks.cs) cover the five service scripts, repeated loads and operator overrides.

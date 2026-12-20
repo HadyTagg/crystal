@@ -1,4 +1,6 @@
 using System.Runtime.CompilerServices;
+using Server;
+using Server.MirNetwork;
 using Server.MirDatabase;
 using Server.MirEnvir;
 using Server.MirObjects;
@@ -416,6 +418,202 @@ foreach (int invalid in new[] { int.MinValue, -1, 1000, int.MaxValue })
         partner.Account.Gold == 10 && p.Info.Mail.Single().Items.Single() == item,
         "Full-bag rental cancellation left stale session or lost escrow");
     Envir.Main.CharacterList.Remove(p.Info);
+}
+
+// Deposit requests carry slots only. The client must see the actual UID first.
+void Deposit(TestPlayer p, int from, int to)
+{
+    var item = p.Info.Inventory[from];
+    p.Packets.Clear();
+    p.DepositRefineItem(from, to);
+    Check(p.Packets is [S.RefreshItem { Index: 148 } refresh,
+            S.DepositRefineItem { Index: 46, Success: true } receipt] &&
+        refresh.Item.UniqueID == item.UniqueID && receipt.From == from && receipt.To == to &&
+        p.Info.Inventory[from] == null && p.Info.Refine[to] == item,
+        "Refiner must identify the deposited item before acknowledging its slots");
+}
+
+{
+    var p = Player();
+    AtNPC(p, NPCScript.RefineKey);
+    var material = Item(0xF000000000000123UL, 4);
+    p.Info.Inventory[7] = material;
+    foreach (var (from, to) in new[] { (-1, 0), (46, 0), (7, -1), (7, 16), (6, 1) })
+    {
+        p.Packets.Clear();
+        p.DepositRefineItem(from, to);
+        Check(p.Packets is [S.DepositRefineItem { Success: false } denied] &&
+            denied.From == from && denied.To == to && p.Info.Inventory[7] == material &&
+            p.Info.Refine.All(item => item == null), "Invalid or empty refine slot acknowledged");
+    }
+
+    Deposit(p, 7, 15);
+    p.Info.Inventory[7] = Item(2);
+    p.DepositRefineItem(7, 15);
+    Check(p.Packets.Last() is S.DepositRefineItem { Success: false } &&
+        p.Info.Inventory[7].UniqueID == 2 && p.Info.Refine[15] == material,
+        "Occupied refine slot replaced its material");
+    p.RetrieveRefineItem(15, 7);
+    Check(p.Packets.Last() is S.RetrieveRefineItem { Success: false } &&
+        p.Info.Inventory[7].UniqueID == 2 && p.Info.Refine[15] == material,
+        "Refine retrieval displaced a Bag item");
+    p.RefineCancel();
+    Check(p.Packets[^2] is S.RetrieveRefineItem { From: 15, To: 0, Success: true } &&
+        p.Packets.Last() is S.RefineCancel { Unlock: true } && p.Info.Inventory[0] == material &&
+        p.Info.Refine[15] == null && p.Info.Mail.Count == 0, "Cancel did not return the deposit before unlocking");
+}
+
+{
+    var p = Player();
+    AtNPC(p, NPCScript.RefineKey);
+    var material = Item(7, 8);
+    p.Info.Inventory[8] = material;
+    Deposit(p, 8, 0);
+    for (int i = 0; i < p.Info.Inventory.Length; i++) p.Info.Inventory[i] = Item((ulong)i + 100, 100);
+    var bag = p.Info.Inventory.ToArray();
+    p.Packets.Clear();
+    p.RefineCancel();
+    var mail = p.Info.Mail.Single();
+    Check(mail.Sender == "Refiner" && mail.RecipientIndex == p.Info.Index &&
+        mail.Items.Single() == material && material.Count == 8 && material.UniqueID == 7 &&
+        p.Info.Inventory.SequenceEqual(bag) && p.Info.Refine.All(item => item == null) &&
+        p.Packets is [S.DeleteItem { UniqueID: 7, Count: 8 }, S.RefineCancel { Unlock: true }],
+        "Full Bag cancellation must return the original stack by mail once");
+    p.RefineCancel();
+    Check(p.Info.Mail.Count == 1 && p.Packets.OfType<S.DeleteItem>().Count() == 1,
+        "Repeated cancellation duplicated mail or removed another item");
+}
+
+foreach (Action<TestPlayer> invalidate in new Action<TestPlayer>[] {
+    p => p.Dead = true,
+    p => p.NPCPage = new NPCPage(NPCScript.BuyKey),
+    p => p.NPCObjectID++,
+    p => p.CurrentLocation = new(Globals.DataRange + 1, 0),
+    p => p.Info.CurrentRefine = Item(13, 1)
+})
+{
+    var p = Player();
+    AtNPC(p, NPCScript.RefineKey);
+    var item = p.Info.Inventory[7] = Item(9, 1);
+    invalidate(p);
+    p.DepositRefineItem(7, 2);
+    Check(p.Packets is [S.DepositRefineItem { Success: false }] &&
+        p.Info.Inventory[7] == item && p.Info.Refine[2] == null,
+        "Refiner accepted a deposit in a stale or invalid session");
+}
+
+UserItem Weapon() => Item(30, 1, new ItemInfo
+{
+    Name = "PracticeBlade", Type = ItemType.Weapon, RequiredAmount = 5, Weight = 3, StackSize = 1
+});
+
+foreach (Action<TestPlayer, UserItem> invalidate in new Action<TestPlayer, UserItem>[] {
+    (p, weapon) => p.NPCPage = null,
+    (p, weapon) => p.Dead = true,
+    (p, weapon) => p.Account.Gold = 0,
+    (p, weapon) => weapon.RefineAdded = 1,
+    (p, weapon) => weapon.Info.Bind = BindMode.DontUpgrade,
+    (p, weapon) => weapon.RentalInformation = new RentalInformation { BindingFlags = BindMode.DontUpgrade },
+    (p, weapon) => weapon.Info.Type = ItemType.Potion,
+    (p, weapon) => p.Info.Inventory[8] = null
+})
+{
+    var p = Player();
+    AtNPC(p, NPCScript.RefineKey);
+    p.Account.Gold = 10000;
+    var material = p.Info.Inventory[7] = Item(3, 2);
+    Deposit(p, 7, 2);
+    var weapon = p.Info.Inventory[8] = Weapon();
+    invalidate(p, weapon);
+    var gold = p.Account.Gold;
+    var original = p.Info.Inventory[8];
+    p.Packets.Clear();
+    p.RefineItem(weapon.UniqueID);
+    Check(p.Info.CurrentRefine == null && p.Account.Gold == gold && p.Info.Inventory[8] == original &&
+        p.Info.Refine[2] == null && p.Info.Inventory[0] == material &&
+        p.Packets is [S.RetrieveRefineItem { From: 2, Success: true }, S.RefineCancel { Unlock: true }],
+        "Rejected refinement must return the deposit and unlock without charging");
+}
+
+{
+    var previous = (Settings.RefineTime, Settings.RefineCritChance);
+    try
+    {
+        Settings.RefineTime = 1;
+        Settings.RefineCritChance = 0;
+        var p = Player();
+        AtNPC(p, NPCScript.RefineKey);
+        p.Account.Gold = 10000;
+        var weapon = p.Info.Inventory[8] = Weapon();
+        // A full-durability ring, matching ore purity and +5 Luck give the stock 100% result.
+        weapon.AddedStats[Stat.Luck] = 5;
+        var ore = p.Info.Inventory[9] = Item(31, 1, new ItemInfo
+            { Name = Settings.RefineOreName, Type = ItemType.Ore, StackSize = 1 });
+        ore.CurrentDura = 5000;
+        var ring = p.Info.Inventory[10] = Item(32, 1, new ItemInfo
+            { Name = "PracticeRing", Type = ItemType.Ring, RequiredAmount = 5, StackSize = 1 });
+        ring.Info.Stats[Stat.MaxDC] = 5;
+        Deposit(p, 9, 0);
+        Deposit(p, 10, 1);
+        p.Packets.Clear();
+        p.RefineItem(weapon.UniqueID);
+        var fee = (uint)(weapon.Info.RequiredAmount * 10 * Settings.RefineCost);
+        Check(p.Info.CurrentRefine == weapon && p.Info.Inventory[8] == null &&
+            p.Info.Refine.All(item => item == null) && p.CurrentBagWeight == 0 &&
+            p.Account.Gold == 10000 - fee && weapon.RefinedValue == RefinedValue.DC &&
+            weapon.RefineAdded == Settings.RefineIncrease && weapon.RefineSuccessChance == 100 &&
+            p.Packets is [S.LoseGold charge, S.RefineItem { UniqueID: 30 }] && charge.Gold == fee,
+            "Accepted refinement must consume only deposited materials, hold the weapon and charge once");
+        p.CollectRefine();
+        Check(p.Packets.Last() is S.NPCCollectRefine { Success: false } && p.Info.CurrentRefine == weapon,
+            "Refinement collected before its deadline");
+        p.Info.CollectTime = 0;
+        for (int i = 0; i < p.Info.Inventory.Length; i++) p.Info.Inventory[i] = Item((ulong)i + 100, 100);
+        p.CollectRefine();
+        Check(p.Packets.Last() is S.NPCCollectRefine { Success: false } && p.Info.CurrentRefine == weapon &&
+            !p.Packets.OfType<S.GainedItem>().Any(), "Full Bag collection lost the held weapon");
+        Array.Clear(p.Info.Inventory);
+        // The player already received the item definition at sign-in. No socket is needed.
+        p.Connection = (MirConnection)RuntimeHelpers.GetUninitializedObject(typeof(MirConnection));
+        p.Connection.Observers = new();
+        p.Connection.SentItemInfo = new() { weapon.Info };
+        p.Packets.Clear();
+        p.CollectRefine();
+        Check(p.Packets is [S.GainedItem { Item.UniqueID: 30 }, S.NPCCollectRefine { Success: true }] &&
+            p.Info.CurrentRefine == null && p.Info.Inventory.Single(i => i != null) == weapon &&
+            p.CurrentBagWeight == weapon.Weight, "Collect failed to return the same weapon exactly once");
+
+        p.CollectRefine();
+        Check(p.Packets.Last() is S.NPCCollectRefine { Success: false } &&
+            p.Packets.OfType<S.GainedItem>().Count() == 1 && p.Info.Inventory.Count(i => i != null) == 1,
+            "Repeated collection duplicated the weapon");
+        p.CheckRefine(weapon.UniqueID);
+        Check(p.Packets.Last() is S.RefineCancel { Unlock: true } && weapon.RefineAdded > 0,
+            "Wrong-page check consumed a pending result");
+        AtNPC(p, NPCScript.RefineCheckKey);
+        p.Packets.Clear();
+        p.CheckRefine(weapon.UniqueID);
+        Check(p.Packets is [S.ItemUpgraded { Item.UniqueID: 30 }] &&
+            weapon.AddedStats[Stat.MaxDC] == Settings.RefineIncrease && weapon.RefineAdded == 0 &&
+            weapon.RefinedValue == RefinedValue.None && weapon.RefineSuccessChance == 0,
+            "Successful check did not apply the pending bonus exactly once");
+        p.CheckRefine(weapon.UniqueID);
+        Check(p.Packets.Last() is S.RefineCancel { Unlock: true } &&
+            weapon.AddedStats[Stat.MaxDC] == Settings.RefineIncrease, "Repeated check upgraded twice");
+
+        weapon.RefineAdded = 1;
+        weapon.RefinedValue = RefinedValue.DC;
+        weapon.RefineSuccessChance = 0;
+        p.Packets.Clear();
+        p.CheckRefine(weapon.UniqueID);
+        Check(p.Packets is [S.RefineItem { UniqueID: 30 }] &&
+            p.Info.Inventory.All(item => item == null) && p.CurrentBagWeight == 0 &&
+            p.Account.Gold == 10000 - fee, "Failed check must remove only the tested weapon");
+    }
+    finally
+    {
+        (Settings.RefineTime, Settings.RefineCritChance) = previous;
+    }
 }
 
 Console.WriteLine($"PASS: {checks} item security regression checks.");

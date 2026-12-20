@@ -7,7 +7,7 @@ namespace Server.MirEnvir;
 
 // Ship fixes with Server.Library so the editor, game server and reloads agree.
 // Apply only recognised inputs. Crystal's normal save path owns the database.
-internal static class BichonPatches
+internal static partial class BichonPatches
 {
     private const string TownMap = "ed4783215ffa989658f79892c2dd6720753fb111e1102cb14da8e6182d88d7f6";
     private const string OriginalTownMap = "146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d";
@@ -17,6 +17,7 @@ internal static class BichonPatches
     internal static void ApplyWorld(Envir world)
     {
         ApplyStockRoutes(world);
+        ApplyStockPlacements(world);
 
         var town = world.MapInfoList.Find(m => m.Index == 1 && m.FileName == "0");
         var path = Path.Combine(Settings.MapPath, "0.map");
@@ -118,7 +119,7 @@ internal static class BichonPatches
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            MessageQueue.Instance.Enqueue($"Skipped route correction for {map.FileName}: {error.Message}");
+            MessageQueue.Instance.Enqueue($"Skipped world correction for {map.FileName}: {error.Message}");
             return false;
         }
     }
