@@ -4,6 +4,9 @@ using System.Drawing;
 using System.Text.Json;
 using Server;
 using Server.MirEnvir;
+using Server.MirDatabase;
+using Server.MirObjects;
+using S = ServerPackets;
 
 if (args.Length > 1) throw new ArgumentException("Run from the repository root with an optional external Jev directory.");
 var jev = Path.GetFullPath(args.Length == 0 ? "Jev" : args[0]);
@@ -18,6 +21,32 @@ void Check(bool ok, string message)
     checks++;
 }
 
+Check(Globals.DataRange == 16 && ActorSight.Range == 24, "Visual reach must not alter gameplay range");
+Check(ActorSight.Includes(ObjectType.Player) && ActorSight.Includes(ObjectType.Monster) &&
+      ActorSight.Includes(ObjectType.Merchant) && !ActorSight.Includes(ObjectType.Hero) &&
+      ActorSight.Includes(ObjectType.Item) && !ActorSight.Includes(ObjectType.Spell),
+    "Only ordinary players, monsters, NPCs and ground drops can extend their presentation");
+var viewOrigin = new Point(100, 100);
+Check(!ActorSight.IsOuter(viewOrigin, new Point(116, 116)) &&
+      ActorSight.IsOuter(viewOrigin, new Point(117, 116)) &&
+      ActorSight.IsOuter(viewOrigin, new Point(124, 124)) &&
+      !ActorSight.IsOuter(viewOrigin, new Point(125, 124)),
+    "Stock inner area and widened outer square stay disjoint");
+Check(ActorSight.IsPresentationPacket(ObjectType.Player, new S.ObjectRun()) &&
+      ActorSight.IsPresentationPacket(ObjectType.Player, new S.ObjectRemove()) &&
+      ActorSight.IsPresentationPacket(ObjectType.Merchant, new S.NPCImageUpdate()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Player, new S.ObjectHealth()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Player, new S.ObjectItem()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Spell, new S.ObjectSpell()),
+    "Outer actor broadcasts do not contain health, inventory or spell-world packets");
+Check(ActorSight.IsPresentationPacket(ObjectType.Item, new S.ObjectItem()) &&
+      ActorSight.IsPresentationPacket(ObjectType.Item, new S.ObjectGold()) &&
+      ActorSight.IsPresentationPacket(ObjectType.Item, new S.ObjectRemove()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Item, new S.ObjectWalk()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Item, new S.ObjectHealth()) &&
+      !ActorSight.IsPresentationPacket(ObjectType.Item, new S.GainedGold()),
+    "Ground drops send only normal visual add/remove packets outside the stock band");
+
 try
 {
     Directory.SetCurrentDirectory(temp.FullName);
@@ -29,6 +58,50 @@ try
     var world = Envir.Edit;
     Check(world.LoadDB(), "Read original Jev");
     var town = world.MapInfoList.Single(m => m.FileName == "0");
+
+    // Exercise real ground appearance and removal dispatch with synthetic
+    // connections. No listener, movement or pickup requests run in this test.
+    var sightMap = new Map(town);
+    RecordingSightPlayer viewerAt(int x, int y)
+    {
+        var viewer = new RecordingSightPlayer { Info = new CharacterInfo() };
+        viewer.CurrentMap = sightMap;
+        viewer.CurrentLocation = new Point(x, y);
+        sightMap.Players.Add(viewer);
+        return viewer;
+    }
+
+    var owner = viewerAt(116, 116);
+    var outer = viewerAt(124, 124);
+    var outside = viewerAt(125, 124);
+    var drops = new List<ItemObject>();
+    for (int i = 0; i < 256; i++)
+    {
+        var position = new Point(100, 100);
+        var gold = new ItemObject(owner, 123u, position) { Owner = owner };
+        var item = new ItemObject(owner, new UserItem(new ItemInfo { Name = "Sight fixture", Image = 1 }), position) { Owner = owner };
+        gold.Spawned();
+        item.Spawned();
+        drops.Add(gold);
+        drops.Add(item);
+    }
+
+    Check(owner.Packets.OfType<S.ObjectGold>().Count() == 256 &&
+          owner.Packets.OfType<S.ObjectItem>().Count() == 256 &&
+          outer.Packets.OfType<S.ObjectGold>().Count() == 256 &&
+          outer.Packets.OfType<S.ObjectItem>().Count() == 256 &&
+          outside.Packets.Count == 0 && drops.All(drop => drop.Owner == owner),
+        "Crowded appearance dispatch is bounded and does not change ownership");
+    var ownSight = outer.Packets.Select(packet => packet is S.ObjectGold goldPacket
+        ? goldPacket.ObjectID : ((S.ObjectItem)packet).ObjectID).ToHashSet();
+    foreach (var drop in drops)
+        drop.Despawn();
+    Check(ownSight.Count == drops.Count &&
+          outer.Packets.OfType<S.ObjectRemove>().Select(packet => packet.ObjectID).ToHashSet().SetEquals(ownSight) &&
+          owner.Packets.OfType<S.ObjectRemove>().Count() == drops.Count &&
+          outside.Packets.Count == 0,
+        "Real ground despawn dispatch removes every visible ground object and nothing beyond 24 tiles");
+
     // The supported Windows runtime resolves map names case-insensitively.
     var maps = Directory.EnumerateFiles(Path.Combine(jev, "Maps"))
         .Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -103,4 +176,15 @@ finally
 {
     Directory.SetCurrentDirectory(root);
     temp.Delete(true);
+}
+
+sealed class RecordingSightPlayer : PlayerObject
+{
+    public readonly List<Packet> Packets = new();
+
+    public override void Enqueue(Packet packet)
+    {
+        if (packet != null)
+            Packets.Add(packet);
+    }
 }

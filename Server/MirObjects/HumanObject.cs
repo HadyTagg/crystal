@@ -2358,7 +2358,7 @@ namespace Server.MirObjects
                 PlayerObject player = CurrentMap.Players[i];
                 if (player == this) continue;
 
-                if (Functions.InRange(CurrentLocation, player.CurrentLocation, Globals.DataRange))
+                if (Functions.InRange(CurrentLocation, player.CurrentLocation, ActorSight.RangeFor(this)))
                     player.Enqueue(new S.ObjectColourChanged { ObjectID = ObjectID, NameColour = player.GetNameColour(this) });
             }
         }
@@ -2390,7 +2390,7 @@ namespace Server.MirObjects
                 PlayerObject player = CurrentMap.Players[i];
                 if (player == this) continue;
 
-                if (Functions.InRange(CurrentLocation, player.CurrentLocation, Globals.DataRange))
+                if (Functions.InRange(CurrentLocation, player.CurrentLocation, ActorSight.RangeFor(this)))
                 {
                     p = GetInfoEx(player);
                     if (p != null)
@@ -7864,16 +7864,29 @@ namespace Server.MirObjects
 
         public void RemoveObjects(MirDirection dir, int count)
         {
+            // Heroes retain their existing range. Ordinary players view two
+            // disjoint bands, so crossing 16 does not remove a visible actor.
+            if (Race == ObjectType.Player)
+            {
+                RemoveObjects(dir, count, Globals.DataRange, false);
+                RemoveObjects(dir, count, ActorSight.Range, true);
+            }
+            else
+                RemoveObjects(dir, count, Globals.DataRange, null);
+        }
+
+        private void RemoveObjects(MirDirection dir, int count, int range, bool? actors)
+        {
             switch (dir)
             {
                 case MirDirection.Up:
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -7885,7 +7898,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -7894,10 +7907,10 @@ namespace Server.MirObjects
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -7909,20 +7922,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
 
                     //Left Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange - count; a++)
+                    for (int a = -range; a <= range - count; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -7932,21 +7945,21 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
                     break;
                 case MirDirection.Right:
                     //Left Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange; a++)
+                    for (int a = -range; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -7956,7 +7969,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -7965,10 +7978,10 @@ namespace Server.MirObjects
                     //Top Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -7980,20 +7993,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
 
                     //Left Block
-                    for (int a = -Globals.DataRange + count; a <= Globals.DataRange; a++)
+                    for (int a = -range + count; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8003,7 +8016,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -8011,10 +8024,10 @@ namespace Server.MirObjects
                 case MirDirection.Down:
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8026,7 +8039,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -8035,10 +8048,10 @@ namespace Server.MirObjects
                     //Top Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8050,20 +8063,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
 
                     //Right Block
-                    for (int a = -Globals.DataRange + count; a <= Globals.DataRange; a++)
+                    for (int a = -range + count; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8073,20 +8086,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
                     break;
                 case MirDirection.Left:
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange; a++)
+                    for (int a = -range; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8096,7 +8109,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -8105,10 +8118,10 @@ namespace Server.MirObjects
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8120,20 +8133,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
 
                     //Right Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange - count; a++)
+                    for (int a = -range; a <= range - count; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8143,7 +8156,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Remove(this);
+                                UpdateSightEdge(ob, actors, false);
                             }
                         }
                     }
@@ -8152,15 +8165,28 @@ namespace Server.MirObjects
         }
         public void AddObjects(MirDirection dir, int count)
         {
+            // Heroes retain their existing range. Ordinary players view two
+            // disjoint bands, so crossing 16 does not remove a visible actor.
+            if (Race == ObjectType.Player)
+            {
+                AddObjects(dir, count, Globals.DataRange, false);
+                AddObjects(dir, count, ActorSight.Range, true);
+            }
+            else
+                AddObjects(dir, count, Globals.DataRange, null);
+        }
+
+        private void AddObjects(MirDirection dir, int count, int range, bool? actors)
+        {
             switch (dir)
             {
                 case MirDirection.Up:
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8172,7 +8198,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
@@ -8181,10 +8207,10 @@ namespace Server.MirObjects
                     //Top Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8196,20 +8222,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
 
                     //Right Block
-                    for (int a = -Globals.DataRange + count; a <= Globals.DataRange; a++)
+                    for (int a = -range + count; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8219,20 +8245,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
                     break;
                 case MirDirection.Right:
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange; a++)
+                    for (int a = -range; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8242,7 +8268,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
@@ -8251,10 +8277,10 @@ namespace Server.MirObjects
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8266,20 +8292,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
 
                     //Right Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange - count; a++)
+                    for (int a = -range; a <= range - count; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X + Globals.DataRange - b;
+                            int x = CurrentLocation.X + range - b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8289,7 +8315,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
@@ -8298,10 +8324,10 @@ namespace Server.MirObjects
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8313,7 +8339,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
@@ -8322,10 +8348,10 @@ namespace Server.MirObjects
                     //Bottom Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y + Globals.DataRange - a;
+                        int y = CurrentLocation.Y + range - a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8337,20 +8363,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
 
                     //Left Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange - count; a++)
+                    for (int a = -range; a <= range - count; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8360,21 +8386,21 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
                     break;
                 case MirDirection.Left:
                     //Left Block
-                    for (int a = -Globals.DataRange; a <= Globals.DataRange; a++)
+                    for (int a = -range; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8384,7 +8410,7 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
@@ -8393,10 +8419,10 @@ namespace Server.MirObjects
                     //Top Block
                     for (int a = 0; a < count; a++)
                     {
-                        int y = CurrentLocation.Y - Globals.DataRange + a;
+                        int y = CurrentLocation.Y - range + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
-                        for (int b = -Globals.DataRange; b <= Globals.DataRange; b++)
+                        for (int b = -range; b <= range; b++)
                         {
                             int x = CurrentLocation.X + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
@@ -8408,20 +8434,20 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
 
                     //Left Block
-                    for (int a = -Globals.DataRange + count; a <= Globals.DataRange; a++)
+                    for (int a = -range + count; a <= range; a++)
                     {
                         int y = CurrentLocation.Y + a;
                         if (y < 0 || y >= CurrentMap.Height) continue;
 
                         for (int b = 0; b < count; b++)
                         {
-                            int x = CurrentLocation.X - Globals.DataRange + b;
+                            int x = CurrentLocation.X - range + b;
                             if (x < 0 || x >= CurrentMap.Width) continue;
 
                             Cell cell = CurrentMap.GetCell(x, y);
@@ -8431,13 +8457,54 @@ namespace Server.MirObjects
                             for (int i = 0; i < cell.Objects.Count; i++)
                             {
                                 MapObject ob = cell.Objects[i];
-                                ob.Add(this);
+                                UpdateSightEdge(ob, actors, true);
                             }
                         }
                     }
                     break;
             }
         }
+        private void UpdateSightEdge(MapObject actor, bool? extended, bool entering)
+        {
+            if (extended.HasValue && actor is PlayerObject peer)
+            {
+                UpdatePlayerSightEdge(peer, extended.Value, entering);
+                return;
+            }
+            if (extended.HasValue && ActorSight.IsWidened(actor) != extended.Value) return;
+
+            if (entering) actor.Add(this);
+            else actor.Remove(this);
+        }
+
+        private void UpdatePlayerSightEdge(PlayerObject peer, bool extended, bool entering)
+        {
+            if (peer == this) return;
+
+            // Visibility is directional: a sneaking/hidden mover must not
+            // appear to the peer merely because this mover can see the peer.
+            if (ActorSight.IsWidened(peer) == extended)
+            {
+                if (entering) peer.SendPlayerSightTo(this);
+                else Enqueue(new S.ObjectRemove { ObjectID = peer.ObjectID });
+            }
+            if (ActorSight.IsWidened(this) == extended)
+            {
+                if (entering) SendPlayerSightTo(peer);
+                else peer.Enqueue(new S.ObjectRemove { ObjectID = ObjectID });
+            }
+        }
+
+        internal void SendPlayerSightTo(HumanObject viewer)
+        {
+            Packet packet = GetInfoEx(viewer);
+            if (packet == null) return;
+
+            viewer.Enqueue(packet);
+            if (Functions.InRange(CurrentLocation, viewer.CurrentLocation, Globals.DataRange))
+                SendHealth(viewer);
+        }
+
         public override void Remove(HumanObject player)
         {
             if (player == this) return;
@@ -8464,7 +8531,8 @@ namespace Server.MirObjects
         {
             Enqueue(monster.GetInfo());
 
-            monster.SendHealth(this);
+            if (Functions.InRange(CurrentLocation, monster.CurrentLocation, Globals.DataRange))
+                monster.SendHealth(this);
         }
         public override void SendHealth(HumanObject player)
         {

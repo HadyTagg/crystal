@@ -319,7 +319,7 @@ namespace Server.MirObjects
 
         public void Hide()
         {
-            CurrentMap.Broadcast(new S.ObjectRemove { ObjectID = ObjectID }, CurrentLocation);
+            Broadcast(new S.ObjectRemove { ObjectID = ObjectID });
             Visible = false;
         }
 
@@ -339,6 +339,8 @@ namespace Server.MirObjects
                         player.Stacking = true;
                     }
                 }
+                else if (ActorSight.IsOuter(CurrentLocation, player.CurrentLocation))
+                    CheckVisible(player, true);
             }
         }
 
@@ -421,43 +423,37 @@ namespace Server.MirObjects
         }
 
 
+        private bool IsEligibleFor(PlayerObject player)
+        {
+            return !(Conq != null && Conq.WarIsOn && !Info.ConquestVisible)
+                   && (Info.FlagNeeded == 0 || player.Info.Flags[Info.FlagNeeded])
+                   && (Info.MinLev == 0 || player.Level >= Info.MinLev)
+                   && (Info.MaxLev == 0 || player.Level <= Info.MaxLev)
+                   && (Info.ClassRequired == "" || player.Class.ToString() == Info.ClassRequired);
+        }
+
+        internal bool CanShowTo(PlayerObject player)
+        {
+            return Visible && IsEligibleFor(player);
+        }
+
         public void CheckVisible(PlayerObject Player, bool Force = false)
         {
             VisibleLog.TryGetValue(Player.Info.Index, out bool canSee);
+            bool inRange = Player.CurrentMap == CurrentMap &&
+                           Functions.InRange(CurrentLocation, Player.CurrentLocation, ActorSight.Range);
 
-            if (Conq != null &&
-                Conq.WarIsOn &&
-                !Info.ConquestVisible)
+            if (!IsEligibleFor(Player))
             {
-                if (canSee) CurrentMap.Broadcast(new S.ObjectRemove { ObjectID = ObjectID }, CurrentLocation, Player);
+                if (canSee && inRange) Player.Enqueue(new S.ObjectRemove { ObjectID = ObjectID });
                 VisibleLog[Player.Info.Index] = false;
                 return;
             }
 
-            if (Info.FlagNeeded != 0 && !Player.Info.Flags[Info.FlagNeeded])
-            {
-                if (canSee) CurrentMap.Broadcast(new S.ObjectRemove { ObjectID = ObjectID }, CurrentLocation, Player);
-                VisibleLog[Player.Info.Index] = false;
-                return;
-            }
+            if (Visible && (Force || !canSee) && inRange) Player.Enqueue(GetInfo());
 
-            if (Info.MinLev != 0 && Player.Level < Info.MinLev || Info.MaxLev != 0 && Player.Level > Info.MaxLev)
-            {
-                if (canSee) CurrentMap.Broadcast(new S.ObjectRemove { ObjectID = ObjectID }, CurrentLocation, Player);
-                VisibleLog[Player.Info.Index] = false;
-                return;
-            }
-
-            if (Info.ClassRequired != "" && Player.Class.ToString() != Info.ClassRequired)
-            {
-                if (canSee) CurrentMap.Broadcast(new S.ObjectRemove { ObjectID = ObjectID }, CurrentLocation, Player);
-                VisibleLog[Player.Info.Index] = false;
-                return;
-            }
-
-            if (Visible && !canSee) CurrentMap.Broadcast(GetInfo(), CurrentLocation, Player);
-            else if (Force && Visible) CurrentMap.Broadcast(GetInfo(), CurrentLocation, Player);
-
+            // Eligibility, not view distance, controls the existing NPC
+            // collision check. Preserve the original log semantics.
             VisibleLog[Player.Info.Index] = true;
         }
 

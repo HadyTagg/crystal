@@ -18,12 +18,21 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 From the [Godot checkout](https://github.com/HadyTagg/mir/tree/test), with Python 3.10+ and Godot 4.7.2, run the following. Adjust the path to the server source.
 
 ```powershell
-py -3 -B tests/crystal_server.py C:\Mir2\Crystal
+py -3 -B tests/crystal_server.py C:\Mir2\Crystal --dialogue-corpus "$env:TEMP\crystal-dialogue-corpus.json"
 godot --headless --import
 godot --headless --script tests/crystal_loopback.gd
 ```
 
-The Python check covers bundled data, dialogue paths and court menus. The Godot replay uses a local test peer. For a changed protocol or rule, run the relevant [isolated sessions](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with version checking enabled. For equipment, verify equip, refusal, removal, appearance, requirements, stats and reconnect. For harvesting, check the gain and ownership on the server even when the client hides its panel. Test fresh and upgraded worlds when persistence changes.
+The Python command generates an optional dialogue fixture for the Godot replay. Run the Crystal Bichon and Guild Territory checks above for server-side data and court coverage. The Godot replay uses a local test peer. For a changed protocol or rule, run the relevant [isolated sessions](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with version checking enabled. For equipment, verify equip, refusal, removal, appearance, requirements, stats and reconnect. For harvesting, check the gain and ownership on the server even when the client hides its panel. Test fresh and upgraded worlds when persistence changes.
+
+## Actor and ground-drop presentation range
+
+Crystal streams visible players, monsters, NPCs, dropped items and ground gold to 24 tiles for the wider Mir view. Packet formats are unchanged. The existing 16-tile gameplay constant, aggro, interactions, spell sight and authoritative collision are unchanged. Hidden and GM observer actors do not gain an outer broadcast band. NPC presentation still obeys each viewer’s quest flags, level, class, schedule and conquest state. The wider ground range sends only the existing drop appearance and removal packets. Pickup still requires the player’s own tile and existing ownership, group and capacity rules. Ordinary range and passive observation continue on the stock path for other object types.
+
+Use both stock Crystal and the paired Mir build with disposable characters in a private world. At 50% Mir zoom, verify login, movement across 16 and 24 tiles in cardinal and diagonal directions, moving players and monsters, NPC appearance and scripted visibility changes, hidden and observer activation, teleports, map switches, relog and despawn. Assert actual attack, dialogue, pickup, aggro and experience ranges do not change. Check item and gold appearance on entry, movement across the boundary, pickup by the owner, refusal to another viewer, pickup after ownership expiry and ground timeout. Use a busy area to check Mir’s actor and drop tracking capacity before promoting the server.
+
+
+**Lab evidence.** The [temporary Windows runner](https://github.com/HadyTagg/crystal/actions/runs/50627033189) compiled the server and passed all 243 Bichon checks, guild territory and inventory checks. The private loopback session confirmed ordinary player updates at 17 and 24 tiles, removal at 25 and fresh sighting on return. A real gold drop appeared at 23 tiles, disappeared at 25 and returned at 24. The in-memory dispatch fixture covered 512 items and gold piles. The paired [Mir client checks](https://github.com/HadyTagg/mir/commit/11ef37af9b516c078116f39b8e068fac2f5d11c0) preserve nearby actions when presentation budgets are full. This does not establish handheld rendering or a crowded live NPC and monster frame budget.
 
 ## Seed integrity
 

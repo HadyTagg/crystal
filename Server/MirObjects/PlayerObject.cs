@@ -946,7 +946,7 @@ namespace Server.MirObjects
 
             for (int i = CurrentMap.NPCs.Count - 1; i >= 0; i--)
             {
-                if (Functions.InRange(CurrentMap.NPCs[i].CurrentLocation, CurrentLocation, Globals.DataRange))
+                if (Functions.InRange(CurrentMap.NPCs[i].CurrentLocation, CurrentLocation, ActorSight.Range))
                     CurrentMap.NPCs[i].CheckVisible(this);
             }
             Report.Levelled(Level);
@@ -1742,12 +1742,12 @@ namespace Server.MirObjects
         }
         private void GetObjects()
         {
-            for (int y = CurrentLocation.Y - Globals.DataRange; y <= CurrentLocation.Y + Globals.DataRange; y++)
+            for (int y = CurrentLocation.Y - ActorSight.Range; y <= CurrentLocation.Y + ActorSight.Range; y++)
             {
                 if (y < 0) continue;
                 if (y >= CurrentMap.Height) break;
 
-                for (int x = CurrentLocation.X - Globals.DataRange; x <= CurrentLocation.X + Globals.DataRange; x++)
+                for (int x = CurrentLocation.X - ActorSight.Range; x <= CurrentLocation.X + ActorSight.Range; x++)
                 {
                     if (x < 0) continue;
                     if (x >= CurrentMap.Width) break;
@@ -1761,9 +1761,16 @@ namespace Server.MirObjects
                     {
                         MapObject ob = cell.Objects[i];
 
-                        //if (ob.Race == ObjectType.Player && ob.Observer) continue;
-
-                        ob.Add(this);
+                        if (ob is PlayerObject peer)
+                        {
+                            if (peer == this) continue;
+                            if (Functions.InRange(CurrentLocation, peer.CurrentLocation, ActorSight.RangeFor(peer)))
+                                peer.SendPlayerSightTo(this);
+                            if (Functions.InRange(CurrentLocation, peer.CurrentLocation, ActorSight.RangeFor(this)))
+                                SendPlayerSightTo(peer);
+                        }
+                        else if (Functions.InRange(CurrentLocation, ob.CurrentLocation, ActorSight.RangeFor(ob)))
+                            ob.Add(this);
                     }
                 }
             }
@@ -3365,7 +3372,7 @@ namespace Server.MirObjects
 
                         for (int f = CurrentMap.NPCs.Count - 1; f >= 0; f--)
                         {
-                            if (Functions.InRange(CurrentMap.NPCs[f].CurrentLocation, CurrentLocation, Globals.DataRange))
+                            if (Functions.InRange(CurrentMap.NPCs[f].CurrentLocation, CurrentLocation, ActorSight.Range))
                                 CurrentMap.NPCs[f].CheckVisible(this);
                         }
 

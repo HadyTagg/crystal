@@ -2451,13 +2451,18 @@ namespace Server.MirEnvir
         {
             if (p == null) return;
 
+            // This special broadcast is used by script-driven NPC artwork updates.
+            // Keep the stock near broadcast. Outside it, resolve and filter the actor.
+            NPCObject npc = p is S.NPCImageUpdate change ? NPCObject.Get(change.ObjectID) : null;
             for (int i = Players.Count - 1; i >= 0; i--)
             {
                 PlayerObject player = Players[i];
 
                 if (Functions.InRange(location, player.CurrentLocation, Globals.DataRange))
                     player.Enqueue(p);
-
+                else if (npc != null && npc.CurrentMap == this && ActorSight.IsWidened(npc) &&
+                         ActorSight.IsOuter(location, player.CurrentLocation) && npc.CanShowTo(player))
+                    player.Enqueue(p);
             }
         }
 

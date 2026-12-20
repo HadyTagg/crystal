@@ -87,7 +87,9 @@ namespace Server.MirObjects
             {
                 if (_hidden == value) return;
                 _hidden = value;
-                CurrentMap.Broadcast(new S.ObjectHidden { ObjectID = ObjectID, Hidden = value }, CurrentLocation);
+                var packet = new S.ObjectHidden { ObjectID = ObjectID, Hidden = value };
+                CurrentMap.Broadcast(packet, CurrentLocation);
+                RefreshOuterActorVisibility();
             }
         }
 
@@ -416,6 +418,37 @@ namespace Server.MirObjects
 
                 if (Functions.InRange(CurrentLocation, player.CurrentLocation, Globals.DataRange))
                     player.Enqueue(p);
+                else if (CanSendOuterActorPresentation(p, player))
+                    player.Enqueue(p);
+            }
+        }
+
+        private bool CanSendOuterActorPresentation(Packet packet, PlayerObject player)
+        {
+            // Use normal actor appearance and visibility semantics. An observer
+            // receives no remote representation. NPC reveal/turn packets obey
+            // that particular viewer's live quest, class and time restrictions.
+            return ActorSight.Includes(Race) && ActorSight.IsPresentationPacket(Race, packet) &&
+                   ActorSight.IsOuter(CurrentLocation, player.CurrentLocation) &&
+                   (packet is S.ObjectRemove || (ActorSight.IsWidened(this) &&
+                       (this is not NPCObject npc || npc.CanShowTo(player))));
+        }
+
+        private void RefreshOuterActorVisibility()
+        {
+            if (!ActorSight.Includes(Race) || CurrentMap == null) return;
+
+            for (int i = CurrentMap.Players.Count - 1; i >= 0; i--)
+            {
+                PlayerObject viewer = CurrentMap.Players[i];
+                if (viewer == this || !ActorSight.IsOuter(CurrentLocation, viewer.CurrentLocation)) continue;
+
+                if (!ActorSight.IsWidened(this))
+                    viewer.Enqueue(new S.ObjectRemove { ObjectID = ObjectID });
+                else if (this is HumanObject human)
+                    human.SendPlayerSightTo(viewer);
+                else if (this is not NPCObject npc || npc.CanShowTo(viewer))
+                    viewer.Enqueue(GetInfo());
             }
         }
 
