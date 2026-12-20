@@ -53,10 +53,9 @@ Set-Location C:\Mir2\Server
 $approved = Read-Host 'Full path of approved client executable, without quotes'
 Copy-Item -LiteralPath $approved -Destination .\Mir2.exe -ErrorAction Stop
 (Get-FileHash .\Mir2.exe -Algorithm MD5).Hash
-(Get-FileHash .\Maps\0.map -Algorithm SHA256).Hash
 ```
 
-Record the **32 hexadecimal characters** of the version value and **64 hexadecimal characters** of the map hash for Godot. The map hash must be `ed4783215ffa989658f79892c2dd6720753fb111e1102cb14da8e6182d88d7f6`. Crystal’s MD5 comparison is a compatibility check. It does not authenticate a build or secure the network.
+Record the **32 hexadecimal characters** of the version value for Godot. Crystal’s MD5 comparison checks client compatibility. It does not authenticate a build or secure the network.
 
 In `C:\Mir2\Server\Configs\Setup.ini` set a unique private GM password locally. Keep `CheckVersion=True`, `VersionPath=.\Mir2.Exe`, `TestServer=False` and `StartHTTPService=False`. The seed binds to `127.0.0.1` on TCP `7001`. For LAN play change `IPAddress` to this computer’s private IPv4 and allow that port only from trusted devices on the private network. Keep the server off the public internet. Use disposable account credentials.
 
@@ -69,7 +68,7 @@ Set-Location C:\Mir2\Server
 
 1. Wait for **Network Started**. If stopped, select **Control → Start Server**. Always start from the runtime folder.
 2. Choose **Account → Accounts → Create**. Select the new record, assign a unique alphanumeric account ID (3–15 characters) and choose **Set Password** (5–15 letters or digits). Clear **Require Change** after setting it. Leave **Administrator** off.
-3. Use the client setup for the same branch, [main](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) or [test](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md). Verify the deployment, then enter the version digest and map hash separately. Enable rooms and guild courts only after checking them.
+3. Use the client setup for the same branch, [main](https://github.com/HadyTagg/mir/blob/main/docs/install-bichon.md) or [test](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md). Enter the version digest when required. Current Mir test loads Bichon and supported rooms without a manual map hash. Guild-court setup is separate.
 4. Create a male Warrior, enter Bichon and check the minimap for **328, 264**. Move a few tiles, log out and back in to confirm the saved position. On `test`, supported NPCs work by default. Try Merchant Bull’s item links within two tiles. Manual NPC filters are under Developer diagnostics. Luke and the portal require flags 951 and 542. Damian visits from 09:30 to 10:30 server time.
 
 ## Updating an existing server
@@ -102,7 +101,13 @@ Set-Location $server
 .\Server.exe
 ```
 
-Existing network, version, account and world settings stay in the runtime directory. If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
+Existing network, version, account and world settings stay in the runtime directory.
+
+The paired original-Bichon update is a deliberate migration, not part of a normal binary refresh. A fresh seed includes the original `Maps/0.map` (SHA-256 `146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d`). Upgrading an existing runtime to this layout requires the matched Mir client and an explicit replacement of just `Maps/0.map` in a stopped backup-based copy. Do not replace a custom map unless that is intended. Preserve the world database, accounts, settings, all other maps and the old runtime together for rollback. Existing saved positions are preserved, so a tile that became blocked can require a GM to relocate the affected character after review.
+
+Crystal reads native doors only for the exact original Bichon file and the standard Bichon map record. Other V0 maps are unchanged. On the original layout the stock High Assassin Cloud (NPC 19) moves from (101, 411) to (100, 408). Custom Cloud positions and the prior stock V100 layout are preserved.
+
+If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
 
 ## Troubleshooting
 

@@ -26,3 +26,8 @@ and local notices. The fork ships the active map directory, configuration, datab
 environment and editor previews. It omits the alternate map archive, an archived GM script
 bundle, legacy setup notes and change logs. The data licence does not grant separate
 third-party game or trademark rights.
+
+The paired original-Bichon build replaces the upstream `Jev/Maps/0.map` with the
+operator-supplied original Bichon map, SHA-256
+`146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d`.
+This specific map is not claimed under the upstream Jev dedication or the server’s GPL.

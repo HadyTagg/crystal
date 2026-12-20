@@ -59,6 +59,50 @@ try
     Check(world.LoadDB(), "Read original Jev");
     var town = world.MapInfoList.Single(m => m.FileName == "0");
 
+    var canonicalTownBytes = File.ReadAllBytes("Maps/0.map");
+    var isOriginalTown = BichonPatches.UsesOriginalTownDoors(town, canonicalTownBytes);
+    Check(args.Length == 1 || isOriginalTown, "Bundled Bichon must match the canonical original");
+    if (isOriginalTown)
+    {
+        Check(BichonPatches.UsesOriginalTownDoors(town, canonicalTownBytes), "Exact original Bichon uses native door field");
+        Check(!BichonPatches.UsesOriginalTownDoors(new MapInfo { Index = 2, FileName = "0" }, canonicalTownBytes),
+            "Unrelated map identities do not opt into the native door field");
+        Check(!BichonPatches.UsesOriginalTownDoors(town, canonicalTownBytes[..^1]),
+            "Changed map bytes do not opt into the canonical decoder");
+
+        var originalTown = new Map(new MapInfo { Index = town.Index, FileName = town.FileName });
+        Check(originalTown.Load() && originalTown.Width == 700 && originalTown.Height == 700,
+            "Crystal's runtime decoder opens the original Bichon map");
+        foreach (var door in new[] {
+            (new Point(326, 288), (byte)3), (new Point(354, 319), (byte)4),
+            (new Point(271, 256), (byte)7), (new Point(283, 268), (byte)9),
+            (new Point(278, 239), (byte)22), (new Point(414, 243), (byte)45),
+            (new Point(295, 251), (byte)55), (new Point(396, 230), (byte)58),
+            (new Point(400, 225), (byte)59), (new Point(404, 221), (byte)60)
+        })
+        {
+            Check(originalTown.ValidPoint(door.Item1) &&
+                originalTown.DoorIndex[door.Item1.X, door.Item1.Y]?.index == door.Item2,
+                $"Native Bichon door at {door.Item1}");
+            Check(!originalTown.CheckDoorOpen(door.Item1) && originalTown.OpenDoor(door.Item2) &&
+                originalTown.CheckDoorOpen(door.Item1), $"Crystal opens native Bichon door {door.Item2}");
+        }
+        Check(originalTown.DoorIndex[328, 267] == null, "Decorative animation does not create a door");
+        Check(originalTown.ValidPoint(new Point(328, 264)) &&
+            originalTown.ValidPoint(new Point(288, 616)) &&
+            originalTown.ValidPoint(new Point(339, 186)), "Recognized starts and moved James are walkable");
+
+        var blockedExits = new HashSet<Point> { new(399, 225), new(403, 221) };
+        foreach (var movement in town.Movements)
+            Check(originalTown.ValidPoint(movement.Source) != blockedExits.Contains(movement.Source),
+                $"Preserve the stock Bichon exit collision at {movement.Source}");
+        foreach (var movement in world.MapInfoList.Where(m => m.Index != town.Index)
+            .SelectMany(m => m.Movements).Where(m => m.MapIndex == town.Index))
+            Check(originalTown.ValidPoint(movement.Destination) == (movement.Destination != new Point(283, 638)),
+                $"Preserve the stock Bichon arrival collision at {movement.Destination}");
+        Check(originalTown.ValidPoint(new Point(100, 408)), "New Cloud tile is walkable");
+    }
+
     // Exercise real ground appearance and removal dispatch with synthetic
     // connections. No listener, movement or pickup requests run in this test.
     var sightMap = new Map(town);
@@ -115,11 +159,15 @@ try
     Check(!border.StartPoint && border.Size == 10 && townStart.Size == 10, "Keep both safe zones");
     var james = world.NPCInfoList.Single(n => n.Index == 54);
     Check(james.Location == new Point(339, 186), "James must stand on the new tile");
+    var cloud = world.NPCInfoList.Single(n => n.Index == 19);
+    Check(cloud.Location == (isOriginalTown ? new Point(100, 408) : new Point(101, 411)),
+        "Only the original town layout moves the stock Cloud record");
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read saved world");
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Spawn survived database upgrade");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 54).Location == james.Location, "James survived reload");
+    Check(Envir.Main.NPCInfoList.Single(n => n.Index == 19).Location == cloud.Location, "Cloud survived reload");
 
     // Simulate an existing world prepared by the Python tool and upgraded by Crystal.
     border.StartPoint = true;
@@ -133,17 +181,21 @@ try
     var other = town.SafeZones.First(s => s != border && s != townStart);
     other.StartPoint = true;
     james.Location = new Point(330, 260);
+    cloud.Location = new Point(99, 408);
     BichonPatches.ApplyWorld(world);
     Check(other.StartPoint && !townStart.StartPoint && border.StartPoint, "Keep multiple starts");
     border.StartPoint = false;
     BichonPatches.ApplyWorld(world);
     Check(other.StartPoint && !townStart.StartPoint && !border.StartPoint, "Keep custom starts");
     Check(james.Location == new Point(330, 260), "Keep custom James");
+    Check(cloud.Location == new Point(99, 408), "Keep custom Cloud placement");
+    cloud.Location = new Point(101, 411);
     other.StartPoint = false;
     border.StartPoint = true;
     File.WriteAllText("Maps/0.map", "unrecognised map");
     BichonPatches.ApplyWorld(world);
     Check(border.StartPoint && !townStart.StartPoint, "Skip a different map");
+    Check(cloud.Location == new Point(101, 411), "Do not move Cloud on unrecognised maps");
 
     void CheckScript(string name, string replacement)
     {

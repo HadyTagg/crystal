@@ -109,7 +109,7 @@ namespace Server.MirEnvir
             return 0;
         }
 
-        private void LoadMapCellsv0(byte[] fileBytes)
+        private void LoadMapCellsv0(byte[] fileBytes, bool useNativeDoorField)
         {
             int offSet = 0;
             Width = BitConverter.ToInt16(fileBytes, offSet);
@@ -139,8 +139,9 @@ namespace Server.MirEnvir
 
                     offSet += 4;
 
-                    if (fileBytes[offSet] > 0)
-                        DoorIndex[x, y] = AddDoor(fileBytes[offSet], new Point(x, y));
+                    byte door = fileBytes[offSet - (useNativeDoorField ? 2 : 0)];
+                    if (door > 0)
+                        DoorIndex[x, y] = AddDoor(door, new Point(x, y));
 
                     offSet += 3;
 
@@ -440,7 +441,7 @@ namespace Server.MirEnvir
                     switch(FindType(fileBytes))
                     {
                         case 0:
-                            LoadMapCellsv0(fileBytes);
+                            LoadMapCellsv0(fileBytes, BichonPatches.UsesOriginalTownDoors(Info, fileBytes));
                             break;
                         case 1:
                             LoadMapCellsv1(fileBytes);

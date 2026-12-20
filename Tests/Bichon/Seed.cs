@@ -9,7 +9,7 @@ internal static class Seed
     {
         Check(Hash(Path.Combine(root, "Server.MirDB")), "37358b0d95eafe458b060c1db2ebc0524757fe524fb93125ccb98d9b4a8ef78b", "Server.MirDB");
         Check(Tree("Configs"), "f542c14804f8832a483375d6c941f53774c88a609a3d456ca6951c1f9b4d3155", "Configs");
-        Check(Tree("Maps"), "b1469ae1a575d379b8da270e34030e4bf8d5089b34797e1d182bd8b83f58941b", "Maps");
+        Check(Tree("Maps"), "b262ff88ec219de9aa32e94e60a12134168c6ad4938ba20f2f31834c91f64200", "Maps");
         Check(Tree("Envir"), "405cdd5c0eccde91bff02ee4c56dfe0c36497e50794132de7860f17bbc03d083", "Envir");
         Console.WriteLine("Bundled Jev database, settings, maps and environment verified.");
 

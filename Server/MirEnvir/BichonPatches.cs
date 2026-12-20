@@ -10,6 +10,7 @@ namespace Server.MirEnvir;
 internal static class BichonPatches
 {
     private const string TownMap = "ed4783215ffa989658f79892c2dd6720753fb111e1102cb14da8e6182d88d7f6";
+    private const string OriginalTownMap = "146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d";
     private static readonly Point OldStart = new(288, 616);
     private static readonly Point TownStart = new(328, 264);
 
@@ -19,7 +20,23 @@ internal static class BichonPatches
         var path = Path.Combine(Settings.MapPath, "0.map");
         if (town == null || !File.Exists(path)) return;
         using var map = File.OpenRead(path);
-        if (!Matches(SHA256.HashData(map), TownMap)) return;
+        var mapHash = SHA256.HashData(map);
+        var isOriginalTown = Matches(mapHash, OriginalTownMap);
+        if (!Matches(mapHash, TownMap) && !isOriginalTown) return;
+
+        // Only relocate the stock Cloud record on the matching original town layout.
+        // Custom NPC records and the previous bundled town retain their positions.
+        if (isOriginalTown)
+        {
+            var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
+                && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
+                && n.Location == new Point(101, 411));
+            if (cloud != null)
+            {
+                cloud.Location = new Point(100, 408);
+                MessageQueue.Instance.Enqueue("Bichon: moved High Assassin Cloud to (100, 408).");
+            }
+        }
 
         var james = world.NPCInfoList.Find(n => n.Index == 54 && n.MapIndex == town.Index
             && n.FileName == "BichonProvince/BichonWall/SubjagationManager"
@@ -40,6 +57,12 @@ internal static class BichonPatches
         target.StartPoint = true;
         MessageQueue.Instance.Enqueue("Bichon: new characters start at (328, 264).");
     }
+
+    // The original source uses v0's native door field, not its animation byte.
+    // Keep all other v0 sites and customized map copies on the existing decoder.
+    internal static bool UsesOriginalTownDoors(MapInfo info, byte[] bytes) =>
+        info.Index == 1 && info.FileName == "0" &&
+        Matches(SHA256.HashData(bytes), OriginalTownMap);
 
     private record Script(string Source, string Updated, string Resource);
     private static readonly Dictionary<string, Script> Scripts = LoadScripts();
