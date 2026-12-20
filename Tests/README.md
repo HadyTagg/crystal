@@ -13,6 +13,10 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 - [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks including refinement. It verifies the material ID before the deposit receipt, cancellation with a full Bag, refused submissions and collections, and both outcomes of checking a weapon.
 - For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
 
+## Special encounters
+
+The [encounter audit](EncounterAudit/README.md) compares the 22 unplaced definitions and four missing bosses with the Jev database history. Run it before considering a restoration. It uses disposable copies and produces test evidence for the client.
+
 ## Paired client checks
 
 From the [Godot checkout](https://github.com/HadyTagg/mir/tree/test), with Python 3.10+ and Godot 4.7.2, run the following. Adjust the path to the server source.
