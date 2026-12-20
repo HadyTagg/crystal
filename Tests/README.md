@@ -25,6 +25,12 @@ godot --headless --script tests/crystal_loopback.gd
 
 The Python command generates an optional dialogue fixture for the Godot replay. Run the Crystal Bichon and Guild Territory checks above for server-side data and court coverage. The Godot replay uses a local test peer. For a changed protocol or rule, run the relevant [isolated sessions](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with version checking enabled. For equipment, verify equip, refusal, removal, appearance, requirements, stats and reconnect. For harvesting, check the gain and ownership on the server even when the client hides its panel. Test fresh and upgraded worlds when persistence changes.
 
+## Stock route checks
+
+Run the Bichon suite without an external Jev argument to exercise the stock route adjustments. It loads the seed, saves and reloads the corrected world, then loads an upgraded database containing the previous stock exits. It also checks repeat application, a custom map 388, edited flags and landings, changed maps and the actual HF2 collision grid. The stock world has 463 maps and 1,997 movement records after loading.
+
+For connected verification use separate disposable worlds with the original seed and a world saved by the previous build. Compare all movements with the earlier build. Only the [three documented records](../Bichon/README.md#stock-map-routes) should differ. Using a separate GM for staging, position an ordinary Warrior in HF1 at (283,281). Walk east to (284,281) and check the HF2 arrival at (14,386). Walk south to (14,387) and check the HF1 return at (282,279). Check the player marker and coordinates after each transfer. Test relog separately. Both floors set NoReconnect and specify n0, which is absent from the active map table. The route correction leaves that configuration and the existing sign-in checks alone.
+
 ## Bichon door closes
 
 On the [paired native town map](../Bichon/README.md#updating-an-existing-server), groups 22, 55, 60 and 61 each span distant entrances. They share one state and timer per ID. After five seconds [Map.Process](../Server/MirEnvir/Map.cs) sends one existing `S.Opendoor` close to each viewer within 16 tiles of any flagged cell of that group. Single-site doors and other layouts retain the original first-cell broadcast. Open requests, movement, packets and saves are unchanged.

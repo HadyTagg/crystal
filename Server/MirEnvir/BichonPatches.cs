@@ -16,6 +16,8 @@ internal static class BichonPatches
 
     internal static void ApplyWorld(Envir world)
     {
+        ApplyStockRoutes(world);
+
         var town = world.MapInfoList.Find(m => m.Index == 1 && m.FileName == "0");
         var path = Path.Combine(Settings.MapPath, "0.map");
         if (town == null || !File.Exists(path)) return;
@@ -56,6 +58,69 @@ internal static class BichonPatches
         old.StartPoint = false;
         target.StartPoint = true;
         MessageQueue.Instance.Enqueue("Bichon: new characters start at (328, 264).");
+    }
+
+    // These corrections have no dependency on the installed Bichon layout.
+    // Match the complete stock row before reading a map, including its big-map icon.
+    private static void ApplyStockRoutes(Envir world)
+    {
+        const string castleHash = "2762E2F373480235F1D39CE08516BA6A395D67B86843D9559373673AC2D5D055";
+        const string hf1Hash = "02272E8B1CD70AD77D8BBC16C42B82639B94377CB46EF66A57B7A9BD1633D8B1";
+        const string hf2Hash = "3574D1B1A5E61D104AD0598B78B66225EDBB1E331F55C468395ABF0CDA0C746B";
+
+        MapInfo StockMap(int index, string file, string title)
+        {
+            var maps = world.MapInfoList.Where(m => m.Index == index).ToArray();
+            return maps.Length == 1 && maps[0].FileName == file && maps[0].Title == title ? maps[0] : null;
+        }
+
+        static MovementInfo StockExit(MapInfo map, Point source, int target, Point destination, int icon)
+        {
+            var rows = map.Movements.Where(m => m.Source == source).ToArray();
+            if (rows.Length != 1) return null;
+            var row = rows[0];
+            return row.MapIndex == target && row.Destination == destination && !row.NeedHole && !row.NeedMove &&
+                row.ConquestIndex == 0 && row.ShowOnBigMap == (icon != 0) && row.Icon == icon ? row : null;
+        }
+
+        var castle = StockMap(77, "4", "CastleGi-Ryoong");
+        if (castle != null && !world.MapInfoList.Any(m => m.Index == 388))
+        {
+            var first = StockExit(castle, new Point(70, 191), 388, new Point(77, 74), 33);
+            var second = StockExit(castle, new Point(71, 190), 388, new Point(77, 74), 0);
+            if ((first != null || second != null) && MatchesLayout(castle, castleHash))
+            {
+                if (first != null) castle.Movements.Remove(first);
+                if (second != null) castle.Movements.Remove(second);
+                MessageQueue.Instance.Enqueue("CastleGi-Ryoong: removed obsolete exits to missing map 388.");
+            }
+        }
+
+        var hf1 = StockMap(344, "HF1", "HellFire_1F");
+        var hf2 = StockMap(345, "HF2", "HellFire_2F");
+        if (hf1 == null || hf2 == null) return;
+        var entrance = StockExit(hf1, new Point(284, 281), 345, new Point(25, 43), 34);
+        var landing = new Point(14, 386);
+        if (entrance == null || hf2.Movements.Any(m => m.Source == landing) ||
+            !MatchesLayout(hf1, hf1Hash) || !MatchesLayout(hf2, hf2Hash)) return;
+        entrance.Destination = landing;
+        MessageQueue.Instance.Enqueue("HellFire: restored the second floor landing at (14, 386).");
+    }
+
+    private static bool MatchesLayout(MapInfo map, string expected)
+    {
+        var path = Path.Combine(Settings.MapPath, map.FileName + ".map");
+        if (!File.Exists(path)) return false;
+        try
+        {
+            using var file = File.OpenRead(path);
+            return Matches(SHA256.HashData(file), expected);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            MessageQueue.Instance.Enqueue($"Skipped route correction for {map.FileName}: {error.Message}");
+            return false;
+        }
     }
 
     // The original source uses v0's native door field, not its animation byte.

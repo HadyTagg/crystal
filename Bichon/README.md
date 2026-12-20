@@ -109,6 +109,15 @@ Crystal reads native doors only for the exact original Bichon file and the stand
 
 If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
 
+### Stock map routes
+
+On database load the editor and server apply [the same corrections](../Server/MirEnvir/BichonPatches.cs) to fresh and existing worlds. Normal saves persist them. Keep your working database. The checks run independently of the installed Bichon layout.
+
+- On the paired CastleGi-Ryoong map, remove the stock exits from (70,191) and (71,190) to (77,74) only while map 388 is absent. Both sources are low walls.
+- On the paired HellFire maps, HF1 (284,281) now leads to HF2 (14,386). The old landing at (25,43) is a high wall. The three return triggers still lead to HF1 (282,279). The landing restores the [earlier Jev route](https://github.com/Suprcode/Crystal.Database/blob/2ec8ab8e41b722a7aa63581de352b61e97d8c6a2/Jev/Server.MirDB).
+
+Map identities, file digests, source coordinates, movement requirements and big-map flags must match. Conflicting source rows and customised destinations are preserved. The [route checks](../Tests/README.md#stock-route-checks) include upgrade and reload cases. The seed, map files and saved character positions are unchanged.
+
 ## Troubleshooting
 
 - **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-main`, `server` or `Jev` level. Launch from the directory containing the working database.

@@ -53,11 +53,40 @@ try
     File.Copy(Path.Combine(jev, "Server.MirDB"), "Server.MirDB");
     Directory.CreateDirectory("Maps");
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
+    if (args.Length == 0)
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map" })
+            File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
     Settings.Load();
 
     var world = Envir.Edit;
     Check(world.LoadDB(), "Read original Jev");
     var town = world.MapInfoList.Single(m => m.FileName == "0");
+
+    void CheckRoutes(Envir env)
+    {
+        if (args.Length != 0) return;
+        var castle = env.MapInfoList.Single(m => m.Index == 77);
+        var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
+        var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
+        Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
+              env.MapInfoList.Sum(m => m.Movements.Count) == 1997, "Remove exactly two dead exits");
+        Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
+              down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
+              "Restore the stock HellFire landing and keep the entrance icon");
+        Check(up.Count(m => m.MapIndex == 344 && m.Destination == new Point(282, 279)) == 3 &&
+              up.Any(m => m.MapIndex == 344 && m.Source == new Point(14, 387)),
+              "Keep all three HellFire return triggers");
+    }
+
+    CheckRoutes(world);
+    if (args.Length == 0)
+    {
+        var hf2 = new Map(world.MapInfoList.Single(m => m.Index == 345));
+        Check(hf2.Load() && !hf2.ValidPoint(25, 43) && hf2.ValidPoint(14, 386) && hf2.ValidPoint(14, 387),
+            "Use a walkable second floor landing next to the return trigger");
+        BichonPatches.ApplyWorld(world);
+        CheckRoutes(world);
+    }
 
     var canonicalTownBytes = File.ReadAllBytes("Maps/0.map");
     var isOriginalTown = BichonPatches.UsesOriginalTownDoors(town, canonicalTownBytes);
@@ -208,16 +237,52 @@ try
         "Only the original town layout moves the stock Cloud record");
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read saved world");
+    CheckRoutes(Envir.Main);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Spawn survived database upgrade");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 54).Location == james.Location, "James survived reload");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 19).Location == cloud.Location, "Cloud survived reload");
 
     // Simulate an existing world prepared by the Python tool and upgraded by Crystal.
+    if (args.Length == 0)
+    {
+        var castle = world.MapInfoList.Single(m => m.Index == 77);
+        var down = world.MapInfoList.Single(m => m.Index == 344).Movements.Single();
+        var customTarget = new MapInfo { Index = 388, FileName = "Custom" };
+        var first = new MovementInfo { Source = new Point(70, 191), Destination = new Point(77, 74),
+            MapIndex = 388, ShowOnBigMap = true, Icon = 33 };
+        var second = new MovementInfo { Source = new Point(71, 190), Destination = new Point(77, 74),
+            MapIndex = 388 };
+        castle.Movements.AddRange(new[] { first, second });
+        world.MapInfoList.Add(customTarget);
+        down.Destination = new Point(16, 382);
+        BichonPatches.ApplyWorld(world);
+        Check(castle.Movements.Contains(first) && castle.Movements.Contains(second) &&
+            down.Destination == new Point(16, 382), "Keep an operator map 388 and custom landing");
+        world.MapInfoList.Remove(customTarget);
+        first.NeedHole = true;
+        second.Icon = 1;
+        down.Destination = new Point(25, 43);
+        down.NeedMove = true;
+        BichonPatches.ApplyWorld(world);
+        Check(castle.Movements.Contains(first) && castle.Movements.Contains(second) &&
+            down.Destination == new Point(25, 43), "Respect custom gates and icons");
+        first.NeedHole = down.NeedMove = false;
+        second.Icon = 0;
+        File.WriteAllText("Maps/4.map", "custom castle");
+        File.WriteAllText("Maps/HF2.map", "custom second floor");
+        BichonPatches.ApplyWorld(world);
+        Check(castle.Movements.Contains(first) && castle.Movements.Contains(second) &&
+            down.Destination == new Point(25, 43), "Do not change routes on other layouts");
+        foreach (var file in new[] { "4.map", "HF2.map" })
+            File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file), true);
+        // Save the old rows in the current database format before the runtime loads them.
+    }
     border.StartPoint = true;
     townStart.StartPoint = false;
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read earlier installation");
+    CheckRoutes(Envir.Main);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Move stock start even when James has already moved");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 54).Location == james.Location, "Keep prepared James");
