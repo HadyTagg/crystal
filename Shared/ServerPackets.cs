@@ -45,8 +45,9 @@ namespace ServerPackets
 
         public byte Result;
         /*
-         * 0: Wrong Version
-         * 1: Correct Version
+         * 0: Unapproved executable hash
+         * 1: Accepted
+         * 2: Missing or incompatible protocol version
          */
 
         protected override void ReadPacket(BinaryReader reader)
@@ -933,6 +934,7 @@ namespace ServerPackets
         public uint ElementOrbMax;
 
         public LevelEffects LevelEffects;
+        public ushort HelmetImage;
 
         public List<BuffType> Buffs = new List<BuffType>();
 
@@ -976,6 +978,8 @@ namespace ServerPackets
             }
 
             LevelEffects = (LevelEffects)reader.ReadUInt16();
+            // ObjectHero has its own legacy OwnerName tail.
+            if (this is not ObjectHero) HelmetImage = reader.ReadUInt16();
         }
 
         protected override void WritePacket(BinaryWriter writer)
@@ -1019,6 +1023,7 @@ namespace ServerPackets
             }
 
             writer.Write((ushort)LevelEffects);
+            if (this is not ObjectHero) writer.Write(HelmetImage);
         }
     }
 
@@ -1753,6 +1758,7 @@ namespace ServerPackets
         public byte Light;
 		public short Weapon, WeaponEffect, Armour;
 		public byte WingEffect;
+        public ushort HelmetImage;
 
         protected override void ReadPacket(BinaryReader reader)
         {
@@ -1763,6 +1769,7 @@ namespace ServerPackets
 			WeaponEffect = reader.ReadInt16();
 			Armour = reader.ReadInt16();
             WingEffect = reader.ReadByte();
+            HelmetImage = reader.ReadUInt16();
         }
 
         protected override void WritePacket(BinaryWriter writer)
@@ -1774,6 +1781,7 @@ namespace ServerPackets
 			writer.Write(WeaponEffect);
 			writer.Write(Armour);
             writer.Write(WingEffect);
+            writer.Write(HelmetImage);
         }
     }
     public sealed class PlayerInspect : Packet

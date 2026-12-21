@@ -238,6 +238,7 @@ try
         "Only the original town layout moves the stock Cloud record");
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read saved world");
+    if (args.Length == 0) HelmetChecks.Run(Check);
     CheckRoutes(Envir.Main);
     if (args.Length == 0) PlacementChecks.Verify(Envir.Main, Check);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,

@@ -4802,6 +4802,7 @@ namespace Server.MirObjects
                 Weapon = Looks_Weapon,
                 WeaponEffect = Looks_WeaponEffect,
                 Armour = Looks_Armour,
+                HelmetImage = Looks_HelmetImage,
                 Light = Light,
                 Poison = CurrentPoison,
                 Dead = Dead,
@@ -5174,8 +5175,10 @@ namespace Server.MirObjects
                 }
                 else
                 {
+                    ushort oldHelmetImage = Looks_HelmetImage;
                     RefreshStats();
-                    Broadcast(GetUpdateInfo());
+                    // A changed helmet already triggered UpdateLooks during refresh.
+                    if (oldHelmetImage == Looks_HelmetImage) Broadcast(GetUpdateInfo());
                 }
 
                 Report.ItemMoved(temp, fromGrid, grid, index, to);

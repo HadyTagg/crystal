@@ -833,40 +833,31 @@ namespace Server.MirNetwork
             }
         }
 
+        internal static byte VersionResult(C.ClientVersion p)
+        {
+            // Wire compatibility is mandatory independently of executable checking.
+            if (p.ProtocolVersion != C.ClientVersion.CurrentProtocolVersion) return 2;
+            if (Settings.CheckVersion && !Settings.VersionHashes.Any(hash => Functions.CompareBytes(hash, p.VersionHash)))
+                return 0;
+            return 1;
+        }
+
         private void ClientVersion(C.ClientVersion p)
         {
             if (Stage != GameStage.None) return;
 
-            if (Settings.CheckVersion)
+            var reply = new S.ClientVersion { Result = VersionResult(p) };
+            if (reply.Result != 1)
             {
-                bool match = false;
-
-                foreach (var hash in Settings.VersionHashes)
-                {
-                    if (Functions.CompareBytes(hash, p.VersionHash))
-                    {
-                        match = true;
-                        break;
-                    }
-                }
-
-                if (!match)
-                {
-                    Disconnecting = true;
-
-                    List<byte> data = new List<byte>();
-
-                    data.AddRange(new S.ClientVersion { Result = 0 }.GetPacketBytes());
-
-                    BeginSend(data);
-                    SoftDisconnect(10);
-                    MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.PlayerDisconnectedWrongClientVersion), SessionID));
-                    return;
-                }
+                Disconnecting = true;
+                BeginSend(reply.GetPacketBytes().ToList());
+                SoftDisconnect(10);
+                MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.PlayerDisconnectedWrongClientVersion), SessionID));
+                return;
             }
 
             MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ClientVersionMatched), SessionID, IPAddress));
-            Enqueue(new S.ClientVersion { Result = 1 });
+            Enqueue(reply);
 
             Stage = GameStage.Login;
         }

@@ -27,3 +27,13 @@ The [client artwork coverage guide](https://github.com/HadyTagg/mir/blob/test/do
 - Keep the correct identity when art is missing. Avoid renumbering a definition, changing a spawn or altering combat timing to fit a sprite. If a required distinction is absent from the wire, document the ambiguity, agree on compatibility and update [both sides](project-layout.md#protocol-changes) together.
 
 Review a new binding through sign-in, appearance changes, neighbouring players, disappearance and reconnect. Cover missing or delayed definitions. Keep client archives, atlases and fallback logic in the Godot repository.
+
+### Remote helmets on test
+
+Mir and Crystal use **protocol version 1** for the new appearance layout. Every client appends one little-endian unsigned 16-bit version (`01 00`) to `C.ClientVersion` after the existing length-prefixed executable hash. The hash length and bytes stay unchanged. Increment [CurrentProtocolVersion](../Shared/ClientPackets.cs) and the matching Godot version together for incompatible wire changes. Compatible art updates keep the current protocol version.
+
+Crystal checks the protocol before the executable hash. A missing, truncated, oversized or incompatible version returns `S.ClientVersion.Result = 2` and disconnects before login, even when executable checking is disabled. With a compatible protocol, the existing digest check returns `0` on mismatch and `1` on success. Keep executable checking enabled. Neither value authenticates a build.
+
+After the existing `LevelEffects` of `S.ObjectPlayer` (24) and `WingEffect` of `S.PlayerUpdate` (56), read one little-endian unsigned 16-bit `HelmetImage`. The latter payload is now 14 bytes. `S.ObjectHero` retains its previous layout. Warrior, Wizard and Taoist appearances use the resolved intact helmet’s `ItemInfo.Image` since the fitted helmets share shape zero. Zero clears the visual, including removal and breakage. Archer and Assassin keep their previous appearance. Only the image travels with the public appearance. Requirements, item instances, stats, durability and saves retain their existing handling.
+
+Install the paired Godot client before switching the server. Older clients must upgrade to connect. Revert the pair together if necessary. The [paired checks](../Tests/README.md#remote-helmet-checks) cover the transition.

@@ -162,6 +162,7 @@ namespace Server.MirObjects
 
         public short TransformType;
         public short Looks_Armour = 0, Looks_Weapon = -1, Looks_WeaponEffect = 0;
+        protected ushort Looks_HelmetImage;
         public byte Looks_Wings = 0;
 
         public int CurrentHandWeight,
@@ -1798,11 +1799,13 @@ namespace Server.MirObjects
             short OldLooks_Weapon = Looks_Weapon;
             short OldLooks_WeaponEffect = Looks_WeaponEffect;
             short OldLooks_Armour = Looks_Armour;
+            ushort oldHelmetImage = Looks_HelmetImage;
             short Old_MountType = Mount.MountType;
             byte OldLooks_Wings = Looks_Wings;
             byte OldLight = Light;
 
             Looks_Armour = 0;
+            Looks_HelmetImage = 0;
             Looks_Weapon = -1;
             Looks_WeaponEffect = 0;
             Looks_Wings = 0;
@@ -1835,6 +1838,11 @@ namespace Server.MirObjects
                     CurrentWearWeight = (int)Math.Min(int.MaxValue, CurrentWearWeight + temp.Weight);
 
                 if (temp.CurrentDura == 0 && temp.Info.Durability > 0) continue;
+
+                // Jev helmets share Shape 0. Only the resolved image is public.
+                if (i == (int)EquipmentSlot.Helmet && realItem.Type == ItemType.Helmet &&
+                    this is PlayerObject && Info.Class is MirClass.Warrior or MirClass.Wizard or MirClass.Taoist)
+                    Looks_HelmetImage = realItem.Image;
 
                 if (realItem.Type == ItemType.Armour)
                 {
@@ -1925,7 +1933,8 @@ namespace Server.MirObjects
                 Stats[Stat.HandWeight] = Stats[Stat.HandWeight] * 2;
             }
 
-            if ((OldLooks_Armour != Looks_Armour) || (OldLooks_Weapon != Looks_Weapon) || (OldLooks_WeaponEffect != Looks_WeaponEffect) || (OldLooks_Wings != Looks_Wings) || (OldLight != Light))
+            if (oldHelmetImage != Looks_HelmetImage || OldLooks_Armour != Looks_Armour || OldLooks_Weapon != Looks_Weapon ||
+                OldLooks_WeaponEffect != Looks_WeaponEffect || OldLooks_Wings != Looks_Wings || OldLight != Light)
             {
                 UpdateLooks(OldLooks_Weapon);                
             }
@@ -7052,6 +7061,7 @@ namespace Server.MirObjects
                 Weapon = Looks_Weapon,
                 WeaponEffect = Looks_WeaponEffect,
                 Armour = Looks_Armour,
+                HelmetImage = Looks_HelmetImage,
                 Light = Light,
                 WingEffect = Looks_Wings
             };

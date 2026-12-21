@@ -124,7 +124,7 @@ Map identities, file digests, source coordinates, movement requirements and big-
 
 - **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-main`, `server` or `Jev` level. Launch from the directory containing the working database.
 - **Cannot connect** — confirm the bound IPv4 and port in the server log and run `Test-NetConnection 127.0.0.1 -Port 7001` with the actual endpoint. On a second machine use the server’s LAN address.
-- **Version rejected** — recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
+- **Version rejected** — on `test`, use the paired [protocol 1 client](../docs/project-vision.md#remote-helmets-on-test). An update request (result 2) means the protocol is incompatible even if the digest matches. For an executable rejection (result 0), recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
 - **Outside the HD view** — new characters use the town safe zone when (288, 616) was the only stock start. Check **Database → Map → Bichon Province → Safe Zones**. Existing characters keep their saved tile. Try a new test account. An authorised GM with a compatible command-capable client can use `@MAPMOVE 0 328 264` on their own character.
 - **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. See [Bichon dialogue](#bichon-dialogue) for the in-memory replacements and custom file rules. Review warnings before enabling client options.
 

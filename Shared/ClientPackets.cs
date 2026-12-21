@@ -10,15 +10,22 @@ namespace ClientPackets
         }
 
         public byte[] VersionHash;
+        // Advance on incompatible wire changes in both Mir and Crystal.
+        public const ushort CurrentProtocolVersion = 1;
+        public ushort ProtocolVersion;
 
         protected override void ReadPacket(BinaryReader reader)
         {
             VersionHash = reader.ReadBytes(reader.ReadInt32());
+            // Version zero is reserved for absent or malformed protocol fields.
+            ProtocolVersion = reader.BaseStream.Length - reader.BaseStream.Position == sizeof(ushort)
+                ? reader.ReadUInt16() : (ushort)0;
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write(VersionHash.Length);
             writer.Write(VersionHash);
+            writer.Write(ProtocolVersion);
         }
     }
     public sealed class Disconnect : Packet
