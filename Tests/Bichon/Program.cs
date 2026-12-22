@@ -57,8 +57,12 @@ try
     Directory.CreateDirectory("Maps");
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0111.map", "0112.map", "0132.map" })
+    {
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0111.map", "0112.map", "0132.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
+        foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map" })
+            File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
+    }
     Settings.Load();
     if (questsOnly)
     {
@@ -78,7 +82,7 @@ try
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
         Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
-              env.MapInfoList.Sum(m => m.Movements.Count) == 1997, "Remove exactly two dead exits");
+              env.MapInfoList.Sum(m => m.Movements.Count) == 2001, "Keep the exact stock transfer count after the approved repairs");
         Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
               down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
               "Restore the stock HellFire landing and keep the entrance icon");
@@ -108,7 +112,45 @@ try
         }
     }
 
+    var wideEntrances = new[]
+    {
+        (From: 1, Source: new Point(323, 247), To: 6, Landing: new Point(4, 10), Group: 0),
+        (From: 93, Source: new Point(18, 21), To: 94, Landing: new Point(287, 279), Group: 2),
+        (From: 93, Source: new Point(17, 22), To: 94, Landing: new Point(287, 279), Group: 2),
+        (From: 96, Source: new Point(17, 22), To: 97, Landing: new Point(81, 84), Group: 2),
+    };
+    void CheckWideEntrances(Envir env, bool geometry = false)
+    {
+        if (args.Length != 0) return;
+        foreach (var (from, source, to, landing, group) in wideEntrances)
+        {
+            var fromInfo = env.MapInfoList.Single(map => map.Index == from);
+            var toInfo = env.MapInfoList.Single(map => map.Index == to);
+            var lane = fromInfo.Movements.Single(move => move.Source == source);
+            Check(lane.MapIndex == to && lane.Destination == landing && !lane.NeedHole && !lane.NeedMove &&
+                  lane.ConquestIndex == 0 && !lane.ShowOnBigMap && lane.Icon == 0 &&
+                  !toInfo.Movements.Any(move => move.Source == landing),
+                $"Add exactly one ordinary, iconless, non-bouncing lane at {from}:{source}");
+            if (!geometry) continue;
+            var map = new Map(fromInfo);
+            var target = new Map(toInfo);
+            Check(map.Load() && map.ValidPoint(source) && (map.DoorIndex[source.X, source.Y]?.index ?? 0) == group &&
+                  target.Load() && target.ValidPoint(landing), "Walkable threshold and safe paired landing");
+        }
+
+        var original = env.MapInfoList.Single(map => map.Index == 1).Movements.Single(move => move.Source == new Point(322, 247));
+        Check(original.MapIndex == 6 && original.Destination == new Point(4, 10), "Preserve the original Bookshop left strip");
+        foreach (var (id, other, x, y, dx, dy) in new[] {
+            (6, 1, 4, 11, 322, 248), (94, 93, 287, 280, 19, 21), (94, 93, 286, 281, 18, 22),
+            (97, 96, 82, 83, 18, 21), (97, 96, 83, 82, 19, 20)
+        })
+            Check(env.MapInfoList.Single(map => map.Index == id).Movements.Any(move =>
+                move.Source == new Point(x, y) && move.MapIndex == other && move.Destination == new Point(dx, dy)),
+                "Preserve the existing return strip");
+    }
+
     CheckRoutes(world);
+    CheckWideEntrances(world, true);
     if (args.Length == 0)
     {
         var hf2 = new Map(world.MapInfoList.Single(m => m.Index == 345));
@@ -121,6 +163,7 @@ try
               "Both formerly broken return strips are walkable and target the verified apron, not the blocked rim");
         BichonPatches.ApplyWorld(world);
         CheckRoutes(world);
+        CheckWideEntrances(world);
         PlacementChecks.Run(world, jev, Check);
     }
 
@@ -286,6 +329,7 @@ try
     Check(Envir.Main.LoadDB(), "Read saved world");
     if (args.Length == 0) HelmetChecks.Run(Check);
     CheckRoutes(Envir.Main);
+    CheckWideEntrances(Envir.Main);
     if (args.Length == 0) PlacementChecks.Verify(Envir.Main, Check);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Spawn survived database upgrade");
@@ -370,6 +414,28 @@ try
         Check(south.Destination == landing && centre.Destination == landing,
             "Do not repair Library returns with different room bytes");
         File.Copy(Path.Combine(jev, "Maps", "0132.map"), "Maps/0132.map", true);
+        // Only a complete stock gate profile permits adding new lanes.
+        foreach (var (from, source, _, _, _) in wideEntrances)
+            world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
+        var hall = world.MapInfoList.Single(map => map.Index == 93);
+        var forest = world.MapInfoList.Single(map => map.Index == 94);
+        var laneOverride = new MovementInfo { Source = new Point(18, 21), MapIndex = 92, Destination = new Point(26, 24) };
+        hall.Movements.Add(laneOverride);
+        BichonPatches.ApplyWorld(world);
+        Check(hall.Movements.Contains(laneOverride) && !hall.Movements.Any(move => move.Source == new Point(17, 22)),
+            "An operator-occupied lane blocks the whole two-column gate update");
+        hall.Movements.Remove(laneOverride);
+        var back = forest.Movements.Single(move => move.Source == new Point(287, 280));
+        back.NeedHole = true;
+        BichonPatches.ApplyWorld(world);
+        Check(!hall.Movements.Any(move => move.Source == new Point(17, 22)), "A custom reciprocal gate keeps its profile");
+        back.NeedHole = false;
+        File.AppendAllText("Maps/D2010.map", "operator terrain");
+        BichonPatches.ApplyWorld(world);
+        Check(!hall.Movements.Any(move => move.Source == new Point(18, 21)), "A different paired landing layout prevents the addition");
+        File.Copy(Path.Combine(jev, "Maps", "d2010.map"), "Maps/D2010.map", true);
+        foreach (var (from, source, _, _, _) in wideEntrances)
+            world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;
@@ -377,6 +443,7 @@ try
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read earlier installation");
     CheckRoutes(Envir.Main);
+    CheckWideEntrances(Envir.Main);
     Check(Envir.Main.MapInfoList.SelectMany(m => m.SafeZones).Single(s => s.StartPoint).Location == townStart.Location,
         "Move stock start even when James has already moved");
     Check(Envir.Main.NPCInfoList.Single(n => n.Index == 54).Location == james.Location, "Keep prepared James");

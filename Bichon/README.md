@@ -121,6 +121,8 @@ On database load the editor and server apply [the same corrections](../Server/Mi
 - On the paired native Bichon map and original Academy interiors, use the walkable columns of gates 59 and 60. The centre threshold moves from (399,225) to (401,225) and the east from (403,221) to (405,221). Both still land at (10,16) in their respective Academies, 0111 and 0112. The other openings, exits, map bytes and door groups are unchanged.
 - The Bichon border village Library (0132) now returns from staircase strips (14,16) and (15,15) to the existing walkable apron (284,638) in map 0. The third strip (16,14), all three exterior entry rows, and both maps remain unchanged.
 
+- Complete four existing walkable entrance lanes without adding apron or floor triggers: Bichon Bookshop (323,247) to 0104 (4,10); SoleSpiritHall D2009 (18,21) and (17,22) through its existing barred gate 2 to D2010 (287,279); and PrisonHall D2012 (17,22) through its existing gate 2 to D2013 (81,84). The established arrivals and return strips still work and have the same icons and permissions.
+
 Map identities, file digests, source coordinates, movement requirements and big-map flags must match. Conflicting source rows and customised destinations are preserved. The [route checks](../Tests/README.md#stock-route-checks) include upgrade and reload cases. The seed, map files and saved character positions are unchanged.
 
 ## Troubleshooting

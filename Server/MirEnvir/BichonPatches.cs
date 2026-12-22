@@ -17,6 +17,7 @@ internal static partial class BichonPatches
     internal static void ApplyWorld(Envir world)
     {
         ApplyStockRoutes(world);
+        ApplyDungeonEntranceWidth(world);
         ApplyStockPlacements(world);
         BichonHeroStock.ApplyItems(world);
         world.QuestRepairs = BichonQuests.Prepare(world);
@@ -35,6 +36,7 @@ internal static partial class BichonPatches
         {
             ApplyAcademyRoutes(world, town);
             ApplyLibraryRoutes(world, town);
+            ApplyBookshopEntranceWidth(world, town);
             var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
                 && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
                 && n.Location == new Point(101, 411));
@@ -187,6 +189,78 @@ internal static partial class BichonPatches
 
         south.Destination = centre.Destination = safe;
         MessageQueue.Instance.Enqueue("Bichon: restored the two Library staircase returns to the existing safe landing (284, 638).");
+    }
+
+    // Additional lanes are part of the existing physical openings, not apron
+    // tiles. The precise stock layout hashes cover their walkability and gate IDs.
+    private static void ApplyBookshopEntranceWidth(Envir world, MapInfo town)
+    {
+        if (town.Title != "BichonProvince" || town.RequiredGroup ||
+            world.MapInfoList.Count(map => map.Index == 1) != 1)
+            return;
+
+        var room = UnmodifiedDoorMap(world, 6, "0104", "Library",
+            "9ac8d4763481c5abf9d1b36b9c20e3cb3260da77b6e9b4f7f44783e7c856dabc");
+        if (room == null || town.Movements.Count(move => move.MapIndex == 6) != 1 ||
+            !ExactDoorLane(town, new Point(322, 247), 6, new Point(4, 10)) ||
+            !ExactDoorLane(room, new Point(4, 11), 1, new Point(322, 248)))
+            return;
+
+        AddDoorLanes(world, town, room, new Point(4, 10), new Point(323, 247));
+    }
+
+    private static void ApplyDungeonEntranceWidth(Envir world)
+    {
+        var hall = UnmodifiedDoorMap(world, 93, "D2009", "SoleSpiritHall",
+            "e8d718664f16204d1a7d3c95760c0df4d9a5ac459dc801bb59c139237a839693");
+        var death = UnmodifiedDoorMap(world, 94, "D2010", "HwanMaJin",
+            "d3f3ba15849d823043f2111d359f592a15ddd8b8a2a533c244b92644f9bd2a73");
+        if (hall != null && death != null && hall.Movements.Count(move => move.MapIndex == 94) == 2 &&
+            ExactDoorLane(hall, new Point(19, 20), 94, new Point(287, 280), 34) &&
+            ExactDoorLane(hall, new Point(20, 19), 94, new Point(287, 279)) &&
+            ExactDoorLane(death, new Point(287, 280), 93, new Point(19, 21)) &&
+            ExactDoorLane(death, new Point(286, 281), 93, new Point(18, 22)))
+            AddDoorLanes(world, hall, death, new Point(287, 279), new Point(18, 21), new Point(17, 22));
+
+        var prison = UnmodifiedDoorMap(world, 96, "D2012", "PrisonHall",
+            "2f995dd71c3681e36f9fa2951c377f63d6a09fd793d593a3a9ef05eda5536427");
+        var next = UnmodifiedDoorMap(world, 97, "D2013", "DarkDevilPalace",
+            "b9b2a3828a0f5f1e4320767958c1eab947cb8e2e35b1a4156226b70950077fb0");
+        if (prison != null && next != null && prison.Movements.Count(move => move.MapIndex == 97) == 2 &&
+            ExactDoorLane(prison, new Point(18, 21), 97, new Point(82, 83), 34) &&
+            ExactDoorLane(prison, new Point(19, 20), 97, new Point(83, 82)) &&
+            ExactDoorLane(next, new Point(82, 83), 96, new Point(18, 21), 34) &&
+            ExactDoorLane(next, new Point(83, 82), 96, new Point(19, 20)))
+            AddDoorLanes(world, prison, next, new Point(81, 84), new Point(17, 22));
+    }
+
+    private static MapInfo UnmodifiedDoorMap(Envir world, int id, string file, string title, string hash)
+    {
+        var maps = world.MapInfoList.Where(map => map.Index == id).ToArray();
+        return maps.Length == 1 && maps[0].FileName == file && maps[0].Title == title &&
+            !maps[0].RequiredGroup && MatchesLayout(maps[0], hash) ? maps[0] : null;
+    }
+
+    private static bool ExactDoorLane(MapInfo map, Point source, int target, Point destination, int icon = 0)
+    {
+        var rows = map.Movements.Where(move => move.Source == source).ToArray();
+        return rows.Length == 1 && rows[0].MapIndex == target && rows[0].Destination == destination &&
+            !rows[0].NeedHole && !rows[0].NeedMove && rows[0].ConquestIndex == 0 &&
+            rows[0].ShowOnBigMap == (icon != 0) && rows[0].Icon == icon;
+    }
+
+    private static void AddDoorLanes(Envir world, MapInfo source, MapInfo target, Point landing, params Point[] lanes)
+    {
+        if (target.Movements.Any(move => move.Source == landing) || target.ActiveCoords.Contains(landing) ||
+            world.NPCInfoList.Any(npc => npc.MapIndex == target.Index && npc.Location == landing) ||
+            lanes.Any(lane => source.Movements.Any(move => move.Source == lane) ||
+                source.ActiveCoords.Contains(lane) ||
+                world.NPCInfoList.Any(npc => npc.MapIndex == source.Index && npc.Location == lane)))
+            return;
+
+        foreach (var lane in lanes)
+            source.Movements.Add(new MovementInfo { Source = lane, MapIndex = target.Index, Destination = landing });
+        MessageQueue.Instance.Enqueue($"{source.FileName}: restored {lanes.Length} stock doorway lane(s) into {target.FileName}.");
     }
 
     private static bool MatchesLayout(MapInfo map, string expected)
