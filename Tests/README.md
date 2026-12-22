@@ -65,3 +65,5 @@ The [seed hashes](Bichon/Seed.cs) cover exact database bytes and one hash per di
 Original tests here use [GPL-3.0-only](../LICENSE-GPL-3.0.txt). See [server distribution guidance](../Server/README.md) and [licensing scope](../LICENSE).
 
 The Windows host is the installation target. A Linux lab also needs case and path separator handling. For example, the bundled database uses a different letter case for 63 map files. Every map record resolves on a Windows-style filesystem. Use a disposable runtime copy for lab-specific aliases and preserve the seed bytes.
+
+The quest-mode suite also exercises the actual Board action, a refreshed roster, purchases and item use at Andy and Steven, and Fire Bounce's native cast and bounce. The fixture uses the existing stock GameShop rows, a disposable database and a loopback-backed connection; it never touches a live server or an existing account.

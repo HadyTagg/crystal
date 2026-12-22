@@ -18,6 +18,7 @@ internal static partial class BichonPatches
     {
         ApplyStockRoutes(world);
         ApplyStockPlacements(world);
+        BichonHeroStock.ApplyItems(world);
         world.QuestRepairs = BichonQuests.Prepare(world);
 
         var town = world.MapInfoList.Find(m => m.Index == 1 && m.FileName == "0");

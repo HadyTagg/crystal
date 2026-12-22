@@ -168,3 +168,11 @@ The server checks the stock definitions, task-file fingerprints, NPC identities 
 Cook Book Delivery (50) is offered by Sarah and handed in to Jim in the meat shop. Crystal still requires two CookBooks at level 16 and awards the original 2,634 experience and 3,480 gold at stock rates, with no item reward. Jim has no shop service. Bloody Sword (76) keeps its existing quest route and rewards; the verified HiGreatGhoul drop now correctly gives one RedDagger in quest inventory to an eligible player, not as ordinary loot.
 
 Five Taoist apprentices and the second trainer have distinct dialogue-only openings. Jim has a new opening as well. The patch checks the exact NPC identity, map, tile and stock script fingerprint before using that dialogue. Local custom scripts remain untouched. Jude’s Shinsu remains silent, and the Commander Luke and Crafting Village Portal flags are unchanged. The matching Mir build restricts Talk to the verified placements.
+
+### Hero storage and shop stock
+
+The Bichon Wall Board at (334, 259) offers **Manage Heroes** through Crystal's existing NPC action. Each request returns a fresh selected hero and full storage roster. The board does not create, switch, recover or seal a hero as a side effect. No wire format or hero limits change.
+
+Librarian Steven offers **Fire Bounce** (#1639, 5,000 gold, level 15 Wizard) and the existing **Blink** book (#1013, 100,000 gold, level 41 Wizard). Both genders can learn them through the normal book check. Fire Bounce uses the original spell (154), not a new cast or damage rule. Fast Move (54) stays unchanged. Fire Bounce is created through the normal database load/save path only if its reserved ID, name and spell binding are free and Steven matches his known script; custom definitions are not replaced.
+
+PetMaster Andy now sells Skeleton, Baekdon, Wimaen, Baby Dragon, Olympic and Snow Man eggs at their existing 1,500,000 gold base price. Level 35, shop access, hatch limits, ownership restrictions and the existing Baby Pig and Kitten offers are unchanged. The three GameShop-only offers are unmodified. Only the verified scripts and NPC placements receive the additions.

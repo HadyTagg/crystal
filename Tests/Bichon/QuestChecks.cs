@@ -51,8 +51,13 @@ internal static class QuestChecks
             }
         }
 
+        check(Envir.Edit.LoadDB(), "Load the editor item catalogue for normal GameShop bindings");
         var world = Envir.Main;
         check(world.LoadDB(), "Load the quest repairs on the actual stock database");
+        File.Copy(Path.Combine(jev, "Maps", "0.map"), Path.Combine(Settings.MapPath, "0.map"), true);
+        HeroStockChecks.Run(world, check);
+        File.Copy(pristine, "Server.MirDB", true);
+        check(world.LoadDB(), "Restore disposable fixture for quest route checks");
         check(world.QuestInfoList.Count == 157 && world.QuestIndex == 312, "Three new reserved records; preserve allocation");
         check(world.GetQuestInfo(154).FileName == "999" && world.GetQuestInfo(154).Description.Count == 0
             && world.GetQuestInfo(154).CreditReward == 0, "Leave legacy Emperor quest unchanged");

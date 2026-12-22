@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using C = ClientPackets;
 using Server.MirDatabase;
 using Server.MirEnvir;
@@ -14798,15 +14798,16 @@ namespace Server.MirObjects
 
         public void ManageHeroes()
         {
-            S.ManageHeroes p = new S.ManageHeroes() { MaximumCount = Info.MaximumHeroCount, CurrentHero = CurrentHero?.ClientInformation };
-
-            if (!Connection.HeroStorageSent)
+            // The roster is requested explicitly and can change between visits,
+            // including when another character enters on the same connection.
+            var p = new S.ManageHeroes
             {
-                p.Heroes = new ClientHeroInformation[Info.Heroes.Length - 1];
-                for (int i = 1; i < Info.Heroes.Length; i++)
-                    p.Heroes[i - 1] = Info.Heroes[i]?.ClientInformation;
-                Connection.HeroStorageSent = true;
-            }
+                MaximumCount = Info.MaximumHeroCount,
+                CurrentHero = CurrentHero?.ClientInformation,
+                Heroes = new ClientHeroInformation[Info.Heroes.Length - 1]
+            };
+            for (int i = 1; i < Info.Heroes.Length; i++)
+                p.Heroes[i - 1] = Info.Heroes[i]?.ClientInformation;
 
             Enqueue(p);
         }

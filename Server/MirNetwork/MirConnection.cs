@@ -68,7 +68,6 @@ namespace Server.MirNetwork
         public List<ulong> SentHeroInfo = new List<ulong>();
         public bool WorldMapSetupSent;
         public bool StorageSent;
-        public bool HeroStorageSent;
         public Dictionary<long, DateTime> SentRankings = new Dictionary<long, DateTime>();
 
         private DateTime _dataCounterReset;
