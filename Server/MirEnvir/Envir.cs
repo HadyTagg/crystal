@@ -3056,6 +3056,9 @@ namespace Server.MirEnvir
                             GameshopLog.Add(reader.ReadInt32(), reader.ReadInt32());
                         }
 
+                        // Reserve catalogue slots only after reading purchase history,
+                        // including before any explicit stock-history reset.
+                        BichonGameShop.ApplyEggOffers(this);
                         if (ResetGS) ClearGameshopLog();
                     }
 

@@ -1312,6 +1312,7 @@ namespace Server.MirObjects
                 Buffs = Buffs.Where(d => d.Info.Visible).Select(e => e.Type).ToList(),
 
                 LevelEffects = LevelEffects,
+                HelmetImage = Looks_HelmetImage, // Kept out of the legacy ObjectHero payload.
                 OwnerName = Owner.Name
             };
         }

@@ -26,9 +26,36 @@ internal static class HeroStockChecks
         var magicInfo = world.MagicInfoList.Single(m => m.Spell == Spell.Blink);
         check(magicInfo.Range == 9 && world.GetItemInfo("Blink").Index == 1013 &&
             world.GetItemInfo("FastMove").Shape == 54, "Blink and Fast Move stay separate");
-        var gameShop = world.GameShopList.Where(item => item.ItemIndex is >= 941 and <= 951).ToArray();
-        check(gameShop.Select(item => item.ItemIndex).SequenceEqual(new[] {942, 947, 951})
-            && gameShop.All(g => g.GoldPrice == 2970000 && g.CreditPrice == 14999), "GameShop stock is unchanged");
+        var originalShop = world.GameShopList.ToArray();
+        check(originalShop.Length == 105 && world.GameshopIndex == 107, "Started with the exact stock catalogue");
+        world.GameshopLog.Add(108, 3);
+        BichonGameShop.ApplyEggOffers(world);
+        check(world.GameShopList.SequenceEqual(originalShop), "Do not reuse a historical GameShop ID");
+        world.GameshopLog.Remove(108);
+        var stockRow = originalShop.Single(g => g.GIndex == 54);
+        stockRow.GoldPrice++;
+        BichonGameShop.ApplyEggOffers(world);
+        check(world.GameShopList.SequenceEqual(originalShop), "Do not change a customized native catalogue");
+        stockRow.GoldPrice--;
+        var blocking = new CharacterInfo();
+        blocking.GSpurchases.Add(109, 1);
+        world.CharacterList.Add(blocking);
+        BichonGameShop.ApplyEggOffers(world);
+        check(world.GameShopList.SequenceEqual(originalShop), "Respect character purchase history as well");
+        world.CharacterList.Remove(blocking);
+        // This is the actual startup account and history loader, not a manual catalogue injection.
+        world.LoadAccounts();
+        var eggs = world.GameShopList.Skip(105).ToArray();
+        check(world.GameshopIndex == 113 && world.GameShopList.Take(105).SequenceEqual(originalShop)
+            && eggs.Select(g => g.GIndex).SequenceEqual(Enumerable.Range(108, 6))
+            && eggs.Select(g => g.ItemIndex).SequenceEqual(new[] { 944, 945, 946, 948, 949, 950 })
+            && eggs.All(g => g.GoldPrice == 1500000 && g.CanBuyGold && !g.CanBuyCredit && g.CreditPrice == 0
+                && g.Count == 1 && g.Stock == 0 && g.Class == "All" && g.Category == "Creature"),
+            "Startup retains all 105 original rows and offers exactly six unlimited gold-only eggs");
+        check(originalShop.Where(g => g.ItemIndex is >= 941 and <= 951).Select(g => g.ItemIndex)
+            .SequenceEqual(new[] { 942, 947, 951 }) && originalShop.Where(g => g.ItemIndex is 942 or 947 or 951)
+            .All(g => g.GoldPrice == 2970000 && g.CreditPrice == 14999 && g.CanBuyCredit && g.CanBuyGold),
+            "Chick, Black Kitten and Frog retain both original prices");
 
         NPCObject Spawn(int id)
         {
@@ -81,13 +108,32 @@ internal static class HeroStockChecks
 
         var andy = Spawn(58);
         Open(andy, "[@BUY]");
-        var eggs = player.Packets.OfType<S.NPCGoods>().Last();
-        check(eggs.Rate == 1F && eggs.List.Select(good => good.ItemIndex).SequenceEqual(new[] {941,943,944,945,946,948,949,950})
-            && eggs.List.Skip(2).All(good => good.Info.Price == 1500000), "Andy sells six eggs at stock base price");
-        var skeleton = eggs.List.Single(good => good.ItemIndex == 944);
-        player.BuyItem(skeleton.UniqueID, 1, PanelType.Buy);
+        var andyStock = player.Packets.OfType<S.NPCGoods>().Last();
+        check(andyStock.Rate == 1F && andyStock.List.Select(good => good.ItemIndex).SequenceEqual(new[] {941,943})
+            && andyStock.List.All(good => good.Info.Price == 500000), "Andy offers only his two unchanged original eggs");
+        world.CharacterList.Add(player.Info);
+        player.Account.Credit = 20000;
+        player.Account.Gold = 1499999;
+        player.GameshopBuy(108, 1, 1);
+        check(player.Account.Gold == 1499999 && player.Info.Mail.Count == 0, "Insufficient gold cannot buy the egg");
+        player.Account.Gold = 2000000;
+        player.GameshopBuy(108, 1, 0);
+        check(player.Account.Credit == 20000 && player.Account.Gold == 2000000 && player.Info.Mail.Count == 0,
+            "Credits cannot buy the relocated gold-only egg");
+        player.GameshopBuy(108, 1, 1);
+        var mail = player.Info.Mail.Single();
+        check(mail.Sender == "Gameshop" && mail.Items.Single().ItemIndex == 944 && mail.Items.Single().Count == 1
+            && player.Account.Gold == 500000 && player.Account.Credit == 20000 && world.GameshopLog[108] == 1,
+            "Native GameShop purchase debits the exact gold and mails one egg");
+        check(!mail.Collected, "Stock GameShop attachments require parcel collection");
+        player.CollectMail(mail.MailID);
+        check(mail.Items.Count == 1, "Inbox cannot bypass the stock parcel gate");
+        Open(Spawn(32), "[@COLLECTPARCEL]");
+        check(mail.Collected, "InnKeeper Mary's normal parcel route releases the purchased egg");
+        player.CollectMail(mail.MailID);
+        check(mail.Items.Count == 0, "Native mailbox attachment collection moves the egg to Bag");
         var owned = player.Info.Inventory.Single(item => item?.ItemIndex == 944);
-        check(player.Account.Gold == 500000, "Normal Buy charges 1.5M for one egg");
+        var skeleton = eggs.Single(g => g.GIndex == 108);
         player.Info.Level = 34;
         player.UseItem(owned.UniqueID);
         check(player.Info.IntelligentCreatures.Count == 0 && player.Info.Inventory.Contains(owned),
@@ -215,6 +261,12 @@ internal static class HeroStockChecks
         world.SaveDB();
         check(world.LoadDB() && world.ItemInfoList.Count(x => x.Index == 1639) == 1 &&
             world.GetItemInfo("FireBounce").Price == 5000, "Fire Bounce definition persists without duplicating on reload");
+        world.GameshopLog.Clear();
+        world.LoadAccounts();
+        check(world.GameshopIndex == 113 && world.GameShopList.Count == 111
+            && world.GameShopList.Select(row => row.GIndex).Distinct().Count() == 111
+            && world.GameShopList.Count(row => row.GIndex == 108 && row.ItemIndex == 944) == 1,
+            "GameShop save and account/world reload do not duplicate or renumber the six rows");
 
     }
 }

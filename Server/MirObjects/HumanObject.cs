@@ -1841,7 +1841,7 @@ namespace Server.MirObjects
 
                 // Jev helmets share Shape 0. Only the resolved image is public.
                 if (i == (int)EquipmentSlot.Helmet && realItem.Type == ItemType.Helmet &&
-                    this is PlayerObject && Info.Class is MirClass.Warrior or MirClass.Wizard or MirClass.Taoist)
+                    (this is PlayerObject or HeroObject) && Info.Class is MirClass.Warrior or MirClass.Wizard or MirClass.Taoist)
                     Looks_HelmetImage = realItem.Image;
 
                 if (realItem.Type == ItemType.Armour)

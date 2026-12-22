@@ -230,8 +230,23 @@ namespace Server.MirNetwork
         public void Enqueue(Packet p)
         {
             if (p == null) return;
-            if (_sendList != null && p != null)
+            if (_sendList != null)
+            {
                 _sendList.Enqueue(p);
+                // ObjectHero keeps its legacy OwnerName tail. The existing protocol-1
+                // appearance packet carries the hero helmet after the actor is known.
+                if (p is S.ObjectHero hero && hero.HelmetImage != 0)
+                    _sendList.Enqueue(new S.PlayerUpdate
+                    {
+                        ObjectID = hero.ObjectID,
+                        Light = hero.Light,
+                        Weapon = hero.Weapon,
+                        WeaponEffect = hero.WeaponEffect,
+                        Armour = hero.Armour,
+                        WingEffect = hero.WingEffect,
+                        HelmetImage = hero.HelmetImage
+                    });
+            }
 
             if (!p.Observable) return;
             foreach (MirConnection c in Observers)

@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System.Drawing;
+using System.Collections.Concurrent;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using Server;
 using Server.MirDatabase;
 using Server.MirEnvir;
@@ -104,10 +107,68 @@ internal static class HelmetChecks
                 player.SendPlayerSightTo(viewer);
                 check(viewer.Packets.Last() is S.ObjectPlayer { HelmetImage: 0 }, "Removal stays cleared on re-entry");
             }
+            VerifyHeroSight(map, Helmet, check);
+
         }
         finally
         {
             (Packet.IsServer, Settings.CheckVersion, Settings.VersionHashes) = saved;
         }
     }
+
+    private static void VerifyHeroSight(Map map, Func<string, UserItem> helmet, Action<bool, string> check)
+    {
+        // Use the real native enqueue path and inspect its outgoing order without
+        // an operating-system listener or background socket receive in this suite.
+        var sink = (MirConnection)RuntimeHelpers.GetUninitializedObject(typeof(MirConnection));
+        sink.Observers = new();
+        var outgoing = new ConcurrentQueue<Packet>();
+        typeof(MirConnection).GetField("_sendList", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(sink, outgoing);
+
+        foreach (var job in Enum.GetValues<MirClass>())
+        {
+            var owner = new RecordingSightPlayer
+            {
+                Info = new CharacterInfo { Name = "HeroOwner", Class = job, Level = 50 },
+                Account = new AccountInfo(), Stats = new Stats(), CurrentMap = map
+            };
+            owner.Info.Mount = new MountInfo(owner);
+            var info = new HeroInfo(new C.NewHero { Name = "HelmetHero", Class = job })
+            {
+                Level = 50
+            };
+            var equipped = helmet("BronzeHelmet");
+            var hero = new HeroObject(info, owner) { CurrentMap = map, CurrentLocation = new Point(100, 100) };
+            info.Equipment[(int)EquipmentSlot.Helmet] = equipped;
+            hero.RefreshStats();
+            var expected = job is MirClass.Warrior or MirClass.Wizard or MirClass.Taoist ? (ushort)100 : (ushort)0;
+            var sight = (S.ObjectHero)hero.GetInfo();
+            check(sight.HelmetImage == expected, $"{job} computes the public hero helmet for its exact gear");
+            sink.Enqueue(sight);
+            check(outgoing.TryDequeue(out var first) && ReferenceEquals(first, sight) &&
+                  Packet.ReceivePacket(first.GetPacketBytes().ToArray(), out _) is S.ObjectHero
+                      { OwnerName: "HeroOwner", HelmetImage: 0 },
+                "Hero sight queues first and keeps the unchanged OwnerName tail");
+            if (expected != 0)
+            {
+                check(outgoing.TryDequeue(out var second) &&
+                      Packet.ReceivePacket(second.GetPacketBytes().ToArray(), out _) is S.PlayerUpdate update &&
+                      update.ObjectID == sight.ObjectID && update.HelmetImage == expected &&
+                      update.Light == sight.Light && update.Weapon == sight.Weapon &&
+                      update.WeaponEffect == sight.WeaponEffect && update.Armour == sight.Armour &&
+                      update.WingEffect == sight.WingEffect,
+                    "Existing S56 immediately follows legacy S25 with only the same hero's public appearance");
+            }
+            check(outgoing.IsEmpty, "No duplicate or unsupported hero appearance packet");
+            equipped.CurrentDura = 0;
+            hero.RefreshStats();
+            check(((S.ObjectHero)hero.GetInfo()).HelmetImage == 0, "Broken hero helmet stays hidden on fresh sight");
+        }
+        var ordinary = new S.ObjectPlayer { HelmetImage = 100 };
+        sink.Enqueue(ordinary);
+        check(outgoing.TryDequeue(out var playerSight) && ReferenceEquals(playerSight, ordinary) && outgoing.IsEmpty,
+            "Ordinary player sight still queues just its existing S24");
+    }
+
 }

@@ -8,12 +8,6 @@ internal static class BichonHeroStock
 {
     private const int FireBounceBookId = 1639; // first unused ID after the highest bundled Jev item
     private const string FireBounceBookName = "FireBounce";
-    private static readonly (int Id, short Shape, string Name)[] Eggs =
-    {
-        (944, 3, "SkeletonEgg"), (945, 4, "BaekdonEgg"), (946, 5, "WimaenEgg"),
-        (948, 7, "BabyDragonEgg"), (949, 8, "OlympicEgg"), (950, 9, "SnowManEgg")
-    };
-
     private static bool StockRole(NPCInfo npc, int id, int map, int x, int y, ushort image, string file, string name) =>
         npc != null && npc.Index == id && npc.MapIndex == map && npc.Location == new Point(x, y)
         && npc.Image == image && npc.Name == name && npc.FileName == "BichonProvince/BichonWall/" + file
@@ -22,7 +16,9 @@ internal static class BichonHeroStock
 
     private static bool StockBoard(NPCInfo npc) => StockRole(npc, 35, 1, 334, 259, 45, "Board", "BichonWall_Board");
     private static bool StockSteven(NPCInfo npc) => StockRole(npc, 45, 6, 5, 8, 2, "BookStore", "Librarian_Steven");
-    private static bool StockAndy(NPCInfo npc) => StockRole(npc, 58, 8, 17, 16, 25, "PetStore", "PetMaster_Andy");
+    internal static bool HasStockAndy(Envir world) =>
+        world.NPCInfoList.Any(npc => StockRole(npc, 58, 8, 17, 16, 25, "PetStore", "PetMaster_Andy")
+            && BichonPatches.IsRecognizedQuestNpc(Path.Combine(Settings.NPCPath, npc.FileName + ".txt"), ""));
 
     private static bool StockBook(ItemInfo item, int id, Spell spell, int level, uint price, string name) =>
         item != null && item.Index == id && item.Name == name && item.Type == ItemType.Book
@@ -62,8 +58,8 @@ internal static class BichonHeroStock
 
     internal static List<string> ApplyLines(string path, NPCInfo npc, List<string> lines, Envir world)
     {
-        bool board = StockBoard(npc), andy = StockAndy(npc), steven = StockSteven(npc);
-        if (!(board || andy || steven) || path != Path.Combine(Settings.NPCPath, npc.FileName + ".txt")
+        bool board = StockBoard(npc), steven = StockSteven(npc);
+        if (!(board || steven) || path != Path.Combine(Settings.NPCPath, npc.FileName + ".txt")
             || !BichonPatches.IsRecognizedQuestNpc(path, ""))
             return lines;
 
@@ -85,25 +81,11 @@ internal static class BichonHeroStock
         int next = lines.FindIndex(trade + 1, line => line.StartsWith('['));
         if (next < 0) next = lines.Count;
         var additions = new List<string>();
-        if (andy)
-        {
-            foreach (var egg in Eggs)
-            {
-                var item = world.GetItemInfo(egg.Name);
-                if (item != null && item.Index == egg.Id && item.Type == ItemType.Pets && item.Shape == egg.Shape
-                    && item.Price == 1500000 && item.RequiredType == RequiredType.Level && item.RequiredAmount == 35
-                    && item.RequiredClass == RequiredClass.None && item.RequiredGender == RequiredGender.None)
-                    additions.Add(egg.Name);
-            }
-        }
-        else
-        {
-            if (StockBook(world.GetItemInfo(FireBounceBookName), FireBounceBookId, Spell.FireBounce, 15,
-                    5000, FireBounceBookName))
-                additions.Add(FireBounceBookName);
-            if (StockBook(world.GetItemInfo("Blink"), 1013, Spell.Blink, 41, 100000, "Blink"))
-                additions.Add("Blink");
-        }
+        if (StockBook(world.GetItemInfo(FireBounceBookName), FireBounceBookId, Spell.FireBounce, 15,
+                5000, FireBounceBookName))
+            additions.Add(FireBounceBookName);
+        if (StockBook(world.GetItemInfo("Blink"), 1013, Spell.Blink, 41, 100000, "Blink"))
+            additions.Add("Blink");
         lines.InsertRange(next, additions.Where(name => !lines.Skip(trade + 1).Take(next - trade - 1)
             .Any(line => line.Split(' ')[0].Equals(name, StringComparison.OrdinalIgnoreCase))).ToArray());
         return lines;

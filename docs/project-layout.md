@@ -21,3 +21,15 @@ The live directory contains mutable maps, database, accounts, guilds, private se
 1. Trace [client requests](../Shared/ClientPackets.cs) through validation and persistence to [server replies](../Shared/ServerPackets.cs). Check [packet framing](../Shared/Packet.cs), [enums](../Shared/Enums.cs) and [data records](../Shared/Data/).
 2. Compare the exact packet IDs, field order, signedness, optional data and lengths with the [Godot network code](https://github.com/HadyTagg/mir/tree/test/scripts/network). Record the compatible revisions and rollout order. Plan version handling before any incompatible change.
 3. Verify success, refusal, malformed or stale input, disconnect and relogging. For paired actions check both receipts and saved state. Repeat the [client data checks](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) for map, NPC and court changes. Report live, simulated and untested cases separately.
+
+
+### Hero helmet appearance
+
+Protocol 1 keeps the original `ObjectHero` (S25) owner-name suffix
+unchanged. When a supported hero has a visible helmet, the connection
+queues the existing `PlayerUpdate` (S56) for that same hero after S25,
+including for a viewer entering sight or signing back in. Equipment
+updates retain their normal S56 route. Broken or removed helmets clear to
+zero. These packets expose the public look, never the hero’s inventory,
+and do not require a new protocol version. Ordinary player sight is
+unchanged.
