@@ -304,18 +304,21 @@ namespace Server.MirObjects
 
             ParseGoods(lines);
             ParseTypes(lines);
-            ParseQuests(lines);
+            var npc = NPCObject.Get(LoadedObjectID);
+            ParseQuests(npc == null ? lines : Envir.QuestRepairs?.LinkNpc(npc.Info, lines) ?? lines);
             ParseCrafting(lines);
             ParseSpeech(lines);
         }
 
-        private List<string> ParseInsert(List<string> lines)
+        private static List<string> ParseInsert(List<string> lines, bool probe = false)
         {
             List<string> newLines = new List<string>();
+            var directives = 0;
 
             for (int i = 0; i < lines.Count; i++)
             {
                 if (!lines[i].ToUpper().StartsWith("#INSERT")) continue;
+                if (probe && ++directives > 128) throw new FormatException("Too many NPC script inserts");
 
                 string[] split = lines[i].Split(' ');
 
@@ -336,11 +339,13 @@ namespace Server.MirObjects
             return lines;
         }
 
-        private List<string> ParseInclude(List<string> lines)
+        private static List<string> ParseInclude(List<string> lines, bool probe = false)
         {
+            var directives = 0;
             for (int i = 0; i < lines.Count; i++)
             {
                 if (!lines[i].ToUpper().StartsWith("#INCLUDE")) continue;
+                if (probe && ++directives > 128) throw new FormatException("Too many NPC script includes");
 
                 string[] split = lines[i].Split(' ');
 
@@ -705,6 +710,16 @@ namespace Server.MirObjects
                 }
             }
         }
+        internal static IEnumerable<int> ProbeQuestLinks(string[] source)
+        {
+            var lines = ParseInclude(ParseInsert(source.ToList(), probe: true), probe: true);
+            var start = lines.FindIndex(line => line.StartsWith(QuestKey, StringComparison.OrdinalIgnoreCase));
+            if (start < 0) yield break;
+            for (var i = start + 1; i < lines.Count && !lines[i].StartsWith("["); i++)
+                if (int.TryParse(lines[i], out var link) && link != 0)
+                    yield return link;
+        }
+
         private void ParseQuests(IList<string> lines)
         {
             for (int i = 0; i < lines.Count; i++)

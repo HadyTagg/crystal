@@ -1,0 +1,20 @@
+[@Description]
+A man tried to buy all my salt before dawn.
+Said the Emperor's roads were closing.
+He paid in new coin and wouldn't say who sent him.
+Brittney feeds the road crews. Ask her what
+they've actually seen.
+
+[@TaskDescription]
+Speak to InnKeeper Brittney in Bichon.
+Ask whether the road crews have been turned back.
+
+[@ReturnDescription]
+Speak to InnKeeper Brittney in Bichon.
+Ask whether the road crews have been turned back.
+
+[@Completion]
+The road crews came in wet, hungry and late.
+That's not a blockade. I know that man, though.
+He puts a pinch of famine in every story and
+charges you for the rest.

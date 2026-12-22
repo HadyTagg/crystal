@@ -131,6 +131,13 @@ namespace Server.MirDatabase
         {
             if (clear) ClearInfo();
 
+            if (BichonQuests.TryReadAuthored(this, out var authored)
+                && !File.Exists(Path.Combine(Settings.QuestPath, FileName + ".txt")))
+            {
+                ParseFile(authored);
+                return;
+            }
+
             if (!Directory.Exists(Settings.QuestPath)) return;
 
             string fileName = Path.Combine(Settings.QuestPath, FileName + ".txt");

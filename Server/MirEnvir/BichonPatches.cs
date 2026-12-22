@@ -18,6 +18,7 @@ internal static partial class BichonPatches
     {
         ApplyStockRoutes(world);
         ApplyStockPlacements(world);
+        world.QuestRepairs = BichonQuests.Prepare(world);
 
         var town = world.MapInfoList.Find(m => m.Index == 1 && m.FileName == "0");
         var path = Path.Combine(Settings.MapPath, "0.map");
@@ -201,6 +202,16 @@ internal static partial class BichonPatches
 
     private static bool Matches(byte[] digest, string expected) =>
         Convert.ToHexString(digest).Equals(expected, StringComparison.OrdinalIgnoreCase);
+
+    internal static bool IsRecognizedQuestNpc(string path, string stockHash)
+    {
+        if (!File.Exists(path)) return false;
+        var name = Path.GetRelativePath(Settings.NPCPath, path).Replace('\\', '/');
+        var hash = SHA256.HashData(File.ReadAllBytes(path));
+        return Matches(hash, stockHash)
+            || (Scripts.TryGetValue(name, out var repair) && (Matches(hash, repair.Source) || Matches(hash, repair.Updated)))
+            || (ProseScripts.TryGetValue(name, out var prose) && (Matches(hash, prose.Source) || Matches(hash, prose.Updated)));
+    }
 
     internal static List<string> ReadNpc(string path)
     {

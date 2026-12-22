@@ -154,3 +154,11 @@ The [world manifest](world-scripts.json) applies the same in-memory checks to te
 - OddOldMan on Prajna Island (map 289, tile 343, 597) buys TimeStonePiece. His existing purchase offer costs 20,000 gold. Selling an ordinary piece returns 12,500 gold under Crystal’s half-price resale rule. The usual eligibility and wallet checks apply.
 
 OddOldMan’s script uses `[SellItems]` to restrict sales to exact internal names, one per line, alongside the existing `[Types]` filter. A present but empty list rejects all offers. Scripts without this section retain their existing type rules. The [service checks](../Tests/Bichon/ServiceChecks.cs) cover the five service scripts, repeated loads and operator overrides.
+
+### Quest routes
+
+The server restores the stock Peter–Jang–Peter–Brian–Nicole routes (quests 22–27 and 35–37) and Peter and Alice's CanniTea route (51–53). Existing levels, prerequisites, item quantities and rewards remain stock. The Serpent Valley task now names Nicole, and Wine Delivery gives its stated BrokenSword rather than treating the source line's trailing space as a zero count. The normal save and progress handlers are unchanged, including existing item progress and completed quest history.
+
+Three new one-time Bichon favours use reserved IDs 155–157: A Smith's Word (Vincent to Richard), The Price of a Rumour (Bull to Brittney), and The Last Word (Brittney to Anne). These have no experience, gold, credits or item rewards. They don't alter the old Emperor's Problem quest (154), existing flags or any NPC's merchant options. Normal Crystal visibility, range and hand-in rules still apply.
+
+The server checks the stock definitions, task-file fingerprints, NPC identities and source or recognized repaired/prose scripts before enabling a route. Custom definitions or conflicting links are left alone. The world seed, local quest/script files and character saves are not replaced; the server's ordinary save path retains new definitions. Keep a matched backup before updating or rolling back. Run the focused server tests with `dotnet run -c Release --project Tests/Bichon -- --quests-only`.

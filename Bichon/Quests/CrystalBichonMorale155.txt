@@ -1,0 +1,19 @@
+[@Description]
+Metal gives you fair warning before it breaks.
+Men don't. Word is the wall guard sold its own
+oil and left the south watch in the dark.
+I filled their lamps myself. Tell Richard whose
+hands were shaking when the light went out.
+
+[@TaskDescription]
+Take Vincent's account to Soldier Richard
+in Bichon Wall. No parcel to carry. Just his word.
+
+[@ReturnDescription]
+Take Vincent's account to Soldier Richard
+in Bichon Wall. No parcel to carry. Just his word.
+
+[@Completion]
+Names later. Oil first. Vincent has my thanks.
+The next watch will have light, whatever I
+have to burn to see to it.

@@ -1,0 +1,20 @@
+[@Description]
+A woman has been telling the whole common room
+the palace can't spare cloth for its own dead.
+She didn't notice Anne left while she was talking.
+Tell Anne I won't let them make tavern talk
+out of whose coat she stitched last.
+
+[@TaskDescription]
+Take Brittney's word to Merchant Anne
+in Bichon's clothing shop.
+
+[@ReturnDescription]
+Take Brittney's word to Merchant Anne
+in Bichon's clothing shop.
+
+[@Completion]
+You saved me a long afternoon. Good.
+If they mean to talk about the dead, they can
+start by learning their names. Tell Brittney
+I haven't forgotten who helped carry them.

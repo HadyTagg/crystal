@@ -9,6 +9,8 @@ using Server.MirDatabase;
 using Server.MirObjects;
 using S = ServerPackets;
 
+var questsOnly = args.SequenceEqual(new[] { "--quests-only" });
+if (questsOnly) args = Array.Empty<string>();
 if (args.Length > 1) throw new ArgumentException("Run from the repository root with an optional external Jev directory.");
 var jev = Path.GetFullPath(args.Length == 0 ? "Jev" : args[0]);
 if (args.Length == 0) Seed.Verify(jev);
@@ -58,6 +60,12 @@ try
         foreach (var file in new[] { "4.map", "HF1.map", "HF2.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
     Settings.Load();
+    if (questsOnly)
+    {
+        QuestChecks.Run(jev, Check);
+        Console.WriteLine($"Crystal quest checks passed ({checks})");
+        return;
+    }
 
     var world = Envir.Edit;
     Check(world.LoadDB(), "Read original Jev");
@@ -436,6 +444,7 @@ try
         }
         Check(checkedProse.Count == prose.RootElement.EnumerateObject().Count(), "Every prose overlay was verified");
         ServiceChecks.Run(jev, fixes, Check);
+        QuestChecks.Run(jev, Check);
     }
     Console.WriteLine($"Bichon checks passed ({checks})");
 }
