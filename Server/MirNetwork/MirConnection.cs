@@ -33,6 +33,7 @@ namespace Server.MirNetwork
         private ConcurrentQueue<Packet> _receiveList;
         private ConcurrentQueue<Packet> _sendList; 
         private Queue<Packet> _retryList;
+        private uint _lastMeleeRequestID;
 
         private bool _disconnecting;
         public bool Connected;
@@ -1459,6 +1460,19 @@ namespace Server.MirNetwork
         private void Attack(C.Attack p)
         {
             if (Stage != GameStage.Game) return;
+
+            if (p.RequestID != 0)
+            {
+                // Sequence is per TCP connection and may wrap. Never enqueue a
+                // correlated request for a later action, e.g. after a map change.
+                if (_lastMeleeRequestID != 0 && unchecked((int)(p.RequestID - _lastMeleeRequestID)) <= 0) return;
+                _lastMeleeRequestID = p.RequestID;
+                if (!Player.Dead && (Player.ActionTime > Envir.Time || Player.AttackTime > Envir.Time))
+                    Player.SendMeleeAttackResult(p.RequestID, false);
+                else
+                    Player.Attack(p.Direction, p.Spell, p.RequestID);
+                return;
+            }
 
             if (!Player.Dead && (Player.ActionTime > Envir.Time || Player.AttackTime > Envir.Time))
                 _retryList.Enqueue(p);

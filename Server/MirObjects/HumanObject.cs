@@ -2855,7 +2855,20 @@ namespace Server.MirObjects
             ActionTime = Envir.Time + 550;
             RegenTime = Envir.Time + RegenDelay;
         }
-        public void Attack(MirDirection dir, Spell spell)
+        internal void SendMeleeAttackResult(uint requestID, bool accepted, Spell spell = Spell.None)
+        {
+            if (requestID == 0) return;
+            Enqueue(new S.MeleeAttackResult
+            {
+                RequestID = requestID,
+                Accepted = accepted,
+                Spell = spell,
+                IntervalMilliseconds = AttackSpeed,
+                RetryMilliseconds = (int)Math.Clamp(Math.Max(AttackTime, ActionTime) - Envir.Time, 0, int.MaxValue)
+            });
+        }
+
+        public void Attack(MirDirection dir, Spell spell, uint requestID = 0)
         {
             LogTime = Envir.Time + Globals.LogDelay;
 
@@ -2863,16 +2876,25 @@ namespace Server.MirObjects
             bool MoonLightAttack = false;
             bool DarkBodyAttack = false;
 
+            if (requestID != 0 && (byte)dir > (byte)MirDirection.UpLeft)
+            {
+                SendMeleeAttackResult(requestID, false);
+                return;
+            }
+
             if (!CanAttack)
             {
                 switch (spell)
                 {
                     case Spell.Slaying:
+                        if (requestID != 0 && Slaying)
+                            Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.Slaying, CanUse = false });
                         Slaying = false;
                         break;
                 }
 
                 Enqueue(new S.UserLocation { Direction = Direction, Location = CurrentLocation });
+                SendMeleeAttackResult(requestID, false);
                 return;
             }
 
@@ -2984,6 +3006,8 @@ namespace Server.MirObjects
             AttackTime = Envir.Time + AttackSpeed;
             ActionTime = Envir.Time + 550;
             RegenTime = Envir.Time + RegenDelay;
+
+            SendMeleeAttackResult(requestID, true, spell);
 
             Point target = Functions.PointMove(CurrentLocation, dir, 1);
 

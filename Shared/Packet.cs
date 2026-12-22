@@ -558,6 +558,8 @@ public abstract class Packet
                 return new S.ObjectMonster();
             case (short)ServerPacketIds.ObjectAttack:
                 return new S.ObjectAttack();
+            case (short)ServerPacketIds.MeleeAttackResult:
+                return new S.MeleeAttackResult();
             case (short)ServerPacketIds.Struck:
                 return new S.Struck();
             case (short)ServerPacketIds.DamageIndicator:

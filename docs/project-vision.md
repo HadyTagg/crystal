@@ -30,7 +30,7 @@ Review a new binding through sign-in, appearance changes, neighbouring players, 
 
 ### Remote helmets on test
 
-Mir and Crystal use **protocol version 1** for the new appearance layout. Every client appends one little-endian unsigned 16-bit version (`01 00`) to `C.ClientVersion` after the existing length-prefixed executable hash. The hash length and bytes stay unchanged. Increment [CurrentProtocolVersion](../Shared/ClientPackets.cs) and the matching Godot version together for incompatible wire changes. Compatible art updates keep the current protocol version.
+Mir and Crystal use **protocol version 2** for the existing appearance layout and explicit melee results. Every client appends one little-endian unsigned 16-bit version (`02 00`) to `C.ClientVersion` after the existing length-prefixed executable hash. The hash length and bytes stay unchanged. Increment [CurrentProtocolVersion](../Shared/ClientPackets.cs) and the matching Godot version together for incompatible wire changes. Compatible art updates keep the current protocol version.
 
 Crystal checks the protocol before the executable hash. A missing, truncated, oversized or incompatible version returns `S.ClientVersion.Result = 2` and disconnects before login, even when executable checking is disabled. With a compatible protocol, the existing digest check returns `0` on mismatch and `1` on success. Keep executable checking enabled. Neither value authenticates a build.
 

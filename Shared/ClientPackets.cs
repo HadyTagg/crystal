@@ -11,7 +11,7 @@ namespace ClientPackets
 
         public byte[] VersionHash;
         // Advance on incompatible wire changes in both Mir and Crystal.
-        public const ushort CurrentProtocolVersion = 1;
+        public const ushort CurrentProtocolVersion = 2;
         public ushort ProtocolVersion;
 
         protected override void ReadPacket(BinaryReader reader)
@@ -812,15 +812,28 @@ namespace ClientPackets
         public MirDirection Direction;
         public Spell Spell;
 
+        // Zero is the stock request without a confirmation extension.
+        public uint RequestID;
+
         protected override void ReadPacket(BinaryReader reader)
         {
             Direction = (MirDirection) reader.ReadByte();
             Spell = (Spell) reader.ReadByte();
+            switch (reader.BaseStream.Length - reader.BaseStream.Position)
+            {
+                case 0: break;
+                case sizeof(uint):
+                    RequestID = reader.ReadUInt32();
+                    if (RequestID != 0) break;
+                    goto default;
+                default: throw new InvalidDataException("Invalid melee request extension.");
+            }
         }
         protected override void WritePacket(BinaryWriter writer)
         {
             writer.Write((byte)Direction);
             writer.Write((byte)Spell);
+            if (RequestID != 0) writer.Write(RequestID);
         }
     }
     public sealed class RangeAttack : Packet //ArcherTest

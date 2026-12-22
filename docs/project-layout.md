@@ -25,7 +25,7 @@ The live directory contains mutable maps, database, accounts, guilds, private se
 
 ### Hero helmet appearance
 
-Protocol 1 keeps the original `ObjectHero` (S25) owner-name suffix
+Protocol 2 keeps the original `ObjectHero` (S25) owner-name suffix
 unchanged. When a supported hero has a visible helmet, the connection
 queues the existing `PlayerUpdate` (S56) for that same hero after S25,
 including for a viewer entering sight or signing back in. Equipment
@@ -33,3 +33,27 @@ updates retain their normal S56 route. Broken or removed helmets clear to
 zero. These packets expose the public look, never the hero’s inventory,
 and do not require a new protocol version. Ordinary player sight is
 unchanged.
+
+
+### Confirmed melee cadence
+
+Negotiated protocol 2 leaves the stock C47 direction and spell bytes in
+place. Mir appends a nonzero little-endian UInt32 request ID, increasing
+for the lifetime of the connection (wrapping past zero). The original
+six-byte frame remains valid with its original queuing. Crystal discards
+repeated or older request IDs and does not queue a confirmed request
+during cooldown. This keeps an old click from swinging later on
+another map.
+
+The requesting player receives one S279 reply per new request, after
+S23 if a position reply was needed. Its 14-byte payload is the request
+ID (UInt32), acceptance (Boolean), resolved spell (byte, zero on
+refusal), interval and retry (Int32 milliseconds each, little-endian).
+The interval comes from the same effective AttackSpeed that starts
+Crystal's native melee cooldown; it includes equipment, buffs, rate
+modifiers and the native 550 ms floor. A denial reports time left on the
+native action/cooldown clocks, not permission to swing. When the native
+CanAttack refusal clears a primed Slaying, a correlated request also
+gets the ordinary S138 clear. A cooldown refusal does not consume it. The reply
+confirms a swing, not a hit. Remote S72, damage, skill rules, movement
+and saved data are unchanged.

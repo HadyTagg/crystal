@@ -362,6 +362,7 @@ try
     world.SaveDB();
     Check(Envir.Main.LoadDB(), "Read saved world");
     if (args.Length == 0) HelmetChecks.Run(Check);
+    MeleeProtocolChecks.Run(Check);
     CheckRoutes(Envir.Main);
     CheckWideEntrances(Envir.Main);
     if (args.Length == 0) PlacementChecks.Verify(Envir.Main, Check);

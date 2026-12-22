@@ -2377,6 +2377,37 @@ namespace ServerPackets
         }
 
     }
+    // Private to the player that requested the attack; not a damage or hit result.
+    public sealed class MeleeAttackResult : Packet
+    {
+        public override short Index => (short)ServerPacketIds.MeleeAttackResult;
+        public override bool Observable => false;
+
+        public uint RequestID;
+        public bool Accepted;
+        public Spell Spell;
+        public int IntervalMilliseconds;
+        public int RetryMilliseconds;
+
+        protected override void ReadPacket(BinaryReader reader)
+        {
+            RequestID = reader.ReadUInt32();
+            Accepted = reader.ReadBoolean();
+            Spell = (Spell)reader.ReadByte();
+            IntervalMilliseconds = reader.ReadInt32();
+            RetryMilliseconds = reader.ReadInt32();
+        }
+
+        protected override void WritePacket(BinaryWriter writer)
+        {
+            writer.Write(RequestID);
+            writer.Write(Accepted);
+            writer.Write((byte)Spell);
+            writer.Write(IntervalMilliseconds);
+            writer.Write(RetryMilliseconds);
+        }
+    }
+
     public sealed class ObjectAttack : Packet
     {
         public override short Index
