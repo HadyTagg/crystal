@@ -15,9 +15,26 @@ internal static class QuestChecks
     {
         (22, 37, 37), (23, 37, 37), (24, 37, 69), (25, 69, 37), (26, 37, 37), (27, 37, 52),
         (35, 52, 130), (36, 130, 130), (37, 130, 52),
-        (51, 37, 55), (52, 55, 55), (53, 55, 37),
+        (50, 25, 80), (51, 37, 55), (52, 55, 55), (53, 55, 37),
+        (76, 135, 135),
         (155, 46, 41), (156, 33, 31), (157, 31, 50)
     };
+
+    private sealed class DropProbe(MonsterInfo info) : MonsterObject(info)
+    {
+        internal readonly List<string> Floor = new();
+        internal void DropFor(PlayerObject player)
+        {
+            EXPOwner = player;
+            Drop();
+        }
+        protected override bool DropGold(uint gold) => true;
+        protected override bool DropItem(UserItem item)
+        {
+            Floor.Add(item.Info.Name);
+            return true;
+        }
+    }
 
     internal static void Run(string jev, Action<bool, string> check)
     {
@@ -53,7 +70,8 @@ internal static class QuestChecks
 
         var npcs = new Dictionary<int, NPCObject>();
         var maps = new Dictionary<int, Map>();
-        foreach (int id in Routes.SelectMany(r => new[] { r.give, r.finish }).Distinct())
+        foreach (int id in Routes.SelectMany(r => new[] { r.give, r.finish })
+            .Concat(new[] { 18, 105, 106, 107, 108, 109, 110, 111 }).Distinct())
         {
             var info = world.NPCInfoList.Single(n => n.Index == id);
             if (!maps.TryGetValue(info.MapIndex, out var map))
@@ -106,6 +124,75 @@ internal static class QuestChecks
         bool Active(int id) => player.CurrentQuests.Any(q => q.Index == id);
         int AccountItems() => player.Info.Inventory.Where(x => x != null).Sum(x => x.Count);
 
+        var words = new HashSet<string>();
+        foreach (int id in new[] { 80, 106, 107, 108, 109, 110, 111 })
+        {
+            Visit(id);
+            var npc = npcs[id];
+            var script = NPCScript.Get(npc.ScriptID);
+            var segment = script.NPCPages.Single(p => p.Key.Equals(NPCScript.MainKey, StringComparison.OrdinalIgnoreCase))
+                .SegmentList.Single();
+            var speech = player.Packets.OfType<S.NPCResponse>().Last();
+            check(words.Add(string.Join(" ", speech.Page)) && speech.Page.Count > 1
+                && segment.CheckList.Count == 0 && segment.ActList.Count == 0 && segment.ElseActList.Count == 0
+                && segment.Buttons.Single().Equals("[@EXIT]", StringComparison.OrdinalIgnoreCase)
+                && script.Goods.Count == 0 && script.Types.Count == 0 && script.CraftGoods.Count == 0,
+                $"NPC {id} opens its own speech without any services or side effects");
+            check(npc.Quests.Count == (id == 80 ? 1 : 0), $"Only Jim advertises an approved hand-in at NPC {id}");
+        }
+        check(npcs[105].Quests.Any(q => q.Index == 95), "Preserve the original speaking apprentice's quest");
+        var count = player.Packets.OfType<S.NPCResponse>().Count();
+        Visit(18);
+        check(player.Packets.OfType<S.NPCResponse>().Skip(count).All(response => response.Page.All(string.IsNullOrWhiteSpace)), "Silent Shinsu does not open invented dialogue");
+        var apprentice = npcs[106].Info;
+        var apprenticeFile = Path.Combine(Settings.NPCPath, apprentice.FileName + ".txt");
+        check(File.ReadAllBytes(apprenticeFile).Length == 0, "Blank source is never overwritten");
+        var position = apprentice.Location;
+        apprentice.Location = new Point(position.X + 1, position.Y);
+        check(BichonPatches.ReadNpc(apprenticeFile, apprentice).Count == 0, "A moved apprentice never receives another stock opening");
+        apprentice.Location = position;
+        File.WriteAllText(apprenticeFile, "[@MAIN]\n#SAY\nCustom apprentice.\n<Close/@exit>\n");
+        NPCScript.Get(npcs[106].ScriptID).LoadInfo();
+        Visit(106);
+        check(player.Packets.OfType<S.NPCResponse>().Last().Page.Contains("Custom apprentice."),
+            "A customized apprentice still serves the operator's script");
+
+        var ghoul = world.MonsterInfoList.Single(m => m.Index == 135 && m.Name == "HiGreatGhoul");
+        var stockDropFile = Path.Combine(jev, "Envir", "Drops", "HiGreatGhoul.txt");
+        Directory.CreateDirectory(Settings.DropPath);
+        var dropFile = Path.Combine(Settings.DropPath, "HiGreatGhoul.txt");
+        File.Copy(stockDropFile, dropFile, true);
+        DropInfo.Load(ghoul.Drops, ghoul.Name, dropFile, createIfNotExists: false, monster: ghoul);
+        var dagger = ghoul.Drops.Single(d => d.Item?.Name == "RedDagger");
+        var repairedLines = BichonNpcRoutes.ReadDropLines(dropFile, ghoul);
+        check(dagger.Chance == 1 && dagger.QuestRequired
+            && ghoul.Drops.Single(d => d.Item?.Name == "HeartOfDead").QuestRequired
+            && repairedLines.Where((line, i) => line != File.ReadAllLines(stockDropFile)[i]).SequenceEqual(new[] { "1/1 RedDagger Q" })
+            && File.ReadAllBytes(dropFile).SequenceEqual(File.ReadAllBytes(stockDropFile)),
+            "Exact active ghoul drop file changes only its malformed RedDagger row in memory");
+        var minorEdit = File.ReadAllText(dropFile) + "\n; Operator notes\n";
+        File.WriteAllText(dropFile, minorEdit);
+        var customDrops = new List<DropInfo>();
+        DropInfo.Load(customDrops, ghoul.Name, dropFile, createIfNotExists: false, monster: ghoul);
+        check(customDrops.All(d => d.Item?.Name != "RedDagger") && File.ReadAllText(dropFile) == minorEdit,
+            "Keep the operator's edited drop table instead of normalizing its contents");
+        File.Copy(stockDropFile, dropFile, true);
+        var wrongMonster = new MonsterInfo { Index = 136, Name = ghoul.Name, Image = ghoul.Image, AI = ghoul.AI, Level = ghoul.Level };
+        DropInfo.Load(customDrops, ghoul.Name, dropFile, createIfNotExists: false, monster: wrongMonster);
+        check(customDrops.All(d => d.Item?.Name != "RedDagger"), "Do not apply the quest drop to another monster record");
+        var ghoulProbe = new DropProbe(ghoul) {
+            CurrentMap = new Map(world.MapInfoList.Single(m => m.Index == 150))
+        };
+        ghoulProbe.DropFor(player);
+        check(!ghoulProbe.Floor.Contains("RedDagger") && !player.Info.QuestInventory.Any(x => x?.Info?.Name == "RedDagger"),
+            "HiGreatGhoul does not award a normal drop or grant quest loot to a non-participant");
+
+        player.Info.Level = 15;
+        Visit(25);
+        player.AcceptQuest(50);
+        check(!Active(50), "Cook Book Delivery still requires level 16");
+        player.Info.Level = 16;
+
         Visit(37);
         player.AcceptQuest(26);
         check(!Active(26), "Refuse Antidote before native prerequisite completion");
@@ -133,6 +220,7 @@ internal static class QuestChecks
         foreach (var (id, give, finish) in Routes)
         {
             var def = world.GetQuestInfo(id);
+            if (id == 76) player.Info.Level = 20;
             var beforeGold = player.Account.Gold;
             var beforeCredit = player.Account.Credit;
             var beforeXP = player.Experience;
@@ -153,7 +241,14 @@ internal static class QuestChecks
             foreach (var task in def.KillTasks)
                 for (int i = 0; i < task.Count; i++)
                     player.CheckGroupQuestKill(task.Monster);
-            foreach (var task in def.ItemTasks)
+            if (id == 76)
+            {
+                ghoulProbe.DropFor(player);
+                ghoulProbe.DropFor(player);
+                check(player.Info.QuestInventory.Where(x => x?.Info?.Name == "RedDagger").Sum(x => x.Count) == 1
+                    && !ghoulProbe.Floor.Contains("RedDagger"), "Eligible Bloody Sword player gets one dagger in quest bag only");
+            }
+            foreach (var task in def.ItemTasks.Where(_ => id != 76))
                 for (int i = 0; i < task.Count; i++)
                 {
                     check(player.CheckGroupQuestItem(world.CreateFreshItem(task.Item)), $"Quest {id} accepts its actual quest drop");
@@ -171,6 +266,14 @@ internal static class QuestChecks
                 check(player.Info.QuestInventory.Where(x => x?.Info == carry.Item).Sum(x => x.Count) == carry.Count,
                     $"Quest {id} supplies original quest carry items");
 
+            if (id == 50)
+            {
+                var prior = player.CompletedQuests.ToArray();
+                player.Info = RoundTrip(player.Info);
+                player.CurrentQuests.Single(q => q.Index == 50).Init(player);
+                check(player.Info.QuestInventory.Where(x => x?.Info?.Name == "CookBook").Sum(x => x.Count) == 2
+                    && player.CompletedQuests.SequenceEqual(prior), "Cookbooks and quest history persist on relog");
+            }
             Visit(finish, false);
             player.FinishQuest(id);
             check(Active(id), $"Quest {id} refuses out-of-range hand-in");
@@ -191,6 +294,11 @@ internal static class QuestChecks
             check(player.Account.Gold == beforeGold + (uint)(def.GoldReward * Settings.DropRate)
                 && player.Experience == beforeXP + (uint)(def.ExpReward * Settings.ExpRate)
                 && player.Account.Credit == beforeCredit + def.CreditReward, $"Quest {id} preserves the configured reward amounts");
+            if (id == 50)
+                check(def.CarryItems.Single().Item.Name == "CookBook" && def.CarryItems.Single().Count == 2
+                    && !player.Info.QuestInventory.Any(x => x?.Info?.Name == "CookBook")
+                    && def.GoldReward == 3480 && def.ExpReward == 2634 && AccountItems() == beforeItems,
+                    "Jim consumes two cookbooks and gives only the original gold and XP");
             if (id >= 155)
                 check(def.GoldReward == 0 && def.ExpReward == 0 && def.CreditReward == 0 && AccountItems() == beforeItems
                     && def.Description.Count > 0 && def.CompletionDescription.Count > 0, $"Quest {id} is readable and pays nothing");

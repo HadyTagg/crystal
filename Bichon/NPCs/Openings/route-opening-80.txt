@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+Keep cookbooks away from grease. A bloodstain
+you can read through. Fat takes the ink with it.
+Set any delivery by the chopping block.
+<Close/@exit>

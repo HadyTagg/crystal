@@ -208,13 +208,14 @@ internal static partial class BichonPatches
         if (!File.Exists(path)) return false;
         var name = Path.GetRelativePath(Settings.NPCPath, path).Replace('\\', '/');
         var hash = SHA256.HashData(File.ReadAllBytes(path));
-        return Matches(hash, stockHash)
+        return Matches(hash, stockHash) || BichonNpcRoutes.IsKnownOpening(path, hash)
             || (Scripts.TryGetValue(name, out var repair) && (Matches(hash, repair.Source) || Matches(hash, repair.Updated)))
             || (ProseScripts.TryGetValue(name, out var prose) && (Matches(hash, prose.Source) || Matches(hash, prose.Updated)));
     }
 
-    internal static List<string> ReadNpc(string path)
+    internal static List<string> ReadNpc(string path, NPCInfo identity = null)
     {
+        if (BichonNpcRoutes.TryReadOpening(path, identity, out var opening)) return opening;
         var name = Path.GetRelativePath(Settings.NPCPath, path).Replace('\\', '/');
         var hasRepair = Scripts.TryGetValue(name, out var repair);
         var hasProse = ProseScripts.TryGetValue(name, out var prose);

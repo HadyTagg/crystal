@@ -369,7 +369,7 @@ namespace Server.MirDatabase
             return info;
         }
 
-        public static void Load(List<DropInfo> list, string name, string path, byte type = 0, bool createIfNotExists = true)
+        public static void Load(List<DropInfo> list, string name, string path, byte type = 0, bool createIfNotExists = true, MonsterInfo monster = null)
         {
             if (!File.Exists(path))
             {
@@ -395,7 +395,7 @@ namespace Server.MirDatabase
                 return;
             }
 
-            var lines = File.ReadAllLines(path).ToList();
+            var lines = BichonNpcRoutes.ReadDropLines(path, monster);
 
             lines = ParseInsert(lines);
 

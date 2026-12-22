@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+I wax my practice blade until it shines.
+Master says that won't teach me to use it.
+I say it helps me find it when I drop it.
+<Close/@exit>

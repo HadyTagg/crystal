@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+We don't admit we're afraid in drills.
+So I tell the others my hands are cold.
+They tell me theirs are cold too.
+<Close/@exit>

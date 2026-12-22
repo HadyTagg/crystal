@@ -5417,7 +5417,7 @@ namespace Server.MirEnvir
 
                 MonsterInfoList[i].Drops.Clear();
 
-                DropInfo.Load(MonsterInfoList[i].Drops, MonsterInfoList[i].Name, path, 0, true);
+                DropInfo.Load(MonsterInfoList[i].Drops, MonsterInfoList[i].Name, path, 0, true, MonsterInfoList[i]);
             }
 
             FishingDrops.Clear();

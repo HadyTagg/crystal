@@ -151,7 +151,7 @@ namespace Server.MirObjects
 
             if (File.Exists(fileName))
             {
-                List<string> lines = BichonPatches.ReadNpc(fileName);
+                List<string> lines = BichonPatches.ReadNpc(fileName, NPCObject.Get(LoadedObjectID)?.Info);
 
                 lines = ParseInsert(lines);
                 lines = ParseInclude(lines);

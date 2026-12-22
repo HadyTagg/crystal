@@ -15,7 +15,7 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 
 ## Quest routes
 
-Run `dotnet run -c Release --project Tests/Bichon -- --quests-only` for the [focused quest checks](Bichon/QuestChecks.cs), also included in the full suite. They use Crystal's normal NPC sighting, quest binding, progress and hand-in functions against disposable Jev data. They verify both restored chains and the three zero-reward favours, refusal at the wrong level, missing prerequisite, distance, correct recipient visibility, duplicate prevention, and the actual rewards and quest carry items. They also cover character and database save/reload, partial Antidote progress, first-section INSERT handling, and operator script and quest conflicts. No live Godot session is implied.
+Run `dotnet run -c Release --project Tests/Bichon -- --quests-only` for the [focused quest checks](Bichon/QuestChecks.cs), also included in the full suite. They use Crystal's normal NPC sighting, quest binding, progress and hand-in functions against disposable Jev data. They verify both restored chains and the three zero-reward favours, refusal at the wrong level, missing prerequisite, distance, correct recipient visibility, duplicate prevention, and the actual rewards and quest carry items. They also cover character and database save/reload, partial Antidote progress, first-section INSERT handling, and operator script and quest conflicts. The same suite checks the Sarah-to-Jim cookbook delivery, exact quest-only HiGreatGhoul drop handling and duplicate prevention, six new Taoist School openings, Jim’s opening, and preservation of local dialogue and drop overrides. No live Godot session is implied.
 
 ## Special encounters
 

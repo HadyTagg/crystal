@@ -131,7 +131,7 @@ internal sealed class BichonQuests
             return entries.Length == 1 && HashMatches(path, row.Sha);
         }
 
-        foreach (var group in links.GroupBy(q => q.Authored ? 3 : q.Id >= 51 ? 2 : 1))
+        foreach (var group in links.GroupBy(q => q.Authored ? 3 : q.Id == 50 ? 4 : q.Id >= 51 ? 2 : 1))
         {
             var endpoints = group.SelectMany(q => new[] { q.Source, q.Finish }).Distinct();
             if (!endpoints.All(ApprovedEndpoint) || !group.All(row => ApprovedQuest(row) && CanBind(row)))

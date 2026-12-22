@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+Keep your stance until your legs stop arguing.
+The first thing panic steals is your balance.
+I can teach you to hold on to that.
+<Close/@exit>

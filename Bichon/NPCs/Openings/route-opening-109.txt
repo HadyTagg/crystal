@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+When I earn a real blade, I'll have my name
+worked into the hilt. Small letters.
+I don't want it to know me too well.
+<Close/@exit>

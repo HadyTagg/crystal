@@ -1,6 +1,16 @@
 {
   "npcs": [
     {
+      "id": 25,
+      "map": 1,
+      "x": 313,
+      "y": 271,
+      "name": "Merchant_Sarah",
+      "path": "BichonProvince/BichonWall/Butcher1",
+      "image": 4,
+      "sha": "5f08ca3058ed577183714f0677b58d0827efe20a4acf5365e7acd2c01b40bb8e"
+    },
+    {
       "id": 31,
       "map": 1,
       "x": 301,
@@ -89,6 +99,16 @@
       "path": "WoomyonWoods/Fortress/Blacksmith",
       "image": 0,
       "sha": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406"
+    },
+    {
+      "id": 80,
+      "map": 77,
+      "x": 244,
+      "y": 188,
+      "name": "Merchant_Jim",
+      "path": "WoomyonWoods/Castle-GI/1Gime",
+      "image": 11,
+      "sha": "cec56347e787f4a565d020d8672c3fbac02280a4b87aeb0fd2354f76047360bf"
     },
     {
       "id": 130,
@@ -218,6 +238,19 @@
       "sha": "f6acfba0a660825a925d514c14411867e533fd51627c40e9a4c39bb14b0ed1af",
       "source": 130,
       "finish": 52
+    },
+    {
+      "id": 50,
+      "name": "Cook Book Delivery",
+      "group": "BichonProvince",
+      "min": 16,
+      "max": 255,
+      "pre": 0,
+      "path": "WoomyonWoods/Castle-GI/Town/1",
+      "goto": "Deliver the CookBook to Jim in CastleGi-Ryoong ",
+      "sha": "c57f2cf3784c52e9131701ded33469a80c8caf9c4e70548060948cc46a082e4d",
+      "source": 25,
+      "finish": 80
     },
     {
       "id": 51,

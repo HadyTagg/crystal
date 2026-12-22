@@ -1,0 +1,86 @@
+[
+  {
+    "id": 80,
+    "map": 77,
+    "name": "Merchant_Jim",
+    "x": 244,
+    "y": 188,
+    "image": 11,
+    "path": "WoomyonWoods/Castle-GI/1Gime.txt",
+    "source": "cec56347e787f4a565d020d8672c3fbac02280a4b87aeb0fd2354f76047360bf",
+    "updated": "525621a37c4caccd36828bf84f931ee16a9ddc0e49962f585954a385f0a9749d",
+    "resource": "route-opening-80.txt"
+  },
+  {
+    "id": 106,
+    "map": 108,
+    "name": "Apprentice",
+    "x": 189,
+    "y": 327,
+    "image": 21,
+    "path": "WoomyonWoods/TaoistVillage/Apprentice8.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "eda8823308677331c5f2136845a5255c5bac1c678fe202e8760fd1671b8fa3bd",
+    "resource": "route-opening-106.txt"
+  },
+  {
+    "id": 107,
+    "map": 108,
+    "name": "Apprentice",
+    "x": 191,
+    "y": 325,
+    "image": 21,
+    "path": "WoomyonWoods/TaoistVillage/Apprentice9.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "c58086415c6ce77dba3ba4d6d0263006091f800104abbae087e4ef5a73d5dfd8",
+    "resource": "route-opening-107.txt"
+  },
+  {
+    "id": 108,
+    "map": 108,
+    "name": "Apprentice",
+    "x": 193,
+    "y": 327,
+    "image": 21,
+    "path": "WoomyonWoods/TaoistVillage/Apprentice10.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "c56cf803de1ffa5012fa20c9b64abba4115a25ce3e7f0ba9824420306d724f38",
+    "resource": "route-opening-108.txt"
+  },
+  {
+    "id": 109,
+    "map": 108,
+    "name": "Apprentice",
+    "x": 195,
+    "y": 325,
+    "image": 21,
+    "path": "WoomyonWoods/TaoistVillage/Apprentice11.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "f96d8f1ebcae1c1321778d4e2c389081e12a0f025f5c245b6172fa8aa195644b",
+    "resource": "route-opening-109.txt"
+  },
+  {
+    "id": 110,
+    "map": 108,
+    "name": "Apprentice",
+    "x": 193,
+    "y": 323,
+    "image": 21,
+    "path": "WoomyonWoods/TaoistVillage/Apprentice12.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "17e44c0e7d2d61751f83e47544c6a4218de91376eb203541aeb6b7d6eefb36b7",
+    "resource": "route-opening-110.txt"
+  },
+  {
+    "id": 111,
+    "map": 108,
+    "name": "TrainerTaoist",
+    "x": 196,
+    "y": 322,
+    "image": 24,
+    "path": "WoomyonWoods/TaoistVillage/TrainerTaoist2.txt",
+    "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "updated": "73b384ff15f58d9d28dc8970e5729c3bc45b54b4e5f710f9a90cedc871097887",
+    "resource": "route-opening-111.txt"
+  }
+]

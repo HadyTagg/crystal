@@ -162,3 +162,9 @@ The server restores the stock Peter–Jang–Peter–Brian–Nicole routes (ques
 Three new one-time Bichon favours use reserved IDs 155–157: A Smith's Word (Vincent to Richard), The Price of a Rumour (Bull to Brittney), and The Last Word (Brittney to Anne). These have no experience, gold, credits or item rewards. They don't alter the old Emperor's Problem quest (154), existing flags or any NPC's merchant options. Normal Crystal visibility, range and hand-in rules still apply.
 
 The server checks the stock definitions, task-file fingerprints, NPC identities and source or recognized repaired/prose scripts before enabling a route. Custom definitions or conflicting links are left alone. The world seed, local quest/script files and character saves are not replaced; the server's ordinary save path retains new definitions. Keep a matched backup before updating or rolling back. Run the focused server tests with `dotnet run -c Release --project Tests/Bichon -- --quests-only`.
+
+### Bichon and Taoist School openings
+
+Cook Book Delivery (50) is offered by Sarah and handed in to Jim in the meat shop. Crystal still requires two CookBooks at level 16 and awards the original 2,634 experience and 3,480 gold at stock rates, with no item reward. Jim has no shop service. Bloody Sword (76) keeps its existing quest route and rewards; the verified HiGreatGhoul drop now correctly gives one RedDagger in quest inventory to an eligible player, not as ordinary loot.
+
+Five Taoist apprentices and the second trainer have distinct dialogue-only openings. Jim has a new opening as well. The patch checks the exact NPC identity, map, tile and stock script fingerprint before using that dialogue. Local custom scripts remain untouched. Jude’s Shinsu remains silent, and the Commander Luke and Crafting Village Portal flags are unchanged. The matching Mir build restricts Talk to the verified placements.

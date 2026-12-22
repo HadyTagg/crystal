@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+There's a tree on the north path with rings
+you can count without cutting it down.
+I don't go near enough to show anyone.
+<Close/@exit>

@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+In for four. Hold for two. Out for four.
+If you can hear your heart and keep counting,
+the woods won't choose your pace for you.
+<Close/@exit>
