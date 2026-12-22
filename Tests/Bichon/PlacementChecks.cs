@@ -38,7 +38,12 @@ internal static class PlacementChecks
         foreach (var map in world.MapInfoList.Where(m => m.Index != 1 && Maps.Contains(m.Index)))
         {
             var name = map.FileName + ".map";
-            File.Copy(files[name], Path.Combine("Maps", name));
+            var destination = Path.Combine("Maps", name);
+            if (File.Exists(destination))
+                check(File.ReadAllBytes(destination).SequenceEqual(File.ReadAllBytes(files[name])),
+                    $"Reuse only exact previously staged fixture bytes for {name}");
+            else
+                File.Copy(files[name], destination);
         }
 
         // Even one unrelated byte disqualifies that layout. Keep edits on other maps too.

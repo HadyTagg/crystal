@@ -19,6 +19,7 @@ internal static partial class BichonPatches
         ApplyStockRoutes(world);
         ApplyVerifiedPassages(world);
         ApplyVerifiedPharmacyWidth(world);
+        ApplyVerifiedStoneTombWidths(world);
         ApplyDungeonEntranceWidth(world);
         ApplyStockDoorwayLandings(world);
         ApplyStockPlacements(world);

@@ -63,6 +63,7 @@ try
         foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map", "D2003.map", "D2004.map", "D2005.map", "D2007.map", "HELL03.map", "HELL201.map" })
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
         PassageChecks.CopyMaps(jev);
+        DoorwayWidthChecks.CopyTombMaps(jev);
     }
     Settings.Load();
     if (questsOnly)
@@ -86,7 +87,7 @@ try
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
         Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
-              env.MapInfoList.Sum(m => m.Movements.Count) == 2008, "Keep the exact stock transfer count after the approved repairs");
+              env.MapInfoList.Sum(m => m.Movements.Count) == 2012, "Keep the exact stock transfer count after the approved repairs");
         Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
               down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
               "Restore the stock HellFire landing and keep the entrance icon");

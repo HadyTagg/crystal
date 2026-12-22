@@ -18,6 +18,36 @@ internal static partial class BichonPatches
             new(442, 279), new(441, 279), new(13, 10), new(14, 11), new(442, 280));
     }
 
+    // These four stairs share the same native stone cuts and each has a
+    // regular return from the existing landing. Leave other links and the Ancient variant alone.
+    private static void ApplyVerifiedStoneTombWidths(Envir world)
+    {
+        var b1 = UnmodifiedDoorMap(world, 200, "D711", "B1_AngledStoneTomb",
+            "38cb431894b7bb1218f447464831b4275407732c6fe4ba7593526a419ce1074b");
+        var b2 = UnmodifiedDoorMap(world, 201, "D712", "B2_AngledStoneTomb",
+            "c093476c7e650dfef61fcd288b0bdb94b923a3e2cd2ee864744a29668b604337");
+        var b3 = UnmodifiedDoorMap(world, 202, "D713", "B3_AngledStoneTomb",
+            "40992445a1d0e652fa2bf0ca9c3a1d985b4c98fadd6f0d49e3a04a4951675d51");
+        AddVerifiedDoorwayLane(world, b1, b2,
+            new(363, 229), new(364, 229), new(364, 226), new(363, 227), new(363, 230), 34, 34);
+        AddVerifiedDoorwayLane(world, b2, b3,
+            new(30, 193), new(31, 193), new(31, 191), new(30, 192), new(30, 194), 34, 34);
+
+        var b4 = UnmodifiedDoorMap(world, 203, "D714", "B4_AngledStoneTomb",
+            "deb553cb790c76f53cfcdf7a3490f7b729dd3e14c1c623f8cda002a3b70b8992");
+        var b5 = UnmodifiedDoorMap(world, 204, "D715", "B5_AngledStoneTomb",
+            "86d029bfdfddbf39f86885646c185ff00f590b9835cae1cdd780eaa467709f34");
+        AddVerifiedDoorwayLane(world, b4, b5,
+            new(15, 200), new(16, 200), new(29, 344), new(28, 345), new(16, 201), 34, 34);
+
+        var b6 = UnmodifiedDoorMap(world, 205, "D716", "B6_AngledStoneTomb",
+            "debb5704260dd232c53ff6890aa0f54002964a61cf2d6a6c76675cb0780bd8f8");
+        var b7 = UnmodifiedDoorMap(world, 206, "D717", "B7_AngledStoneTomb",
+            "b080ad9d5c756af3a4582ef4864c5da21afbf28742936496da8a497d83edeedd");
+        AddVerifiedDoorwayLane(world, b6, b7,
+            new(24, 26), new(25, 26), new(26, 74), new(25, 75), new(24, 27), 33, 34);
+    }
+
     // Apply only after checking the paired original Bichon layout and repairing
     // the Library's existing returns. Other town layouts do not inherit these lanes.
     private static void ApplyVerifiedTownWidths(Envir world, MapInfo town)
@@ -49,11 +79,11 @@ internal static partial class BichonPatches
     }
 
     private static void AddVerifiedDoorwayLane(Envir world, MapInfo source, MapInfo target, Point lane,
-        Point stockLane, Point landing, Point reverse, Point reverseLanding)
+        Point stockLane, Point landing, Point reverse, Point reverseLanding, int stockIcon = 0, int reverseIcon = 0)
     {
         if (source == null || target == null ||
-            !ExactDoorLane(source, stockLane, target.Index, landing) ||
-            !ExactDoorLane(target, reverse, source.Index, reverseLanding) ||
+            !ExactDoorLane(source, stockLane, target.Index, landing, stockIcon) ||
+            !ExactDoorLane(target, reverse, source.Index, reverseLanding, reverseIcon) ||
             world.MapInfoList.Any(map => map.Movements.Any(move =>
                 move.MapIndex == source.Index && move.Destination == lane)))
             return;
