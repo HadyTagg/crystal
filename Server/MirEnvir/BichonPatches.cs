@@ -33,6 +33,7 @@ internal static partial class BichonPatches
         // Custom NPC records and the previous bundled town retain their positions.
         if (isOriginalTown)
         {
+            ApplyAcademyRoutes(world, town);
             var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
                 && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
                 && n.Location == new Point(101, 411));
@@ -108,6 +109,40 @@ internal static partial class BichonPatches
             !MatchesLayout(hf1, hf1Hash) || !MatchesLayout(hf2, hf2Hash)) return;
         entrance.Destination = landing;
         MessageQueue.Instance.Enqueue("HellFire: restored the second floor landing at (14, 386).");
+    }
+
+    // Both original secondary sources are solid. Move only the untouched
+    // stock record to the adjacent walkable column of the same native door.
+    // The recognized room assets guarantee that its original landing fits.
+    private static void ApplyAcademyRoutes(Envir world, MapInfo town)
+    {
+        if (town.Title != "BichonProvince" || world.MapInfoList.Count(map => map.Index == town.Index) != 1)
+            return;
+
+        void Shift(Point blocked, Point open, int id, string file, string hash)
+        {
+            var matches = town.Movements.Where(move => move.Source == blocked).ToArray();
+            if (matches.Length != 1 || town.Movements.Any(move => move.Source == open))
+                return;
+
+            var route = matches[0];
+            if (route.MapIndex != id || route.Destination != new Point(10, 16) || route.NeedMove ||
+                route.NeedHole || route.ConquestIndex != 0 || route.ShowOnBigMap || route.Icon != 0)
+                return;
+
+            var rooms = world.MapInfoList.Where(map => map.Index == id).ToArray();
+            if (rooms.Length != 1 || rooms[0].FileName != file || rooms[0].Title != "Academy" ||
+                rooms[0].RequiredGroup || !MatchesLayout(rooms[0], hash))
+                return;
+
+            route.Source = open;
+            MessageQueue.Instance.Enqueue($"Bichon: moved the blocked Academy {file} entrance {blocked} to {open}.");
+        }
+
+        Shift(new Point(399, 225), new Point(401, 225), 20, "0111",
+            "f4f5c0ba115d60f64f6ac48741ac990aaedd49af7bd01f8732d1112db66d3309");
+        Shift(new Point(403, 221), new Point(405, 221), 21, "0112",
+            "93e7d3158840a79a58b6a4f2a9e2744ddf87f1e29d8e05fdd823e2dc7515891c");
     }
 
     private static bool MatchesLayout(MapInfo map, string expected)

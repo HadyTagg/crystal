@@ -113,10 +113,12 @@ See [stock placements](PLACEMENTS.md) for OldSkull, the Bichon Royal Guard and 4
 
 ### Stock map routes
 
-On database load the editor and server apply [the same corrections](../Server/MirEnvir/BichonPatches.cs) to fresh and existing worlds. Normal saves persist them. Keep your working database. The checks run independently of the installed Bichon layout.
+On database load the editor and server apply [the same corrections](../Server/MirEnvir/BichonPatches.cs) to fresh and existing worlds. Normal saves persist them. Keep your working database. Each correction is scoped to its own verified layouts.
 
 - On the paired CastleGi-Ryoong map, remove the stock exits from (70,191) and (71,190) to (77,74) only while map 388 is absent. Both sources are low walls.
 - On the paired HellFire maps, HF1 (284,281) now leads to HF2 (14,386). The old landing at (25,43) is a high wall. The three return triggers still lead to HF1 (282,279). The landing restores the [earlier Jev route](https://github.com/Suprcode/Crystal.Database/blob/2ec8ab8e41b722a7aa63581de352b61e97d8c6a2/Jev/Server.MirDB).
+
+- On the paired native Bichon map and original Academy interiors, use the walkable columns of gates 59 and 60. The centre threshold moves from (399,225) to (401,225) and the east from (403,221) to (405,221). Both still land at (10,16) in their respective Academies, 0111 and 0112. The other openings, exits, map bytes and door groups are unchanged.
 
 Map identities, file digests, source coordinates, movement requirements and big-map flags must match. Conflicting source rows and customised destinations are preserved. The [route checks](../Tests/README.md#stock-route-checks) include upgrade and reload cases. The seed, map files and saved character positions are unchanged.
 

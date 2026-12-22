@@ -57,7 +57,7 @@ try
     Directory.CreateDirectory("Maps");
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map" })
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0111.map", "0112.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
     Settings.Load();
     if (questsOnly)
@@ -85,6 +85,18 @@ try
         Check(up.Count(m => m.MapIndex == 344 && m.Destination == new Point(282, 279)) == 3 &&
               up.Any(m => m.MapIndex == 344 && m.Source == new Point(14, 387)),
               "Keep all three HellFire return triggers");
+        var province = env.MapInfoList.Single(m => m.Index == 1);
+        foreach (var (id, x, y) in new[] { (20, 399, 225), (21, 403, 221) })
+        {
+            Check(province.Movements.Count(m => m.MapIndex == id) == 2 &&
+                  !province.Movements.Any(m => m.Source == new Point(x, y)) &&
+                  province.Movements.Count(m => m.Source == new Point(x + 2, y) && m.MapIndex == id &&
+                      m.Destination == new Point(10, 16) && !m.NeedHole && !m.NeedMove &&
+                      m.ConquestIndex == 0 && !m.ShowOnBigMap && m.Icon == 0) == 1 &&
+                  province.Movements.Count(m => m.Source == new Point(x + 1, y) && m.MapIndex == id &&
+                      m.Destination == new Point(11, 15)) == 1,
+                  $"Move just the secondary Academy {id} route");
+        }
     }
 
     CheckRoutes(world);
@@ -177,8 +189,19 @@ try
 
         var blockedExits = new HashSet<Point> { new(399, 225), new(403, 221) };
         foreach (var movement in town.Movements)
-            Check(originalTown.ValidPoint(movement.Source) != blockedExits.Contains(movement.Source),
+            Check(originalTown.ValidPoint(movement.Source) ==
+                  (args.Length == 0 || !blockedExits.Contains(movement.Source)),
                 $"Preserve the stock Bichon exit collision at {movement.Source}");
+        if (args.Length == 0)
+            foreach (var (id, x, y, group) in new[] { (20, 399, 225, 59), (21, 403, 221, 60) })
+            {
+                var room = new Map(world.MapInfoList.Single(m => m.Index == id));
+                Check(room.Load() && room.ValidPoint(10, 16) &&
+                      room.Info.Movements.Any(m => m.MapIndex == 1 && m.Source == new Point(11, 16)), "Use the original walkable landing and adjacent exit");
+                Check(!originalTown.ValidPoint(x, y) && originalTown.ValidPoint(x + 2, y) &&
+                      originalTown.DoorIndex[x + 2, y]?.index == group,
+                    "The new threshold uses the same native door without changing collision");
+            }
         foreach (var movement in world.MapInfoList.Where(m => m.Index != town.Index)
             .SelectMany(m => m.Movements).Where(m => m.MapIndex == town.Index))
             Check(originalTown.ValidPoint(movement.Destination) == (movement.Destination != new Point(283, 638)),
@@ -288,6 +311,24 @@ try
             down.Destination == new Point(25, 43), "Do not change routes on other layouts");
         foreach (var file in new[] { "4.map", "HF2.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file), true);
+        var academySource = new Point(399, 225);
+        var academyOpen = new Point(401, 225);
+        var academy = town.Movements.Single(m => m.Source == academyOpen);
+        academy.Source = academySource;
+        var conflicting = new MovementInfo { Source = academyOpen, MapIndex = 20, Destination = new Point(12, 16) };
+        town.Movements.Add(conflicting);
+        BichonPatches.ApplyWorld(world);
+        Check(academy.Source == academySource && conflicting.Destination == new Point(12, 16),
+            "Keep an operator transfer already occupying the walkable Academy column");
+        town.Movements.Remove(conflicting);
+        academy.NeedHole = true;
+        BichonPatches.ApplyWorld(world);
+        Check(academy.Source == academySource, "Do not move a customized secondary Academy gate");
+        academy.NeedHole = false;
+        File.AppendAllText("Maps/0111.map", "custom academy");
+        BichonPatches.ApplyWorld(world);
+        Check(academy.Source == academySource, "Do not move the stock trigger with different room bytes");
+        File.Copy(Path.Combine(jev, "Maps", "0111.map"), "Maps/0111.map", true);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;
