@@ -45,8 +45,10 @@ internal static class PassageChecks
             var map = maps[id];
             using var input = new MemoryStream();
             using var writer = new BinaryWriter(input);
-            foreach (var row in map.Movements) row.Save(writer);
-            check(map.Movements.Count == expectedCount &&
+            // The Pharmacy's later, independent width addition has its own exact checks.
+            var passageRows = map.Movements.Where(row => id != 440 || row.Source != new Point(442, 279)).ToArray();
+            foreach (var row in passageRows) row.Save(writer);
+            check(passageRows.Length == expectedCount &&
                 Convert.ToHexString(SHA256.HashData(input.ToArray())).Equals(expectedHash, StringComparison.OrdinalIgnoreCase),
                 $"Preserve complete ordered passage roster {map.FileName}, including flags and operator-independent siblings");
         }

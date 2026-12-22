@@ -58,7 +58,7 @@ try
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
     {
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0105.map", "0111.map", "0112.map", "0132.map", "1.map", "3.map", "UMM.map", "0145.map" })
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0105.map", "0111.map", "0112.map", "0132.map", "0110.map", "0115.map", "0127.map", "0136.map", "DY_Pharmacy.map", "1.map", "3.map", "UMM.map", "0145.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
         foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map", "D2003.map", "D2004.map", "D2005.map", "D2007.map", "HELL03.map", "HELL201.map" })
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
@@ -81,11 +81,12 @@ try
         if (args.Length != 0) return;
         LandingChecks.Verify(env, Check);
         PassageChecks.Verify(env, Check);
+        DoorwayWidthChecks.Verify(env, Check);
         var castle = env.MapInfoList.Single(m => m.Index == 77);
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
         Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
-              env.MapInfoList.Sum(m => m.Movements.Count) == 2002, "Keep the exact stock transfer count after the approved repairs");
+              env.MapInfoList.Sum(m => m.Movements.Count) == 2008, "Keep the exact stock transfer count after the approved repairs");
         Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
               down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
               "Restore the stock HellFire landing and keep the entrance icon");
@@ -101,7 +102,8 @@ try
             "All three Library staircase strips land on the stock exterior apron");
         Check(province.Movements.Where(route => route.MapIndex == 29).Select(route => (route.Source, route.Destination))
             .SequenceEqual(new[] { (new Point(283, 636), new Point(13, 15)), (new Point(282, 636), new Point(14, 15)),
-                (new Point(282, 635), new Point(15, 14)) }), "All three Library entrances remain untouched");
+                (new Point(282, 635), new Point(15, 14)), (new Point(283, 635), new Point(14, 15)) }),
+            "Keep the three original Library entrances and add the verified fourth strip");
         foreach (var (id, x, y) in new[] { (20, 399, 225), (21, 403, 221) })
         {
             Check(province.Movements.Count(m => m.MapIndex == id) == 2 &&
@@ -194,6 +196,7 @@ try
         CheckWideEntrances(world);
         LandingChecks.VerifyGeometry(world, Check);
         PassageChecks.Verify(world, Check, true);
+        DoorwayWidthChecks.Verify(world, Check, true);
         PlacementChecks.Run(world, jev, Check);
     }
 
@@ -489,6 +492,7 @@ try
             world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
         LandingChecks.StageOldRowsAndCheckGuards(world, jev, Check);
         PassageChecks.CheckCustomGuards(world, jev, Check);
+        DoorwayWidthChecks.CheckCustomGuards(world, Check);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;

@@ -18,6 +18,7 @@ internal static partial class BichonPatches
     {
         ApplyStockRoutes(world);
         ApplyVerifiedPassages(world);
+        ApplyVerifiedPharmacyWidth(world);
         ApplyDungeonEntranceWidth(world);
         ApplyStockDoorwayLandings(world);
         ApplyStockPlacements(world);
@@ -40,6 +41,7 @@ internal static partial class BichonPatches
             ApplyLibraryRoutes(world, town);
             ApplyBookshopEntranceWidth(world, town);
             ApplyAccessoryEastEntranceWidth(world, town);
+            ApplyVerifiedTownWidths(world, town);
             var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
                 && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
                 && n.Location == new Point(101, 411));
