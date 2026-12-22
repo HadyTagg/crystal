@@ -1,0 +1,19 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+There are too many monsters. I'd see the lot of them dead.
+Unless... No. That's madness.
+
+[Quests]
+85
+-85

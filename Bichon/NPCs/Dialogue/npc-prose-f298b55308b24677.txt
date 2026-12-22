@@ -1,0 +1,10 @@
+[@main]
+#SAY
+It's been 3 months since we came to subdue the Omas.
+Their attacks have cost us too many soldiers.
+They've been fierce, and we haven't broken their hold.
+I won't send any more of my men to die for the same ground.
+We need another way to deal with the Omas.
+If you see one, speak.
+<Close/@exit>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

@@ -1,0 +1,95 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 100
+#SAY
+I don't take killers on my routes.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Gilbert. I'm a wandering warrior by trade.
+I carry people and goods quickly and safely.
+Pay the fee and I'll escort you there.
+Do we have a bargain?
+ 
+I'll use this <Service/@tele>
+Maybe next <Time/@exit> 
+
+[@tele]
+#SAY
+Where do you need to go?
+
+Passage costs 2000 gold.
+
+<<BichonWall/@BichonWall>>
+<<SerpentValley/@Serpent>>
+<<MudWall/@MudWall>>
+<<TaoistSchool/@TaoVillage>>
+<<CastleGi-Ryoong/@CastleGi>>
+<<WoomyonCamp/@Camp>>
+
+[@BichonWall]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 0 296 222
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@Serpent]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 2 500 485
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@MudWall]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 3 361 342
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@TaoVillage]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 11 163 337
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@CastleGi]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 4 264 257
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@Camp]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 1 315 82
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@gold]
+#SAY
+You haven't enough gold for the passage.
+
+<Exit/@Exit>
+
+[Quests]

@@ -1,0 +1,16 @@
+[@MAIN]
+#SAY
+What needs keeping safe, traveller?
+ 
+<Access/@Storage> storage.
+
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What would you like to store or withdraw?
+ 
+<Back/@Main> - <Close/@exit>
+

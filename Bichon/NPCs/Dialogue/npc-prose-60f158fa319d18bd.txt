@@ -1,0 +1,80 @@
+ 
+;;SET: [539]
+
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't sell an egg to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Have you come to buy a creature egg?
+ 
+<List/@Buy> the eggs for sale.
+ 
+<Close/@Exit>
+
+[@Buy]
+#SAY
+Which egg would you like to buy?
+ 
+ 
+<Back/@Main>
+
+
+[Types]
+36
+
+
+[Trade]
+BabyPigEgg
+KittenEgg
+
+[@talk]
+#IF
+CHECK [539] 1
+#ACT
+GOTO @MAIN1-1
+#ELSEACT
+GOTO @CHECK2
+
+[@CHECK2]
+#IF
+CHECK [541] 1
+#ACT
+GOTO @MAIN1-2
+#ELSEACT
+GOTO @MAIN1-3
+
+[@MAIN1-1]
+#ACT
+SET [539] 0
+#SAY
+Ah, you're the traveller I've heard about.
+I won't speak of the Emperor to you.
+ 
+<Close/exit>
+
+[@MAIN1-2]
+#ACT
+SET [541] 0
+#SAY
+Ah, you're the traveller I've heard about.
+I won't speak of the Emperor to you.
+ 
+<Close/exit>
+
+[@MAIN1-3]
+#SAY
+Would you hear my view of the Emperor? 
+He's a lazy fool in a crown.
+Get him off the throne and let the free folk 
+govern these lands.
+ 
+<Close/@exit>

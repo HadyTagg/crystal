@@ -1,0 +1,108 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't sell steel to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Come by the forge, traveller. 
+Does your blade need work?
+
+Your weapon: {<$WEAPON>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> a weapon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+Which item would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+I can put a battered weapon right.
+Which one needs the hammer?
+ 
+<Back/@main>
+
+
+[Types]
+1
+14
+
+[Trade]
+WoodenSword
+WoodenBow
+HoaSword
+Dagger
+EbonySword
+EbonyBow
+BronzeSword
+SharpHoaSword
+ShortSword
+ShortBow
+IronSword
+BoneBow
+BronzeAxe
+HookedSword
+Trident
+Scimitar
+BladesofVelocity
+CompoundBow
+PickAxe
+
+[Quests]
+63
+-64
+
+[@talk]
+#IF
+CHECK [539] 1
+#ACT
+GOTO @MAIN1-1
+#ELSEACT
+GOTO @MAIN1-2
+
+[@MAIN1-1]
+#SAY
+You made it back. That's good to see. 
+ 
+<Close/@exit>
+
+[@MAIN1-2]
+#IF
+CHECKQUEST 155 1
+#SAY
+You've earned my trust.
+I'll tell anyone who'll <listen/@listen>.
+<Close/@exit>
+#ELSESAY
+How can I trust you? I don't even know who you are.
+Do me a service first, then we'll talk. 
+ 
+<Close/@exit>
+
+[@listen]
+#ACT
+SET [539] 1
+#SAY
+May your blade hold, traveller.
+ 
+<Close/@exit>
+

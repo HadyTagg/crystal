@@ -1,0 +1,6 @@
+[@main]
+The thief who stole our school's finest sword
+was already well known to the law.
+He was notorious in those days.
+His offences could fill a book.
+<Thanks/@exit>

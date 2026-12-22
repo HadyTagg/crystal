@@ -1,0 +1,66 @@
+[@Main]
+#SAY
+You there, <$USERNAME>!
+Do you have the nerve of a Mirian fighter?
+Will you test your strength in the Infinite
+Bout? There'll be blood. <Next/@next>
+
+
+[@next]
+#SAY
+The fee is '3000 {Gold/Gold}'. Too much?
+You can get 3000 {Gold/Gold} just by collecting and
+selling 10 Brown Chestnuts!
+
+<What is the/@info1> Infinite Bout?
+<I Will Challenge/@challenge1>
+<Maybe next time/@Exit>
+
+[@info1]
+#SAY
+The rules are simple.
+Every monster in the Bout
+must fall. They won't stop coming.
+You can prove your strength and
+see how long your nerve holds.
+
+<What/@info2> should I bear in mind?
+
+[@info2]
+#SAY
+Listen carefully.
+Rely on your own strength.
+You have two hours.
+Don't lose good gear to bravado.
+Go in ready, not reckless.
+
+<I will/@info3>
+
+[@info3]
+#SAY
+I've told you all I can.
+Shall I go over it again?
+Or are you ready to try?
+
+I want to <hear it again./@info1>
+<Challenge!/@challenge2>
+<Maybe next time/@Exit>
+
+[@challenge1]
+#SAY
+If you fall in the Bout,
+the gear you're wearing may be lost.
+Do you still mean to go in?
+
+<Sure, Bring it on!/@challenge2>
+
+[@challenge2]
+#SAY
+Good. You're a true Mirian fighter.
+
+
+<Okay/@MOVE10101>
+
+[@MOVE10101]
+#ACT
+MOVE EM000

@@ -1,0 +1,46 @@
+[@Main]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't put your wares on the market.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+I'm the Commission Merchant. I handle consignment sales.
+Our five merchants share the same listings:
+Bichon Province, Mongchon Province, Tao Village,
+Prajna Island and Past Bichon.
+A listing here is visible in all five places.
+ 
+<View Market/@Market>
+
+
+
+<Close/@exit> <Help/@help>
+
+[@help]
+#SAY
+There are terms to selling on consignment.
+1. Consignment fee: Once the sale is confirmed,
+   the fee is 1% of the sale price.
+2. Deposit: Listing an item costs '1,000 {Gold/Gold}'.
+3. Listing period: After 100 days,
+   your item is removed from the sale list.
+4. Listing limit: You can have up to 30 items
+   for sale at a time.
+5. The deposit can be set between
+   1,000 and 50,000,000 {Gold/Gold}.
+<Back/@main>
+
+[@Market]
+#SAY
+
+
+[@Consignment]
+#SAY
+What would you like to sell?

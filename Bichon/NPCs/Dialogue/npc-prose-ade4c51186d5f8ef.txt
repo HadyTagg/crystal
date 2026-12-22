@@ -1,0 +1,17 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Not on my boat. I've hauled up enough dead weight.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Nothing for you today, <$USERNAME>.
+The nets can wait. Come back next week.
+I might have something for you then.
+<Ok/@exit>

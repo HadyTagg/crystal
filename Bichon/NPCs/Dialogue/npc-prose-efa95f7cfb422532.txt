@@ -1,0 +1,9 @@
+[@Main]
+#SAY
+This camp's temporary. The valley
+isn't getting any safer. There
+aren't many merchants beyond
+this post. If you're going out
+there, stock up while you can.
+<Exit/@exit>
+

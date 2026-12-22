@@ -1,0 +1,1482 @@
+{
+  "AncientCaves/AncientPrajna-D2074.txt": {
+    "resource": "Dialogue/npc-prose-5886084d61be1e42.txt",
+    "source": "172d7b7a537509707295c7f9589510ea2aed9896fea0ae529d3f4eadbe3da9dc",
+    "updated": "c27f2fc84b53827eee04c47f6f9521b5da2b6bc65eeb19eb2db0121d2ec9012a"
+  },
+  "BichonProvince/ArcherCaptain.txt": {
+    "resource": "Dialogue/npc-prose-cba4eafcce958695.txt",
+    "source": "4941633400a2ba8e4b0fe29567c33ffa4f66ad5afe0859c0c900522a2bab7b09",
+    "updated": "afed645fc5101a260a679dbb5e98ccd154e8afc2db5ab7b2250efd31a50adadc"
+  },
+  "BichonProvince/ArcherMage.txt": {
+    "resource": "Dialogue/npc-prose-dc61e350e0af0c6d.txt",
+    "source": "ad8623b5069b3748cf5b8ccc96c8ccde653a6dc1fdf19aabb582c3c379b5367a",
+    "updated": "a565a8e60913cad4137ba545e2498dd88a0d1c743523e9dc4bc9445bc8c80085"
+  },
+  "BichonProvince/BichonWall/Administrator.txt": {
+    "resource": "Dialogue/npc-prose-6284a20152e38ce6.txt",
+    "source": "4534d2c561ead449413be6e18ca196bbdb436361c2d8107c0d7f91163bdb0b08",
+    "updated": "484bc43616e90cea11a9787c667364d717d0deacdef5fa257561b2c72e63704c"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport1.txt": {
+    "resource": "Dialogue/npc-prose-745ec67005212bfa.txt",
+    "source": "3cdc5a7382db304c63e32cf383686ec8a0c87091c819b68c9c0819acc23971d9",
+    "updated": "5ab7ccf8d9f1009092dea5e36217afaada9d8b55213ac2763e671e45d7c93c6a"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport2.txt": {
+    "resource": "Dialogue/npc-prose-72741b9e33e29e19.txt",
+    "source": "e66e449f54deed2c79b5a12260d4604c3f020f96cefa7cc863a8aa4b94c4725c",
+    "updated": "8401f14bd6d6ddf60d9fe2d97b93366e86e3c392022863a036be770f51a1dcc5"
+  },
+  "BichonProvince/BichonWall/Bichon_Teleport3.txt": {
+    "resource": "Dialogue/npc-prose-5eb84a149aa0b6f9.txt",
+    "source": "57fddb8109b26cd8f99c2fd2ffdd01eb704cf36f1ef692fd6648ff6598679173",
+    "updated": "2938988eba0f7d423e94ca9b511403b24395855ddd2ef273091b5802eaf1ffb5"
+  },
+  "BichonProvince/BichonWall/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-2b2f66e139851651.txt",
+    "source": "7ce9f2aadfbf24bd643edba1f81ebdcf9dab6b662536e946c9510d68dd05ec46",
+    "updated": "10b2491a6eb107d56a64932c38dd8967be74163c5e13b0f3c039c5d4ed3240ed"
+  },
+  "BichonProvince/BichonWall/Blacksmith1.txt": {
+    "resource": "Dialogue/npc-prose-ecfc33af43d99ffa.txt",
+    "source": "d9b44859eed61259227611d549535b27619864b8d9499fae5f42fb04ebb68bae",
+    "updated": "1209a6b378e52a4176d1ba6e30f00a25103c44494908d141daaf4a9a698ebc74"
+  },
+  "BichonProvince/BichonWall/Board.txt": {
+    "resource": "Dialogue/npc-prose-5e43dac1718c80f9.txt",
+    "source": "ab414046e3cb07dd68a1472d9051a9432893be08dd96f56257abd69ed61866b1",
+    "updated": "4857c03c7fd9c5868b5bc3e6ff4ac947c131e419f05390ecba63d7054caf7af7"
+  },
+  "BichonProvince/BichonWall/BookStore.txt": {
+    "resource": "Dialogue/npc-prose-4b21e153d1995158.txt",
+    "source": "95cc83327133350eb6b5dd6bcb69cffc0aa16f686c248477b225a31f9e5a899f",
+    "updated": "47bbfd810cdf7f4a7701836b91883a815e378126c4b07e455f804a1d8b151bb3"
+  },
+  "BichonProvince/BichonWall/Bracelet.txt": {
+    "resource": "Dialogue/npc-prose-20ad2f24d0ad734d.txt",
+    "source": "3fd64cbf0b1cb481f81ce054eba2414a9c3116438db526604ac88dba0f56437a",
+    "updated": "6544f64c5e3abcebd0fac61e3f12dd01a368b7a820a1b8961cf6528d565d5e59"
+  },
+  "BichonProvince/BichonWall/Butcher2.txt": {
+    "resource": "Dialogue/npc-prose-166035645a916236.txt",
+    "source": "934d44309f81217961b33053a5975adbbe5203ac41c3b48208584171b54b0260",
+    "updated": "c34f2417685947b9100e5674a4e8e8afa0134bfa4fd4daf52d6902f38b5def39"
+  },
+  "BichonProvince/BichonWall/Clothing.txt": {
+    "resource": "Dialogue/npc-prose-786c6c693d0280d4.txt",
+    "source": "b6515a0f71c47fb1b4638af50ba9f5822620946d1d092ae0925ffbb7aead722f",
+    "updated": "4959cee8a2ecf8ff355aca4885df557cf8b166ea1cf7917d88cb3a4b3bc3ced0"
+  },
+  "BichonProvince/BichonWall/CraftsLady.txt": {
+    "resource": "Dialogue/npc-prose-4d9d1d11c8f71753.txt",
+    "source": "a5e57e766ab5024f425f3466f25ef0bfb7099810195372f66868e09e04d56bdc",
+    "updated": "8887d0f29e9d8d56f4771d9661d20917c4c00a19ab8b023ff8ae95fa698b6ebb"
+  },
+  "BichonProvince/BichonWall/Examiner.txt": {
+    "resource": "Dialogue/npc-prose-98ae00d3d9142836.txt",
+    "source": "bb731d88f36579bd4e8e4e7c2049738aaac3d917acde02f104a85a2d23f0d714",
+    "updated": "ec81371510943c8c8307f510df3f36d7c7d6d3614a5d88116c0a8b8949c5e5cf"
+  },
+  "BichonProvince/BichonWall/Far.txt": {
+    "resource": "Dialogue/npc-prose-b4ec082c4e7040f2.txt",
+    "source": "8f39f1d7ae3b8eb0a1ee4fc89e7c625e89082708b6a28ab2b1f11d879c078c02",
+    "updated": "6dd04423f85043928f4e36be0e181fb2562c7b42eb84368e6b43d47e345f486f"
+  },
+  "BichonProvince/BichonWall/Grocery.txt": {
+    "resource": "Dialogue/npc-prose-1b3341cecb65823a.txt",
+    "source": "4260f54e52e681b408f2b7bca10e1f9422283ca7a910674f6ae13c08649cd5dc",
+    "updated": "011d921b1dfeb88d1a349c4f0b4a75c234e41bef1fa90f05383b82da404a2747"
+  },
+  "BichonProvince/BichonWall/GTMerchant.txt": {
+    "resource": "Dialogue/npc-prose-2e1aed6ab1b61a2a.txt",
+    "source": "3ff52a33abe6d5eca9d39352e95aaeed44f100ec0fb748458ab341b5828b9f24",
+    "updated": "964c9a424966df095619ca5f2c73df686b7d6ec6aa5ab5ee2d5dcebc1951489e"
+  },
+  "BichonProvince/BichonWall/Hairdresser.txt": {
+    "resource": "Dialogue/npc-prose-becc780cd44c80ea.txt",
+    "source": "acf341d343b662be53fb6476d8c2f1db75e32f335387fa3995266ec66b3ec910",
+    "updated": "9f41b06205bb706a545d3f26bbd0042ab60cddbac07107a9de829ada729cb3d3"
+  },
+  "BichonProvince/BichonWall/Luke.txt": {
+    "resource": "Dialogue/npc-prose-86658e42afa81cec.txt",
+    "source": "70e89b1d9cd0a121049ccc2344847d20934169f975ba34cba56fe43b64ebcc53",
+    "updated": "b9dad054e9359a90dfe78dc02aa683a1625360a3f71a09ec8dc23706fc6fa2c0"
+  },
+  "BichonProvince/BichonWall/Materials.txt": {
+    "resource": "Dialogue/npc-prose-ee9b6a5ae8ba22cd.txt",
+    "source": "031fd4e21a27d00903e45350f398c581c9293aada5cebf2274bb8ec3e9037ae8",
+    "updated": "457e697de1a50c7469e7526e73387ee94374e67c883ae1216884cde5e5f82d6b"
+  },
+  "BichonProvince/BichonWall/MirGuide.txt": {
+    "resource": "Dialogue/npc-prose-1f40b4d6a7fbec46.txt",
+    "source": "d9fddb5db8c3324ea5f9cc33cc06f65c98d0677edbf81354b499aeeca16e55d0",
+    "updated": "b7c698b9d35311d6f18c7e80dede6a10d9291c8b7f71521c9d51ef7d954dd79a"
+  },
+  "BichonProvince/BichonWall/Necklace.txt": {
+    "resource": "Dialogue/npc-prose-2550905f2ceecff4.txt",
+    "source": "7c32c5cc63d335b3fca44f559f4fe08568f8b38b0c636f9093ac2a4f610f1484",
+    "updated": "e5582bb4dad1f098052be865430466a29cd7e17bbc8d541d7d961660872bd245"
+  },
+  "BichonProvince/BichonWall/OldmanInfinity.txt": {
+    "resource": "Dialogue/npc-prose-c5b7157989d65d9c.txt",
+    "source": "4cfa29638b1833c952cf08c3ec8db06bca427117816b79659edc899269c14180",
+    "updated": "57873ef6fc2603073ce0ede0c4c2036895eab74bb8d37f2fc26603beaf23c350"
+  },
+  "BichonProvince/BichonWall/PetStore.txt": {
+    "resource": "Dialogue/npc-prose-60f158fa319d18bd.txt",
+    "source": "4c979acd9c090f2b6e3c591154fb7cd720e4592eb6030e6d6a5b3cc27362231c",
+    "updated": "5001c94a88bc14e677b5b8e6c711f070487c4eb2867acd81b1a1a9c5c954e084"
+  },
+  "BichonProvince/BichonWall/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-25ded8805b4c31c5.txt",
+    "source": "8790a7c528af063dba6d953eeff1a6b23e5e540853a72e0ac81ffcb0692387b5",
+    "updated": "b5e88e42c8787dd9a78ae2883aca45c2d53a9d1e7f60f636fbbda116cd01049f"
+  },
+  "BichonProvince/BichonWall/Potion2.txt": {
+    "resource": "Dialogue/npc-prose-38c13340a296be22.txt",
+    "source": "dcdc1acfabbd3c522041bfbf74bc56adb59ad74cc71c370a2d0eb51a3d2ced3b",
+    "updated": "6f5870ca7e290d23034a3d0e241ffb0584e955106211e8fcc19ed5933e11c9be"
+  },
+  "BichonProvince/BichonWall/Premium.txt": {
+    "resource": "Dialogue/npc-prose-4c1fc2782850254c.txt",
+    "source": "d9350d56ae63d656df87d6fb1f91227eb22b85639429c9cc0edaa13b2b93af5a",
+    "updated": "893cc9fcb49abcce3bd9429cda631ef55e338f4d5bb4f90d236605a5c40629e6"
+  },
+  "BichonProvince/BichonWall/Ring.txt": {
+    "resource": "Dialogue/npc-prose-2185effa348783f6.txt",
+    "source": "b69b45e82eb1bc3025b1b4db113ae4381b8663857ab62a5f7bea11e4dee487ec",
+    "updated": "359d18e66403941e039e2412b0ca5a5d13f22b578dcc05442648e47ac0da21c6"
+  },
+  "BichonProvince/BichonWall/Sir.Mogu.txt": {
+    "resource": "Dialogue/npc-prose-35837186153a4571.txt",
+    "source": "a46637c935d304111e68da7b63bb82b25d2de3648498164a8cd448b89fe2e634",
+    "updated": "b4f38d3da893d6267135186906ade8a2e13a1b39e86a8879511d753b3e661ad2"
+  },
+  "BichonProvince/BichonWall/Solider.txt": {
+    "resource": "Dialogue/npc-prose-9c6c94979966c50c.txt",
+    "source": "605b79807da97636b2b20645348d7a902397cdfb6667773272a44c10b47b0aca",
+    "updated": "5ea8471a65ec2c31ff9a35c9deeed69146a5d112b41dd09bb8811aebaef7441a"
+  },
+  "BichonProvince/BichonWall/StableGirl.txt": {
+    "resource": "Dialogue/npc-prose-088658b37bc295a2.txt",
+    "source": "d15b8601c6f795c612d0b065b1d64e1a374c3c0f91adbc699397aca0c1f0c1d5",
+    "updated": "f79716c0736ac6e3ae3b306856d63aa400cddda00e3547dd6ddb8a11b2964d53"
+  },
+  "BichonProvince/BichonWall/SubjagationManager.txt": {
+    "resource": "Dialogue/npc-prose-1f14f514121fabd5.txt",
+    "source": "7f2d2e30b0c1ba35ac97823cd64396eb6c1922a5f8c19d8287bf1a90cfbed273",
+    "updated": "3d301bc5c614ec5e2246b769e2a22e9f78aeefe2135dd2f009d403b5e23abec0"
+  },
+  "BichonProvince/BichonWall/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-d7d562d4cf8b23b0.txt",
+    "source": "4ccab21174d2cee50cbf76b14fdff70bc6994bbf9fb44aefd3a2b12f3c705404",
+    "updated": "5f1ac6adaf70040de8e5b4d0845b9768b96d450730ff5e052393bcc61925682d"
+  },
+  "BichonProvince/BichonWall/Warehouse2.txt": {
+    "resource": "Dialogue/npc-prose-20471973756d2893.txt",
+    "source": "98dc2c7acf0c19ef51a159464979d73ea8a589977a246a3d54593f6bce333dfd",
+    "updated": "8e4ffbf60041f7128e5c1de4f9634aaf2c7090da8703050ac11ba0ce1feac9bd"
+  },
+  "BichonProvince/BichonWall/WiseFisher.txt": {
+    "resource": "Dialogue/npc-prose-708b0377f55abf6a.txt",
+    "source": "0fb93bc4afabf3b7c24803f5342b7ae4b6daeeb4f2230e143c9748390b58bd82",
+    "updated": "d1f7f55e09c8363d843f52cf4d3640dcd56bf3db4fb3faec267e53f676b7710e"
+  },
+  "BichonProvince/BorderVillage/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-8ae5b989451fbc43.txt",
+    "source": "1f2568078f26e8c0eab34c09da967809b348a6f6a4078cd621cc35798c44fcfc",
+    "updated": "b099f599416d527fbd169685a64db2f3060de0da9c2dd772bb32451a2d981f6a"
+  },
+  "BichonProvince/BorderVillage/BookStore.txt": {
+    "resource": "Dialogue/npc-prose-6f303d2ed6ef8888.txt",
+    "source": "ff8cb79c32269f6eb0b1ee5f2acc5b631ed6f0e6a5f299e8fb6134f8d891b3b7",
+    "updated": "9016af293d4c5a9aeeb66b1868c01962a1d65fdd5b1d0cec3cd1bc03898becbd"
+  },
+  "BichonProvince/BorderVillage/BountyBoard.txt": {
+    "resource": "Dialogue/npc-prose-f0f3a78f43bca97f.txt",
+    "source": "6f7b082c9fb65f16acc864fa1bfb0644387ab88684ba8419ba10ffe70678f277",
+    "updated": "bd2d05e57afda2b160aeb57d4a1e8133531242fe8b1b7816e1f3dde8af91c9bf"
+  },
+  "BichonProvince/BorderVillage/Bracelet.txt": {
+    "resource": "Dialogue/npc-prose-0a1bc39974b4716b.txt",
+    "source": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
+    "updated": "b464666b15b8376970e31fb93b70b9f6241510193801e1620ac3257076a74db9"
+  },
+  "BichonProvince/BorderVillage/Butcher.txt": {
+    "resource": "Dialogue/npc-prose-abe0f97737bda68a.txt",
+    "source": "1d627e6d227286f0c7b7f0644e1437464de7a544cbc04f1ece0a0115814b7b40",
+    "updated": "3afcd58cf24038c2b0aac557d5d399684d88380fc1d56c4ee24edd74b2a65146"
+  },
+  "BichonProvince/BorderVillage/CraftLady.txt": {
+    "resource": "Dialogue/npc-prose-ea7664f608cea73c.txt",
+    "source": "6e256c62933c7b24335c531236dbebc04d462d23fce3317d125f3e58514b25fb",
+    "updated": "2a1b4782545e36803a6d9744ff72ba1978054d7c4a94fb689f3366a5d9e46582"
+  },
+  "BichonProvince/BorderVillage/Drapery.txt": {
+    "resource": "Dialogue/npc-prose-2ee1ee7ac974235b.txt",
+    "source": "c9ec6088919c1575d3c56ea993df129411fe28ccdd3f8a970fd3a9f485098324",
+    "updated": "b7416deae14fa655269eb5a99d7743dbc2219307594da436a4692590236bbbce"
+  },
+  "BichonProvince/BorderVillage/Grocery.txt": {
+    "resource": "Dialogue/npc-prose-c1c901619f68502a.txt",
+    "source": "06a310dc911ba2cb3b74d832cff9f891da4e8b858595db87d1b0ea5bbde8a809",
+    "updated": "96735cd25676b5dca0957f40af7b5f9ff9fee588d4c76a0dc153a6092d0b82fa"
+  },
+  "BichonProvince/BorderVillage/Jane.txt": {
+    "resource": "Dialogue/npc-prose-924c75b39386a77f.txt",
+    "source": "e445e8f073bd2b399c92a14bf8f759af113cc44f46db7bab97d3a9e88fa31886",
+    "updated": "7425bc2c1f384a60cfc9f81507ffc9da5dc044f6d76ea378f4e3b1e6063f69cc"
+  },
+  "BichonProvince/BorderVillage/Materials.txt": {
+    "resource": "Dialogue/npc-prose-737fad007d0f35a8.txt",
+    "source": "da4dd69c7a3f9322526b4aa32bc222a28dd51053a656e007e64591a8f6d7b7de",
+    "updated": "4622bdd725a96b3e6de6f87a12203ca55aad435446bd92c76a8d424026c87cf5"
+  },
+  "BichonProvince/BorderVillage/Necklace.txt": {
+    "resource": "Dialogue/npc-prose-4790079de9a83d87.txt",
+    "source": "04852041fcba79210fdaf1795cbde8101f2bd295546d70c4e3a07e83c1d1bc36",
+    "updated": "0d6a9b0a916ae6d018d0843358ff1b50697b9e44592910de859780b510e502b5"
+  },
+  "BichonProvince/BorderVillage/Pedlar.txt": {
+    "resource": "Dialogue/npc-prose-a36d2acbb366d712.txt",
+    "source": "bb14191aa2e37a79794dfce344a39d949f23496c0ebd5a1f2f0b4c34e449b3d2",
+    "updated": "8515c2ba270cf80bb9995f9df41cdc15d4c0b88d859fa86298d57948a62f7e5e"
+  },
+  "BichonProvince/BorderVillage/Prison.txt": {
+    "resource": "Dialogue/npc-prose-a0c2084a5c97d606.txt",
+    "source": "21748bda968017e0c30c57669cc43efb7cb171b7c351a50dd6973aed030c5838",
+    "updated": "2f8125c43e5fc8ceea013d6d9b55e3bcd0e80ba202cebe9bfd670d3992f9f482"
+  },
+  "BichonProvince/BorderVillage/Ring.txt": {
+    "resource": "Dialogue/npc-prose-2295ac10a72a0305.txt",
+    "source": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b",
+    "updated": "7822285bfed1881fab3c3c652ee1828a09f7aabc7a6944613696b79c1a353299"
+  },
+  "BichonProvince/BorderVillage/Transport.txt": {
+    "resource": "Dialogue/npc-prose-c6e9dc01fc90df7a.txt",
+    "source": "4411fb16709796db17e16da504b393f6663bda0d5f636854356db255af35694f",
+    "updated": "85fa6155e20dd8f72faf3c22eb3a412b749a0682b0b54e03948210ee1f201a48"
+  },
+  "BichonProvince/BorderVillage/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-fb97034ed9e01a0e.txt",
+    "source": "cb1092e7cefda170fcfb0bb56079d416b2bf92f341cbfcd91f25b31d441626d2",
+    "updated": "196a70820114af646f172172748870100fa9512a798d2a8a6e552451867db97b"
+  },
+  "BichonProvince/DeadMine/OldSkeleton.txt": {
+    "resource": "Dialogue/npc-prose-37b2bd16bdad15d7.txt",
+    "source": "ad530358c3d2c91bb7a6c30382cc1264aa2faabb74b3b80bfa40f09d76f02338",
+    "updated": "2ce5337f8615aa73871e1c7f5f004abd4bbfa9be45c0e8d5ebbd4f10f7659335"
+  },
+  "BichonProvince/Event/MissDo-EM000.txt": {
+    "resource": "Dialogue/npc-prose-88517c508cf934b5.txt",
+    "source": "2d0b304656224e0fba445c4a1686a7fdc90df428157dcc3c24fca22f285187ea",
+    "updated": "e526b173b7523ebdb42925560235f46e6db1be3cef3318a60507ab80f68ffb41"
+  },
+  "BichonProvince/Event/MissMi-EM000.txt": {
+    "resource": "Dialogue/npc-prose-2be23b39613bb8b0.txt",
+    "source": "0bea6ff25f46dca123c4abb34f25100cdfcaf40aef8798a81d834c2a036cf820",
+    "updated": "bc87864bb5c6597c18577491e38eb999ec87660b12d903cbab7fea97ea9d081c"
+  },
+  "BichonProvince/Event/MissRe-EM000.txt": {
+    "resource": "Dialogue/npc-prose-da582486667703c1.txt",
+    "source": "5a56338988c1e9cbdeb8afe00183a2d31217bfdfec304b6ce5d186016a620c5b",
+    "updated": "7228c9454522486a391da8822f1c58a5a5b1154a74e9f2543fab46c6d9399f46"
+  },
+  "BichonProvince/Event/Proceeder30-EM001.txt": {
+    "resource": "Dialogue/npc-prose-e65b2f5055152d6d.txt",
+    "source": "b32782ecdfc21de40060a59b2b583d29e0267280daecc9b18060695c76993b0b",
+    "updated": "b5497df1f729e13b57d378007ce34b9f040efd526b1709a144683f69cc4a5202"
+  },
+  "BichonProvince/Event/Proceeder40-EM002.txt": {
+    "resource": "Dialogue/npc-prose-e3a1a7e50638d17b.txt",
+    "source": "6004f2306e65000a8de6bed4da1ff429ab70824375ea27bf1f76a5979b603638",
+    "updated": "74ec5e19526761fc5d54455bea34cd43fdf2610324db3937d1f2d0f1a17a0b47"
+  },
+  "BichonProvince/Event/Proceeder41-EM003.txt": {
+    "resource": "Dialogue/npc-prose-f3387560aaccbfed.txt",
+    "source": "9c02ad807e086d6c9ccbb0549f840e19a420c92b92a179a21580c9a0b00a49ba",
+    "updated": "3c467e29f81088bb6c4ef5db7a169c3e56fc05aaa8aa1af2310da870c2368103"
+  },
+  "BichonProvince/HighPriest.txt": {
+    "resource": "Dialogue/npc-prose-31d2d16622778593.txt",
+    "source": "9d088856a504061c3795a0806c7df94f2e016bca6570ae516ceec3b1f7fcd352",
+    "updated": "25d303fa8c7553d6ea5ca928e95514bba47d4acbcd9fbb12ee76e2c58ffdc706"
+  },
+  "BichonProvince/NaturalCave/WickedTrader.txt": {
+    "resource": "Dialogue/npc-prose-bf040b7608b5aca9.txt",
+    "source": "5f2f003598c4a9da113ea8d5d8023fa420d11551cc4fbb95f19736ac9e414883",
+    "updated": "e07803947c8540ca6d8ba80d5140802dde892a648dc5acb85876bcbeb4f15a2e"
+  },
+  "BichonProvince/OmaCave/Grim.txt": {
+    "resource": "Dialogue/npc-prose-e32493e9ac348b95.txt",
+    "source": "88a02faaf4298c12652311d662e1607727206a7cb2769bc2bb31cf69677b2250",
+    "updated": "702107c7fcfbe9c9fec8b8d2392d48e705794a3e560d5ca3ae2c49285e32c087"
+  },
+  "BichonProvince/OmaCave/Stone.txt": {
+    "resource": "Dialogue/npc-prose-08e41b4103b3e5f7.txt",
+    "source": "56ff76d85c1bbe3da40a57a0e142ebe09b43159fc2b4c04683274694f1996161",
+    "updated": "bf78883ec648c8de24f480110d61873b709980650b7952b7211f1c891b1d1368"
+  },
+  "BichonProvince/OmaCave/StrangeMan.txt": {
+    "resource": "Dialogue/npc-prose-925ecf07522a82b5.txt",
+    "source": "b8dc6330777bbc418e9ca661cf45f4798fb83185e8bf32ba0910fabb66ab24b4",
+    "updated": "3d87cd5844ac8dd0621922808022f666f4f44d7fc50cd9fb681014511d751ecb"
+  },
+  "BichonProvince/OmaCave/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-0f6527054ab4f664.txt",
+    "source": "20190ab00d6af101f0d530c551131bfab2a339f903803f599b30fd528aa54d31",
+    "updated": "3e68bc6d8e0c62240774a5199b1adc812650dd6472ebffd71d97d4f622c4c4f5"
+  },
+  "BichonProvince/Sailor.txt": {
+    "resource": "Dialogue/npc-prose-8590e78d906cddd1.txt",
+    "source": "bd6122aa139ecbb76d9c5f76f249ca349a9cb31a80f840548dd18ecbf7fbca73",
+    "updated": "1bfc5b57d181bdf85dd27c0fb668db378928608c3b3184f10ce3442ea0218c6d"
+  },
+  "BichonProvince/SinCloud.txt": {
+    "resource": "Dialogue/npc-prose-79b837c1165f844a.txt",
+    "source": "e6d2fa9796f33326690d303225d75e7f2cb004d82c9cc6b9346af8445cf67684",
+    "updated": "c44e9b0fdcad6036cde5e4dd4b77d2d3a25751ee6cde82e4a5d5f6e5b256d4ef"
+  },
+  "BichonProvince/Wa-Master.txt": {
+    "resource": "Dialogue/npc-prose-5215afb4a4471481.txt",
+    "source": "b85cb8e6b8937921114886188acbb9307369ce9586ef0d3d09bd7b959e3fb177",
+    "updated": "883b4b70b66142b071307c6c044e5d54c0cf5ab8154258440a529bc52a799aea"
+  },
+  "GuildTerritory/GA0/GTAdmin-GA10.txt": {
+    "resource": "Dialogue/npc-prose-523a8b1628ba5a38.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA0/GTBulletinBoard-GA0.txt": {
+    "resource": "Dialogue/npc-prose-5ca1d852b2d844e4.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA0/GTPeddler-GA0.txt": {
+    "resource": "Dialogue/npc-prose-01ee0791e9cfee32.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA0/GTStairs-GA10.txt": {
+    "resource": "Dialogue/npc-prose-2f18612fd42a82be.txt",
+    "source": "6116a2bd67ce9cffb5f81dfb422f88d93a95da30a1e97dd53d4fcd2e1e94c5b7",
+    "updated": "6350c4d07c667ff26fbd0c3bc8e2f26176ddc93d9fef561ffd3475e794c734e3"
+  },
+  "GuildTerritory/GA0/GTStairs-GA20.txt": {
+    "resource": "Dialogue/npc-prose-b3e7fa73f32cffe8.txt",
+    "source": "423a725957dfc354d0cb5012fb8c453df2848b8e794eec0acf02543aeccb1cea",
+    "updated": "6c5fcdee87bfde747adc3d2e081d7ece04be8478017bda177c77709d3619e9ce"
+  },
+  "GuildTerritory/GA0/GTStore-GA0.txt": {
+    "resource": "Dialogue/npc-prose-4235c23a4c74c48f.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA1/GTAdmin-GA11.txt": {
+    "resource": "Dialogue/npc-prose-068a66a0990973f4.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA1/GTBulletinBoard-GA1.txt": {
+    "resource": "Dialogue/npc-prose-965555b0a72d9f53.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA1/GTPeddler-GA1.txt": {
+    "resource": "Dialogue/npc-prose-cb38879da95fc22b.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA1/GTStairs-GA11.txt": {
+    "resource": "Dialogue/npc-prose-7a9ef8559be31900.txt",
+    "source": "af6b079b630fd75e56f668be132489700b552b3d78821f7c6b1fc99734361837",
+    "updated": "e9a41a5370aaf098f13464ce793426058a31e98d618d9f630ab389ab8b588316"
+  },
+  "GuildTerritory/GA1/GTStairs-GA21.txt": {
+    "resource": "Dialogue/npc-prose-a6625a113de8e923.txt",
+    "source": "49faab00dfcbd2e1d0c1fdaecef51b04e15ed4aa4039b2a839200b91ef8b780b",
+    "updated": "df88ae48f697947a82bb93531eee76daa52b3d0c183d73f60b890eab04236c23"
+  },
+  "GuildTerritory/GA1/GTStore-GA1.txt": {
+    "resource": "Dialogue/npc-prose-ed4cc9cec55990b5.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA2/GTAdmin-GA12.txt": {
+    "resource": "Dialogue/npc-prose-61fba7b6048f06dd.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA2/GTBulletinBoard-GA2.txt": {
+    "resource": "Dialogue/npc-prose-cc21169576707039.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA2/GTPeddler-GA2.txt": {
+    "resource": "Dialogue/npc-prose-4fbbc3889d9151c9.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA2/GTStairs-GA12.txt": {
+    "resource": "Dialogue/npc-prose-dfbf5b978fe02dbe.txt",
+    "source": "72d1659964b51f2846b9e4fb50cec64edc591bd0fd320e7dd1d21324cde7aad4",
+    "updated": "79822ecf8a126e74589de9a8f26e14c5b38788cf0bb4b7c99d12a597c952fe3a"
+  },
+  "GuildTerritory/GA2/GTStairs-GA22.txt": {
+    "resource": "Dialogue/npc-prose-5b586e4ffeea773c.txt",
+    "source": "490cdc431740f71ae5868966ead378332ce352d9b53c5b523a129968e193e2c8",
+    "updated": "d86f12808992ef03e126c1a04fc031d7c024d5e84d0ed8c7f438b400ad2b24bb"
+  },
+  "GuildTerritory/GA2/GTStore-GA2.txt": {
+    "resource": "Dialogue/npc-prose-ffd964a96db0f350.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA3/GTAdmin-GA13.txt": {
+    "resource": "Dialogue/npc-prose-609738ccf8165030.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA3/GTBulletinBoard-GA3.txt": {
+    "resource": "Dialogue/npc-prose-80a50077c7070b41.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA3/GTPeddler-GA3.txt": {
+    "resource": "Dialogue/npc-prose-b03dd7363a303ec3.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA3/GTStairs-GA13.txt": {
+    "resource": "Dialogue/npc-prose-702d9d7aeb832416.txt",
+    "source": "e2f6120eaa3d5f65be524aa2c0c7e61514ee0acdf6d65a38aa53d85fe1a26810",
+    "updated": "03de2ac76875b8d8f0cc22686de94ec6e51b844d29262d118dc309843b8af45b"
+  },
+  "GuildTerritory/GA3/GTStairs-GA23.txt": {
+    "resource": "Dialogue/npc-prose-c1fcf75870779084.txt",
+    "source": "3220e10c03575188e531d29df2d774e714ca446c4d3dd3443a53a252230c5ae4",
+    "updated": "d4c4047c336499268cf441edd37de908e6e7cc94b1a8f73d7138f04a63427f70"
+  },
+  "GuildTerritory/GA3/GTStore-GA3.txt": {
+    "resource": "Dialogue/npc-prose-b16f077fc00307fd.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA4/GTAdmin-GA14.txt": {
+    "resource": "Dialogue/npc-prose-8826914e15d6eaf4.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA4/GTBulletinBoard-GA4.txt": {
+    "resource": "Dialogue/npc-prose-707ab4601ec01c3a.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA4/GTPeddler-GA4.txt": {
+    "resource": "Dialogue/npc-prose-1689b62fb650ea5e.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA4/GTStairs-GA14.txt": {
+    "resource": "Dialogue/npc-prose-dc3e7b6e3db8c364.txt",
+    "source": "a96b60b23f239773f924d8f4f6c7df20aac4172fff8a81bb60a560574dede31d",
+    "updated": "de3a414958745bd179b64069425f3de2c30cd2003628168368484d0c4592aafe"
+  },
+  "GuildTerritory/GA4/GTStairs-GA24.txt": {
+    "resource": "Dialogue/npc-prose-48bf431bd4ca3ec5.txt",
+    "source": "ac0af3d0ff3e8ec64a547d5adf390c6a62ba10a6bca61fedaac5a0f9df1f9add",
+    "updated": "34c48dedf06414a74ea209c54d8ccce10efcd4d46d968bf9cd3a5b3d97f3fd59"
+  },
+  "GuildTerritory/GA4/GTStore-GA4.txt": {
+    "resource": "Dialogue/npc-prose-e4ac03d3444342e7.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA5/GTAdmin-GA15.txt": {
+    "resource": "Dialogue/npc-prose-23df5f47cb351741.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA5/GTBulletinBoard-GA5.txt": {
+    "resource": "Dialogue/npc-prose-cb911d2812f14343.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA5/GTPeddler-GA5.txt": {
+    "resource": "Dialogue/npc-prose-5ab1f0be514d2baf.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA5/GTStairs-GA15.txt": {
+    "resource": "Dialogue/npc-prose-12a07c3c6b03b02c.txt",
+    "source": "92beb98201f445aa3154387735f70a47e62fe99bdf9a20effedcce7f435fdeeb",
+    "updated": "2204c2ad58aec92163f0ec4a51ea22a34fc27f1b485a0b41a87bb739efd9113e"
+  },
+  "GuildTerritory/GA5/GTStairs-GA25.txt": {
+    "resource": "Dialogue/npc-prose-37bb8b393cdaf28d.txt",
+    "source": "a8efca61c3abe6d4667678de0cda239b068eb05ef50b0abc4b5867d0efeb9de9",
+    "updated": "6a1fbcf679c7ef6d702a89c49e1727dce6558b7a591e3e26d49bd4dab86ad614"
+  },
+  "GuildTerritory/GA5/GTStore-GA5.txt": {
+    "resource": "Dialogue/npc-prose-fb645bc865a97c5e.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA6/GTAdmin-GA16.txt": {
+    "resource": "Dialogue/npc-prose-a79a08886796fb8e.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA6/GTBulletinBoard-GA6.txt": {
+    "resource": "Dialogue/npc-prose-bf4f70685074a4a6.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA6/GTPeddler-GA6.txt": {
+    "resource": "Dialogue/npc-prose-b3fdba9ef568e8bd.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA6/GTStairs-GA16.txt": {
+    "resource": "Dialogue/npc-prose-f363bf1c51d048ad.txt",
+    "source": "84b50ce4894099158451268e08f2cdf061a907f44201a021fa3df80f256c730f",
+    "updated": "193f26c6eba3a780513d4657db8d7d4868ffa4010f72ed5462d088f93d28f295"
+  },
+  "GuildTerritory/GA6/GTStairs-GA26.txt": {
+    "resource": "Dialogue/npc-prose-08970e8655219102.txt",
+    "source": "ff0ed398a1fb5d5f6687fd6195fc31a397d1f143595e0bbc9d9aa17d1b5b446a",
+    "updated": "0b5351e75c91aa31d065f5b720894453aa4e2a9cea2716480eabfe2d799f1491"
+  },
+  "GuildTerritory/GA6/GTStore-GA6.txt": {
+    "resource": "Dialogue/npc-prose-89a8e30d2f244791.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA7/GTAdmin-GA17.txt": {
+    "resource": "Dialogue/npc-prose-22dff592243c8797.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA7/GTBulletinBoard-GA7.txt": {
+    "resource": "Dialogue/npc-prose-f350cd967586c769.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA7/GTPeddler-GA7.txt": {
+    "resource": "Dialogue/npc-prose-4754f525092f1b82.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA7/GTStairs-GA17.txt": {
+    "resource": "Dialogue/npc-prose-309b01db4c35d619.txt",
+    "source": "60342c9c7658ee1d047bfac7cf381acf809336867320535370db899612cf937c",
+    "updated": "fb6f23cfbd16d574655b236bc424b80727dd3944be4c9c64a9dc5e766eb32296"
+  },
+  "GuildTerritory/GA7/GTStairs-GA27.txt": {
+    "resource": "Dialogue/npc-prose-8ba211eec9321906.txt",
+    "source": "2cd9c2ec79f7e5faacc620e3fb909c65c932b05a88bbc8384317bfd839c2e70f",
+    "updated": "10b207e9e20372dd03345c03d23b0675c354a0d4204b0c5b67673e5dd608969d"
+  },
+  "GuildTerritory/GA7/GTStore-GA7.txt": {
+    "resource": "Dialogue/npc-prose-47181921384a18a6.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA8/GTAdmin-GA18.txt": {
+    "resource": "Dialogue/npc-prose-a9069b2412c879c4.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA8/GTBulletinBoard-GA8.txt": {
+    "resource": "Dialogue/npc-prose-2ffd6617ba22eb44.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA8/GTPeddler-GA8.txt": {
+    "resource": "Dialogue/npc-prose-4164c703bf0d45ed.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA8/GTStairs-GA18.txt": {
+    "resource": "Dialogue/npc-prose-38025b5415cf9821.txt",
+    "source": "05f5ef9a6c09b46c8bd9c60fda6653a92f4e3e2503e1f46e06f550188a855066",
+    "updated": "e736437ff7a6976c286ea590824c3f23e4bc7360537ad97c7f41c36582a06f75"
+  },
+  "GuildTerritory/GA8/GTStairs-GA28.txt": {
+    "resource": "Dialogue/npc-prose-0f00892c0da4a497.txt",
+    "source": "6f0a84ae5107ace0debe11b4225fddcd81a9d530161f637298c928025a90728c",
+    "updated": "75080bd067a1f1e5f949410631ccee154bbfc6c5100308411a1bce5a262d1482"
+  },
+  "GuildTerritory/GA8/GTStore-GA8.txt": {
+    "resource": "Dialogue/npc-prose-f3097b3808d1040f.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "GuildTerritory/GA9/GTAdmin-GA19.txt": {
+    "resource": "Dialogue/npc-prose-71d7da9d814e09c1.txt",
+    "source": "0527e78381348a12fbe9dcce2b342246e41bbc8c0e5197feca29c43dfb5fc5a7",
+    "updated": "7b33ac78b940816747e72cc37ced982088e44737d52d52b719d13af28a65c509"
+  },
+  "GuildTerritory/GA9/GTBulletinBoard-GA9.txt": {
+    "resource": "Dialogue/npc-prose-2a3e3656b84df7c7.txt",
+    "source": "08e3a2e5d48f03ab10950313f0da361b214fadbc2b85fb070a017a1b6e01d93c",
+    "updated": "b81a7f1bc13cddffcd26bad329a687ee17c544a8f9a9f753f3d9d9556fcff197"
+  },
+  "GuildTerritory/GA9/GTPeddler-GA9.txt": {
+    "resource": "Dialogue/npc-prose-e267a841e382406b.txt",
+    "source": "bc3197cfa8a06b9430bea82f9af67616116659cd9b0d49ef193f593e63ee89f7",
+    "updated": "7f1cc40b0f38f1d6eb1b208d6f9236e6fbbf7b3697068f59fc68f5becb370225"
+  },
+  "GuildTerritory/GA9/GTStairs-GA19.txt": {
+    "resource": "Dialogue/npc-prose-7484f67e6be7bd27.txt",
+    "source": "5a9ace789508feefae3e6104e27de895ddc03158814f97045f158f05b455119d",
+    "updated": "b45b85c96a52444f938e5a1f0b8bcf7d7159f127f342bae59ade3f1b72353b46"
+  },
+  "GuildTerritory/GA9/GTStairs-GA29.txt": {
+    "resource": "Dialogue/npc-prose-567076fda59420eb.txt",
+    "source": "4a4ca036d01f0eafbedf9c9a64c70b1e315f0a73aae7473e814e923d1abe9b5d",
+    "updated": "91ec6832a326ee0a464fe2ac1764c7b8d0c1e3113c9a17ec611e6a7ab22c90c1"
+  },
+  "GuildTerritory/GA9/GTStore-GA9.txt": {
+    "resource": "Dialogue/npc-prose-288f4ae456281ce6.txt",
+    "source": "6d334a04a8725c3c610480fc439dd6d777c9ba02e1b0d3cf90cf0cb07620ecbe",
+    "updated": "f521de5a64f2d3fdadb2b8d20d58445a86e5282cce7e68901ab7d4307bdd41b9"
+  },
+  "MongchonProvince/Ashes.txt": {
+    "resource": "Dialogue/npc-prose-cd286e9d129f3b5f.txt",
+    "source": "463cd9a9f232bff4c583f9ab2b0c04ff7192878264d539366b7d071078b4cffd",
+    "updated": "4d001b97907b23b92b911cb7b2bbd0b748707f3ee94ba62190536de6c75e4c67"
+  },
+  "MongchonProvince/BugCave/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-2027abc749456cb8.txt",
+    "source": "4bfb99df0d78a2523b17d4da2d17ed1317e28d3c20c7043a2eb3cc06ac27bf8d",
+    "updated": "f4531c6ae33e8cf8a4755b863c7056f5c1c7f44cafd1dbe816895184dcc549ce"
+  },
+  "MongchonProvince/BugCave/LostSoul.txt": {
+    "resource": "Dialogue/npc-prose-1c16ac0c3e301f77.txt",
+    "source": "1a39b7a04c1cd103f756e7e75bc03323de3daa6f98e7dc922af780f294359cfe",
+    "updated": "65f7ca0184e073f0ff58fd6778cf696e661a391dd1d7e38c42ff1003a219f146"
+  },
+  "MongchonProvince/MudWall/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-3c20965d12eafd4d.txt",
+    "source": "a7094b0056380c1e716edde9ca562572c5e7019a240dcb1b5da07ac99e8eb7c8",
+    "updated": "ca18a03f9a1cbb14b0a4a86d8d3dd3d2e97a98f6247fb38ae44d276fba621c2a"
+  },
+  "MongchonProvince/MudWall/Board.txt": {
+    "resource": "Dialogue/npc-prose-d9c28216864fb06a.txt",
+    "source": "87121d991098fc9e1fe408f733dd1b53736e15ab23e6b804b47ec26a45ca16b4",
+    "updated": "3377ffac401ec8872f5af89001de232d19ef8c10a44bfcf67ab89effb90b3010"
+  },
+  "MongchonProvince/MudWall/Bracelet.txt": {
+    "resource": "Dialogue/npc-prose-2c04cd84b49e479f.txt",
+    "source": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
+    "updated": "15a2b0fad6c50dacd899e74311e413814768895eecad60ec1957ba6734f9b6c3"
+  },
+  "MongchonProvince/MudWall/Bracelet1.txt": {
+    "resource": "Dialogue/npc-prose-3c4389e6b8e364a0.txt",
+    "source": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
+    "updated": "35bbc55f1b0ef83afe26f6dc2fb899f877a45bc84a997f5a8b29cc706644368b"
+  },
+  "MongchonProvince/MudWall/Butcher.txt": {
+    "resource": "Dialogue/npc-prose-e10e897e2ed9db42.txt",
+    "source": "933b861991c23a224218771d20e54a1afda2a1a2935bd49a74fc873fee123ea6",
+    "updated": "74d2fcfddf069ef6cda0522d14c86df7cfc8a0cf8791ab125f4743ad8fc76003"
+  },
+  "MongchonProvince/MudWall/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-a938bf4f96bda3b7.txt",
+    "source": "36d3eeb22a4388dbcad6ba68505c1e3b98cfbf4e829c7ab9c995cfc1da4050e6",
+    "updated": "19ec47b0f193a2ef3c4c117b27ed5f1cdcaff989ee7c8bd924f31e41851fd147"
+  },
+  "MongchonProvince/MudWall/Crafting.txt": {
+    "resource": "Dialogue/npc-prose-45c2ad21808a2eac.txt",
+    "source": "9ddf8fcb69d831138c0bcf3d5f3ea62bbe10f50641c25fd4555917a8a35dd6f8",
+    "updated": "fd5b209f3be095d4847ed3d27d20419b2dfc0cfe5aab78ef2444305f954d3118"
+  },
+  "MongchonProvince/MudWall/Grocery.txt": {
+    "resource": "Dialogue/npc-prose-a64bf5cb110afdb0.txt",
+    "source": "e44c9fcf3ae9eece06d5ea51d2c40bc27cb5d590da81a244e5f81b7dbce6cfc7",
+    "updated": "b083dcf38eb46c1c20f07609c4dcf9bd1b6a26921d9cb300e5f2c14a87f046de"
+  },
+  "MongchonProvince/MudWall/Grocery1.txt": {
+    "resource": "Dialogue/npc-prose-4eb05b6df71874db.txt",
+    "source": "fd680b42a198c26d462ebdfd18a8c5d30e8efb2e860c5186a40e2c6da4145c1d",
+    "updated": "671a424ebdba9f812212c8bbb7e342839efaf6d4abaa90649356a50cd1e4216b"
+  },
+  "MongchonProvince/MudWall/GT.txt": {
+    "resource": "Dialogue/npc-prose-dced6df9296ffb6d.txt",
+    "source": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a",
+    "updated": "d1f9fee8b284c96cb71f2f7467a57b01aa79e12ebf88ff917735dfe14a3b5e24"
+  },
+  "MongchonProvince/MudWall/Helmets.txt": {
+    "resource": "Dialogue/npc-prose-6165905b4f8ac35b.txt",
+    "source": "23ba263bec4bdb76157bd952b17440aa9a71fff6be0c2de2601a1946782d3d17",
+    "updated": "d5080cc6a312d900f9345b247bba793e864f3cbc2e2d11f3ddcec733c127c236"
+  },
+  "MongchonProvince/MudWall/Lottery.txt": {
+    "resource": "Dialogue/npc-prose-91c8bd49749b7e92.txt",
+    "source": "79177e60431b04f522ac99c394a0cdda20d8dcf346fe255eaf436e6428ce1178",
+    "updated": "0e14e89a878585357143ee03b6739a4fa8d243b8d71ddc4bbf806369d1faabb8"
+  },
+  "MongchonProvince/MudWall/MirGuide.txt": {
+    "resource": "Dialogue/npc-prose-16d8b56f13d5c0bc.txt",
+    "source": "3c4ee3c88b132626b4ddfb83b52228879d167b3ec0e4b52b53f08f25701076f4",
+    "updated": "6340988ece39cc67f0478d7d7e25697a3a913cae712490ec6e797049cbd00b0b"
+  },
+  "MongchonProvince/MudWall/MonDelegate.txt": {
+    "resource": "Dialogue/npc-prose-90320110add29187.txt",
+    "source": "f6aecf438b163adc255bfd974862b8d24aff291ada5569a3fca7c4c91abff373",
+    "updated": "8af3b090d20ee67749440dc5114819222ed071d613207d7fe982b625079e9571"
+  },
+  "MongchonProvince/MudWall/Necklace.txt": {
+    "resource": "Dialogue/npc-prose-3973be5b45076cfa.txt",
+    "source": "812b44e578fce5af265c936a81e2f535d141723c9adbd4e4c5dc9f682f9b1d0f",
+    "updated": "74fde0bcf88176af5386575b196894005f8bd9558668b530a637a14b274b149d"
+  },
+  "MongchonProvince/MudWall/Potion.txt": {
+    "resource": "Dialogue/npc-prose-f70e35a62adc098f.txt",
+    "source": "9601114513a11b08dbfd689fc2cd414d34f252accba801fcaf3c1029d730ebbd",
+    "updated": "fa140da436a76138cbc482f513e04dcb1f19ae09f0cc0eca236ef2da4d43a6b9"
+  },
+  "MongchonProvince/MudWall/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-01c787cd931ff175.txt",
+    "source": "f8fb292469931b1d41bc7c4e135a536887fa67fd8afd32c41b174594859e8499",
+    "updated": "4aa3961f9739f7529e41a109d51df7c405d3c62093916fdf12a4c304d66c0f59"
+  },
+  "MongchonProvince/MudWall/Ring.txt": {
+    "resource": "Dialogue/npc-prose-a2c8e6de2ae27b47.txt",
+    "source": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b",
+    "updated": "a4c23ba2327c093b2037c0a5e8c96270852eda3caaf4a56d629c5bba37156093"
+  },
+  "MongchonProvince/MudWall/Transport.txt": {
+    "resource": "Dialogue/npc-prose-e7479b317cbcec22.txt",
+    "source": "6ab490ab59a5230f546091144874426fb0bc0e8fa98e61e9e58b0c10d13cc34b",
+    "updated": "6a32707aa55ce132e8250e159be734ad2d04046a8a19437692a90a89e376e2cd"
+  },
+  "MongchonProvince/MudWall/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-5d47f876e2dda12c.txt",
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
+    "updated": "e5b4af2485ccc9d6a21f4bf0419d0aab5cb0ffed4d4eabdc3f27532135d0e027"
+  },
+  "MongchonProvince/MudWall/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-b5cc20fefe37b913.txt",
+    "source": "02e6a7e376be6780d29c2899a750654c7a879be948f781ada2c1dd9f4ea2dac8",
+    "updated": "53276ad8560789975d6f377661b0f348efe137c8a25528d20254805947dc04fd"
+  },
+  "MongchonProvince/MudWall/Warehouse1.txt": {
+    "resource": "Dialogue/npc-prose-fe58cd1bba4add55.txt",
+    "source": "9659b888f65b2c1f9935e30c8b7d65ec50433d1524d03c960685dc7b4e1ef633",
+    "updated": "a5ae99e95449fdd07cffdaf7495cc204e91183af2344d38d57fe8ef4e3a3a262"
+  },
+  "MongchonProvince/MudWall/Warehouse2.txt": {
+    "resource": "Dialogue/npc-prose-26f76ae7b7cf01b0.txt",
+    "source": "50659f966ed9be1a6250e8e294020027ee8d39defad5f60aa5d8d0d8091cb83f",
+    "updated": "f2c5e2eb431bb08695c8a6b2e18eff75b49df4455a110b0e18c88284c3c5fc95"
+  },
+  "MongchonProvince/MysteriousPillar.txt": {
+    "resource": "Dialogue/npc-prose-9943f0731111d6bd.txt",
+    "source": "4310e4577c03dad6a174599b4ebdc3f2c8a58f3f237f239b73df054ce68415af",
+    "updated": "ad13d86e1c53dd9b18556e04f35d620df9a7eb61af38a8723eb92fd16e567a28"
+  },
+  "MongchonProvince/SabukWall/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-1f5b2c0351b7e173.txt",
+    "source": "07fd3c8f1891636800dec103d4722a7a8c93317bb28348bcb81f9a77ded8a715",
+    "updated": "b1d290ff63f8a3cb46a59261a7817e91fac89b0d942a6f71addf9547f87c1449"
+  },
+  "MongchonProvince/SabukWall/Blacksmith1.txt": {
+    "resource": "Dialogue/npc-prose-6430ee711e3ddd89.txt",
+    "source": "c0e8d831e1d7b88588d96693d926fe38a4b93afe9c24d678aef65d9669033861",
+    "updated": "5d2400aa4d3ba92aed3ca737111ad5435ae1a96e5d3f17ae924f0cfbc7174abb"
+  },
+  "MongchonProvince/SabukWall/Bracelet.txt": {
+    "resource": "Dialogue/npc-prose-c2fc0735127d3f9e.txt",
+    "source": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
+    "updated": "49bd49c7b49cabc957cf9732e4542ae9127636a8be88b42d568a18eb593489ea"
+  },
+  "MongchonProvince/SabukWall/Butcher.txt": {
+    "resource": "Dialogue/npc-prose-14981c96ac951fdb.txt",
+    "source": "2a0789c47d981c20e4c7101b76be8a1acc60c594e78f9d3b88f6a4ee3a6c8abc",
+    "updated": "3e126304d1e953a2673e8bb714ebf4ee3160402957a359d142d57dfd609a7dd3"
+  },
+  "MongchonProvince/SabukWall/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-0da01fb6b6ad7550.txt",
+    "source": "a897f939239735aaecbe69c67ce61ee77cd30a87374d29c310db97aed1d28c33",
+    "updated": "f2705a1479be998632f91595753582f291e40d467876b1331622eb58e9a4b8dd"
+  },
+  "MongchonProvince/SabukWall/Conquest.txt": {
+    "resource": "Dialogue/npc-prose-efa1b3e9c45eeab8.txt",
+    "source": "786a167dc052c7ed4a6dedd828a86672af0580c386826b3b54141957b62f55b4",
+    "updated": "a57b547940851fe19691215f5a942fd0bf0feb23096f99bbfbc209a3aa196f1a"
+  },
+  "MongchonProvince/SabukWall/Helmet.txt": {
+    "resource": "Dialogue/npc-prose-7c392ae820bccbd5.txt",
+    "source": "5de1bda098c4e446e13b765086161d492ea7ae50670e9885828a7559bbd79ba8",
+    "updated": "57e03a67cdd75f755c10ad3707e16a40ca4ad0e03f3695ca27b94378561df919"
+  },
+  "MongchonProvince/SabukWall/Necklace.txt": {
+    "resource": "Dialogue/npc-prose-77ddd781ee82f8c6.txt",
+    "source": "50d37604917a4c3de4e717cd370269b3d7a588c3ab07fd20fc5d646ba52669cb",
+    "updated": "90232d72e9d6bbe592fe69a1cd654a14f25ab55acfac7ea284de15f2d7100b5c"
+  },
+  "MongchonProvince/SabukWall/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-1dd8a124de27a8e3.txt",
+    "source": "4ae05097e117880c730fecda746936fa3b6bab03451d29b233066105710e9feb",
+    "updated": "1b17d1c2222eb1454cc60413cf950ff3dbde533fce93f7d8e61f154b01cc2546"
+  },
+  "MongchonProvince/SabukWall/Potion.txt": {
+    "resource": "Dialogue/npc-prose-4aba5c0c15dc2494.txt",
+    "source": "127ac50d9433cb5fba34979dec1ab39b4255e46d2b755cbec870fd2f820049da",
+    "updated": "9037316c8ac02c73c22f24e1eafc38d4f0829fdcdacb9d5d18de080964add392"
+  },
+  "MongchonProvince/SabukWall/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-20c6296266747cfb.txt",
+    "source": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
+    "updated": "6346f742c0e6f7a75d8af68081196857c76af4e9ed4d357fa900845a88abdef7"
+  },
+  "MongchonProvince/SabukWall/Ring.txt": {
+    "resource": "Dialogue/npc-prose-ca601d8e4fe6d978.txt",
+    "source": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b",
+    "updated": "5b995fc7994b956ecdc6923c20b1a3120fdf12fd6dcb16f9ac1102c18a411de7"
+  },
+  "MongchonProvince/SabukWall/SwampNPC.txt": {
+    "resource": "Dialogue/npc-prose-9dc8d16d345ffe31.txt",
+    "source": "3dd004d1afa9b4d9c2181c3e7de9f65832dd50099a0e5edb945e36dc1ea9f62c",
+    "updated": "eda0444439105e118dd130519e11373174fd35d65c325a3504e7e39be1f6dbff"
+  },
+  "MongchonProvince/SabukWall/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-758058090d0fc553.txt",
+    "source": "9659b888f65b2c1f9935e30c8b7d65ec50433d1524d03c960685dc7b4e1ef633",
+    "updated": "a441c1fdc4dee6a7b8808e7b008a784f294f29c31ce28caac53e2c79112f5123"
+  },
+  "MongchonProvince/SabukWall/Weaponsmith.txt": {
+    "resource": "Dialogue/npc-prose-44519ff338a045ae.txt",
+    "source": "ce13f1e38fb95cbf1520474d0e905422c6dea8eae9ff848fcf4fbacebde54ba3",
+    "updated": "2257dcd879a31fcce6c72d93b80f6d3a9e8aca5498b999e325766d730799402c"
+  },
+  "MongchonProvince/StoneTemple/Stone.txt": {
+    "resource": "Dialogue/npc-prose-e72189821b497910.txt",
+    "source": "249ff6c6810c7f06cd52f551c2534a2e24e7cead835d6948b72101146cf154c2",
+    "updated": "e0ba4b8b8e94034583a2516c4f3805c89ae32346f2036d66aae0fea205a2d2ff"
+  },
+  "MongchonProvince/StrangePillar.txt": {
+    "resource": "Dialogue/npc-prose-0094aabd0174c7c4.txt",
+    "source": "38fe7c72a0d942fc7e9039bc2c5e2ef2054331f868523c37da7262dd21605dd9",
+    "updated": "7617bf1b566e3cf392b88068bc2e28193170ca03321216d3adba77785ddaae7a"
+  },
+  "MongchonProvince/Swamp/Transporter.txt": {
+    "resource": "Dialogue/npc-prose-34ae6b7a52f358c0.txt",
+    "source": "fc419fe657d6e4bce5c0d1a79ec0f56b0ad85a90d63190965756c55cb36068e1",
+    "updated": "c73753ced1df5942815d70217140830029ce95752fece53b0fbc516e1af6587d"
+  },
+  "MongchonProvince/Swamp/Transporter1.txt": {
+    "resource": "Dialogue/npc-prose-4e5f7e27cca29c7e.txt",
+    "source": "46167461cbc2738ac88530fce7ef76f2a49a5696b195ac94f6f0292e21ae99ea",
+    "updated": "bb982d33d5d429b780e1ed6d2b63bcdf99f8736df871f010fb6c9f1f00eb5f87"
+  },
+  "MongchonProvince/WierdPillar.txt": {
+    "resource": "Dialogue/npc-prose-88cbab3468edea6d.txt",
+    "source": "85b4b1da3653848a78dd6cb5b3abe680f12e2b91c2ded1005980884181f32605",
+    "updated": "ff6e50ff3200eb605d1d22bae1d755b0507e82f5a54b815a7e7f9a6250ef5bf2"
+  },
+  "MongchonProvince/ZumaTemple/Stone.txt": {
+    "resource": "Dialogue/npc-prose-ebb965e760ccfdad.txt",
+    "source": "faf4b95d9eb8af28f2b57f6c695595a2a72bada1f22676a90b619b468f78a7f6",
+    "updated": "3dafa20a01f5972095e58e351768aba28491fe37d563e08d053d554d8579b8c4"
+  },
+  "PastBichon/ChaosNode.txt": {
+    "resource": "Dialogue/npc-prose-bd5420dc7ffe3fa2.txt",
+    "source": "a020af93b5c8f1e8bdec808a4dbbb0d4adefe71653c8dec6a2a5d8ece877d5fa",
+    "updated": "c834db2a29b5659215cfd57c567f88346ba308385f000191bd466ca763107210"
+  },
+  "PastBichon/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-95182d0702f4c4f5.txt",
+    "source": "aa89f44e9fee5fdf81dfa5711bd989cf0e1f619b58f15dbfcafa7c74449df6e7",
+    "updated": "befa71a9cc57794e01cf290dbb57f55813a1e3d26a0ae2572f3dafa980f16c31"
+  },
+  "PastBichon/CraftsLady.txt": {
+    "resource": "Dialogue/npc-prose-caabda9d638680c9.txt",
+    "source": "24a13ea83a63ec0b167368a6e09ec9824846f5ee3eb0bcd249f49d64487e2a9d",
+    "updated": "136ca0dc250dee8ca8224bbe41071bd4c1ee28e9a4a1f34bb3788ae57e621dd7"
+  },
+  "PastBichon/General.txt": {
+    "resource": "Dialogue/npc-prose-f298b55308b24677.txt",
+    "source": "b250c206722877e159d2cf4da694d05de2a0bb474e239d03562654b8fd5ceea8",
+    "updated": "f170062d8d69957857638979fe153388a2b234c56a47f7a94e8d1893046f81fd"
+  },
+  "PastBichon/GTMerchant.txt": {
+    "resource": "Dialogue/npc-prose-de2445085f754b8e.txt",
+    "source": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a",
+    "updated": "e8589bedd31ad2ca0b660ea881d73c26d7ae57e6e0d0aae3e7681c77a6ba494e"
+  },
+  "PastBichon/Jewellery.txt": {
+    "resource": "Dialogue/npc-prose-c336a069d0ba989f.txt",
+    "source": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
+    "updated": "c4ced1e0eaa7ab18a82bb05d927fd443fcae2cde5fd90aa3834ab59d80dc6539"
+  },
+  "PastBichon/LeftEscort.txt": {
+    "resource": "Dialogue/npc-prose-a03f6cc0dcfea027.txt",
+    "source": "e128971982056db4ec37868157cf20f4cffc0d19a641ab469e6c11931580fc3e",
+    "updated": "ae26e9b431f2b887cd4edf67eaf3280358830c8422d9d2f87cbd81d2ef2b2b05"
+  },
+  "PastBichon/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-65c7f3344ca5ab68.txt",
+    "source": "213b0f6a501721956dd3f91b7ea9683d315acd4502547cf09a77ecbd97fc8d65",
+    "updated": "a7a17117f12cf43373c310817f7f2c689757e9b93f9943687ec910541ba58409"
+  },
+  "PastBichon/Potion.txt": {
+    "resource": "Dialogue/npc-prose-c353ac0adab1ed9d.txt",
+    "source": "f8fb292469931b1d41bc7c4e135a536887fa67fd8afd32c41b174594859e8499",
+    "updated": "35194ffc33e8db7de5b4f28c467b1e6da1ffc175201d0f55a498263c85e854b8"
+  },
+  "PastBichon/RightEscort.txt": {
+    "resource": "Dialogue/npc-prose-e461b03fd6c9f3d7.txt",
+    "source": "82b3f62ce82e259471625dbcffc0f361b520644305902d7beb61fca3ded7329e",
+    "updated": "c1cc17dbf69486d792fdaa6b3f4adbf2d2b4f1f0e929aa033c8364c56f6b9bc9"
+  },
+  "PastBichon/Timestone.txt": {
+    "resource": "Dialogue/npc-prose-aeb5b6de9b32bbf2.txt",
+    "source": "bbedc41397bcc6297c86c89b1a8ffefca30878bd12f710a5a14f3c0ab9778604",
+    "updated": "e1df3e43c0fe0107df097c1da87220fc88a9c04817fbe7ef86eaa100d7da32bd"
+  },
+  "PastBichon/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-cc608fb99ae678ee.txt",
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
+    "updated": "c5f43ebf3839f3a1ce3bfcfa1d237304261eddb795d9dd770492da24f0e1eb42"
+  },
+  "PastBichon/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-4fa2afe7dba82694.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "44b3a74bb63f29ee0113a5997979c161a7e613a40de58ff8f81ff088d1c8fde5"
+  },
+  "PastBichon/Weaponsmith.txt": {
+    "resource": "Dialogue/npc-prose-93799a6c833989d3.txt",
+    "source": "97235ee95d65bd60f139423948e7c5078c42098192828f7dfc9fdab8d24e1a83",
+    "updated": "0676f78b3a28caba3bb63ef102be0c00ad5eeecbe4a830b1ba145575ba3f3dc5"
+  },
+  "PrajnaIsland/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-ac8d80ac1e88628d.txt",
+    "source": "982aeb21c3c16b98e95d76925b5a2763ca7770f1d102043591ab8776419600b1",
+    "updated": "53fa4ab334f51792aaa8c17081bb2543aeff414b758072c9647e6773b1ad6a37"
+  },
+  "PrajnaIsland/CraftLady.txt": {
+    "resource": "Dialogue/npc-prose-1a6ac40201cdf851.txt",
+    "source": "09db3bece0bcd83821b65d66693add4ec35593c8a7d2e83bce749209cc396166",
+    "updated": "020f081177d86786139d400d80db9229c0f33268d7c3b546ba909b3fee519c79"
+  },
+  "PrajnaIsland/Fisherman.txt": {
+    "resource": "Dialogue/npc-prose-ade4c51186d5f8ef.txt",
+    "source": "81750fa1ea4b9b7540373dae3f511c6a6788f1dc2cffeef1a391d6f86d51b4e8",
+    "updated": "49b3734cc0101bf84aec73c7a4fd376d672bc706139415a5ba0cbe0ff7d97ee1"
+  },
+  "PrajnaIsland/GTMerchant.txt": {
+    "resource": "Dialogue/npc-prose-2c215ed961982d69.txt",
+    "source": "24c27d16747ed5f5e4fa40c76015f3e2e385ccea0d60cd3d43a02f9d91a38d2a",
+    "updated": "f252ce7f6930f91dad49d70fe914b8e4bd8949b92e2f561b378abe749aa41e1c"
+  },
+  "PrajnaIsland/Inspector.txt": {
+    "resource": "Dialogue/npc-prose-71f264090986229c.txt",
+    "source": "282f2a102e46fd5eeeb36daf15b85030a38048403d67ceeb7101d8a2beda725c",
+    "updated": "1ee92a191b351f4f370cd1325f0c4e70d5969d2c355957378d3223a9a2ce4025"
+  },
+  "PrajnaIsland/Inspector1.txt": {
+    "resource": "Dialogue/npc-prose-b249ebbbc898a4fa.txt",
+    "source": "0930152cea7cd081020a32126163c6d6c81d98a33b77ab75328f319bc7912353",
+    "updated": "13640ba61e3741ec442a872fbbe3a0e0daa0978b7b525cfcb4bbf9c7f06bcc34"
+  },
+  "PrajnaIsland/Jewellery.txt": {
+    "resource": "Dialogue/npc-prose-27ae618da3920d7b.txt",
+    "source": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
+    "updated": "1d2536770aadd9227610a752150d32c7e2eacb3497348345747d14adf5b5e6ac"
+  },
+  "PrajnaIsland/MirGuide.txt": {
+    "resource": "Dialogue/npc-prose-ce7ce609b7ed10cd.txt",
+    "source": "3c4ee3c88b132626b4ddfb83b52228879d167b3ec0e4b52b53f08f25701076f4",
+    "updated": "6340988ece39cc67f0478d7d7e25697a3a913cae712490ec6e797049cbd00b0b"
+  },
+  "PrajnaIsland/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-16deeddc449ce8e5.txt",
+    "source": "aadc13205439c75563dec7438dbf8d85d76a7b86db4a428d70f462517908f827",
+    "updated": "b7ef08a2fe85556a4e5418c032cacc9feadedd3307627c4a41afe8be783178d6"
+  },
+  "PrajnaIsland/Potion.txt": {
+    "resource": "Dialogue/npc-prose-e415bc0022ad2d1a.txt",
+    "source": "445e85f54a36b430befb4fa7d65edd48bc735f0c3cbfb626936cb74e08c29d62",
+    "updated": "7dbd35effd0ecb20daca50f6de137b6270158d1c8de2eaf62f7556b85fae2fe5"
+  },
+  "PrajnaIsland/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-0e150ab1eb6d3d56.txt",
+    "source": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
+    "updated": "794e1d1aae1a8c9512782b9c171d7ad61bbf4271988fad1b756291cda7ce60c8"
+  },
+  "PrajnaIsland/Sailor.txt": {
+    "resource": "Dialogue/npc-prose-d5f598da8d8c22ce.txt",
+    "source": "fba174261e05c330bd9f585658318ca1f91c054d207cbf2dcb0efae62ca51e06",
+    "updated": "e81e129a7ce3bdd81ee623bca135694132380f63782b89c81d42fdb91c603fa2"
+  },
+  "PrajnaIsland/Timestone.txt": {
+    "resource": "Dialogue/npc-prose-02ff8664fa22a89a.txt",
+    "source": "8cf74c8406370b973762172a31ef2db159c3c0a91cb8daf18f81f220cd0ca2c5",
+    "updated": "931e7247eef0729f0ad0d1ccc8b7faf7348a9484c05c2d52468ea9a8a65c0580"
+  },
+  "PrajnaIsland/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-b8ef458abc7e76ed.txt",
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
+    "updated": "97cef9d065e09f1f9310d633df834e638b030cca04345f0736fc5fc0c5d0db93"
+  },
+  "PrajnaIsland/VillageChief.txt": {
+    "resource": "Dialogue/npc-prose-253d9bdd1c004c15.txt",
+    "source": "ed8a58c7a464b9dea76fab78723555aa7d7cdcb27abee2f39122f99bc663fdf9",
+    "updated": "fc19ab887eb0e0703b88ff1370caee672a05997716d1ca9dc4c65847554ea9b0"
+  },
+  "PrajnaIsland/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-a1406f0507b62d71.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "49ffdafbee2c78ee8d4c7dab30e352d5b2482e4a933ccb8458609456fdb06a62"
+  },
+  "PrajnaIsland/WeaponSmith.txt": {
+    "resource": "Dialogue/npc-prose-e8f8ec316fa51262.txt",
+    "source": "ce13f1e38fb95cbf1520474d0e905422c6dea8eae9ff848fcf4fbacebde54ba3",
+    "updated": "3267163b477c1b4d5c8a9dcf1a8ab17f58ab3e1e7d9e8b3fcf449743670b4002"
+  },
+  "SerpentValley/ConnectionPath/MysteriousYu.txt": {
+    "resource": "Dialogue/npc-prose-eba9f82b67c872fe.txt",
+    "source": "a78fd94b9a57810a0d98096e5eed1c6b02fb353e3c9af8b8e2796c9c0dd88ec8",
+    "updated": "1763071ddda670310e472f1d0def4475548259d8ab10b1120a6ebbd262f7fd54"
+  },
+  "SerpentValley/SDeadMine/OldSkull.txt": {
+    "resource": "Dialogue/npc-prose-b9483dd64254dcff.txt",
+    "source": "71094454d9079439bc39f3f250dcbc8c3a8fb7bdee4b990fa1239131092d3194",
+    "updated": "d925bb106620ae539834eb42a20f1f3eebc1e22c2469dc24d96b2c5ad5c96ccf"
+  },
+  "SerpentValley/SDeadMine/SkeletonPile.txt": {
+    "resource": "Dialogue/npc-prose-231f9ea6169bf422.txt",
+    "source": "ba3e30447f981a6affe3a3047db2e362fa5a493b97169775f0bf3bfec017d276",
+    "updated": "faa02b3c886ca1c5c0b7ca47f0e43e944962123afc892da924774bcf8370571f"
+  },
+  "SerpentValley/SDeadMine/SkullPile.txt": {
+    "resource": "Dialogue/npc-prose-87673645f50aa4be.txt",
+    "source": "2339a97934b420078dcafa37703f3cf4135f4c5a2081171e951f207062a8acb6",
+    "updated": "77278e7ec26472764321428dbb668ea944448c74791bfdc9fd5653d9cb160272"
+  },
+  "SerpentValley/Village/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-d13147615d52d5ea.txt",
+    "source": "8f0369a764ab889306ff2d41f3b4523e7503bde873a4d64a789033bc56675d24",
+    "updated": "b7af953525a0a96c9b3ee67939b076b027d94e738f968cd87f1cba8b50bb875b"
+  },
+  "SerpentValley/Village/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-a818771310aa22d1.txt",
+    "source": "e5c2148188d2e1da3d97abaf1c56943856b963d4f9c2352bbd394b007976561d",
+    "updated": "595bb33c8c9706985c08860b5fd0fd1a75a0168392c1ebb5e2ae3bbad84e8b7c"
+  },
+  "SerpentValley/Village/Crafting.txt": {
+    "resource": "Dialogue/npc-prose-f39801e8ccf99be1.txt",
+    "source": "24a13ea83a63ec0b167368a6e09ec9824846f5ee3eb0bcd249f49d64487e2a9d",
+    "updated": "da55e1d1b67569f1890f1d70cce0f69fbbc32dad42e0ea11f701147ca285430e"
+  },
+  "SerpentValley/Village/Grocery.txt": {
+    "resource": "Dialogue/npc-prose-ea70deef247b18d8.txt",
+    "source": "150c8944a5ebcaf0a38ecb9b4165d825655c5c8a2fc9a52abba046b8bfcea9a6",
+    "updated": "30d569a62dccdf812809d3b8633adf835f6aeab2dd7594dba16691fa21cd226a"
+  },
+  "SerpentValley/Village/Potion.txt": {
+    "resource": "Dialogue/npc-prose-69d72c46fd73cf68.txt",
+    "source": "683885064813aa6e7cf5bd99fc93d72644f44237a737f1532bd49fe955a3b241",
+    "updated": "8725cb4fa34d1bca00bc103ed2e7b20a3d38b0a3518297f3aa4e96a1d9ef8798"
+  },
+  "SerpentValley/Village/Signpost.txt": {
+    "resource": "Dialogue/npc-prose-7d6e1f6b04c83c66.txt",
+    "source": "5fea2c54fc971933847782833c02f7498d683f13bc8adc766e891aecdc0b1bcf",
+    "updated": "543cca09d6bca329ff145853ed20df44c30e01a7779202b382cddd9f20232097"
+  },
+  "SerpentValley/Village/Transport.txt": {
+    "resource": "Dialogue/npc-prose-304fdda58c13e813.txt",
+    "source": "3d5a58d2e618645f25f22d64fbbdd902c2865ed74ce947397af3c01196853a98",
+    "updated": "a59735d3e08e6098eaa9fbd849a176a4167c68a64432fd822a8e0c27e15e0408"
+  },
+  "SerpentValley/Village/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-2ba23a57a3ba6815.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "69f97cbf991fecb18b9a21a707f1b85878137767684f139f1c124496c5f1caa9"
+  },
+  "SerpentValley/VulnerableSon.txt": {
+    "resource": "Dialogue/npc-prose-9dc3d99d6a31a4d7.txt",
+    "source": "0f04a6b98a2ab9f15d4be719e67edccebc66d274954c978d9e584f93bef71fbf",
+    "updated": "b50231ed74ba84b80afd3d2263df45e65bd2c6df0d32f745d5d3e63e182c46cc"
+  },
+  "TravellingMerchant.txt": {
+    "resource": "Dialogue/npc-prose-d151ba6a706ab5d2.txt",
+    "source": "26b43b4a9150b465668e70cacc4f55a14ca7f45acfe8b4fbac19f39631439c5a",
+    "updated": "dc8aafbdda90b8fde4170174235edc9ac49744a848bdbdfb979c620a7102d088"
+  },
+  "WasteLand/Clothes.txt": {
+    "resource": "Dialogue/npc-prose-9bf2a5df02619424.txt",
+    "source": "2fd250781fb08a4faecc09ae19a29abbeda418a77aee36f9f7b2d61909d45f1f",
+    "updated": "7baa427e9354aaf30c330d71452d2958f4029f6228defd565e5b5c2cc44ccc5c"
+  },
+  "WasteLand/DeadForest/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-3a624c12cb138bd4.txt",
+    "source": "1b478d451fc63c37481e1def4df5e7417b39f32ce5bfbf132b2776e1150faea1",
+    "updated": "7272d08c49c37cec4ea6dffced4f5c36b354639570e26e959ea893e65f517667"
+  },
+  "WasteLand/DeadForest/Potion.txt": {
+    "resource": "Dialogue/npc-prose-a6d855a95aa88d2d.txt",
+    "source": "0f7ccd59e46e5a9c7e6e115944b5201367e2cf2c99954e5e64badc1def9816f4",
+    "updated": "cf6f3604256816e9af8bf2d6be8bde27b8c57ad86efd0c99237bd799ef623bf1"
+  },
+  "WasteLand/Excavenger.txt": {
+    "resource": "Dialogue/npc-prose-a315b8fc5542ec2c.txt",
+    "source": "90ca6b83d463d485bced6de87a37d586a1caf626f3cdeb40d26e896f2affd939",
+    "updated": "51c78b0f4e0b0a0b3054d5e59951f7e9dafdb178e71cc3e60f58ca2c8ebf99a6"
+  },
+  "WasteLand/Jewellery.txt": {
+    "resource": "Dialogue/npc-prose-17b0adc1232f6854.txt",
+    "source": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
+    "updated": "b2b74f896940f93c6ca3372599ae4bf87cd8beca166cd73eb7e1b1431c64669e"
+  },
+  "WasteLand/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-f1442fcc0b9e52b3.txt",
+    "source": "231e5f630dc725086c8f1493b7c4df301887cabed9acdf903fdb160f86918712",
+    "updated": "943310db01aa680428cd798ce89031a7e2b74e304cb8cc7207fd9a721d9dc4b3"
+  },
+  "WasteLand/Potion.txt": {
+    "resource": "Dialogue/npc-prose-f6c536d83aeebf52.txt",
+    "source": "385448bfeaabe2279fd924ef08adf1fb227b52804d29348f7e3ac89dce07e4e0",
+    "updated": "ed45bc5bcad1d2be14c83c8aac7f198d8a96103720415dea9d6939fa30e12aee"
+  },
+  "WasteLand/Soldier.txt": {
+    "resource": "Dialogue/npc-prose-efa95f7cfb422532.txt",
+    "source": "ac1c858dfd5e89ba93077d72108cec331b64ea652c2626ce6836013a99beb3ee",
+    "updated": "ae7639fb2cab93d239223f77fa001684d3bfd255b4dc2a7fa39095e721737ca6"
+  },
+  "WasteLand/Weaponsmith.txt": {
+    "resource": "Dialogue/npc-prose-2adfd92ec131d717.txt",
+    "source": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406",
+    "updated": "1ee0fac44ac1e0c90e3451cb505b620c60fccba477092e9181a4cb1e60de4e24"
+  },
+  "WhiteValley/Encampment/Accessory.txt": {
+    "resource": "Dialogue/npc-prose-4a2d276727ef3324.txt",
+    "source": "511a69680445b747c114cd7ecf6e754d466262726af8c17baf01accf1b2f752f",
+    "updated": "efdee8845c4c55f012d7506667ade0c5fddfc5954ccc51ea9798ba4fea9a6396"
+  },
+  "WhiteValley/Encampment/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-c02f7dc9d38a5a95.txt",
+    "source": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406",
+    "updated": "18a5267e6ade51be6c3c65e60194182699d278fa191356ee08c58866a43772be"
+  },
+  "WhiteValley/Encampment/Book.txt": {
+    "resource": "Dialogue/npc-prose-98043de1c369033b.txt",
+    "source": "6eca38dd1c7577c105b1cd5ea9ae0d8ab06ff4469882d8ad7ecf77d4233a0fa8",
+    "updated": "ada40176e7897ace5b03f9a474c718a4622c48d7639ba1d23c6458c1c8fcbe43"
+  },
+  "WhiteValley/Encampment/Captain.txt": {
+    "resource": "Dialogue/npc-prose-29cfa0d8223143a6.txt",
+    "source": "579dfb963eb893c12a464a4fec1bb39ba91dec49acf46c98ea304fa1a06ec432",
+    "updated": "bd549689e9412ae0ea85ce07f57a67991eeedb055b20ce1e339e3f9594fc7d53"
+  },
+  "WhiteValley/Encampment/CaveGuard.txt": {
+    "resource": "Dialogue/npc-prose-8368dc0531a2ce34.txt",
+    "source": "da597e48ee1da09c3e496763d77062590c5220ac56a322393bd75e6d2fd56a79",
+    "updated": "73d69f627f33cc06c928c84d0412db2553c22a4318e5fa7f37d6b094c1b1ac41"
+  },
+  "WhiteValley/Encampment/Drapery.txt": {
+    "resource": "Dialogue/npc-prose-2763b8e48ea9ef69.txt",
+    "source": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
+    "updated": "ac98d062b0c3a63f7118c02ed5850f943a34371688d60fa6c8b2832e36f38aa8"
+  },
+  "WhiteValley/Encampment/Fisheries.txt": {
+    "resource": "Dialogue/npc-prose-430d1df27bc6302e.txt",
+    "source": "0fddd475f521f6a2a6fbd60392a97ee2bbbba87fd7b9e02569e7e07662e72f7f",
+    "updated": "48d14292b2aa9bc29c26e73ad225a78dce9fb588fba58ed6d6f915fbd4579eee"
+  },
+  "WhiteValley/Encampment/General.txt": {
+    "resource": "Dialogue/npc-prose-6b9f41755af63523.txt",
+    "source": "e752d5e4f6fabb43f2b231cc620a3fdc7f8376dfc6f105fdeb0fb38399bf6f78",
+    "updated": "11a2e18f5adf4b0ab7809c85fb49ab4763b26a1c7c76bf091b9056021d33f5bb"
+  },
+  "WhiteValley/Encampment/Sailor.txt": {
+    "resource": "Dialogue/npc-prose-74d22963ce9f5575.txt",
+    "source": "ef76481422ee310239247c23383b61d95bc94c62031604bb7d47fe481126f672",
+    "updated": "92a07b9e54019012aa413b99626b10073e463a19c19edb405c1afd20869d9cd0"
+  },
+  "WhiteValley/Encampment/Storage.txt": {
+    "resource": "Dialogue/npc-prose-e7c678228051b5fe.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "79e165bc5af5e00b9c4053052f949bee4a0518fdb4ac05334a17ca9d04c66a8e"
+  },
+  "WhiteValley/Encampment/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-ee8f3a70b09298ba.txt",
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
+    "updated": "667979f7033f5a15e6bc0803f8a38c014984507523f52659e1b165e71f221c37"
+  },
+  "WhiteValley/SnowMonument.txt": {
+    "resource": "Dialogue/npc-prose-93bcc078d9f487e8.txt",
+    "source": "d4915c936147f128f3568495798e63c4911170071c999cdec44df033dc6da7f9",
+    "updated": "7820420bed91fe05a930252c37b2747258069a4c85444d9b8d4e96506048fcc0"
+  },
+  "WhiteValley/SquadLeader.txt": {
+    "resource": "Dialogue/npc-prose-858e4f5d8cfbb09f.txt",
+    "source": "489bfe67a5cd820339274c1ade83fa999d1c9af80cfd8112a7498d191c56f97f",
+    "updated": "1d71cda0525e0779a409a37fdbc9159d782a879d994a9c6a41ff63f53e47065f"
+  },
+  "WhiteValley/Wanderer_Charlotte.txt": {
+    "resource": "Dialogue/npc-prose-6841f2ce46d05407.txt",
+    "source": "ccee4aeb08eacd1db3aefcee0f3b400730df07d495acd55d912b95ede0f0e74d",
+    "updated": "6c9b9b5f855fc00926b681a7bcbd49631f3a34407230712e57cb25e007e29087"
+  },
+  "WoomyonWoods/Castle-GI/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-dd8191767545fbe4.txt",
+    "source": "b7e02bc11ee91837e02d9423e5b351c82a551fefa0e5ef9271ac58392f7f3d8a",
+    "updated": "1ec2f4c8a351a669f771e3a295354fa2b1d9b01aee0a7d77eb0b454e68a977c6"
+  },
+  "WoomyonWoods/Castle-GI/Crafting.txt": {
+    "resource": "Dialogue/npc-prose-da108603759e9c3b.txt",
+    "source": "96ddcbbfa2659d905504043cb8e086c07dd07e8c94274f9e9dc5472991d0ef36",
+    "updated": "08fb2331d42b1696d4c6ac3fb8ff6a610243b5c53224aa2e64f5563900ddb7b0"
+  },
+  "WoomyonWoods/Castle-GI/Drapery.txt": {
+    "resource": "Dialogue/npc-prose-56b7a5bb3125e383.txt",
+    "source": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
+    "updated": "508e208f082685aa3e2ba9c512b6b5c5d7b558877c90d48b6b59874eefdbd276"
+  },
+  "WoomyonWoods/Castle-GI/Jewellery.txt": {
+    "resource": "Dialogue/npc-prose-bdde461c4ad9ee8b.txt",
+    "source": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
+    "updated": "1207a2dc6630ccff356bdd8d778f4f685a6a6e8db51120f2ccb35ce19a00dadd"
+  },
+  "WoomyonWoods/Castle-GI/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-a5997d3d3996dad8.txt",
+    "source": "467fd5754168dbfae4b0a8d25ea42cca4d3d86f81570fb512c2e83c1245657e5",
+    "updated": "00b725fd3155e185ce7b6812ce0408f2419cab9d02707951ba860aaa99c17e65"
+  },
+  "WoomyonWoods/Castle-GI/Potion.txt": {
+    "resource": "Dialogue/npc-prose-0fe9e2e3ad401284.txt",
+    "source": "385448bfeaabe2279fd924ef08adf1fb227b52804d29348f7e3ac89dce07e4e0",
+    "updated": "3be57fc6fc23e4ab4718a9b9231190d589a7b712ae1ea58df0c0e93b6303d942"
+  },
+  "WoomyonWoods/Castle-GI/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-1c3ea83e507f0c6a.txt",
+    "source": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
+    "updated": "0cda18671ed980f4d042dd575cc72d801ea970f5e8d3d860fe58b4d856e4d235"
+  },
+  "WoomyonWoods/Castle-GI/Stones.txt": {
+    "resource": "Dialogue/npc-prose-67a24187767c1df4.txt",
+    "source": "730cd3c66dfb3461b00181e0213f8eac983fe7f804b49e1dc2acb2331b4c015c",
+    "updated": "337e75a196d7453e45278aac7ea2ae94f5a2f159fecf81477534e0afe4c4f139"
+  },
+  "WoomyonWoods/Castle-GI/Transporter.txt": {
+    "resource": "Dialogue/npc-prose-0dddeb87953fb4a1.txt",
+    "source": "cd93cbf84dfdd0385b509d5ec337c531d9350e7dbbb5eecc149bcdca7eece620",
+    "updated": "f4467f366e0c88b91fb5b22821ed85d0bfb1dfcdfa3370a5125e141c5c6781fd"
+  },
+  "WoomyonWoods/Castle-GI/TrustMerchant.txt": {
+    "resource": "Dialogue/npc-prose-0425d16aa3294136.txt",
+    "source": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
+    "updated": "b107f388d9f331b94a7e32d04b093b6c6c3436f13374789235565c2c50813c19"
+  },
+  "WoomyonWoods/Castle-GI/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-b2eb94babbcff017.txt",
+    "source": "cb1092e7cefda170fcfb0bb56079d416b2bf92f341cbfcd91f25b31d441626d2",
+    "updated": "3dec50f6cd131021c412dc166f902d8f4c870ed1dfc59d5d1e310e034180bd40"
+  },
+  "WoomyonWoods/Castle-GI/Weaponsmith.txt": {
+    "resource": "Dialogue/npc-prose-5cd0112fbffde31b.txt",
+    "source": "ce13f1e38fb95cbf1520474d0e905422c6dea8eae9ff848fcf4fbacebde54ba3",
+    "updated": "073ac33b189f1b7770a46d5e8897f55e4d09ef101d19805ef69b05c862ccd973"
+  },
+  "WoomyonWoods/Fortress/Blacksmith.txt": {
+    "resource": "Dialogue/npc-prose-dc67fd2adef195d3.txt",
+    "source": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406",
+    "updated": "f9e5ab4f0f39ed7a8281aac93cb3f2577405495ecaddc30601a91c1cc08742a1"
+  },
+  "WoomyonWoods/Fortress/Butcher.txt": {
+    "resource": "Dialogue/npc-prose-43c46eb49515bd81.txt",
+    "source": "acdfea0aaaa3bbf45c50fe71ffd0403e5059be7df3258545c33b87ca4ec7058c",
+    "updated": "76a5fb2302487058ba6d1231f12c675cc138674c244d95e7f605108ade56bf97"
+  },
+  "WoomyonWoods/Fortress/Drapery.txt": {
+    "resource": "Dialogue/npc-prose-a982fa4237b5e0c2.txt",
+    "source": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
+    "updated": "7a7e7a27103f004ced17b02947454f024778645ae86e21f24565d3ce17263f9e"
+  },
+  "WoomyonWoods/Fortress/Master.txt": {
+    "resource": "Dialogue/npc-prose-81e49f44863ed101.txt",
+    "source": "af64dcd0d8f72a69759e6bfd24c6c60618e8b5d0ad258b8da042a10da5a6c094",
+    "updated": "6c049665240a55591ccd26048aab39d708e3db6108fc9f689ef59082e328443a"
+  },
+  "WoomyonWoods/Fortress/Potion.txt": {
+    "resource": "Dialogue/npc-prose-e9bdfd7e3b3eb7e0.txt",
+    "source": "eebd6502c06d94d88747a0e2414b4e724ef75cdeff1a6d5459cab1b256a20582",
+    "updated": "7d2daa104fc8c1de914aa227aec8d7e26ed2754e303d5397bc052fa519316619"
+  },
+  "WoomyonWoods/Fortress/SubjugationLead.txt": {
+    "resource": "Dialogue/npc-prose-52d31d35e3e8926c.txt",
+    "source": "5dc06a500d88701acee06b9e49e027cc1750545006b08ad88411ecf74d255a47",
+    "updated": "be26cc0c827aa69d0543378ef2ecbae1276f5398a6c365c9527c84a59436389a"
+  },
+  "WoomyonWoods/InsectCave/Soho.txt": {
+    "resource": "Dialogue/npc-prose-5018e95b4cbfc912.txt",
+    "source": "eb17a267620686b5247e9c600a1570309c80881f6a3e4794b96e53adec39b098",
+    "updated": "47f8b91dad16713c27d08f33b173553fee04781205b7295f22f8c5f8ae1dd1c6"
+  },
+  "WoomyonWoods/SeokchoValley/Grocery.txt": {
+    "resource": "Dialogue/npc-prose-a197c0cebcfdc9ea.txt",
+    "source": "40c41da2e9657f2da68f72e2de2bdf73bf16a93d89569a67ec1bf7cb217b2306",
+    "updated": "41b81188fdd68bd8daa76bda8ed619b61072bd70b18d7a2306b5931d0217d4f5"
+  },
+  "WoomyonWoods/SeokchoValley/Merchant.txt": {
+    "resource": "Dialogue/npc-prose-f1d8719f95c9c0dc.txt",
+    "source": "e33f0590322cd6f65bfa171a3a932d93f14de39e4b2f2acf79cd46bb4591b2e5",
+    "updated": "a99023db1a986b0d71dbddcf4dcdac9a75a19584c3b276a708635d40b8869e09"
+  },
+  "WoomyonWoods/SeokchoValley/TrollMine/Transporter.txt": {
+    "resource": "Dialogue/npc-prose-ee35fcc857ad4d37.txt",
+    "source": "4d24316ce24e43d8a84ee42087339a4a5d736ee35262638ce3375bb7c49f00d3",
+    "updated": "833dd0596805b1f7b388a7920ccf449f9f603203b18d3af0abdf69c52d65e30b"
+  },
+  "WoomyonWoods/SeokchoValley/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-52afa0c1a14da078.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "e7150f8996b916dc9bd43b15ad448cc4e775a25a98f892f0b4956e2d7cb89e19"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice.txt": {
+    "resource": "Dialogue/npc-prose-54a17266e3adf1e1.txt",
+    "source": "df79a4ecef9377e48fc17787adef334054e580513a6081d9098ef5f2d5c1b86b",
+    "updated": "c71a5ed95fd14593df9f855cfc6f919dc769ff8dbe5898d7de68ce75e1ef56b9"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice2.txt": {
+    "resource": "Dialogue/npc-prose-d0dcb42a31134a8d.txt",
+    "source": "f971d77bd467bd106d6520c99e25ffb886153b03e3e2469a5d173b076cb8ddfc",
+    "updated": "4cf153871fdf07423c25bca8144ecaca492038a2ddf25851eea6f1dc5cfe7e4a"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice3.txt": {
+    "resource": "Dialogue/npc-prose-74fb8b9872584760.txt",
+    "source": "4c25a4e5dab4813d77efc037ab93a60172dfdae0045ee01e919c7e9f54e9708d",
+    "updated": "6ca2b04bb6d29fa72a39d91e01d14dca36ac34faa559516226e4c80de02fe924"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice4.txt": {
+    "resource": "Dialogue/npc-prose-e36b9adfc894dd86.txt",
+    "source": "982d1dcfbed605d5f52b5566cade9567ec5a2bc12d9ed6f03388e0f1ae877eb7",
+    "updated": "080b793777c161c3868568e5bde19e084d8531fce4ded5e470a4810720d9e3f3"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice5.txt": {
+    "resource": "Dialogue/npc-prose-f9bcf3ccd25b1131.txt",
+    "source": "e823914efe84864a1fc148d6d845fe714b419acc89866354188183f67383131e",
+    "updated": "8b73e84da2d785d0ad3a4335f3676aef1022d2a3e8b0161e5b60f09b86ec3f58"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice6.txt": {
+    "resource": "Dialogue/npc-prose-aa491155996b9051.txt",
+    "source": "0852745134030b865273920443e87a771a476b470b6f238df5e2dbd876bb09e6",
+    "updated": "2ca84d853d8e50eace809081edc0b391f1cd8ecd6767235b5d7037559443e34d"
+  },
+  "WoomyonWoods/TaoistVillage/Apprentice7.txt": {
+    "resource": "Dialogue/npc-prose-3974ed528adc9a21.txt",
+    "source": "5962e5c08f68f1ee259a822e68f6e0939756e61ef948f7f020ff1814bad66232",
+    "updated": "18fe0dbab431da103cdb2423ae66d93c872e0d2e5eb13e7e4b052cab5bc8063a"
+  },
+  "WoomyonWoods/TaoistVillage/BigTaoist.txt": {
+    "resource": "Dialogue/npc-prose-3099d9253b99cab2.txt",
+    "source": "911a5edd4dc638eedf54819d0314cbcf2b438f32ba02d6d951091146ece02ebd",
+    "updated": "7000b1073bb3974a7c34e9f15580f59f7c04e29b05b2c4b54713a2e0668b3058"
+  },
+  "WoomyonWoods/TaoistVillage/Books.txt": {
+    "resource": "Dialogue/npc-prose-5030dc112b402288.txt",
+    "source": "890ce8e4a07803caffc3214b5ee34724bd83d447a9128a4446848a033ad010b9",
+    "updated": "0be4e8b754c8af844a1774028bac50366a2a40562c8f02daf6549feaad18b054"
+  },
+  "WoomyonWoods/TaoistVillage/BrokenCarriage.txt": {
+    "resource": "Dialogue/npc-prose-93187f411a0bf64d.txt",
+    "source": "ef2c3a81c926481170b9a7408250dbfe2a329de2676680ee599302bfdf24d22b",
+    "updated": "f51f705ec77e46e1549c87f469d5719270afa4740a156a07938c062d34e14779"
+  },
+  "WoomyonWoods/TaoistVillage/CaveGuideTV.txt": {
+    "resource": "Dialogue/npc-prose-6e64e331e3f2da4c.txt",
+    "source": "2c3b7cfc3ae4fffd3b4b639815c0171726e096d789cc171d841192bf343c3b95",
+    "updated": "53d64bce653cdfef36c075c83589d7b91daa3d21f42a3eaad53b10f40424329d"
+  },
+  "WoomyonWoods/TaoistVillage/Dealer.txt": {
+    "resource": "Dialogue/npc-prose-5e5ba2933907c80c.txt",
+    "source": "b4dd11e14b1364739d5cbcb5e5f72394e70b7939cda757b4d239c46726664dc2",
+    "updated": "bea57b1b4e04586f72fcbddf61394fe7af93aca779372cdb7ca2ce3e71b4cec9"
+  },
+  "WoomyonWoods/TaoistVillage/Drapery.txt": {
+    "resource": "Dialogue/npc-prose-d96e56951c55c656.txt",
+    "source": "98f77ffc6ace0f640623545a3cfe28f32ca2fcfd566aa0d10a8da1853e984f7c",
+    "updated": "787a4f539794c908928f4e76044236b0feb593ad565246f489b00245afcdd8ae"
+  },
+  "WoomyonWoods/TaoistVillage/InvestigatorTV.txt": {
+    "resource": "Dialogue/npc-prose-1b206c34ed8008f5.txt",
+    "source": "98cdb39d5c27492391cd3eaaf8c731f2316f0a1f4ed207cd6eb588f0b66cfd3e",
+    "updated": "2a93fd0d66e861994f472bd8b34c2556467730534c28c1c077413e7cd76f70b0"
+  },
+  "WoomyonWoods/TaoistVillage/Jewellery.txt": {
+    "resource": "Dialogue/npc-prose-8a4105ed6c2adb27.txt",
+    "source": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
+    "updated": "9690246d8b94005639b18170df09423c1ff1f42b91b5fde2926682e2cf00e404"
+  },
+  "WoomyonWoods/TaoistVillage/LeadTrainerTV.txt": {
+    "resource": "Dialogue/npc-prose-25548193c3f4b27e.txt",
+    "source": "3c26298d0410a8266b4fccaea7a2fe218b3242d9916a3ce4fb0b4df5cfe19ef5",
+    "updated": "aa50cdfe2b13f4aca6bdfc95dbd1ed8c0618edf96d8df8fa14257ad5ae95d1df"
+  },
+  "WoomyonWoods/TaoistVillage/MasterMK.txt": {
+    "resource": "Dialogue/npc-prose-81ffbe5d800afb5d.txt",
+    "source": "a5c5fdbe8b55686863bc4c2f15420ede48bcfb6e7c617bdd534f43834c370f57",
+    "updated": "f7b798787a8d94e3ebcee63aed28d69a5cfe872f25d0e5c93295a51ae51fd25f"
+  },
+  "WoomyonWoods/TaoistVillage/Peddlar.txt": {
+    "resource": "Dialogue/npc-prose-ceb7c395c5ac1a2c.txt",
+    "source": "eed62cc5d2718cb4a83d76dbfc1c2c277e95f7b22bad822d1f66dce960bdca2b",
+    "updated": "e68270f650c7d8d783599338fe93004d6009ab008e5193cdd0e34914cf9ef180"
+  },
+  "WoomyonWoods/TaoistVillage/Perry.txt": {
+    "resource": "Dialogue/npc-prose-68ca06d736b3dc32.txt",
+    "source": "0e317e07a80640a3865112255b221731296f14a01070fc3203eea5876d736ceb",
+    "updated": "6f47c346ff836ac1dec0088efa852642a8ac5538330cb03617e364f0c601b0f3"
+  },
+  "WoomyonWoods/TaoistVillage/Potion.txt": {
+    "resource": "Dialogue/npc-prose-7ee6810c4901268b.txt",
+    "source": "ce4ff0d57bdf20d7a300ee5828ac8e4d37a2b136c97d8130a6a1ac5c45e52bef",
+    "updated": "3bc5e7f286ef8337219aa302c62ccf313d473399c64dfe10f707471e50ad9714"
+  },
+  "WoomyonWoods/TaoistVillage/Potion1.txt": {
+    "resource": "Dialogue/npc-prose-6be949527d6e165d.txt",
+    "source": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
+    "updated": "87d16ddbb6e607a14aad5d071aa32ee7a668cde22391c1702ffe433b23b827e6"
+  },
+  "WoomyonWoods/TaoistVillage/TrainerTao.txt": {
+    "resource": "Dialogue/npc-prose-fc4a6b56a965da2d.txt",
+    "source": "25a2abe0e9a39cf3477b306ddf1841a9b5e6f39ea0c9151f7539c00e4c4338cc",
+    "updated": "6a41f2e243374ac9d81bf54225b03d906cbe3476097b0dd13ebc1f5d4756eb91"
+  },
+  "WoomyonWoods/TaoistVillage/Transporter.txt": {
+    "resource": "Dialogue/npc-prose-0e1411859c93a786.txt",
+    "source": "0c1d3a7f879fd3ab77a84d8f172e798157db7d56f0353e90bce8d4a1f8f47e4d",
+    "updated": "908e03d2d36ad6d2b261c482d7b16026eb5ae9f0eabb0290caec1c5ed881d2c0"
+  },
+  "WoomyonWoods/TaoistVillage/TreePath/CrushedBonesTP.txt": {
+    "resource": "Dialogue/npc-prose-2264f4b2f89a291a.txt",
+    "source": "f2a2948cf045398c4b0c66145e4cf1342e0f5294c9067d0fceae5403a507b581",
+    "updated": "a136d7ef7cefece84c6d991fa23f3401b177540df5543232954bf435f9a6f481"
+  },
+  "WoomyonWoods/TaoistVillage/TreePath/Pillar.txt": {
+    "resource": "Dialogue/npc-prose-166aae68ba0f765d.txt",
+    "source": "05a22ca5553b1608daf03cc6304057177b796cba00b3869fb7d4152aaba2efa9",
+    "updated": "356d1f2b6bfd0c1f273ee93552f00a176633ec7fc354de5a5504acb5b84bc36c"
+  },
+  "WoomyonWoods/TaoistVillage/Warehouse.txt": {
+    "resource": "Dialogue/npc-prose-cfa8e98bc4f9967e.txt",
+    "source": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
+    "updated": "e6cabf988d908fa91c7735eefffc81e5dc0368b66096556341db2282822e7cc6"
+  },
+  "WoomyonWoods/TaoistVillage/Weaponsmith.txt": {
+    "resource": "Dialogue/npc-prose-2ce59eb27e19915d.txt",
+    "source": "f7178734eac8af879218b8c56739e7fe7bc7024982bd0b42e23ebeaf047d7275",
+    "updated": "726f24a1cb3b9d9bb7db30b2388f88b901f1797098a74dc32575982d2f7e4ab3"
+  },
+  "WoomyonWoods/WoomaTemple/Stone.txt": {
+    "resource": "Dialogue/npc-prose-fd21503b3ca48b9c.txt",
+    "source": "9c0dc289ac271c6ced9f5f7b647c8c50aa3e1e9c0c7d77c2a6d76c64a5f8512b",
+    "updated": "b3f42afdc4387fd58fa7487d6e90790238d10b4e0296ebbdda3ca2b38842e35d"
+  }
+}

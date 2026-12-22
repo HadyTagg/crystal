@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I don't buy from killers.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Good day, <$USERNAME>.
+I'm looking for all kinds of materials.
+ 
+The right materials make useful kit
+when you've a long road ahead.
+I pay well. If you've something to sell,
+bring it to me and I'll look it over.
+ 
+<Sell/@Sell> materials.
+ 
+<Close/@exit>
+
+[@Sell]
+#SAY
+Show me what you've brought.
+
+[Types]
+16

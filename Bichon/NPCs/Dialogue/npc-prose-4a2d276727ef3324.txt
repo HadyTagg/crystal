@@ -1,0 +1,62 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Let's make sure the clasp holds before you take it into the cold.
+ 
+<View/@BuySell> Store.
+<Repair/@Repair> Jewellery.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+You can repair various kinds of Jewellery.
+  
+<Back/@main>
+
+[Types]
+5
+6
+7
+
+[Trade]
+NagaNecklace
+PheonixBead
+AmberNecklace
+LanternNecklace
+HornRing
+IronRing
+WhiteJadeRing
+BlueRing
+BlackRing
+SerpentEyeRing
+PearlRing
+GoldRing
+SteelBracelet
+LargeBracelet
+StrainBracelet
+MonkBracelet
+EbonyBracelet

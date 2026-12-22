@@ -1,0 +1,10 @@
+[@Main]
+#SAY
+Wait. Please, don't go. My father went into the mines looking for loot.
+He hasn't come back. I don't want to go down there alone.
+
+<Close/@exit>
+
+[Quests]
+74
+-74

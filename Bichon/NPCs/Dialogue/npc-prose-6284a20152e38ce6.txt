@@ -1,0 +1,110 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I will not aid a murderer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+You stand in Bichon Wall Palace.
+I am the Administrator. State your business.
+<Request Guild creation/@CREATEGUILD>
+<Request Guild war/@REQUESTWAR>
+A war costs {Gold/Gold} <$GUILDWARFEE> and lasts <$GUILDWARTIME> minutes.
+<Request Sabuk conquest war/@requestcastlewar>
+<Ask how to create a Guild/@buildguildexp> || <Ask about Guild war/@guildwarexp>
+
+ 
+
+[@buildguildexp]
+#SAY
+The palace requires two things
+before it will register your guild:
+One million {Gold/Gold} and the Horn of WoomaTaurus, who lives
+deep within the Wooma Temple in Woomyon Woods.
+Guild names cannot contain special characters.
+Choose yours with care.
+Any guild named with alt codes or spaces
+will be deleted without a refund.
+<Back/@main>
+
+[@guildwarexp]
+#SAY
+<Guild war/@guildwar2> is a formal declaration of war.  
+To curb bloodshed between guilds, 
+the government permits <legal/@warrule> guild wars. 
+Once <requested/@propose>, a guild war lasts 3 hours. 
+The fee is <$GUILDWARFEE> {Gold/Gold}. 
+ 
+<Back/@main>
+
+[@guildwar2]
+#SAY
+When you request a guild war, allies' names turn blue.
+Enemy names turn orange.
+If you're online during a guild war, the message
+'War with {nnn} guild' appears in the chat window.
+Killing a member of the enemy guild does not
+count as player killing.
+<Back/@guildwarexp>
+
+[@warrule]
+#SAY
+Do not wage war in the village.
+Fight well clear of the village
+or in a designated contest area, such as certain buildings.
+A player killer's ID stays red,
+even during war.
+ 
+<Back/@guildwarexp>
+
+[@propose]
+#SAY
+Only the guild chief may
+request a guild war.
+<Back/@guildwarexp>
+
+[@donate]
+#SAY
+The palace isn't accepting donations yet.
+ 
+ <Back/@main>
+
+[@requestcastlewar]
+#SAY
+Sabuk Wall conquest
+<$CONQUESTSCHEDULE(1)>
+To apply, bring a ZumaRelic. You must be able to manage guild ranks.
+Only one guild may apply at a time.
+<Apply for Sabuk conquest/@requestcastlewarnow>
+<Back/@main>
+
+[@requestcastlewarnow]
+#IF
+CONQUESTOWNER 1
+#ACT
+BREAK
+#SAY
+Your guild already holds Sabuk Wall.
+<Back/@main>
+#IF
+CONQUESTAVAILABLE 1
+CHECKCONQUEST 1
+CHECKPERMISSION 1
+CHECKITEM ZumaRelic 1
+#ACT
+SCHEDULECONQUEST 1
+#SAY
+Attacking guild for Sabuk Wall
+<$CONQUESTSCHEDULE(1)>
+<Back/@main>
+#ELSESAY
+Check your permissions and ZumaRelic.
+You cannot apply during a battle or while a challenge is pending.
+<$CONQUESTSCHEDULE(1)>
+<Back/@main>

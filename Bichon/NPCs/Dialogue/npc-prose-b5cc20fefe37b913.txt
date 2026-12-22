@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Put down your pack. Are you here for storage or a parcel?
+ 
+<Access/@Storage> Storage
+
+You have <$PARCELAMOUNT> parcels waiting for you.
+Please visit Jessica inside the Inn
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What item do you want to store or withdraw?
+ 
+<Back/@Main> - <Close/@exit>
+

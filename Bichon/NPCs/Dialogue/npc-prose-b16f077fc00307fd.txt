@@ -1,0 +1,22 @@
+[@Main]
+#SAY
+I keep the guild's stores and its parcels. What do you need?
+ 
+<Access/@Storage> your storage.
+
+You have <$PARCELAMOUNT> parcels awaiting collection.
+
+<Send/@SendParcel> a parcel.
+
+<Collect/@CollectParcel> your parcels.
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What are you leaving with me, or taking out?
+ 
+<Back/@Main> - <Close/@exit>
+

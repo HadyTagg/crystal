@@ -1,0 +1,8 @@
+[@Main]
+#SAY
+A broken carriage. Its cargo is gone.
+<Close/@exit>
+
+[Quests]
+-87
+88

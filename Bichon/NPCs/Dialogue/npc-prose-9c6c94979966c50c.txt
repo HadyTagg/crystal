@@ -1,0 +1,21 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't speak to a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Across the bridge is a plot for statues
+of the top 10 World Heroes and
+10 Continental Heroes. They earned
+their glory for the continent of Mir.
+If you want their names,
+look at the statues.
+ 
+<Close/@exit>

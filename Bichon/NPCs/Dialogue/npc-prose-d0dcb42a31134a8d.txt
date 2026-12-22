@@ -1,0 +1,8 @@
+[@main]
+The woods they call the Tree Path lie to the
+north of this Taoist School.
+The trees grow close together there.
+It's dark even during the day.
+Even people raised here lose their way among them.
+If you go, watch where you put your feet.
+<Ok/@exit>

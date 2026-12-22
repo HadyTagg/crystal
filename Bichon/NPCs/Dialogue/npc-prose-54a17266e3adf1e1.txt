@@ -1,0 +1,10 @@
+[@main]
+A villain stole our {HolySword/LightSteelBlue} long ago,
+the finest blade this school ever had.
+The old tale says it was so sacred
+that one strike could call up a storm and bring out dragons.
+Whether that's true, I can't say. But if the sword still exists,
+we can't know how far its power might reach.
+<Thanks/@exit>
+
+[Quests]

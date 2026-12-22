@@ -1,0 +1,38 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll do no work for the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+I'm Bill, a master artisan. 
+I've forged weapons for years.
+
+Your weapon: {<$WEAPON>/CORAL}
+
+<Special/@SRepair> repair for a weapon.
+ 
+<Close/@exit>
+
+[@SRepair]
+#SAY
+The forge is hot. Show me what needs a special repair.
+ 
+ 
+<Close/@exit>
+
+[Types]
+1
+
+[Quests]
+29
+54
+-54
+59
+-59

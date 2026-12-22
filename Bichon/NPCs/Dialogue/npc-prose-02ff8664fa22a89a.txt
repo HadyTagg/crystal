@@ -1,0 +1,31 @@
+[@main]
+Kneel, little thing. I can tear
+time open and send you through.
+<To the Past!/@tele>
+<I will stay here/@exit>
+
+[@tele]
+#IF
+LEVEL > 39
+#ACT
+goto @level40
+#ELSEACT
+goto @lowlevel
+
+[@lowlevel]
+#IF
+LEVEL > 32
+LEVEL < 40
+CHECKITEM TimeStonePiece 1
+#ACT
+TAKEITEM TimeStonePiece 1
+MOVE 6 63 247
+#ELSESAY
+You come to me without a {TimeStonePiece/LightSteelBlue}.
+<Close/@exit>          
+
+[@level40]
+#ACT
+MOVE 6 63 247
+break
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

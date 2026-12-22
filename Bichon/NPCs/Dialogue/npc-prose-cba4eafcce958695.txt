@@ -1,0 +1,14 @@
+[@Main]
+#SAY
+<$USERNAME>. I'm Jerald.
+I command a regiment of archers.
+They brought us here for the war.
+I'd like to get us home soon.
+
+<Close/@Exit>
+
+[Quests]
+-19
+20
+-20
+21

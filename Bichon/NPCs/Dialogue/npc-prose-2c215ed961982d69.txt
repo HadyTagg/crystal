@@ -1,0 +1,83 @@
+[@main]
+#SAY
+Leave the sea dust at the door, Mirian <$USERNAME>.
+I'm the Guild Territory Merchant.
+I handle territory rentals and sales.
+
+<What is/@info> a guild territory?
+I want to <rent/@rent> a guild territory.
+I want to <go/@move> to my guild territory.
+I want to check the <list/@agitbuy> of guild territories.
+I want to <trade/@trade> my guild territory.
+
+[@info]
+#SAY
+A guild territory is a place your guild can call its own.
+You can speak in confidence there
+instead of looking over your shoulder
+in a dark corner of the village.
+Meet, talk or spend time together
+away from the rest of the town.
+Think of it as your guild's home.
+
+<Back/@main>
+
+[@rent]
+#SAY
+Rent costs <$GUILDRENTFEE> gold from the guild bank.
+Only the guild leader can rent an available territory.
+<Rent/@agitreg>
+<Back/@main>     <Cancel/@exit>
+
+[@agitreg]
+#IF
+INGUILD
+#ACT
+BUYGT
+#SAY
+Check your messages for the result of your request.
+<View territories/@GuildTerritory>
+<Back/@main>
+#ELSESAY
+You must belong to a guild to rent a territory.
+<Back/@main>
+
+[@move]
+#SAY
+I can take guild members to their own territory.
+Speak to the transporter there to return to Bichon.
+<Move/@agitmove>
+<Back/@main>     <Cancel/@exit>
+
+[@agitmove]
+#ACT
+TELEPORTGT
+#SAY
+Still here? Check your messages.
+<Back/@main>
+
+[@agitbuy]
+#SAY
+The list shows who owns each territory and which are for sale.
+<View territories/@GuildTerritory>
+<Back/@main>
+
+[@trade]
+#SAY
+A guild leader can buy a listed territory.
+To put your own territory up for sale, visit it first.
+<Trading options/@agittrade>
+<Back/@main>     <Cancel/@exit>
+
+[@agittrade]
+#SAY
+Choose a listing to review its price before buying.
+To list or withdraw a sale, speak to your territory's transporter.
+<View territories/@GuildTerritory>
+<Travel to our territory/@move>
+<Back/@main>
+
+[@GuildTerritory]
+#SAY
+Select a territory to see the asking price.
+<Back/@main>

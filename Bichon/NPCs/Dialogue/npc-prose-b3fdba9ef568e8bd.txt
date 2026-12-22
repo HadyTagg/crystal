@@ -1,0 +1,135 @@
+[@Main]
+#SAY
+If you're going below ground, check your lamp before you need it.
+ 
+<View/@BuySell> the wares. 
+<Repair/@Repair> your gear.
+<Ask/@Ask> about supplies.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+Mind the lamp. What are you buying or selling?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+I still have these on the shelf if you want them back.
+ 
+<Back/@Main>
+
+[@Repair]
+#SAY
+I mend torches. Show me what you've got.
+
+[@Ask]
+#SAY
+I stock <Candles/@candle>, <DungeonEscapes/@dungeonescape>, <RandomTeleports/@randomteleport>,
+and <RepairOil/@repairoil>.
+Word is that <TownTeleport/@townteleport> scrolls
+sometimes turn up among monster spoils.
+ 
+<Back/@Main>
+
+[@candle]
+#SAY
+Light a candle before the dark closes in.
+Without one, you won't see a thing.
+ 
+<Back/@Ask>
+
+[@dungeonescape]
+#SAY
+A DungeonEscape scroll pulls you straight out of a dungeon
+to a field near the last village you visited.
+A DungeonEscape is weaker than a
+TownTeleport scroll, but it might still save your life.
+ 
+<Back/@Ask>
+
+[@randomteleport]
+#SAY
+A RandomTeleport scroll can wrench you
+to a random spot in the same area.
+Use one on the 1st floor of a dungeon and you'll land
+somewhere else on that same floor.
+If you're cornered and still have potions,
+it might buy you enough breathing room to use them.
+ 
+<Back/@Ask>
+
+[@repairoil]
+#SAY
+RepairOil restores some durability to the weapon in your hand.
+It's no special repair. Keep using the oil
+and the weapon's maximum durability
+will wear down over time.
+If the blade was cheap,
+a little oil now and then will keep you hunting
+without a trip back to town.
+ 
+<Back/@Ask>
+
+[@townteleport]
+#SAY
+Nobody makes TownTeleport scrolls now.
+The old craft died out.
+Monsters are rumoured to drop one now and then.
+Read it and it'll take you straight back to a village.
+ 
+<Back/@Ask>
+
+[Types]
+8
+12
+38
+13
+
+[Trade]
+Candle
+Torch
+EternalFlame
+TownTeleport
+RandomTeleport
+DungeonEscape
+TeleportHome
+GtTeleport
+GtInvite
+Amulet 1
+Amulet 100
+Amulet(M) 1
+Amulet(M) 400
+Amulet(L) 1
+Amulet(L) 600
+Amulet(XL) 1
+Amulet(XL) 800
+AmuletRevival
+AmuletOfRevival(L)
+GreenPoison(S) 1
+GreenPoison(S) 100
+RedPoison(S) 1
+RedPoison(S) 100
+GreenPoison(M) 1
+GreenPoison(M) 400
+RedPoison(M) 1
+RedPoison(M) 400
+GreenPoison(L) 1
+GreenPoison(L) 600
+GreenPoison(XL) 1
+GreenPoison(XL) 800
+RedPoison(L) 1
+RedPoison(L) 600
+RedPoison(XL) 1
+RedPoison(XL) 800
+BluePoison(S) 1
+BluePoison(S) 200
+BluePoison(M) 1
+BluePoison(M) 400
+BluePoison(L) 1
+BluePoison(L) 600
+BluePoison(XL) 1
+BluePoison(XL) 800
+WarGodOil

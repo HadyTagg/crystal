@@ -1,0 +1,50 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't take a killer's gold.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Let's see your wrists. What are you looking for?
+I see you're wearing: {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> bracelets or gloves.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Show me the bracelets or gloves that need repair.
+  
+<Back/@main>
+
+[Types]
+6
+
+[Trade]
+IronBracelet
+ThinBracelet
+LeatherGlove
+SilverBracelet
+SteelBracelet
+LargeBracelet

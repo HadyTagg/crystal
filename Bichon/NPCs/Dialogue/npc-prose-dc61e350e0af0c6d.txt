@@ -1,0 +1,12 @@
+[@Main]
+#SAY
+I'm Master Mage Don. What's your name?
+Come in. You're welcome under my roof.
+
+<Close/@exit>
+
+[Quests]
+-10
+11
+-11
+12

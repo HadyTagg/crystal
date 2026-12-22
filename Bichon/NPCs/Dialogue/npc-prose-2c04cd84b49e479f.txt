@@ -1,0 +1,50 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Bracelets first. A clasp ought to hold when you fall.
+I see you're wearing: {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> Bracelets or Gloves.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+You can repair various kinds of Bracelets and Gloves.
+  
+<Back/@main>
+
+[Types]
+6
+
+[Trade]
+IronBracelet
+ThinBracelet
+LeatherGlove
+SilverBracelet
+SteelBracelet
+LargeBracelet

@@ -1,0 +1,21 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Something isn't right in this village.
+I'll find out what.
+
+<Close/@exit>
+
+[Quests]
+130
+-130

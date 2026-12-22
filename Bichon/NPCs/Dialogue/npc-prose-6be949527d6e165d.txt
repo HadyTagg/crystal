@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Which poison are you after? Say the name plainly.
+ 
+<Purchase/@Buy> Poison.
+ 
+<Close/@exit>
+
+[@Buy]
+#SAY
+Which poisons would you like to buy?
+ 
+<Close/@exit>
+ 
+[Types]
+13
+
+[Trade]
+GreenPoison
+RedPoison

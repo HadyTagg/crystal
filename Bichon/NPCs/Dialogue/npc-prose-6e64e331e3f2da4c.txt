@@ -1,0 +1,11 @@
+[@Main]
+#SAY
+I study the caves around here.
+
+<Close/@exit>
+
+[Quests]
+-117
+118
+-118
+119

@@ -1,0 +1,8 @@
+[@main]
+The worst spider in the woods is the {Rootspider/Crimson}.
+The {rootspider/Crimson} doesn't move. It keeps spewing larvae.
+As soon as one sees a person, it rushes straight at them
+and bursts.
+Kill the {Rootspider/Crimson} and the larvae stop coming.
+But bringing down a {Rootspider/Crimson} is hard work.
+<Ok/@exit>

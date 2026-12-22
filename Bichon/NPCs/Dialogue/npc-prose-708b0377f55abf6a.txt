@@ -1,0 +1,56 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't trade with the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Are you here to fish or to sell your catch?
+ 
+<Purchase/@Buy> fishing supplies.
+<Sell/@sell> fish.
+ 
+<Close/@exit>
+
+
+[@Buy]
+#SAY
+What do you need for the water?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@sell]
+#SAY
+Lay out your catch for me.
+ 
+ 
+ <Back/@main>
+
+[@BuyBack]
+#SAY
+Here are the items you can still buy back.
+ 
+<Back/@Main>
+
+[Types]
+28
+29
+30
+31
+32
+33
+
+[Trade]
+BlueFishingRod
+FishingHook
+FishingFloat
+FishDetector
+FishingReel
+FishBait 100

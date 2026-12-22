@@ -1,0 +1,19 @@
+[@Main]
+#SAY
+Let me see what the cave did to your clothes.
+ 
+<Repair/@Repair> Clothes
+ 
+<Close/@Exit>
+
+
+[@Repair]
+Lay the torn clothes on my bench.
+
+<Back/@Main>
+
+[Types]
+2
+4
+9
+10

@@ -1,0 +1,5 @@
+[@MAIN]
+#SAY
+My squad was ambushed. Keep your eyes on the trail.
+ 
+<Close/@exit>

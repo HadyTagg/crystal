@@ -1,0 +1,46 @@
+[@Main]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Your name is not going in this ledger.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Joseph. I handle consignments for Prajna
+Island. The ledger is shared with Bichon
+Province, Mongchon Province, Tao Village
+and Past Bichon. List your goods here
+and all five merchants can see them.
+ 
+<View Market/@Market>.
+
+
+
+<Close/@exit> <Help/@help>
+
+[@help]
+#SAY
+Read the terms before you put anything
+on my ledger. 1. Consignment fee:
+   1% of the selling price is due once the sale is confirmed.
+2. Trust money: Pay 1,000 {Gold/Gold} when you consign
+an item. 3. Listings are removed automatically after 100
+   days.
+4. You can list up to 30
+   items for sale.
+5. Trust money can be set between
+   1,000 - 50,000,000 {Gold/Gold}. 
+<Back/@main>
+
+[@Market]
+#SAY
+
+
+[@Consignment]
+#SAY
+What would you like to sell?

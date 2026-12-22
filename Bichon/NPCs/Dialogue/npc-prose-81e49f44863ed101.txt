@@ -1,0 +1,19 @@
+;MasterShok Woomyon Woods
+[@main]
+#SAY
+My cabin's gone. I had nowhere to go but here.
+
+<Close/@exit>
+
+[Quests]
+-39
+40
+-40
+41
+-61
+62
+-62
+66
+-66
+101
+-101

@@ -1,0 +1,52 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Stay where I can see you. I've nothing to say to you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Peter, inspector out of Bichon. If
+anything moves that shouldn't, report
+it. I need witnesses, not guesses.
+ <Ask/@ask1> what he is investigating
+ <Ask/@ask2> about the Bottomless Pit
+ <Close/@exit>
+
+[@ask1]
+Unidentified monsters have been seen
+near the village. That's why I was sent.
+The locals talk about a place called
+the Bottomless Pit. I'm looking into
+whether the creatures come from there.
+ <Next/@next1>
+
+[@next1]
+We still haven't located the
+Bottomless Pit. If you find
+it, report back at once.
+ <Close/@exit>
+
+[@ask2]
+I only have what the villagers tell me.
+Something haunts the place. People have
+gone missing without a trace. They
+call it the Bottomless Pit, and they
+don't go into the wilds alone any more.
+ <Next/@next2>
+
+[@next2]
+That's all I know for certain. Ask the
+village chief if you want the rest.
+ <Close/@exit>
+
+[Quests]
+121
+-121
+131
+-131

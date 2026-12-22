@@ -1,0 +1,8 @@
+[@MAIN]
+#SAY
+The missing trainee. There's little left of him.
+
+
+[Quests]
+-93
+94

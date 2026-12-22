@@ -1,0 +1,51 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't trade with wicked folk.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Have you come for a necklace?
+Your necklace: {<$NECKLACE>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> a necklace.
+ 
+<Close/@Exit>
+
+[@BuySell]
+#SAY
+Which necklace are we trading?
+<Buy Back/@BuyBack> 
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@Main>
+
+[@Repair]
+#SAY
+Which necklace needs work?
+ 
+ 
+<Back/@Main>
+
+[Types]
+5
+
+
+[Trade]
+GoldNecklace
+PrecisionNecklace
+BlackNecklace
+EbonyNecklace
+YellowNecklace

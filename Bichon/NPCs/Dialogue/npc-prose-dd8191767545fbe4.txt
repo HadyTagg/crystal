@@ -1,0 +1,33 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Wayne, Master Artisan. Bring your weapon to the light. 
+I've worked steel for more years than I care to count.
+
+I see you're wearing: {<$WEAPON>/CORAL}
+
+<Special/@SRepair> Repair Weapon.
+ 
+<Close/@exit>
+
+[@SRepair]
+#SAY
+Traveller, You are lucky... We have the materials to do Special repairs.
+ 
+ 
+<Close/@exit>
+
+[Types]
+1
+
+[Quests]

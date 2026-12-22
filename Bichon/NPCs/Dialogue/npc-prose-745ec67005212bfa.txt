@@ -1,0 +1,98 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't carry a killer like you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Jason. I'm a wandering warrior.
+I take people and goods over rough roads.
+Pay the fare and I'll get you there safely.
+Ready to set out?
+ 
+Use the <Service/@tele>.
+Another <Time/@exit>.
+
+[@tele]
+#SAY
+Where would you like to go?
+
+The fare is 2000 gold.
+ 
+<<BorderVillage/@Border>>
+<<SerpentValley/@Serpent>>
+<<MudWall/@MudWall>>
+<<TaoistSchool/@TaoVillage>>
+<<CastleGi-Ryoong/@CastleGi>>
+<<WoomyonCamp/@Camp>>
+
+[@Border]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 0 289 617
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@Serpent]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 2 500 485
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@MudWall]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 3 361 342
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@TaoVillage]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 11 163 337
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@CastleGi]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 4 264 257
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@Camp]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 1 315 82
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@gold]
+#SAY
+I can't take you without the fare.
+
+<Exit/@Exit>
+
+[Quests]
+49
+-49
+57

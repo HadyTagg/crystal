@@ -1,0 +1,11 @@
+[@Main]
+#SAY
+Have you been below? There's something foul down there.
+There's a reason people still risk bringing a sack to fill.
+<Close/@exit>
+
+[Quests]
+138
+-138
+139
+-139

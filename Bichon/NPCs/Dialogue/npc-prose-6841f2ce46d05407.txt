@@ -1,0 +1,11 @@
+[@main]
+#SAY
+ Have you heard the stories they tell about Ice Hell?
+I can open the gate for you,
+if you have the nerve to go through.
+
+<Take me in/@Go>  <No thankyou/@Exit>
+
+[@Go]
+#ACT
+MOVE HELL201 408 426

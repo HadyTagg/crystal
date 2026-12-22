@@ -1,0 +1,27 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I don't offer advice to killers.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+New to these parts, <$USERNAME>?
+Press H to open the help menu.
+ 
+<Close/@exit>
+
+[Quests]
+1
+-2
+3
+7
+10
+13
+16
+19

@@ -1,0 +1,13 @@
+[@main]
+#SAY
+Where am I? I can't see the way out.
+
+<Exit/@exit>
+
+
+[Quests]
+105
+-105
+106
+-106
+107

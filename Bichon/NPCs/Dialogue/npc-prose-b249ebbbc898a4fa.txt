@@ -1,0 +1,26 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I've orders not to deal with you. Move on.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Bichon Wall posted me here to keep the
+Bottomless Pit sealed. They made it
+sound like watch duty. The things below
+never stop trying to break through.
+<We intend to protect the seal as well../@next>
+<I understand/@exit>
+
+
+
+[@next]
+You'd stand at the seal with me? Do you know
+what you'd be facing? Even if it were the
+monsters at Bichon Wall, I couldn't sanction it.

@@ -1,0 +1,46 @@
+[@main]
+#SAY
+ Last call. Pay at the
+ gangplank, then get aboard.
+ 
+ <To Bichon Province/@brdmove> Pay 2,000 {Gold/Gold} and board.
+ <To White Valley/@brdmove1> Pay 12,000 {Gold/Gold} and board.
+ <Talk/@talk> about the frontiers.
+ 
+[@talk]
+#SAY
+ Which frontier have you got your eye on?
+  
+ <White Valley/@talkWV>
+ <Back/@main>
+
+[@talkWV]
+#SAY
+ White Valley only recently made it onto the charts.
+ There's money there, if the things in the snow don't get you first.
+ 
+ <Back/@talk>
+
+[@brdmove]
+#IF
+CHECKGOLD > 2000
+#ACT
+TAKEGOLD 2000
+MOVE 0 253 673
+#ELSESAY
+You haven't the {Gold/Gold} for passage.
+Clear the gangplank.
+ 
+<Exit/@exit>
+
+[@brdmove1]
+#IF
+CHECKGOLD > 12000
+#ACT
+TAKEGOLD 12000
+MOVE WHITEVILLAGE 67 93
+#ELSESAY
+You haven't the {Gold/Gold} for passage.
+Clear the gangplank.
+ 
+<Exit/@exit>

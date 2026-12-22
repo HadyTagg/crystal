@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+No. I know what you'd use it for.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Tell me which poison you need, and keep the stopper in.
+ 
+<Purchase/@Buy> Poison.
+ 
+<Close/@exit>
+
+[@Buy]
+#SAY
+Which poison are you buying?
+ 
+<Close/@exit>
+ 
+[Types]
+13
+
+[Trade]
+GreenPoison
+RedPoison

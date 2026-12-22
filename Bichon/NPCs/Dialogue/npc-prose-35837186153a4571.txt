@@ -1,0 +1,83 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't pour for a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+A cup of wine, or some talk?
+ 
+<Purchase/@Buy> wine.
+<Talk/@talk>
+<Close/@exit>
+
+[@Buy]
+#SAY
+Here's what's in the cellar.
+ 
+<Close/@exit>
+
+[Types]
+13
+
+[Trade]
+WhiteWine
+RedWine
+Wine
+SnakeWine
+CannibalWine
+SpiderWine
+MongchonWine
+BloodWine
+
+[@talk]
+#IF
+CHECK [533] 1
+CHECK [534] 1
+#SAY
+Rumours have sharp teeth. What did you hear?
+ 
+"You studied an ancient <Language/@Lang>."
+"They say you're a crazy old <fool/@Fool>."
+"I'd rather not. Have you seen it <before?/@Before1>"
+"Never <Mind/@exit>
+#ELSESAY
+I've no tale for you today.
+ 
+<Close/@exit> 
+
+[@Lang]
+#ACT
+SET [537] 1
+#SAY
+Some rumours carry a grain of truth. 
+I studied an old tongue.
+I got nowhere until I visited the palace.
+Ask Emperor Far. He can be slow to stir.
+Take wine to loosen his tongue.
+<Close/@exit>
+
+[@fool]
+#SAY
+A crazy old fool, am I? Who told you that? 
+I'll give them tales to tell.
+"Seen this language <Before/@before1>?"
+<Close/@exit>
+
+[@before1]
+#ACT
+SET [537] 1
+#SAY
+Oh yes. I spent years studying 
+that tongue. See Emperor Far at the palace.
+He knows more of it than most.
+<Close/@exit>
+
+[Quests]
+-95

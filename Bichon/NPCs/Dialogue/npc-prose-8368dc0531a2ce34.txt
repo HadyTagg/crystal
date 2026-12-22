@@ -1,0 +1,5 @@
+[@MAIN]
+#SAY
+I'm the Watcher here, <$USERNAME>.
+That howling comes from inside the cave. 
+I've heard it before. It still sets my teeth on edge.

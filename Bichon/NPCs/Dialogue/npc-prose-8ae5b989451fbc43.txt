@@ -1,0 +1,72 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+No. My tools won't serve a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Lay your weapon here, traveller.
+
+You're carrying: {<$WEAPON>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> a weapon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Lay the weapon on the bench.
+I'll see what needs doing.
+ 
+<Back/@main>
+
+[Types]
+1
+14
+
+[Trade]
+WoodenSword
+WoodenBow
+HoaSword
+Dagger
+EbonySword
+EbonyBow
+BronzeSword
+SharpHoaSword
+ShortSword
+ShortBow
+IronSword
+BoneBow
+BronzeAxe
+HookedSword
+Trident
+Scimitar
+BladesofVelocity
+CompoundBow
+PickAxe
+
+[Quests]
+5
+-5
+6
+-6

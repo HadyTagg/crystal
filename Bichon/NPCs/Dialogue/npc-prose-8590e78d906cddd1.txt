@@ -1,0 +1,53 @@
+[@main]
+#SAY
+ We sail soon. This boat calls at many ports.
+ If you're coming, step aboard.
+ 
+ <To Prajna Island/@brdmove> Pay 2,000 Gold and board.
+ <To White Valley/@brdmove1> Pay 10,000 Gold and board.
+ <Talk/@talk> about the frontiers.
+
+[@talk]
+#SAY
+ Which frontier would you hear of?
+ <Prajna Island/@talkPI>
+ <White Valley/@talkWV>
+ <Back/@main>
+
+[@talkPI]
+ Monsters run loose on Prajna Island.
+ Some go to win themselves a name.
+ The people who live there call it hell.
+
+ <Back/@talk>
+
+[@talkWV]
+#SAY
+ White Valley is a frontier only lately discovered.
+ There's great evil there. Greater riches, if you live to see them.
+
+ <Back/@talk>
+ 
+[@brdmove]
+#IF
+CHECKGOLD > 2000
+#ACT
+TAKEGOLD 2000
+Move 5 124 353
+#ELSESAY
+You haven't enough {Gold/Gold} for passage.
+Move aside. I won't ask again.
+
+<Exit/@exit>
+
+[@brdmove1]
+#IF
+CHECKGOLD > 10000
+#ACT
+TAKEGOLD 10000
+MOVE WHITEVILLAGE 67 93
+#ELSESAY
+You haven't enough {Gold/Gold} for passage.
+Move aside. I won't ask again.
+
+<Exit/@exit>

@@ -1,0 +1,76 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't put my mark on your blade.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Put the blade down flat. I want to hear the steel, not the tale.
+
+I see you're wearing: {<$WEAPON>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> Weapon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What are you buying or selling?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+This is what I still have for buyback.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Set the damaged
+weapon on the bench.
+ 
+<Back/@main>
+
+[Types]
+1
+14
+
+[Trade]
+WoodenSword
+WoodenBow
+HoaSword
+Dagger
+EbonySword
+EbonyBow
+BronzeSword
+SharpHoaSword
+ShortSword
+ShortBow
+IronSword
+BoneBow
+BronzeAxe
+HookedSword
+Trident
+Scimitar
+BladesofVelocity
+CompoundBow
+PickAxe
+
+[Quests]
+-29
+30
+-30
+31
+-32
+76
+-76
+42

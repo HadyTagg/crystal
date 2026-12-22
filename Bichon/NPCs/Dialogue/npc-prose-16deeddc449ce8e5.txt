@@ -1,0 +1,105 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Not one candle for you. Out.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Pack for the way back as well as the way out.
+
+I see you're holding: {<$TORCH>/CORAL}
+I see you're holding: {<$AMULET>/CORAL}
+
+<View/@BuySell> Store. 
+<Ask/@Ask> about supplies.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What are you buying or selling?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+This is what I still have for buyback.
+ 
+<Back/@Main>
+
+[@Ask]
+#SAY
+For sale: <Candle/candle>, <Dungeonescape/dungeonescape>,
+<RandomTeleport/randomteleport>, <RepairOil/repairoil>
+and more. They say <Townteleport/townteleport>
+scrolls come only from monsters.
+ 
+<Back/@Main>
+
+[@candle]
+#SAY
+Take a candle underground. It's too late
+to light one once you lose your footing.
+ 
+<Back/@Ask>
+
+[@dungeonescape]
+#SAY
+A DungeonEscape scroll takes you to fields
+near the last village you visited. It
+isn't as strong as a TownTeleport scroll,
+but it can still get you out alive.
+ 
+<Back/@Ask>
+
+[@randomteleport]
+#SAY
+A RandomTeleport scroll moves you
+to a random spot on the same map.
+In a dungeon it won't take you
+to a different floor. If you're
+cornered and still have potions,
+it might buy you some room.
+ 
+<Back/@Ask>
+
+[@repairoil]
+#SAY
+RepairOil restores your weapon's
+durability, but it isn't a
+special repair. The weapon
+loses some of its maximum
+durability over time. Save it
+for a cheap weapon you need
+to keep going a little longer.
+ 
+<Back/@Ask>
+
+[@townteleport]
+#SAY
+Nobody alive knows how to make
+a TownTeleport scroll. Monsters
+sometimes carry them. Use one
+to return straight to a village.
+ 
+<Back/@Ask>
+
+[Types]
+8
+12
+
+[Trade]
+Candle
+Torch
+RandomTeleport
+TownTeleport
+DungeonEscape
+Amulet
+RepairOil

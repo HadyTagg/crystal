@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll not buy from the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Good to see you, <$USERNAME>.
+I'll buy the materials you bring.
+ 
+The right materials can make useful kit
+if you've a hard road ahead.
+I pay well. If you've brought anything to sell,
+lay it out and I'll have a look.
+ 
+<Sell/@Sell> materials.
+ 
+<Close/@exit>
+
+[@Sell]
+#SAY
+What have you brought me?
+
+[Types]
+16

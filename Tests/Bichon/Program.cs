@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Exercise both the editor and the server with disposable copies of Jev data.
 using System.Drawing;
+using System.Security.Cryptography;
 using System.Text.Json;
 using Server;
 using Server.MirEnvir;
@@ -309,18 +310,49 @@ try
     Check(border.StartPoint && !townStart.StartPoint, "Skip a different map");
     Check(cloud.Location == new Point(101, 411), "Do not move Cloud on unrecognised maps");
 
+    using var prose = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixes, "world-prose.json")));
+    var checkedProse = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+    string Hash(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+
     void CheckScript(string name, string replacement)
     {
         var path = Path.Combine("Envir", "NPCs", name);
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         var source = Path.Combine(jev, path);
         File.Copy(source, path, true);
-        var expected = replacement == null ? source : Path.Combine(fixes, "NPCs", replacement);
+        var effective = replacement == null ? source : Path.Combine(fixes, "NPCs", replacement);
+        var listedProse = prose.RootElement.TryGetProperty(name, out var proseEntry);
+        var hasProse = args.Length == 0 && listedProse;
+        var expected = effective;
+        if (hasProse)
+        {
+            checkedProse.Add(name);
+            expected = Path.Combine(fixes, "NPCs", proseEntry.GetProperty("resource").GetString());
+            Check(Hash(effective).Equals(proseEntry.GetProperty("source").GetString(), StringComparison.OrdinalIgnoreCase),
+                $"Prose source differs from the existing effective script {name}");
+            Check(Hash(expected).Equals(proseEntry.GetProperty("updated").GetString(), StringComparison.OrdinalIgnoreCase),
+                $"Prose resource digest differs {name}");
+        }
+        else if (args.Length != 0 && prose.RootElement.TryGetProperty(name, out var externalProse))
+        {
+            // The optional external input may contain an exact reviewed file
+            // or unmodified stock, but not every bundled Jev NPC is present.
+            if (Hash(effective).Equals(externalProse.GetProperty("source").GetString(), StringComparison.OrdinalIgnoreCase))
+                expected = Path.Combine(fixes, "NPCs", externalProse.GetProperty("resource").GetString());
+        }
         Check(BichonPatches.ReadNpc(path).SequenceEqual(File.ReadAllLines(expected)), $"Incorrect NPC {name}");
         Check(File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(source)), $"Source changed {name}");
-        if (replacement == null) return;
-        File.Copy(expected, path, true);
-        Check(BichonPatches.ReadNpc(path).SequenceEqual(File.ReadAllLines(expected)), $"Prepared {name}");
+        if (replacement == null && !hasProse) return;
+        File.Copy(effective, path, true);
+        Check(BichonPatches.ReadNpc(path).SequenceEqual(File.ReadAllLines(expected)), $"Prepared effective script {name}");
+        if (hasProse)
+        {
+            File.Copy(expected, path, true);
+            Check(BichonPatches.ReadNpc(path).SequenceEqual(File.ReadAllLines(expected)), $"Prepared prose {name}");
+            Check(File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(expected)), $"Prepared prose changed {name}");
+        }
+        File.AppendAllText(path, Environment.NewLine + "; Operator customisation");
+        Check(BichonPatches.ReadNpc(path).SequenceEqual(File.ReadAllLines(path)), $"Preserve near-match custom {name}");
         File.WriteAllText(path, "Custom script");
         Check(BichonPatches.ReadNpc(path).SequenceEqual(new[] { "Custom script" }), $"Custom {name}");
     }
@@ -385,7 +417,26 @@ try
         }
     }
 
-    if (args.Length == 0) ServiceChecks.Run(jev, fixes, Check);
+    if (args.Length == 0)
+    {
+        // Keep the ten original world-repair assertions above authoritative.
+        // Their resources are still pinned even when runtime serves new prose.
+        using var worldRepairs = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixes, "world-scripts.json")));
+        var alreadyChecked = manifest.RootElement.EnumerateObject().Select(e => e.Name)
+            .Concat(worldRepairs.RootElement.EnumerateObject().Select(e => e.Name)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in prose.RootElement.EnumerateObject())
+        {
+            if (checkedProse.Contains(entry.Name)) continue;
+            string repair = null;
+            if (worldRepairs.RootElement.TryGetProperty(entry.Name, out var worldRepair))
+                repair = worldRepair.GetProperty("resource").GetString();
+            else if (alreadyChecked.Contains(entry.Name))
+                throw new InvalidOperationException($"Unverified existing dialogue baseline for {entry.Name}");
+            CheckScript(entry.Name, repair);
+        }
+        Check(checkedProse.Count == prose.RootElement.EnumerateObject().Count(), "Every prose overlay was verified");
+        ServiceChecks.Run(jev, fixes, Check);
+    }
     Console.WriteLine($"Bichon checks passed ({checks})");
 }
 finally

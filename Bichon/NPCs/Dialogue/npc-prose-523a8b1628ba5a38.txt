@@ -1,0 +1,58 @@
+[@Main]
+#SAY
+<$USERNAME>. I am the 'Guild Territory Steward'.
+These walls are yours while the rent is paid.
+Rental days remaining: <$GUILDGTRENTALDAYSLEFT>.
+<Extend/@extend> your rental period.
+<Summon/@summon> members to the territory.
+<Apply or Cancel/@appcancel> the sale of your guild territory.
+
+[@summon]
+#SAY
+The guild is scattered across Mir. I'll call them home now.
+<Total summon/@agitrecall>
+<Individual summon/@agitonerecall>
+<Back/@main>
+
+[@extend]
+#SAY
+The fee is <$GUILDEXTENDFEE> gold. 
+That buys 7 more days in this territory.
+Once the lease runs out, the guild has 7 days
+to pay for an extension. If the fee goes unpaid for those 7 days,
+the guild loses its claim to the territory.
+<Extend rental period/@agitextend>
+<Back/@main>
+
+#ELSEACT
+LocalMessage "Come back when you own this territory!" Hint
+
+[@agitextend]
+#IF
+HASGT
+#ACT
+EXTENDGT
+LOCALMESSAGE "Rental extend 7 additional days." Hint
+
+[@agitrecall]
+#ACT
+AGITRECALL
+
+[@agitonerecall]
+<Who do you wish to summon?/@@summontest>
+
+[@@summontest]
+#ACT
+MOV A1 %INPUTSTR
+AGITONERRECALL <$OUTPUT(A1)>
+
+[@appcancel]
+#SAY
+I can put your guild territory up for sale or take it off the market.
+Once a sale goes through, the deed passes
+to the buyer 24 hours later.
+The former guild master and members
+will be removed from the territory when the deed passes.
+<Apply for sale of Guild territory/@@agitforsale>
+<Cancel sale of Guild territory/@agitforsalecancel>
+<Back/@main>

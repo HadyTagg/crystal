@@ -136,6 +136,12 @@ The `test` build embeds the approved British-English dialogue for 44 Bichon town
 
 The 46-entry roster includes the unchanged Crafting Village Portal and Damian's travelling merchant script. Damian shares his script with spawns outside Bichon, so that optional rewrite is not a default. The alternate Jamie variant is not interchangeable with the bundled script. The server leaves that custom file alone. The wording changes do not alter menu links, prices, quest actions or quoted memorial text. Follow [paired verification](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) on a disposable instance. The files alone cannot establish which library is running.
 
+### World dialogue copy pass
+
+The [world prose manifest](world-prose.json) adds a wording-only pass over the bundled Jev NPC roster, including a fresh Bichon review. It contains 296 revised script bindings. NPCs without spoken prose, protected memorials and administrative utilities, and already suitable lines remain unchanged. Grace and Emily still use the same jewellery script; the travelling Damian is one character across several placements.
+
+The prose layer checks the stock or exact previously approved dialogue bytes before applying its replacement in memory. It leaves custom scripts, the established world repairs, menu links, prices, quest actions and saved data untouched. No files are changed on a running server.
+
 ### World dialogue repairs
 
 The [world manifest](world-scripts.json) applies the same in-memory checks to ten additional Jev scripts on `test`. Publish the updated server and use the matching client. Both fresh and existing installations keep their NPC files. Only the original bytes at each listed path select the embedded version. A custom file takes precedence, even if only the line endings differ. Review any **keeping custom NPC script** messages with the operator before relying on these choices.

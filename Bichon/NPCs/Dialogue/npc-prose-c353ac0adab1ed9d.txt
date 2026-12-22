@@ -1,0 +1,55 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't patch up someone who'll go straight back to killing.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Tell me what hurts. Or look through my stock first.
+ 
+<View/@BuySell> stock.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@Main>
+
+[Types]
+13
+
+[Trade]
+(HP)DrugSmall 1
+(HP)DrugSmall 5
+(HP)DrugSmall 10
+(MP)DrugSmall 1
+(MP)DrugSmall 5
+(MP)DrugSmall 10
+(HP)DrugMedium 1
+(HP)DrugMedium 5
+(HP)DrugMedium 10
+(MP)DrugMedium 1
+(MP)DrugMedium 5
+(MP)DrugMedium 10
+(HP)DrugLarge 1
+(HP)DrugLarge 5
+(HP)DrugLarge 10
+(MP)DrugLarge 1
+(MP)DrugLarge 5
+(MP)DrugLarge 10
+

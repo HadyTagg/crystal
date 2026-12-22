@@ -1,0 +1,12 @@
+[@main]
+#SAY
+My duty is to keep the general alive, whatever it costs.
+<Talk/@talk>
+<Close/@exit>
+
+[@talk]
+#SAY
+I know what my post is worth.
+That doesn't make it easier to stand here
+and watch my fellow soldiers die fighting the Omas.
+<close/@exit>

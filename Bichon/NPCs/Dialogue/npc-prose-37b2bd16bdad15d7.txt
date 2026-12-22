@@ -1,0 +1,8 @@
+[@main]
+#SAY
+Looks like these bones have
+lain here a long time.
+
+[Quests]
+-63
+64

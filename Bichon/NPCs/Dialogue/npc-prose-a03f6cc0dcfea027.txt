@@ -1,0 +1,15 @@
+[@main]
+#SAY
+If I have to die to keep the general safe,
+I'll do it without a word.
+<Talk/@talk>
+<Close/@exit>
+
+[@talk]
+#SAY
+It's the waiting that gets to me.
+I can't leave my post till the relief comes,
+not even to relieve myself. By the time they get here,
+I reckon I'll have forgotten how.
+<close/@exit>
+

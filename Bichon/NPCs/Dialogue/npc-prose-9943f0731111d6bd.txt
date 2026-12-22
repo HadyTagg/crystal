@@ -1,0 +1,12 @@
+[@MAIN]
+#IF
+CHECKQUEST 110 0
+#SAY
+An unfamiliar pillar stands here.
+#ELSESAY
+A chill runs through you when you touch the stone.
+#ELSEACT
+SET [523] 1
+LOCALMESSAGE "MysteriousPillar has been found!" Hint
+BREAK
+CLOSE

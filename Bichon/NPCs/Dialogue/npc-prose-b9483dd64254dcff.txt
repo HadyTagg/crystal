@@ -1,0 +1,9 @@
+[@Main]
+#SAY
+An old skull lies half-buried in a pile of bones.
+ 
+<Close/@exit>
+
+
+[Quests]
+77

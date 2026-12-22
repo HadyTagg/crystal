@@ -1,0 +1,53 @@
+[@MAIN]
+#IF
+CHECKQUEST 154 COMPLETE
+#ACT
+GOTO @MAIN-1
+#ELSEACT
+GOTO @MayNotEnter
+
+[@MayNotEnter]
+#SAY
+Halt. No farther.
+I am Emperor Far's commander.
+"I can <Offer/@Bribe> you gold to let me past."
+"I need to <see/@see> the Emperor!"
+<Close/@exit>
+
+[@see]
+#SAY
+I don't trust you, traveller. 
+Do a job for me and I'll escort you to the Emperor.
+ 
+<Close/@exit>
+
+[@Bribe]
+#SAY
+You'd bribe the commander of the 7th Rank?
+Do you know what that could cost you?
+<Yes/@yes> I'm aware. 
+<No/@no> I'm not aware.
+<Close/@exit>
+
+[@no]
+#SAY
+Leave now or you'll face a prison cell.
+ 
+<Close/@exit>
+
+[@yes]
+#ACT
+GIVEBUFF PRISON 3600
+MOVE 0127 7 11
+LOCALMESSAGE "[Commander Luke] Take some time to think." Hint
+
+
+[@MAIN-1]
+#IF
+CHECKQUEST 154 COMPLETE
+#SAY
+You've passed. You'll find Emperor Far at the palace.
+<Close/@exit>
+
+[Quests]
+154

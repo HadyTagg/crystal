@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+You won't use my storeroom to hide what you've taken.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Put it on the counter. I count everything before it goes behind the door.
+ 
+<Access/@Storage> Storage
+You have <$PARCELAMOUNT> parcels awaiting collection.
+<Send/@SendParcel> Parcel
+<Collect/@CollectParcel> Parcels
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What are you leaving or taking out?
+ 
+<Back/@Main> - <Close/@exit>
+

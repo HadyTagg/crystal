@@ -1,0 +1,30 @@
+[@Main]
+#SAY
+(A note has been tucked between the bones.)
+ 
+<Read/@Read>
+ 
+<Close/@exit>
+
+
+[@Read]
+#SAY
+"From another being who endlessly wanders this place,"
+"Obtain the scroll and bring it to me."
+ 
+(Could this be the scroll the note means?)
+(<I should try it out./@Enter>)
+
+
+[@Enter]
+#IF
+CHECKITEM ScrollOfSeal 1
+#ACT
+TAKEITEM ScrollOfSeal 1
+MOVE LABY01
+
+#ELSESAY
+The way will not open without the {ScrollOfSeal/LightSteelBlue}.
+ 
+<Close/@Exit>
+

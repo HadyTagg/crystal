@@ -1,0 +1,12 @@
+[@Main]
+#SAY
+I lead this town. Our walls keep the creatures
+on the other side. That's what they were built for.
+
+[Quests]
+-97
+98
+-98
+99
+-99
+100

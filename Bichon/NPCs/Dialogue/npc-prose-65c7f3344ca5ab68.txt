@@ -1,0 +1,106 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+No. Not even the cheap stock.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Looking for something to keep you alive out there?
+
+I see you're holding: {<$TORCH>/CORAL}
+I see you're holding: {<$AMULET>/CORAL}
+
+<View/@BuySell> stock.
+<Ask/@Ask> about an item.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@Main>
+
+[@Ask]
+#SAY
+I carry <Candle/candle>, <Dungeonescape/dungeonescape>,
+<RandomTeleport/randomteleport>, <RepairOil/repairoil> and more.
+A <Townteleport/townteleport>, though? I've only heard
+of those turning up on monsters.
+ 
+<Back/@Main>
+
+[@candle]
+#SAY
+Take a candle when you go into the dark.
+Without one, you won't even see your own boots.
+ 
+<Back/@Ask>
+
+[@dungeonescape]
+#SAY
+A DungeonEscape scroll takes you at once
+to fields near the last village you visited.
+It isn't as powerful as a
+TownTeleport scroll, but it can save your life.
+ 
+<Back/@Ask>
+
+[@randomteleport]
+#SAY
+A RandomTeleport scroll moves you
+to a random spot on the same map.
+Use it on a dungeon's 1st floor
+and you'll land somewhere else on that floor.
+If you're in trouble but still have potions,
+it can give you room to use them.
+ 
+<Back/@Ask>
+
+[@repairoil]
+#SAY
+RepairOil restores durability to the weapon in your hand.
+It isn't a special repair,
+so over time the weapon's maximum durability
+will fall.
+If you're carrying a cheap weapon,
+use a little oil now and then on a hunt.
+It'll keep you out there longer.
+ 
+<Back/@Ask>
+
+[@townteleport]
+#SAY
+No one can make TownTeleport scrolls now.
+The old craft has been lost.
+I've heard a monster will drop one now and then.
+Use it and you'll be back in a village at once.
+ 
+<Back/@Ask>
+
+[Types]
+8
+12
+
+[Trade]
+Candle
+Torch
+RandomTeleport
+DungeonEscape
+Amulet
+RepairOil
+GreenPoison
+RedPoison

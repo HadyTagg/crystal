@@ -1,0 +1,51 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I have no wares for you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Looking for a necklace or a new clasp?
+I see you're wearing: {<$NECKLACE>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> a necklace.
+ 
+<Close/@Exit>
+
+[@BuySell]
+#SAY
+Which necklace would you like to buy or sell?
+<Buy Back/@BuyBack> 
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@Main>
+
+[@Repair]
+#SAY
+Show me the necklace you'd like repaired.
+ 
+ 
+<Back/@Main>
+
+[Types]
+5
+
+
+[Trade]
+GoldNecklace
+PrecisionNecklace
+BlackNecklace
+EbonyNecklace
+YellowNecklace

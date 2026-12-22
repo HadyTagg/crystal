@@ -1,0 +1,12 @@
+[@Main]
+#SAY
+My house. I can still see it as it was.
+The war burned it to the ground.
+I'm still waiting for word from the castle.
+<Close/@exit>
+
+[Quests]
+-7
+8
+-8
+9

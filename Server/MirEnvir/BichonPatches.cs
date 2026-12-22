@@ -132,6 +132,7 @@ internal static partial class BichonPatches
 
     private record Script(string Source, string Updated, string Resource);
     private static readonly Dictionary<string, Script> Scripts = LoadScripts();
+    private static readonly Dictionary<string, Script> ProseScripts = LoadProseScripts();
 
     private static Stream Resource(string name) =>
         typeof(BichonPatches).Assembly.GetManifestResourceStream("Bichon." + name)
@@ -163,27 +164,80 @@ internal static partial class BichonPatches
         return scripts;
     }
 
+    private static Dictionary<string, Script> LoadProseScripts()
+    {
+        var scripts = new Dictionary<string, Script>(StringComparer.OrdinalIgnoreCase);
+        var resources = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using var manifest = Resource("world-prose.json");
+        using var document = JsonDocument.Parse(manifest);
+        foreach (var entry in document.RootElement.EnumerateObject())
+        {
+            var source = entry.Value.GetProperty("source").GetString();
+            var updated = entry.Value.GetProperty("updated").GetString();
+            var relative = entry.Value.GetProperty("resource").GetString();
+            var resource = Path.GetFileName(relative);
+            // Existing repairs compose with the prose overlay. A wording
+            // revision cannot declare stock to be the repaired baseline.
+            if (relative != "Dialogue/" + resource || !resource.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+                || !resources.Add(resource)
+                || Scripts.Values.Any(existing => string.Equals(existing.Resource, resource, StringComparison.OrdinalIgnoreCase))
+                || entry.Name.StartsWith("GM/", StringComparison.OrdinalIgnoreCase)
+                || entry.Name.Contains("/GTTeleporter-", StringComparison.OrdinalIgnoreCase)
+                || entry.Name.EndsWith("/IcemanStatue.txt", StringComparison.OrdinalIgnoreCase)
+                || entry.Name.EndsWith("/LukeStatue.txt", StringComparison.OrdinalIgnoreCase)
+                || !ValidSha(source) || !ValidSha(updated)
+                || (Scripts.TryGetValue(entry.Name, out var repair)
+                    && !string.Equals(source, repair.Updated, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new InvalidDataException($"Invalid embedded NPC prose entry {entry.Name}");
+            }
+
+            scripts.Add(entry.Name, new Script(source, updated, resource));
+        }
+        return scripts;
+    }
+
+    private static bool ValidSha(string value) => value?.Length == 64 && value.All(Uri.IsHexDigit);
+
     private static bool Matches(byte[] digest, string expected) =>
         Convert.ToHexString(digest).Equals(expected, StringComparison.OrdinalIgnoreCase);
 
     internal static List<string> ReadNpc(string path)
     {
         var name = Path.GetRelativePath(Settings.NPCPath, path).Replace('\\', '/');
-        if (!Scripts.TryGetValue(name, out var script)) return File.ReadAllLines(path).ToList();
+        var hasRepair = Scripts.TryGetValue(name, out var repair);
+        var hasProse = ProseScripts.TryGetValue(name, out var prose);
+        if (!hasRepair && !hasProse) return File.ReadAllLines(path).ToList();
 
         using var file = File.OpenRead(path);
         var hash = SHA256.HashData(file);
-        if (Matches(hash, script.Source))
+        if (hasProse && Matches(hash, prose.Updated))
+            return ReadLines(file); // Exact, already prepared prose.
+
+        if (hasRepair && Matches(hash, repair.Source))
         {
-            using var replacement = Resource(script.Resource);
-            if (!Matches(SHA256.HashData(replacement), script.Updated))
+            using var originalRepair = Resource(repair.Resource);
+            var checkedHash = SHA256.HashData(originalRepair);
+            if (!Matches(checkedHash, repair.Updated))
                 throw new InvalidDataException($"Incorrect embedded Bichon script {name}");
-            return ReadLines(replacement);
+            return hasProse && Matches(checkedHash, prose.Source)
+                ? ReadProse(name, prose)
+                : ReadLines(originalRepair);
         }
 
-        if (!Matches(hash, script.Updated))
+        if (hasProse && Matches(hash, prose.Source))
+            return ReadProse(name, prose);
+        if (!hasRepair || !Matches(hash, repair.Updated))
             MessageQueue.Instance.Enqueue($"Bichon: keeping custom NPC script {name}.");
         return ReadLines(file);
+    }
+
+    private static List<string> ReadProse(string name, Script script)
+    {
+        using var resource = Resource(script.Resource);
+        if (!Matches(SHA256.HashData(resource), script.Updated))
+            throw new InvalidDataException($"Incorrect embedded NPC prose {name}");
+        return ReadLines(resource);
     }
 
     private static List<string> ReadLines(Stream stream)

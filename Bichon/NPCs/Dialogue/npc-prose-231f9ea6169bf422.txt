@@ -1,0 +1,9 @@
+[@MAIN]
+#SAY
+The bones are freshly gnawed.
+ 
+<Close/@exit>
+
+[Quests]
+-79
+80

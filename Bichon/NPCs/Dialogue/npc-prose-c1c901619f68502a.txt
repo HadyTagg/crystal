@@ -1,0 +1,61 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll not sell to you. Move on.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Stocking up for the road, traveller?
+
+I see you're holding: {<$TORCH>/CORAL}
+I see you're holding: {<$AMULET>/CORAL}
+
+<View/@BuySell> stock.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@Main>
+
+[Types]
+8
+12
+13
+
+[Trade]
+(HP)DrugSmall 1
+(HP)DrugSmall 5
+(HP)DrugSmall 10
+(MP)DrugSmall 1
+(MP)DrugSmall 5
+(MP)DrugSmall 10
+(HP)DrugMedium 1
+(HP)DrugMedium 5
+(HP)DrugMedium 10
+(MP)DrugMedium 1
+(MP)DrugMedium 5
+(MP)DrugMedium 10
+Candle
+Torch
+RandomTeleport
+DungeonEscape
+Amulet
+
+[Quests]
+-48

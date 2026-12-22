@@ -1,0 +1,70 @@
+[@Main]
+What brought you this far?
+Getting in is usually easier than finding your way out.
+
+<Talk with/@talkwith_1>
+<Leave/@Exit>
+
+
+[@talkwith_1]
+#IF
+DAYOFWEEK SUNDAY
+HOUR 20
+MIN 20
+#ACT
+goto talkwith_2
+
+#IF
+DAYOFWEEK SATURADAY
+HOUR 20
+MIN 20
+#ACT
+goto talkwith_2
+#ELSEACT
+goto untalkwith
+   
+[@talkwith_2]
+There's a cave near here that
+people don't talk about. It's not
+like the others. I only heard of
+it once. I've never been inside.
+If you have a certificate,
+you can try the entrance.
+
+<Try/@talkwith_3>
+<Cancel/@Exit>
+
+[@talkwith_3]
+#SAY
+Hey you... I'll let you get into the dungeon
+You will be right here after 3 hours.. Take care of yourself
+
+<Get in/@talkwith_4>
+   
+[@talkwith_4]
+#SAY
+I'd show you the way, but I'm too worn out.
+Give me a little while.
+
+<Close/@Exit>
+
+#ELSEACT
+MOVE M001
+
+[@untalkwith]
+#SAY
+I can only take
+you to the unknown
+dungeon on a weekend
+evening. Come back
+then. That's all I'll
+tell you for now.
+
+<Back/@Main>
+
+#ELSESAY
+I've nothing to tell
+you. Keep walking.
+
+<Back/@Main>
+

@@ -1,0 +1,49 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't help a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+I'm Bichon's examiner.
+To enter a restricted area, you'll need a
+Bichon Token.
+You can buy one from me.
+<Buy Bichon Token/@Buy>
+<Ask about Bichon Token/@Ask>
+<Close/@Exit>
+
+[@Ask]
+#SAY
+A book written 100 years ago
+speaks of a road into hell
+beyond Border Village. A party went to look.
+If you're going after them,
+find their leader first.
+You'll need a Bichon Token for the cave.
+<Buy Bichon Token/@Buy>
+<Will get next time/@Exit>
+
+
+[@Buy]
+#SAY
+Choose what you'd like to buy.
+ 
+ 
+<Back/@Main>
+
+
+[Trade]
+BichonToken
+
+[Quests]
+60
+-60
+117
+-119

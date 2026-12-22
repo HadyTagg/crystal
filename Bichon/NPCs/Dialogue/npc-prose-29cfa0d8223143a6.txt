@@ -1,0 +1,20 @@
+[@MAIN]
+#IF
+CHECK [526] 1
+#ACT
+GOTO @MAIN1
+#ELSEACT
+GOTO @MAIN2
+
+[@MAIN1]
+#SAY
+SET [526] 1
+
+[@MAIN2]
+#SAY
+<$USERNAME>. We don't see many travellers up here.
+The cold usually turns them back.
+The creatures are strong. If you still want to go, 
+take the path north to the SnowCavern. They say 
+an Ancient Creature lives inside.
+<Close/@exit>

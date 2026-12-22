@@ -1,0 +1,6 @@
+[@main]
+#SAY
+Guild notice for <$USERNAME>.
+Official notices for this territory are posted below.
+<Look at/@TOWNBOARDLIST> the Guild Territory Bulletin Board.
+<Skip/@exit> the notice board.

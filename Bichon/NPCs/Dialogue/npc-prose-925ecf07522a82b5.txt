@@ -1,0 +1,7 @@
+[@MAIN]
+#SAY
+There's a strong beast called BoneElite in OmaCave.
+It's hard to kill. If you come across it,
+run. Don't stop to see if it follows.
+<Ok/@exit>
+

@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Dean, Master Artisan. Set your weapon on the bench. 
+Weapons have been my work for years.
+
+I see you're wearing: {<$WEAPON>/CORAL}
+
+<Special/@SRepair> Repair Weapon.
+ 
+<Close/@exit>
+
+[@SRepair]
+#SAY
+Traveller, You are lucky... We have the materials to do Special repairs.
+ 
+ 
+<Close/@exit>
+
+[Types]
+1

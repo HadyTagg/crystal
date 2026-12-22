@@ -1,0 +1,76 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Set the weapon on the anvil, edge away from me. 
+Tell me what you need done to it.
+
+I see you're wearing: {<$WEAPON>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> Weapon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Do you need a weapon repaired?
+Show me which one needs work.
+ 
+<Back/@main>
+
+
+[Types]
+1
+14
+
+[Trade]
+WoodenSword
+WoodenBow
+Dagger
+EbonySword
+EbonyBow
+BronzeSword
+ShortBow
+ShortSword
+SharpHoaSword
+BoneBow
+IronSword
+BronzeAxe
+Trident
+HookedSword
+Scimitar
+BladesOfVelocity
+CompoundBow
+SteelSword
+PrinceDagger
+MartialSword
+KrissSword
+HookedSpear
+IronBlades
+LongBow
+
+[Quests]
+-42

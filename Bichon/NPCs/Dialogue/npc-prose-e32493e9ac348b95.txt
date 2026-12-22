@@ -1,0 +1,69 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't deal with a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+So you found me. I'm keeping out of the way
+of the things that prowl these caves.
+ 
+<View/@BuySell> stock.
+<Repair/@Repair> clothing and armour.
+<Talk/@talk> about Castle Bichon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Show me the piece you need mended.
+ 
+<Back/@main>
+
+
+[Types]
+2
+4
+9
+10
+
+[Trade]
+BaseDress(M)
+BaseDress(F)
+LightArmour(M)
+LightArmour(F)
+MediumArmour(M)
+MediumArmour(F)
+BronzeHelmet
+MagicHelmet
+LeatherBelt
+LowShoes
+
+
+
+
+[@talk]
+#SAY
+Heading back to Bichon Castle? I miss that market.
+Leave your goods with the innkeeper and get the blacksmith
+to mend your weapon before you come down here again.
+<Back/@main>     <Close/@exit>

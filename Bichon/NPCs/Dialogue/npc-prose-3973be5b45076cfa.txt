@@ -1,0 +1,54 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Let's see what you're wearing around your neck.
+I see you're wearing: {<$NECKLACE>/CORAL}
+
+<View/@BuySell> Store.
+<Repair/@Repair> Necklace.
+ 
+<Close/@Exit>
+
+[@BuySell]
+#SAY
+Which necklace do you want to buy or sell?
+<Buy Back/@BuyBack> 
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@Main>
+
+[@Repair]
+#SAY
+Would you like to repair a necklace?
+ 
+ 
+<Back/@Main>
+
+[Types]
+5
+
+
+[Trade]
+GoldNecklace
+PrecisionNecklace
+BlackNecklace
+EbonyNecklace
+YellowNecklace
+
+[Quests]
+-107

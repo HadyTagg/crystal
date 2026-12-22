@@ -1,0 +1,4 @@
+[@main]
+My legs are killing me.
+Is there somewhere I can sit?
+<Close/@exit>

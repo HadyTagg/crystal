@@ -1,0 +1,46 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+No deals for you. Get away from my stall.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Got meat to sell? Let me see it.
+ 
+<Sell/@Sell> meat.
+<Ask/@Meathelp> how to gather meat.
+ 
+<Close/@Exit>
+
+[@Sell]
+#SAY
+Clean meat fetches a good price.
+If you drag it through the dirt or scorch it,
+don't expect much for it.
+ 
+<Back/@Main>
+
+[@Meathelp]
+#SAY
+{Meat/LightSteelBlue} can be gained from {Hens/Crimson}, {Deer/Crimson}, {Sheep/Crimson}, and {Wolves/Crimson}.
+You have to kill the animal first.
+Then hold the ALT button and left-click
+its carcass for a few seconds.
+The cut of meat should appear in your inventory.
+Kill with magic and you'll burn the meat. Its quality drops to 0.
+ 
+<Back/@Main>
+
+[Types]
+15
+
+[Quests]
+-3
+4
+-4

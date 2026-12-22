@@ -1,0 +1,142 @@
+[@main]
+#IF
+CHECK [530] 1
+#ACT
+GOTO @Next1
+#ELSESAY
+<$USERNAME>. What have you come to ask?
+
+<Close/@exit>
+#ELSEACT
+SET [530] 1
+
+[@Next1]
+#IF
+CHECKQUEST 146 1
+#ACT
+GOTO @CHECK2
+#ELSESAY
+Speak, <$USERNAME>. What do you need?
+
+<Close/@exit>
+
+[@CHECK2]
+#IF
+CHECK [531] 1
+#ACT
+GOTO @Next3
+#ELSEACT
+GOTO @Next2
+
+[@Next2]
+#SAY
+Come closer, friend.
+I've waited a long time for you.
+ 
+Death won't free you from what's yours to do.
+Will you take my orders, knowing what they may cost you?
+ 
+<I'll follow your orders with pleasure/@Quest1>
+
+[@Quest1]
+#SAY
+Duty kept me here when I could have gone.
+You've brought a JadeCrystal. My name is Abel.
+They called me Thunderman when I was alive. I began
+my martial training at 5 years old. By the time I was
+30 years old, I had stopped being afraid of anyone. 
+I was proud of what I could do, and I made enemies for it. 
+By then I was done with living among people.
+<Next/@Quest2>
+
+[@Quest2]
+#SAY
+I went where nobody would follow, looking for stronger monsters.
+I reached the highest floor of RedMoon Valley. No one
+had got that far. In a damp room that stank, 
+I found the Crystal of a vast demon. Hatred,
+rage. I could hear the murderous thing's heart hammering inside.
+Its power frightened me. I hadn't felt that in years.
+I still thought I could kill it.
+<That's why you need the HolySword./@Quest3>
+
+[@Quest3]
+#SAY
+Yes. I tried to borrow the HolySword, their finest blade, from
+the Taoist school below the mountain. They didn't trust me.
+They knew my reputation, so they threw me out.
+I lost my temper and took the sword by force.
+I came here with it. That was my first mistake.
+I was still too proud to see it.
+<Next/@Quest4>
+
+[@Quest4]
+#SAY
+The enemy heard I had extorted a treasure and they rushed me, to 
+kill with anger The people who got into the RedMoon Valley on that 
+day were affected by the RedMoonEvil, the origin of the demon, 
+Consequently,madness of murder dominated their spirit. People 
+murdered each others, enemies and friends alike the heaps of corpses 
+blocked the way and the flow of blood became a river of red I 
+managed to escape from it because I held a HolySword, a priceless 
+sword, But I had murdered several people already by that time.
+<Next/@Quest5>
+
+[@Quest5]
+#SAY
+I thought my anger could beat RedMoonEvil.
+I learned what anger is worth against a demon. The moment
+I stabbed RedMoonEvil, its blood came down over me.
+Its power turned me into the thing I had come to kill. 
+The HolySword could no longer shield me from what was growing 
+inside me. The blade turned too. It became 
+the RedMoonSword. All of it was my doing.
+<Then how can I killed the RedMoonEvil/@Quest6>
+
+[@Quest6]
+#SAY
+Although RedMoonEvil defeated me and the HolySword at the time,
+The HolySword filled with taoist power injured RedMoonEvil fatally.
+In spite of the passage of time, RedMoonEvil has not fully
+recovered from the wound Therefore you who are not affected
+with evil energy are able to kill the monster RedMoonEvil is a
+demonic creature giving serious problems to the human community
+We should get rid of it absolutely. Now keep in mind what I say
+<Give me an order, Please./@Quest7>
+
+[@Quest7]
+#SAY
+Since I became a demon of a man due to the blood of RedMoonEvil...
+The RedMoonSword led me to wander over RedMoon Valley and 
+Murder. Fighting and slaying for over 100 years when i faught against
+a certain RedEvilApe the RedMoonSword was finally broken I recovered
+my spirit from grasp of the huge demonic power and I aquired a
+skill to let my soul remain even after my body Died. Now I would
+like to ask you, get back the RedMoonChip and bring it to me
+If left alone, other person will become a victim like me....
+<Close/@Quest8>
+
+[@Quest8]
+#ACT
+SET [531] 1
+BREAK
+CLOSE
+
+[@Next3]
+#SAY
+What else do you want to know, <$USERNAME>?
+
+<Close/@exit>
+
+[Quests]
+-146
+147
+-147
+148
+-148
+149
+-149
+150
+-150
+151
+-151

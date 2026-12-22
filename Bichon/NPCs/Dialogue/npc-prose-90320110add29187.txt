@@ -1,0 +1,28 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Take your business elsewhere.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+You're the traveller they keep telling me about.
+Welcome to MudWall. Word of your good deeds reached us.
+are greatly admired.
+Please speak with the Local Vendor's im sure they would welcome any
+help.
+<Close/@exit>
+
+[Quests]
+114
+-114
+115
+-115
+116
+135
+-135

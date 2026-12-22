@@ -1,0 +1,6 @@
+[@MAIN]
+#SAY
+I miss my father. 
+
+[Quests]
+95

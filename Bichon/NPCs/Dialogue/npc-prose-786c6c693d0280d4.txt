@@ -1,0 +1,117 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't open my shop to wicked folk.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Has your coat worn thin? 
+
+Armour: {<$ARMOUR>/CORAL}
+Helmet: {<$HELMET>/CORAL}
+Belt: {<$BELT>/CORAL}
+Boots: {<$BOOTS>/CORAL}
+
+<View/@BuySell> stock.
+<Repair/@Repair> a piece of clothing.
+<Talk/@talk> about Castle Bichon.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+Which item would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Which piece has seen the worst of it?
+ 
+<Back/@main>
+
+
+[Types]
+2
+4
+9
+10
+
+[Trade]
+BaseDress(M)
+BaseDress(F)
+LightArmour(M)
+LightArmour(F)
+BronzeHelmet
+MagicHelmet
+LeatherBelt
+LowShoes
+
+[Quests]
+-86
+87
+156
+
+[@talk]
+#IF
+CHECK [540] 1
+#ACT
+GOTO @MAIN1-1
+#ELSEACT
+GOTO @CHECK2
+
+[@CHECK2]
+#IF
+CHECK [541] 1
+#ACT
+GOTO @MAIN1-2
+#ELSEACT
+GOTO @MAIN1-3
+
+[@MAIN1-1]
+#SAY
+Word is getting around about the
+Emperor's good deeds.
+ 
+<Close/@exit>
+
+[@MAIN1-2]
+#SAY
+You're back. Good day for it.
+ 
+<Close/@exit>
+
+[@MAIN1-3]
+#IF
+CHECKQUEST 157 1
+#SAY
+Thank you, traveller. That's saved me some time.
+That woman's tongue never rests, does it?
+ 
+Shall I tell folk of the <Emperor/@Emperor>'s good deeds?
+<Close/@exit>
+#ELSESAY
+Will you do me a service first? 
+ 
+<Close@exit>
+
+[@Emperor]
+#ACT
+SET [541] 1
+#SAY
+Very well, traveller. 
+ 
+<Close/@exit>

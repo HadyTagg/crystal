@@ -1,0 +1,13 @@
+[@Main]
+#SAY
+I'm the Assassin-Level Warrior. Well met.
+Start by learning how to handle a sword.
+You can practise the technique properly at level 7.
+Come back when you've reached it.
+<Ok/@exit>
+
+[Quests]
+-16
+17
+-17
+18

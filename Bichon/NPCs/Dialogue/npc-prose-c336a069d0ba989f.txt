@@ -1,0 +1,67 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't take a killer's gold.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Bring your jewellery closer. Let me see it.
+You're wearing:
+{L: <$RING_L> R: <$RING_R>/CORAL}
+{L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
+{<$NECKLACE>/CORAL}
+
+
+<View/@BuySell> stock.
+<Repair/@Repair> jewellery.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<Buy Back/@BuyBack>
+ 
+<Back/@main>
+
+[@BuyBack]
+#SAY
+You can still buy back these items.
+ 
+<Back/@main>
+
+[@Repair]
+#SAY
+Set the piece beside the lamp. I'll see to it.
+  
+<Back/@main>
+
+[Types]
+5
+6
+7
+
+[Trade]
+NagaNecklace
+PheonixBead
+AmberNecklace
+LanternNecklace
+HornRing
+IronRing
+WhiteJadeRing
+BlueRing
+BlackRing
+SerpentEyeRing
+PearlRing
+GoldRing
+SteelBracelet
+LargeBracelet
+StrainBracelet
+MonkBracelet
+EbonyBracelet

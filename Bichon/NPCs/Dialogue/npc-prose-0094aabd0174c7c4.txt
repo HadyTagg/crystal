@@ -1,0 +1,12 @@
+[@MAIN]
+#IF
+CHECKQUEST 110 0
+#SAY
+A strange pillar stands here.
+#ELSESAY
+The stone leaves your fingers cold.
+#ELSEACT
+SET [522] 1
+LOCALMESSAGE "StrangePillar has been found!" Hint
+BREAK
+CLOSE

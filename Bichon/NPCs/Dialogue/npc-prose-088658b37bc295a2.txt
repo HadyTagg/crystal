@@ -1,0 +1,43 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll not trade with the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Made it in safe, then.
+I've supplies for your tiger.
+Your mount: {<$MOUNT>/CORAL}
+Mount loyalty: {<$MOUNTLOYALTY>/CORAL}
+
+<View/@BuySell> stock.
+ 
+<Close/@exit>
+
+
+[@BuySell]
+#SAY
+What does your tiger need?
+ 
+<Back/@main>
+
+[Types]
+19
+21
+22
+23
+24
+25
+26
+
+[Trade]
+BengalTiger
+Saddle
+RawMeat
+LeanMeat

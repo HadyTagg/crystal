@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't put your name in my ledger.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Goods in, goods out. I'll have the ledger ready.
+ 
+<Access/@Storage> Storage
+You have <$PARCELAMOUNT> parcels awaiting collection.
+<Send/@SendParcel> Parcel
+<Collect/@CollectParcel> Parcels
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What are you leaving or taking out?
+ 
+<Back/@Main> - <Close/@exit>
+

@@ -1,0 +1,30 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I don't keep goods for killers.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Come in, traveller. What do you need from the warehouse?
+ 
+<Access/@Storage> storage.
+You have <$PARCELAMOUNT> parcels awaiting collection.
+<Send/@SendParcel> a parcel.
+<Collect/@CollectParcel> parcels.
+ 
+<Close/@exit>
+
+
+
+[@Storage]
+#SAY
+What would you like to store or withdraw?
+ 
+<Back/@Main> - <Close/@exit>
+

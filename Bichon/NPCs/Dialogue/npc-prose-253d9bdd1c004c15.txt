@@ -1,0 +1,129 @@
+[@Main]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I've buried enough of my own. I won't hear you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+ I'm 90 years old. I've never slept
+ a night off this island. If you have 
+ questions about it, sit and ask. 
+ 
+ <ask/@ask1> about the local legend
+ <ask/@ask2> about the monsters
+ <ask/@ask3> about the Bottomless Pit
+ <move outside/@Tmove>
+ <close/@exit>
+
+[@ask1]
+ The legend puts it 1000 years
+ back. A war for the world,
+ fought right here. The things
+ from below came up through the
+ island. We were their doorway. 
+ <Next/@next1>
+
+[@next1]
+ Heroes drove them back after more
+ battles than the story has names
+ for. Then they sealed the path
+ that led down to the gateway. 
+ <Next/@next2>
+
+[@next2]
+ They built a temple over the seal
+ and made a maze of it to keep people
+ out. In time the ground swallowed the
+ temple. No trace of it has been found. 
+ <Next/@next3>
+
+[@next3]
+ Don't believe me? Fair enough. It's a legend.
+ I didn't live through that one.
+ <close/@exit>
+
+[@ask2]
+ I think those creatures the
+ villagers have seen are the
+ ones from the legend. If the
+ heroes put them down once,
+ they didn't do it for good. 
+ <Next/@next4>
+
+[@next4]
+ I thought I'd die in my
+ own bed, with the island
+ at peace. Lately I don't
+ like my odds. Or yours. 
+ <close/@exit>
+
+[@ask3]
+ The Bottomless Pit. The young
+ ones don't know that name.
+ I wish I didn't either.
+ But this story's true. 
+ <Next/@next5>
+
+[@next5]
+ There was a pit somewhere on
+ the island. When a strange sound
+ came up from it, anyone nearby
+ vanished. None of them came home.
+ That's how it got its name. 
+ <Next/@next6>
+
+[@next6]
+ One man came back. I remember
+ the wounds better than his face.
+ He said there was another world
+ below us, full of cruel things.
+ We couldn't make sense of the
+ rest. He died a few days later. 
+ <Next/@next7>
+
+[@next7]
+ The villagers called a shaman
+ to perform an exorcism.
+ Whether that was what did
+ it, I can't say. But the
+ disappearances stopped. 
+ <Next/@next8>
+
+[@next8]
+ 70 years have passed. No one
+ can remember where the pit was.
+ That doesn't mean it can't
+ open again. Ask any of the
+ old folk what worries them. 
+ <close/@exit>
+
+[@Tmove]
+#IF
+random 2
+#ACT
+MOVE 5 125 324
+break
+
+#IF
+random 2
+#ACT
+MOVE 5 126 325
+break
+
+#ELSEACT
+goto @Tmove
+
+[Quests]
+-125
+126
+-128
+132
+-132
+133
+-133

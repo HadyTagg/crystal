@@ -1,0 +1,95 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I choose the company I keep on the road. Not you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Chandler. I carry people and
+goods where they need to go. 
+Pay the fee and I'll get you
+there quickly and safely.
+ 
+I'll use this <Service/@tele>
+Maybe next <Time/@exit> 
+
+[@tele]
+#SAY
+Where are you headed?
+ 
+My service fee is 2000 gold.
+
+<<BorderVillage/@Border>>
+<<BichonWall/@BichonWall>>
+<<MudWall/@MudWall>>
+<<TaoistSchool/@TaoVillage>>
+<<CastleGi-Ryoong/@CastleGi>>
+<<WoomyonCamp/@Camp>>
+
+[@Border]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 0 289 617
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@BichonWall]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 0 296 222
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@MudWall]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 3 361 342
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@TaoVillage]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 11 163 337
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@CastleGi]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 4 264 257
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@Camp]
+#IF
+CHECKGOLD > 1999
+#ACT
+MOVE 1 315 82
+TAKEGOLD 2000
+#ELSEACT
+GOTO @gold
+
+[@gold]
+#SAY
+You are short of gold. I can’t take you.
+
+<Exit/@Exit>
+
+[Quests]

@@ -1,0 +1,136 @@
+;;540
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't sell to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+What do you need for the road?
+
+Your torch: {<$TORCH>/CORAL}
+Your amulet: {<$AMULET>/CORAL}
+<View/@BuySell> stock.
+<Ask/@Ask> about an item.
+ 
+<Close/@exit>
+
+[@BuySell]
+#SAY
+What would you like to buy or sell?
+<BuyBack/@BuyBack>
+ 
+<Back/@Main>
+
+[@BuyBack]
+#SAY
+These are the items you can still buy back.
+ 
+<Back/@Main>
+
+[@Ask]
+#SAY
+I stock <Candle/@candle>, <Dungeonescape/@dungeonescape>,
+<RandomTeleport/@randomteleport>, <RepairOil/@repairoil> and more.
+<Townteleport/@townteleport> scrolls only come
+from monsters, or so I've heard.
+ 
+<Back/@Main>
+
+[@candle]
+#SAY
+Take a candle when night falls.
+It's hard to find your footing without one.
+ 
+<Back/@Ask>
+
+[@dungeonescape]
+#SAY
+A Dungeonescape scroll takes you to the fields
+near the last village you visited.
+It's not as powerful as a TownTeleport scroll,
+but it could save your life.
+ 
+<Back/@Ask>
+
+[@randomteleport]
+#SAY
+A Randomteleport scroll sends you
+to a random spot on the same map.
+On the 1st floor of a dungeon,
+you'll end up somewhere else on that floor.
+If you've potions left but danger closing in,
+a scroll can get you clear.
+ 
+<Back/@Ask>
+
+[@repairoil]
+#SAY
+RepairOil restores some durability
+but isn't the same as a special repair.
+Your weapon's maximum durability
+will still go down over time.
+It'll do for a cheap weapon.
+Use a little now and then on the hunt,
+and you can hunt for longer.
+ 
+<Back/@Ask>
+
+[@townteleport]
+#SAY
+No one makes TownTeleport scrolls any more.
+The craft has died out.
+I've heard monsters sometimes drop them.
+Use one to get back to a village at once.
+ 
+<Back/@Ask>
+
+[Types]
+8
+12
+17
+
+[Trade]
+Candle
+Torch
+RandomTeleport
+TownTeleport
+DungeonEscape
+Amulet
+RepairOil
+
+[Quests]
+42
+-42
+
+[@talk]
+#IF
+CHECK [540] 1
+#ACT
+GOTO @MAIN1-1
+#ELSEACT
+GOTO @MAIN1-2
+
+[@MAIN1-1]
+#ACT
+SET [540] 0
+#SAY
+Ah, you're the traveller I've heard about.
+I'll not speak a word to you of the Emperor.
+ 
+<Close/exit>
+
+[@MAIN1-2]
+#SAY
+What have you heard about the Emperor? 
+He's a useless fool warming a throne.
+Get him off the throne and let the free folk 
+govern these lands.
+ 
+<Close/@exit>

@@ -1,0 +1,13 @@
+[@main]
+Bow before me, little thing.
+I can take you through time and space, into the future.
+<To the future!/@tele>
+<I will stay here/@exit>
+
+[@tele]
+#IF
+#ACT
+MOVE 5 337 595
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

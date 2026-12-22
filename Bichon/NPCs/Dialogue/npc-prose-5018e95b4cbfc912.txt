@@ -1,0 +1,14 @@
+[@main]
+#SAY
+Cold sweat beads on his face. He looks as if he's been poisoned.
+
+<Close/@exit>
+
+
+[Quests]
+-69
+70
+-70
+71
+-71
+72
