@@ -57,7 +57,7 @@ try
     Directory.CreateDirectory("Maps");
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0111.map", "0112.map" })
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0111.map", "0112.map", "0132.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
     Settings.Load();
     if (questsOnly)
@@ -86,6 +86,15 @@ try
               up.Any(m => m.MapIndex == 344 && m.Source == new Point(14, 387)),
               "Keep all three HellFire return triggers");
         var province = env.MapInfoList.Single(m => m.Index == 1);
+        var library = env.MapInfoList.Single(m => m.Index == 29);
+        Check(library.Movements.Select(route => route.Source).SequenceEqual(new[] {
+                new Point(14, 16), new Point(15, 15), new Point(16, 14) }) &&
+            library.Movements.All(route => route.MapIndex == 1 && route.Destination == new Point(284, 638) &&
+                !route.NeedMove && !route.NeedHole && route.ConquestIndex == 0 && !route.ShowOnBigMap && route.Icon == 0),
+            "All three Library staircase strips land on the stock exterior apron");
+        Check(province.Movements.Where(route => route.MapIndex == 29).Select(route => (route.Source, route.Destination))
+            .SequenceEqual(new[] { (new Point(283, 636), new Point(13, 15)), (new Point(282, 636), new Point(14, 15)),
+                (new Point(282, 635), new Point(15, 14)) }), "All three Library entrances remain untouched");
         foreach (var (id, x, y) in new[] { (20, 399, 225), (21, 403, 221) })
         {
             Check(province.Movements.Count(m => m.MapIndex == id) == 2 &&
@@ -105,6 +114,11 @@ try
         var hf2 = new Map(world.MapInfoList.Single(m => m.Index == 345));
         Check(hf2.Load() && !hf2.ValidPoint(25, 43) && hf2.ValidPoint(14, 386) && hf2.ValidPoint(14, 387),
             "Use a walkable second floor landing next to the return trigger");
+        var library = new Map(world.MapInfoList.Single(m => m.Index == 29));
+        var province = new Map(town);
+        Check(library.Load() && province.Load() && library.ValidPoint(14, 16) && library.ValidPoint(15, 15) &&
+              library.ValidPoint(16, 14) && !province.ValidPoint(283, 638) && province.ValidPoint(284, 638),
+              "Both formerly broken return strips are walkable and target the verified apron, not the blocked rim");
         BichonPatches.ApplyWorld(world);
         CheckRoutes(world);
         PlacementChecks.Run(world, jev, Check);
@@ -329,6 +343,33 @@ try
         BichonPatches.ApplyWorld(world);
         Check(academy.Source == academySource, "Do not move the stock trigger with different room bytes");
         File.Copy(Path.Combine(jev, "Maps", "0111.map"), "Maps/0111.map", true);
+        var library = world.MapInfoList.Single(m => m.Index == 29);
+        var south = library.Movements.Single(route => route.Source == new Point(14, 16));
+        var centre = library.Movements.Single(route => route.Source == new Point(15, 15));
+        var landing = new Point(283, 638);
+        south.Destination = centre.Destination = landing;
+        centre.NeedHole = true;
+        BichonPatches.ApplyWorld(world);
+        Check(south.Destination == landing && centre.Destination == landing && centre.NeedHole,
+            "Keep the complete staircase profile if one Library row is operator-edited");
+        centre.NeedHole = false;
+        var occupancy = new MovementInfo { Source = new Point(284, 638), MapIndex = 29, Destination = new Point(13, 15) };
+        town.Movements.Add(occupancy);
+        BichonPatches.ApplyWorld(world);
+        Check(south.Destination == landing && centre.Destination == landing,
+            "Do not land characters on a customized destination trigger");
+        town.Movements.Remove(occupancy);
+        var entry = town.Movements.Single(route => route.Source == new Point(282, 635));
+        entry.Destination = new Point(16, 13);
+        BichonPatches.ApplyWorld(world);
+        Check(south.Destination == landing && centre.Destination == landing,
+            "Require each of the three unchanged exterior entries");
+        entry.Destination = new Point(15, 14);
+        File.AppendAllText("Maps/0132.map", "custom library");
+        BichonPatches.ApplyWorld(world);
+        Check(south.Destination == landing && centre.Destination == landing,
+            "Do not repair Library returns with different room bytes");
+        File.Copy(Path.Combine(jev, "Maps", "0132.map"), "Maps/0132.map", true);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;

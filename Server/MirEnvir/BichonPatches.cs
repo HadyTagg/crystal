@@ -34,6 +34,7 @@ internal static partial class BichonPatches
         if (isOriginalTown)
         {
             ApplyAcademyRoutes(world, town);
+            ApplyLibraryRoutes(world, town);
             var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
                 && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
                 && n.Location == new Point(101, 411));
@@ -143,6 +144,49 @@ internal static partial class BichonPatches
             "f4f5c0ba115d60f64f6ac48741ac990aaedd49af7bd01f8732d1112db66d3309");
         Shift(new Point(403, 221), new Point(405, 221), 21, "0112",
             "93e7d3158840a79a58b6a4f2a9e2744ddf87f1e29d8e05fdd823e2dc7515891c");
+    }
+
+    // Two strips of the same staircase target a stock solid rim tile.
+    // The third strip supplies the verified safe destination and remains unchanged.
+    private static void ApplyLibraryRoutes(Envir world, MapInfo town)
+    {
+        if (town.Title != "BichonProvince" || town.RequiredGroup ||
+            world.MapInfoList.Count(map => map.Index == 1) != 1)
+            return;
+
+        var rooms = world.MapInfoList.Where(map => map.Index == 29).ToArray();
+        if (rooms.Length != 1 || rooms[0].FileName != "0132" || rooms[0].Title != "Library" ||
+            rooms[0].RequiredGroup || rooms[0].Movements.Count != 3 ||
+            !MatchesLayout(rooms[0], "72410a15c4b27626a8aceee19748c8414daea6fde066c8368a9708c2e804279a"))
+            return;
+
+        static MovementInfo Exact(MapInfo map, Point source, int target, Point destination)
+        {
+            var rows = map.Movements.Where(route => route.Source == source).ToArray();
+            if (rows.Length != 1) return null;
+            var route = rows[0];
+            return route.MapIndex == target && route.Destination == destination && !route.NeedMove &&
+                !route.NeedHole && route.ConquestIndex == 0 && !route.ShowOnBigMap && route.Icon == 0
+                ? route : null;
+        }
+
+        if (town.Movements.Count(route => route.MapIndex == 29) != 3 ||
+            Exact(town, new Point(283, 636), 29, new Point(13, 15)) == null ||
+            Exact(town, new Point(282, 636), 29, new Point(14, 15)) == null ||
+            Exact(town, new Point(282, 635), 29, new Point(15, 14)) == null ||
+            town.Movements.Any(route => route.Source == new Point(284, 638)))
+            return;
+
+        var room = rooms[0];
+        var blocked = new Point(283, 638);
+        var safe = new Point(284, 638);
+        var south = Exact(room, new Point(14, 16), 1, blocked);
+        var centre = Exact(room, new Point(15, 15), 1, blocked);
+        if (south == null || centre == null || Exact(room, new Point(16, 14), 1, safe) == null)
+            return;
+
+        south.Destination = centre.Destination = safe;
+        MessageQueue.Instance.Enqueue("Bichon: restored the two Library staircase returns to the existing safe landing (284, 638).");
     }
 
     private static bool MatchesLayout(MapInfo map, string expected)
