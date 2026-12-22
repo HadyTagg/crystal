@@ -58,7 +58,7 @@ try
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
     {
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0111.map", "0112.map", "0132.map", "1.map", "3.map", "UMM.map", "0145.map" })
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0105.map", "0111.map", "0112.map", "0132.map", "1.map", "3.map", "UMM.map", "0145.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
         foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map", "D2003.map", "D2004.map", "D2005.map", "D2007.map", "HELL03.map", "HELL201.map" })
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
@@ -85,7 +85,7 @@ try
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
         Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
-              env.MapInfoList.Sum(m => m.Movements.Count) == 2001, "Keep the exact stock transfer count after the approved repairs");
+              env.MapInfoList.Sum(m => m.Movements.Count) == 2002, "Keep the exact stock transfer count after the approved repairs");
         Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
               down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
               "Restore the stock HellFire landing and keep the entrance icon");
@@ -118,6 +118,7 @@ try
     var wideEntrances = new[]
     {
         (From: 1, Source: new Point(323, 247), To: 6, Landing: new Point(4, 10), Group: 0),
+        (From: 1, Source: new Point(305, 275), To: 11, Landing: new Point(20, 11), Group: 0),
         (From: 93, Source: new Point(18, 21), To: 94, Landing: new Point(287, 279), Group: 2),
         (From: 93, Source: new Point(17, 22), To: 94, Landing: new Point(287, 279), Group: 2),
         (From: 96, Source: new Point(17, 22), To: 97, Landing: new Point(81, 84), Group: 2),
@@ -150,6 +151,30 @@ try
             Check(env.MapInfoList.Single(map => map.Index == id).Movements.Any(move =>
                 move.Source == new Point(x, y) && move.MapIndex == other && move.Destination == new Point(dx, dy)),
                 "Preserve the existing return strip");
+
+        var province = env.MapInfoList.Single(map => map.Index == 1);
+        var accessory = env.MapInfoList.Single(map => map.Index == 11);
+        Check(province.Movements.Where(route => route.MapIndex == 11)
+            .Select(route => (route.Source, route.Destination)).SequenceEqual(new[] {
+                (new Point(295,284), new Point(8,23)), (new Point(295,285), new Point(8,23)),
+                (new Point(305,276), new Point(20,11)), (new Point(305,275), new Point(20,11))
+            }), "Both actual stairs are fully wired, and no other apron tile is a trigger");
+        Check(accessory.Movements.Select(route => (route.Source, route.Destination)).SequenceEqual(new[] {
+                (new Point(9,25), new Point(295,286)), (new Point(9,24), new Point(296,286)),
+                (new Point(21,12), new Point(306,276)), (new Point(21,13), new Point(306,277))
+            }) && accessory.Movements.All(route => route.MapIndex == 1 && !route.NeedHole && !route.NeedMove &&
+                route.ConquestIndex == 0 && !route.ShowOnBigMap && route.Icon == 0),
+            "Preserve both existing east and west return strips and their flags");
+        if (geometry)
+        {
+            var outside = new Map(province);
+            var inside = new Map(accessory);
+            Check(outside.Load() && outside.ValidPoint(305,275) && outside.ValidPoint(305,276) &&
+                !outside.ValidPoint(305,274) && !outside.ValidPoint(306,275),
+                "Preserve both open treads and blocked top/jamb in the native layout");
+            Check(inside.Load() && new[] { new Point(9,24), new Point(9,25), new Point(21,12), new Point(21,13) }
+                .All(point => inside.ValidPoint(point)), "Both stair exits retain their full walkable native width");
+        }
     }
 
     CheckRoutes(world);
@@ -439,6 +464,27 @@ try
         BichonPatches.ApplyWorld(world);
         Check(!hall.Movements.Any(move => move.Source == new Point(18, 21)), "A different paired landing layout prevents the addition");
         File.Copy(Path.Combine(jev, "Maps", "d2010.map"), "Maps/D2010.map", true);
+
+        var eastPoint = new Point(305, 275);
+        town.Movements.RemoveAll(move => move.Source == eastPoint);
+        var shop = world.MapInfoList.Single(map => map.Index == 11);
+        var eastReturn = shop.Movements.Single(move => move.Source == new Point(21, 12));
+        eastReturn.NeedMove = true;
+        BichonPatches.ApplyWorld(world);
+        Check(!town.Movements.Any(move => move.Source == eastPoint), "Require the ordinary reciprocal Accessories East profile");
+        eastReturn.NeedMove = false;
+        var eastOverride = new MovementInfo { Source = eastPoint, MapIndex = 11, Destination = new Point(21, 12), Icon = 9 };
+        town.Movements.Add(eastOverride);
+        BichonPatches.ApplyWorld(world);
+        Check(town.Movements.Count(move => move.Source == eastPoint) == 1 && town.Movements.Contains(eastOverride) &&
+              eastOverride.Destination == new Point(21, 12) && eastOverride.Icon == 9,
+              "Leave a pre-existing operator route on the east tread alone");
+        town.Movements.Remove(eastOverride);
+        File.AppendAllText("Maps/0105.map", "operator accessories layout");
+        BichonPatches.ApplyWorld(world);
+        Check(!town.Movements.Any(move => move.Source == eastPoint), "Require exact paired Accessories Store layout bytes");
+        File.Copy(Path.Combine(jev, "Maps", "0105.map"), "Maps/0105.map", true);
+
         foreach (var (from, source, _, _, _) in wideEntrances)
             world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
         LandingChecks.StageOldRowsAndCheckGuards(world, jev, Check);

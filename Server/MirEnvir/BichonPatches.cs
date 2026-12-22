@@ -39,6 +39,7 @@ internal static partial class BichonPatches
             ApplyAcademyRoutes(world, town);
             ApplyLibraryRoutes(world, town);
             ApplyBookshopEntranceWidth(world, town);
+            ApplyAccessoryEastEntranceWidth(world, town);
             var cloud = world.NPCInfoList.Find(n => n.Index == 19 && n.MapIndex == town.Index
                 && n.FileName == "BichonProvince/SinCloud" && n.Name == "HighAssassin_Cloud"
                 && n.Location == new Point(101, 411));
@@ -209,6 +210,29 @@ internal static partial class BichonPatches
             return;
 
         AddDoorLanes(world, town, room, new Point(4, 10), new Point(323, 247));
+    }
+
+    private static void ApplyAccessoryEastEntranceWidth(Envir world, MapInfo town)
+    {
+        if (town.Title != "BichonProvince" || town.RequiredGroup ||
+            world.MapInfoList.Count(map => map.Index == 1) != 1)
+            return;
+
+        var shop = UnmodifiedDoorMap(world, 11, "0105", "AccessoryStore",
+            "4f3107bea826525877f232accf477a1aac79830d338370abd3cc4a77a9df6191");
+        if (shop == null || town.Movements.Count(move => move.MapIndex == 11) != 3 ||
+            shop.Movements.Count(move => move.MapIndex == 1) != 4 ||
+            !ExactDoorLane(town, new Point(295, 284), 11, new Point(8, 23)) ||
+            !ExactDoorLane(town, new Point(295, 285), 11, new Point(8, 23)) ||
+            !ExactDoorLane(town, new Point(305, 276), 11, new Point(20, 11)) ||
+            !ExactDoorLane(shop, new Point(9, 24), 1, new Point(296, 286)) ||
+            !ExactDoorLane(shop, new Point(9, 25), 1, new Point(295, 286)) ||
+            !ExactDoorLane(shop, new Point(21, 12), 1, new Point(306, 276)) ||
+            !ExactDoorLane(shop, new Point(21, 13), 1, new Point(306, 277)))
+            return;
+
+        // The second tread is already floor. The jamb immediately north is not.
+        AddDoorLanes(world, town, shop, new Point(20, 11), new Point(305, 275));
     }
 
     private static void ApplyDungeonEntranceWidth(Envir world)

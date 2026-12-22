@@ -70,4 +70,6 @@ The Windows host is the installation target. A Linux lab also needs case and pat
 
 The quest-mode suite also exercises the actual Board action, a refreshed roster, Steven's spellbooks, and Fire Bounce's native cast and bounce. It verifies Andy's unchanged stock, all 105 original GameShop entries and the six relocated eggs, payment restrictions, mail and parcel collection, hatch, custom catalogue and purchase-history guards, and persistence without duplicate offers. The fixture uses the existing stock GameShop rows, a disposable database and a loopback-backed connection; it never touches a live server or an existing account.
 
+The Accessories East check verifies both entrance treads, both interior returns on each side, unchanged solid edges, and no addition on a customized row or room layout.
+
 The passage regressions check the effective ordered stock tables and all 31 approved source/landing pairs against native collision, including a non-trigger cardinal approach and departure. They preserve row count and flags across save/reload, check the Viper reciprocal, and reject changed layouts, operator NPCs and customized routes.
