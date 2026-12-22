@@ -17,13 +17,16 @@ internal static class DoorwayWidthChecks
         (201, new(30, 193), new(30, 194), 202, new(31, 191), 0, new(31, 193), new(30, 192), new(30, 194)),
         (203, new(15, 200), new(15, 201), 204, new(29, 344), 0, new(16, 200), new(28, 345), new(16, 201)),
         (205, new(24, 26), new(24, 27), 206, new(26, 74), 0, new(25, 26), new(25, 75), new(24, 27)),
+        (199, new(159, 170), new(158, 171), 187, new(10, 26), 0, new(160, 170), new(9, 25), new(159, 171)),
+        (174, new(8, 20), new(7, 19), 172, new(256, 336), 0, new(9, 20), new(255, 335), new(8, 19)),
+        (175, new(7, 3), new(7, 4), 176, new(7, 7), 0, new(8, 2), new(6, 8), new(8, 3)),
     ];
 
-    internal static void CopyTombMaps(string jev)
+    internal static void CopyWidthMaps(string jev)
     {
         var files = Directory.EnumerateFiles(Path.Combine(jev, "Maps"))
             .ToDictionary(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
-        foreach (var map in new[] { "D711", "D712", "D713", "D714", "D715", "D716", "D717" })
+        foreach (var map in new[] { "D711", "D712", "D713", "D714", "D715", "D716", "D717", "D618", "D606", "0144", "0146", "11" })
             File.Copy(files[map + ".map"], Path.Combine("Maps", map + ".map"));
     }
 
@@ -42,6 +45,15 @@ internal static class DoorwayWidthChecks
             return cache[id] = map;
         }
 
+        check(!info[108].Movements.Any(move => move.Source == new Point(206, 318)),
+            "Do not extend a native gate onto an untagged Woomyon tread");
+        if (geometry)
+        {
+            var woods = Native(108);
+            check(woods.ValidPoint(206, 318) && woods.DoorIndex[206, 318] == null &&
+                woods.DoorIndex[207, 318]?.index == 1, "Retain native gate coverage without bypassing it");
+        }
+
         foreach (var (id, lane, approach, target, landing, group, oldLane, reverse, reverseLanding) in Strips)
         {
             var source = info[id];
@@ -53,13 +65,13 @@ internal static class DoorwayWidthChecks
                 !source.Movements.Any(move => move.Source == approach) &&
                 !destination.Movements.Any(move => move.Source == landing),
                 $"Add one ordinary, non-bouncing strip from a clear approach {source.FileName}:{lane}");
-            bool tomb = id >= 200 && id <= 205;
-            int stockIcon = id == 205 ? 33 : tomb ? 34 : 0;
-            int reverseIcon = tomb ? 34 : 0;
+            bool marked = id >= 199 && id <= 205;
+            int stockIcon = id is 199 or 205 ? 33 : marked ? 34 : 0;
+            int reverseIcon = marked ? 34 : 0;
             check(source.Movements.Count(move => move.Source == oldLane && move.MapIndex == target && move.Destination == landing &&
-                    move.Icon == stockIcon && move.ShowOnBigMap == tomb) == 1 &&
+                    move.Icon == stockIcon && move.ShowOnBigMap == marked) == 1 &&
                 destination.Movements.Count(move => move.Source == reverse && move.MapIndex == id && move.Destination == reverseLanding &&
-                    move.Icon == reverseIcon && move.ShowOnBigMap == tomb) == 1,
+                    move.Icon == reverseIcon && move.ShowOnBigMap == marked) == 1,
                 "Preserve the established entrance and exit");
             if (!geometry) continue;
             var origin = Native(id);

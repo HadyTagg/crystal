@@ -48,6 +48,32 @@ internal static partial class BichonPatches
             new(24, 26), new(25, 26), new(26, 74), new(25, 75), new(24, 27), 33, 34);
     }
 
+    // Three further lanes on the same cave or room threshold. The ordinary
+    // approach and the existing reverse must both remain available.
+    private static void ApplyVerifiedFinalWidths(Envir world)
+    {
+        var cave = UnmodifiedDoorMap(world, 199, "D618", "FatallyPoisonousCave",
+            "48c3a1a73e97732280971b10a2cc4a5073c831907bcfdb5d0d235c04ba414761");
+        var coffin = UnmodifiedDoorMap(world, 187, "D606", "LifeDeathCoffin",
+            "4c8fb8d803cf2206cc66b9b357c68c5584ba4e6123ed86be8a8b27addec10f59");
+        AddVerifiedDoorwayLane(world, cave, coffin,
+            new(159, 170), new(160, 170), new(10, 26), new(9, 25), new(159, 171), 33, 34);
+
+        var house = UnmodifiedDoorMap(world, 174, "0144", "PrivateHouse",
+            "6c7537c0d3f62f025023501d7d3304c1d223c4ea852e5f42cd49b4527a00e60d");
+        var mongchon = UnmodifiedDoorMap(world, 172, "3", "MongchonProvince",
+            "d22ee456e9cff79ff199a0f8e9351a435b832347d5bb4e801337ad7e9c072211");
+        AddVerifiedDoorwayLane(world, house, mongchon,
+            new(8, 20), new(9, 20), new(256, 336), new(255, 335), new(8, 19));
+
+        var inn = UnmodifiedDoorMap(world, 175, "0145", "Inn",
+            "a44af8b38e990c947d3d701a723567b9a39c1b15444fc962980788cdfb713bd9");
+        var upper = UnmodifiedDoorMap(world, 176, "0146", "2FofInn",
+            "4e5b47ad6063ba3fd5bf82ae168d304a768ede53056dfeab1c94de218c647114");
+        AddVerifiedDoorwayLane(world, inn, upper,
+            new(7, 3), new(8, 2), new(7, 7), new(6, 8), new(8, 3));
+    }
+
     // Apply only after checking the paired original Bichon layout and repairing
     // the Library's existing returns. Other town layouts do not inherit these lanes.
     private static void ApplyVerifiedTownWidths(Envir world, MapInfo town)

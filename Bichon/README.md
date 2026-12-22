@@ -129,6 +129,8 @@ On database load the editor and server apply [the same corrections](../Server/Mi
 
 - Complete the walkable left tread on four ordinary Angled Stone Tomb stairs: D711 (363,229) to D712 (364,226); D712 (30,193) to D713 (31,191); D714 (15,200) to D715 (29,344); and D716 (24,26) to D717 (26,74). Their existing markers, returns and landings stay intact. The new treads do not duplicate the big-map icons. No terrain change, new access to Ancient variants or added lane at D713's unverified reciprocal.
 
+- Complete the matching rock-mouth or stair strip at D618 (159,170) to D606 (10,26), 0144 (8,20) out to Mongchon (256,336), and 0145 (7,3) up to 0146 (7,7). Each old return and its landing remain intact. A nearby Woomyon (206,318) tread is intentionally not a new trigger: the original lane requires native Door 1 while that tread has no door tag.
+
 - Six blocked arrivals now reuse a safe landing from the same opening: Hell Overpass rows (277,27) and (275,26) land in Ice Hell Cavern at (54,32); Black Dragon Dungeon 2F (77,77) lands in 1F at (30,81); HwanMaJin (95,23) lands in Purgatory Hall at (29,30); Seokcho Valley (458,198) lands in Woomyon Woods at (157,402); and Mongchon (305,368) lands inside the Inn at (7,17). The source tiles, return routes, access flags, route count and map bytes are unchanged.
 
 Map identities, file digests, source coordinates, movement requirements and big-map flags must match. Conflicting source rows and customised destinations are preserved. The [route checks](../Tests/README.md#stock-route-checks) include upgrade and reload cases. The seed, map files and saved character positions are unchanged.
