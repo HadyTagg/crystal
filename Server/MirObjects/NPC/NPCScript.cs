@@ -155,7 +155,8 @@ namespace Server.MirObjects
                 List<string> lines = BichonHeroStock.ApplyLines(fileName, identity,
                     BichonPatches.ReadNpc(fileName, identity), Envir);
 
-                lines = ParseInsert(lines);
+                lines = ParseInsert(lines, stockDefaultPlayer:
+                    Type == NPCScriptType.AutoPlayer && BichonPatches.IsStockDefaultPlayerRoot(fileName));
                 lines = ParseInclude(lines);
 
                 switch (Type)
@@ -312,7 +313,7 @@ namespace Server.MirObjects
             ParseSpeech(lines);
         }
 
-        private static List<string> ParseInsert(List<string> lines, bool probe = false)
+        private static List<string> ParseInsert(List<string> lines, bool probe = false, bool stockDefaultPlayer = false)
         {
             List<string> newLines = new List<string>();
             var directives = 0;
@@ -331,7 +332,7 @@ namespace Server.MirObjects
                 if (!File.Exists(path))
                     MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.InsertScriptNotFound), path));
                 else
-                    newLines = File.ReadAllLines(path).ToList();
+                    newLines = stockDefaultPlayer ? BichonPatches.ReadDefaultPlayerInsert(path) : File.ReadAllLines(path).ToList();
 
                 lines.AddRange(newLines);
             }

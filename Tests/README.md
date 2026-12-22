@@ -13,6 +13,15 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 - [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks including refinement. It verifies the material ID before the deposit receipt, cancellation with a full Bag, refused submissions and collections, and both outcomes of checking a weapon.
 - For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
 
+## GM login persistence
+
+The Bichon regression checks the exact stock default dispatcher and both
+login script fingerprints, verifies that only the automatic login-to-R001
+include is removed, and preserves customised dispatchers and includes.
+For an isolated live check, sign in with an admin and an ordinary account
+at valid saved tiles and reconnect. Check a blocked saved tile still falls
+back to bind, and that an explicit admin map move to R001 still works.
+
 ## Quest routes
 
 Run `dotnet run -c Release --project Tests/Bichon -- --quests-only` for the [focused quest checks](Bichon/QuestChecks.cs), also included in the full suite. They use Crystal's normal NPC sighting, quest binding, progress and hand-in functions against disposable Jev data. They verify both restored chains and the three zero-reward favours, refusal at the wrong level, missing prerequisite, distance, correct recipient visibility, duplicate prevention, and the actual rewards and quest carry items. They also cover character and database save/reload, partial Antidote progress, first-section INSERT handling, and operator script and quest conflicts. The same suite checks the Sarah-to-Jim cookbook delivery, exact quest-only HiGreatGhoul drop handling and duplicate prevention, six new Taoist School openings, Jim’s opening, and preservation of local dialogue and drop overrides. No live Godot session is implied.

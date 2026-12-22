@@ -57,3 +57,19 @@ CanAttack refusal clears a primed Slaying, a correlated request also
 gets the ordinary S138 clear. A cooldown refusal does not consume it. The reply
 confirms a swing, not a hit. Remote S72, damage, skill rules, movement
 and saved data are unchanged.
+
+
+### Stock GM login persistence
+
+The approved stock player login hook omits only the automatic move to
+R001. A valid saved map and tile stay in effect for both ordinary and GM
+characters. The runtime applies this only when the default auto-player
+dispatcher, its Login insert and the R001 include all match the bundled
+scripts. Custom deployments keep their own login rules; Jev files and
+saved character records are not rewritten by the correction. The [952]
+flag for R001 NPC visibility and explicit GM travel still work, and
+Crystal still uses its normal fallback for invalid or unavailable saved
+locations and its configured no-reconnect maps.
+
+The GUI's Game Master Effect checkbox controls the GM buff's visibility,
+not character travel. There is no login-teleport checkbox.

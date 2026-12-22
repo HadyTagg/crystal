@@ -363,6 +363,7 @@ try
     Check(Envir.Main.LoadDB(), "Read saved world");
     if (args.Length == 0) HelmetChecks.Run(Check);
     MeleeProtocolChecks.Run(Check);
+    if (args.Length == 0) GmLoginPersistenceChecks.Run(jev, Check);
     CheckRoutes(Envir.Main);
     CheckWideEntrances(Envir.Main);
     if (args.Length == 0) PlacementChecks.Verify(Envir.Main, Check);
