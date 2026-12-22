@@ -62,6 +62,7 @@ try
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
         foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map", "D2003.map", "D2004.map", "D2005.map", "D2007.map", "HELL03.map", "HELL201.map" })
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
+        PassageChecks.CopyMaps(jev);
     }
     Settings.Load();
     if (questsOnly)
@@ -79,6 +80,7 @@ try
     {
         if (args.Length != 0) return;
         LandingChecks.Verify(env, Check);
+        PassageChecks.Verify(env, Check);
         var castle = env.MapInfoList.Single(m => m.Index == 77);
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
@@ -166,6 +168,7 @@ try
         CheckRoutes(world);
         CheckWideEntrances(world);
         LandingChecks.VerifyGeometry(world, Check);
+        PassageChecks.Verify(world, Check, true);
         PlacementChecks.Run(world, jev, Check);
     }
 
@@ -439,6 +442,7 @@ try
         foreach (var (from, source, _, _, _) in wideEntrances)
             world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
         LandingChecks.StageOldRowsAndCheckGuards(world, jev, Check);
+        PassageChecks.CheckCustomGuards(world, jev, Check);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;

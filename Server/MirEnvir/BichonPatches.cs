@@ -17,6 +17,7 @@ internal static partial class BichonPatches
     internal static void ApplyWorld(Envir world)
     {
         ApplyStockRoutes(world);
+        ApplyVerifiedPassages(world);
         ApplyDungeonEntranceWidth(world);
         ApplyStockDoorwayLandings(world);
         ApplyStockPlacements(world);
