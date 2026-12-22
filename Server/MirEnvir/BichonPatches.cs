@@ -39,6 +39,7 @@ internal static partial class BichonPatches
         // Custom NPC records and the previous bundled town retain their positions.
         if (isOriginalTown)
         {
+            ApplyTavernRoutes(world, town);
             ApplyAcademyRoutes(world, town);
             ApplyLibraryRoutes(world, town);
             ApplyBookshopEntranceWidth(world, town);
@@ -119,6 +120,52 @@ internal static partial class BichonPatches
             !MatchesLayout(hf1, hf1Hash) || !MatchesLayout(hf2, hf2Hash)) return;
         entrance.Destination = landing;
         MessageQueue.Instance.Enqueue("HellFire: restored the second floor landing at (14, 386).");
+    }
+
+    // The two stock Tavern entrances were paired with the opposite interior
+    // stair. The lower threshold also has a later, already-correct duplicate.
+    // Correct only the two wrong landings on the exact stock map and row profile.
+    private static void ApplyTavernRoutes(Envir world, MapInfo town)
+    {
+        if (town.Title != "BichonProvince" || town.RequiredGroup ||
+            world.MapInfoList.Count(map => map.Index == 1) != 1)
+            return;
+
+        var room = UnmodifiedDoorMap(world, 13, "0101", "Tavern",
+            "24aed46f71f631c5312c9f096ccc8b58292605e8243b4aa8270378ecf440a707");
+        if (room == null || room.Movements.Count != 3 ||
+            !ExactDoorLane(room, new Point(10, 22), 1, new Point(286, 297)) ||
+            !ExactDoorLane(room, new Point(18, 14), 1, new Point(290, 294)) ||
+            !ExactDoorLane(room, new Point(3, 19), 14, new Point(11, 13)) ||
+            town.Movements.Count(move => move.MapIndex == 13) != 3)
+            return;
+
+        var upper = new Point(289, 292);
+        var lower = new Point(286, 296);
+        var upperLanding = new Point(17, 13);
+        var lowerLanding = new Point(9, 22);
+        var upperRows = town.Movements.Where(move => move.Source == upper).ToArray();
+        var lowerRows = town.Movements.Where(move => move.Source == lower).ToArray();
+
+        static bool Stock(MovementInfo move, Point landing) =>
+            move.MapIndex == 13 && move.Destination == landing &&
+            !move.NeedHole && !move.NeedMove && move.ConquestIndex == 0 &&
+            !move.ShowOnBigMap && move.Icon == 0;
+
+        if (upperRows.Length != 1 || lowerRows.Length != 2 ||
+            !Stock(upperRows[0], lowerLanding) || !Stock(lowerRows[0], upperLanding) ||
+            !Stock(lowerRows[1], lowerLanding) ||
+            room.Movements.Any(move => move.Source == upperLanding || move.Source == lowerLanding) ||
+            room.ActiveCoords.Contains(upperLanding) || room.ActiveCoords.Contains(lowerLanding) ||
+            town.ActiveCoords.Contains(upper) || town.ActiveCoords.Contains(lower) ||
+            world.NPCInfoList.Any(npc => npc.MapIndex == room.Index &&
+                (npc.Location == upperLanding || npc.Location == lowerLanding) ||
+                npc.MapIndex == town.Index && (npc.Location == upper || npc.Location == lower)))
+            return;
+
+        upperRows[0].Destination = upperLanding;
+        lowerRows[0].Destination = lowerLanding;
+        MessageQueue.Instance.Enqueue("Bichon: paired the two Tavern entrances with their corresponding interior stairs.");
     }
 
     // Both original secondary sources are solid. Move only the untouched

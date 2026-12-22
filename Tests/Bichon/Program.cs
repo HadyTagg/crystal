@@ -58,7 +58,7 @@ try
     File.Copy(Path.Combine(jev, "Maps", "0.map"), "Maps/0.map");
     if (args.Length == 0)
     {
-        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0104.map", "0105.map", "0111.map", "0112.map", "0132.map", "0110.map", "0115.map", "0127.map", "0136.map", "DY_Pharmacy.map", "1.map", "3.map", "UMM.map", "0145.map" })
+        foreach (var file in new[] { "4.map", "HF1.map", "HF2.map", "0100.map", "0101.map", "0104.map", "0105.map", "0111.map", "0112.map", "0132.map", "0110.map", "0115.map", "0127.map", "0136.map", "DY_Pharmacy.map", "1.map", "3.map", "UMM.map", "0145.map" })
             File.Copy(Path.Combine(jev, "Maps", file), Path.Combine("Maps", file));
         foreach (var file in new[] { "D2009.map", "D2010.map", "D2012.map", "D2013.map", "D2003.map", "D2004.map", "D2005.map", "D2007.map", "HELL03.map", "HELL201.map" })
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
@@ -83,6 +83,7 @@ try
         LandingChecks.Verify(env, Check);
         PassageChecks.Verify(env, Check);
         DoorwayWidthChecks.Verify(env, Check);
+        TavernRouteChecks.Verify(env, Check);
         var castle = env.MapInfoList.Single(m => m.Index == 77);
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
@@ -198,6 +199,7 @@ try
         LandingChecks.VerifyGeometry(world, Check);
         PassageChecks.Verify(world, Check, true);
         DoorwayWidthChecks.Verify(world, Check, true);
+        TavernRouteChecks.Verify(world, Check, true);
         PlacementChecks.Run(world, jev, Check);
     }
 
@@ -496,6 +498,7 @@ try
         LandingChecks.StageOldRowsAndCheckGuards(world, jev, Check);
         PassageChecks.CheckCustomGuards(world, jev, Check);
         DoorwayWidthChecks.CheckCustomGuards(world, Check);
+        TavernRouteChecks.StageOldRowsAndCheckGuards(world, jev, Check);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;
