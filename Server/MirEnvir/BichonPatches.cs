@@ -18,6 +18,7 @@ internal static partial class BichonPatches
     {
         ApplyStockRoutes(world);
         ApplyDungeonEntranceWidth(world);
+        ApplyStockDoorwayLandings(world);
         ApplyStockPlacements(world);
         BichonHeroStock.ApplyItems(world);
         world.QuestRepairs = BichonQuests.Prepare(world);
@@ -232,6 +233,65 @@ internal static partial class BichonPatches
             ExactDoorLane(next, new Point(82, 83), 96, new Point(18, 21), 34) &&
             ExactDoorLane(next, new Point(83, 82), 96, new Point(19, 20)))
             AddDoorLanes(world, prison, next, new Point(81, 84), new Point(17, 22));
+    }
+
+    // Preserve the exact opening width; use only its verified existing landing.
+    private static void ApplyStockDoorwayLandings(Envir world)
+    {
+        void Redirect(MapInfo source, MapInfo target, Point blocked, Point safe,
+            (Point Tile, int Icon)[] siblings, params (Point Tile, int Icon)[] repairs)
+        {
+            if (source == null || target == null ||
+                target.Movements.Any(move => move.Source == safe) || target.ActiveCoords.Contains(safe) ||
+                world.NPCInfoList.Any(npc => npc.MapIndex == target.Index && npc.Location == safe) ||
+                siblings.Any(row => !ExactDoorLane(source, row.Tile, target.Index, safe, row.Icon)) ||
+                repairs.Any(row => source.ActiveCoords.Contains(row.Tile) ||
+                    world.NPCInfoList.Any(npc => npc.MapIndex == source.Index && npc.Location == row.Tile) ||
+                    !ExactDoorLane(source, row.Tile, target.Index, blocked, row.Icon)))
+                return;
+
+            foreach (var row in repairs)
+                source.Movements.Single(move => move.Source == row.Tile).Destination = safe;
+            MessageQueue.Instance.Enqueue($"{source.FileName}: restored {repairs.Length} blocked landing(s) into {target.FileName}.");
+        }
+
+        var overpass = UnmodifiedDoorMap(world, 337, "HELL03", "HellOverpass",
+            "88bdcb1d0100a3365e47ff1dafaebdb38f300031632a0022454c7d4ab7d0bbd7");
+        var ice = UnmodifiedDoorMap(world, 338, "HELL201", "IceHellCavern",
+            "79437d6f4a039c83c45de8abfbee6b718340af6e7787beb229a3839059e9489a");
+        Redirect(overpass, ice, new Point(55, 33), new Point(54, 32), new[] { (new Point(276, 26), 34) },
+            (new Point(277, 27), 0), (new Point(275, 26), 0));
+
+        var second = UnmodifiedDoorMap(world, 88, "D2004", "BlackDragonDungeon_2F",
+            "da3318e138597f975d87667793dcaf86c005bff2362e44a4be07e700f34bde39");
+        var first = UnmodifiedDoorMap(world, 87, "D2003", "BlackDragonDungeon_1F",
+            "9544c9a78645e7d7f05df70c13be12dfb284002af6e3cffa61c3d03dff2d3729");
+        Redirect(second, first, new Point(30, 92), new Point(30, 81), new[] { (new Point(77, 76), 34) },
+            (new Point(77, 77), 0));
+
+        var hwan = UnmodifiedDoorMap(world, 91, "D2007", "HwanMaJin",
+            "50ce172526a98c25d274c548968505f8ee3b6ce2f068ed9199477ac9afc465b2");
+        var purgatory = UnmodifiedDoorMap(world, 89, "D2005", "PurgatoryHall",
+            "568b5b092c2001cc15191799298098345753bc8664270cf9e87bf297e2e58464");
+        Redirect(hwan, purgatory, new Point(30, 11), new Point(29, 30),
+            new[] { (new Point(96, 23), 0), (new Point(36, 59), 0) }, (new Point(95, 23), 0));
+
+        var valley = UnmodifiedDoorMap(world, 103, "UMM", "SeokchoValley",
+            "a5060a3c5ba7086cb243aa137ee0ff35644bc40b3000ebcb28cd810868190596");
+        var woods = UnmodifiedDoorMap(world, 64, "1", "WoomyonWoods(S)",
+            "35a503121e815118ba3a8a0c8f9a621c19a878667366743753a070b17071317c");
+        if (valley != null && ExactDoorLane(valley, new Point(459, 199), 64, new Point(156, 402)) &&
+            ExactDoorLane(valley, new Point(461, 201), 64, new Point(158, 402)))
+            Redirect(valley, woods, new Point(155, 402), new Point(157, 402),
+                new[] { (new Point(460, 200), 0) }, (new Point(458, 198), 31));
+
+        var mongchon = UnmodifiedDoorMap(world, 172, "3", "MongchonProvince",
+            "d22ee456e9cff79ff199a0f8e9351a435b832347d5bb4e801337ad7e9c072211");
+        var inn = UnmodifiedDoorMap(world, 175, "0145", "Inn",
+            "a44af8b38e990c947d3d701a723567b9a39c1b15444fc962980788cdfb713bd9");
+        if (mongchon != null && ExactDoorLane(mongchon, new Point(306, 368), 175, new Point(6, 16)))
+            Redirect(mongchon, inn, new Point(8, 19), new Point(7, 17),
+                new[] { (new Point(306, 369), 0) }, (new Point(305, 368), 0));
     }
 
     private static MapInfo UnmodifiedDoorMap(Envir world, int id, string file, string title, string hash)

@@ -123,6 +123,8 @@ On database load the editor and server apply [the same corrections](../Server/Mi
 
 - Complete four existing walkable entrance lanes without adding apron or floor triggers: Bichon Bookshop (323,247) to 0104 (4,10); SoleSpiritHall D2009 (18,21) and (17,22) through its existing barred gate 2 to D2010 (287,279); and PrisonHall D2012 (17,22) through its existing gate 2 to D2013 (81,84). The established arrivals and return strips still work and have the same icons and permissions.
 
+- Six blocked arrivals now reuse a safe landing from the same opening: Hell Overpass rows (277,27) and (275,26) land in Ice Hell Cavern at (54,32); Black Dragon Dungeon 2F (77,77) lands in 1F at (30,81); HwanMaJin (95,23) lands in Purgatory Hall at (29,30); Seokcho Valley (458,198) lands in Woomyon Woods at (157,402); and Mongchon (305,368) lands inside the Inn at (7,17). The source tiles, return routes, access flags, route count and map bytes are unchanged.
+
 Map identities, file digests, source coordinates, movement requirements and big-map flags must match. Conflicting source rows and customised destinations are preserved. The [route checks](../Tests/README.md#stock-route-checks) include upgrade and reload cases. The seed, map files and saved character positions are unchanged.
 
 ## Troubleshooting
