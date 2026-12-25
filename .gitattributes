@@ -69,3 +69,4 @@ Jev/Envir/**/*.txt -text diff
 
 # Keep embedded dialogue byte-identical to the manifest.
 Bichon/NPCs/**/*.txt -text diff -whitespace
+Bichon/Quests/**/*.txt -text diff -whitespace

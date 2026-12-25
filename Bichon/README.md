@@ -86,13 +86,14 @@ if (Test-Path $backup) { throw 'Choose a unique backup folder' }
 Copy-Item -LiteralPath $server -Destination $backup -Recurse -ErrorAction Stop
 if (git status --porcelain) { throw 'Save your source changes before updating' }
 if ($LASTEXITCODE) { throw 'Check the source checkout' }
-git fetch origin refs/heads/main:refs/remotes/origin/main
+$branch = 'main' # Use 'test' for a matched development pair.
+git fetch origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
 if ($LASTEXITCODE) { throw 'Could not fetch the release' }
-git switch main
+git switch $branch
 if ($LASTEXITCODE) { throw 'Check the release branch' }
-git merge --ff-only origin/main
+git merge --ff-only "origin/$branch"
 if ($LASTEXITCODE) { throw 'Update the source checkout before publishing' }
-if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'Local main differs from the release' }
+if ((git rev-parse HEAD) -ne (git rev-parse "origin/$branch")) { throw 'Local branch differs from the selected remote' }
 dotnet run -c Release --project Tests\Bichon
 if ($LASTEXITCODE) { throw 'Bichon checks failed' }
 dotnet publish .\Server.MirForms\Server.csproj -c Release -r win-x64 --self-contained false -o $server
@@ -101,7 +102,7 @@ Set-Location $server
 .\Server.exe
 ```
 
-Existing network, version, account and world settings stay in the runtime directory.
+Existing network, version, account and world settings stay in the runtime directory. The test pair now requires protocol 3; update the Mir client from the matching test branch before connecting. The embedded NPC and quest prose resources are pinned by SHA-256 and their Git paths require raw byte checkout on Windows. Never convert their line endings; use a fresh checkout after changes to their attributes and pass the Bichon checks before publishing.
 
 The paired original-Bichon update is a deliberate migration, not part of a normal binary refresh. A fresh seed includes the original `Maps/0.map` (SHA-256 `146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d`). Upgrading an existing runtime to this layout requires the matched Mir client and an explicit replacement of just `Maps/0.map` in a stopped backup-based copy. Do not replace a custom map unless that is intended. Preserve the world database, accounts, settings, all other maps and the old runtime together for rollback. Existing saved positions are preserved, so a tile that became blocked can require a GM to relocate the affected character after review.
 
@@ -140,7 +141,7 @@ Map identities, file digests, source coordinates, movement requirements and big-
 
 - **Missing project or blank world** — verify the folder table above. Avoid an extra `Crystal-main`, `server` or `Jev` level. Launch from the directory containing the working database.
 - **Cannot connect** — confirm the bound IPv4 and port in the server log and run `Test-NetConnection 127.0.0.1 -Port 7001` with the actual endpoint. On a second machine use the server’s LAN address.
-- **Version rejected** — on `test`, use the paired [protocol 1 client](../docs/project-vision.md#remote-helmets-on-test). An update request (result 2) means the protocol is incompatible even if the digest matches. For an executable rejection (result 0), recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
+- **Version rejected** — on `test`, use the matching [protocol 3 Mir client](../docs/project-layout.md#required-owner-effective-attributes-protocol-3). An update request (result 2) means the protocol is incompatible even if the digest matches. For an executable rejection (result 0), recheck the MD5 of the file in `VersionPath` and restart Crystal after changing it. Use that same value in Advanced LAN setup.
 - **Outside the HD view** — new characters use the town safe zone when (288, 616) was the only stock start. Check **Database → Map → Bichon Province → Safe Zones**. Existing characters keep their saved tile. Try a new test account. An authorised GM with a compatible command-capable client can use `@MAPMOVE 0 328 264` on their own character.
 - **Custom data** — [the loader](../Server/MirEnvir/BichonPatches.cs) checks recognised map bytes and records. It preserves custom starts and scripts. See [Bichon dialogue](#bichon-dialogue) for the in-memory replacements and custom file rules. Review warnings before enabling client options.
 
