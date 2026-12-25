@@ -16,6 +16,9 @@ namespace Server.MirObjects
         }
 
         public CharacterInfo Info;
+        private long _networkActionEpoch;
+        internal long NetworkActionEpoch => Interlocked.Read(ref _networkActionEpoch);
+        internal void InvalidateDeferredActions() => Interlocked.Increment(ref _networkActionEpoch);
 
         protected MirConnection connection;
         public virtual MirConnection Connection
@@ -7030,6 +7033,7 @@ namespace Server.MirObjects
             bool mapChanged = temp != oldMap;
 
             if (!base.Teleport(temp, location, effects)) return false;
+            InvalidateDeferredActions();
 
             Enqueue(new S.MapChanged
             {

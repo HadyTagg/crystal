@@ -70,6 +70,10 @@ namespace Server
                              MaxIP = 5,
                              MaxPacket = 50;
 
+        // MaxPacket was a TCP callback count, not a packet count. Keep the
+        // legacy config key readable; use independent, explicit wire budgets.
+        public static int MaxDecodedPacketsPer5Seconds = 1000;
+        public static int MaxInboundBytesPer5Seconds = 4 * 1024 * 1024;
         public static int IPBlockSeconds = 5;
 
         //HTTP
@@ -395,6 +399,10 @@ namespace Server
             MaxUser = Reader.ReadUInt16("Network", "MaxUser", MaxUser);
             MaxIP = Reader.ReadUInt16("Network", "MaxIP", MaxIP);
             MaxPacket = Reader.ReadUInt16("Network", "MaxPacket", MaxPacket);
+            MaxDecodedPacketsPer5Seconds = Math.Clamp(Reader.ReadInt32("Network", "MaxDecodedPacketsPer5Seconds",
+                Math.Max(1000, MaxPacket * 10)), 100, 10000);
+            MaxInboundBytesPer5Seconds = Math.Clamp(Reader.ReadInt32("Network", "MaxInboundBytesPer5Seconds",
+                MaxInboundBytesPer5Seconds), 256 * 1024, 16 * 1024 * 1024);
 
             //HTTP
             StartHTTPService = Reader.ReadBoolean("Network", "StartHTTPService", StartHTTPService);
@@ -682,6 +690,8 @@ namespace Server
             Reader.Write("Network", "TimeOut", TimeOut);
             Reader.Write("Network", "MaxUser", MaxUser);
             Reader.Write("Network", "MaxIP", MaxIP);
+            Reader.Write("Network", "MaxDecodedPacketsPer5Seconds", MaxDecodedPacketsPer5Seconds);
+            Reader.Write("Network", "MaxInboundBytesPer5Seconds", MaxInboundBytesPer5Seconds);
 
             //HTTP
             Reader.Write("Network", "StartHTTPService", StartHTTPService);

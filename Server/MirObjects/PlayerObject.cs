@@ -270,6 +270,7 @@ namespace Server.MirObjects
         public void StopGame(byte reason)
         {
             if (Node == null) return;
+            InvalidateDeferredActions();
 
             if (CurrentMap != null && CurrentMap.ValidPoint(CurrentLocation))
             {
@@ -646,6 +647,7 @@ namespace Server.MirObjects
 
             HP = 0;
             Dead = true;
+            InvalidateDeferredActions();
 
             LogTime = Envir.Time;
             BrownTime = Envir.Time;
@@ -4572,6 +4574,7 @@ namespace Server.MirObjects
             // Switch to destination
             CurrentMap = temp;
             CurrentLocation = destination;
+            InvalidateDeferredActions();
             CurrentMapIndex = temp.Info.Index;
 
             CurrentMap.AddObject(this);

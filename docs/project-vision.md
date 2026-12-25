@@ -14,7 +14,7 @@ Crystal validates requests and owns accounts, saves, movement, collision, transi
 
 Protect the authoritative game loop and saved characters from malformed requests, worker failure and interrupted account saves; follow the [server reliability and recovery rules](project-layout.md#reliability-and-recovery).
 
-Optimise server allocation, startup, idle work and multiplayer dispatch without reducing actor visibility, native action timing or gameplay fidelity. Compare actual workloads and retain regression evidence in the [performance checks](../Tests/README.md#server-performance).
+Optimise server allocation, startup, idle work and multiplayer dispatch without reducing actor visibility, native action timing or gameplay fidelity. The target is responsive play for roughly 100–200 simultaneous players. Validate connection traffic at that scale and benchmark the actual active world with disposable players, including movement, combat and crowded maps, before claiming production capacity. Compare actual workloads and retain regression evidence in the [performance checks](../Tests/README.md#server-performance).
 
 Prioritise gaps observed in connected play. Check trade interruptions, shared loot and harvesting, full inventories, settlement and eligibility with ordinary player permissions. Verify quest prerequisites and territory access against the actual server clock and saved state. Consult [connected evidence](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) before treating an untested case as a defect.
 

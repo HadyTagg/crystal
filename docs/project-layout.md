@@ -134,7 +134,14 @@ not character travel. There is no login-teleport checkbox.
   single compaction for a partial tail. Packet bytes, IDs, order, version and
   compressed-frame compatibility are unchanged; malformed sub-header lengths
   disconnect instead of pinning the input buffer. No shared mutable buffers or
-  packet caching. The legacy partial asynchronous-send behavior is unchanged.
+  packet caching. The ordered [send pump](../Server/MirNetwork/OrderedSendPump.cs)
+  completes partial socket writes before sending the next batch and never waits
+  on the game thread. Bounded packet/byte queues, decoded-frame/byte rates,
+  per-connection dispatch budgets and context-bound legacy cooldown retries
+  protect responsive players from stalled or overloaded connections. Unknown
+  client opcodes and invalid/oversized frames fail closed per connection.
+  See [network reliability and responsiveness](../Tests/README.md#networking-reliability-and-responsiveness)
+  for limits and tests; protocol 2 and exact valid packet bytes are preserved.
 
 Run the [performance checks](../Tests/README.md#server-performance) as well as
 existing regression and Windows build checks. Lab measurements are not a

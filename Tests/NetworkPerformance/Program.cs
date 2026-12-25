@@ -126,8 +126,10 @@ foreach (ushort badLength in new ushort[] { 0, 1, 2, 3, 4, 5, 6 })
 }
 byte[] unknown = new byte[] { 4, 0, 255, 127 }.Concat(goodFrame).ToArray();
 int unknownOffset = 0;
-Check(Packet.ReceivePacket(unknown, ref unknownOffset, unknown.Length) == null &&
-    unknownOffset == unknown.Length, "Legacy unknown-ID batch discard policy.");
+bool unknownRejected = false;
+try { Packet.ReceivePacket(unknown, ref unknownOffset, unknown.Length); }
+catch (InvalidDataException) { unknownRejected = true; }
+Check(unknownRejected && unknownOffset == 0, "Unknown client opcode must not consume the next frame.");
 #endif
 
 // Real MirConnection, not a mock: handshake, split header, concatenated

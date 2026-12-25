@@ -11,6 +11,10 @@ dotnet run -c Release --project Tests/CellStorage
 dotnet run -c Release --project Tests/SpawnSelection
 dotnet run -c Release --project Tests/DoorIndex
 dotnet run -c Release --project Tests/NetworkPerformance
+dotnet run -c Release --project Tests/SendPump
+dotnet run -c Release --project Tests/FrameSafety
+dotnet run -c Release --project Tests/InboundQueue
+dotnet run -c Release --project Tests/NetworkResponsiveness
 dotnet run -c Release --project Tests/SpatialQueries
 dotnet run -c Release --project Tests/IdlePerformance
 dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contained false -o "$env:TEMP\Crystal-BuildCheck"
@@ -170,6 +174,83 @@ was noisier. All 74 reliability checks passed. No result implies better connecte
 long-term live stability. No protocol, visibility, spawn or native game action
 interval changes. Test actual connected sessions and a longer soak before
 promotion.
+
+## Networking reliability and responsiveness
+
+Server-only protocol 2 hardening (benchmark baseline `f98ce5bb`). Existing
+valid bytes, game timings and client version remain compatible. The send path
+has one immediate FIFO writer per connection, handles partial writes, and
+bounds the number of queued packets and retained send buffers. It never waits
+on the world thread for a slow socket. Terminal frames follow preceding
+accepted packets; if a peer cannot drain before the legacy bounded close,
+connection cleanup proceeds with a diagnostic, not an indefinite wait.
+
+Incoming limits count bytes and decoded frames rather than socket callbacks.
+Defaults are 1,000 decoded frames and 4 MiB of received wire data per five
+seconds. `MaxDecodedPacketsPer5Seconds` and `MaxInboundBytesPer5Seconds` are
+explicit network settings; an older `MaxPacket` callback-count configuration
+is read for migration, not treated as an exact frame count. Per-connection
+backlog is 512 packets / 2 MiB including up to 128 deferred actions. A game
+turn processes up to 64 entries or 2 ms (at least one entry); ordinary low
+volume traffic is processed immediately. True abuse or malformed input fails
+closed with diagnostics and the existing IP block; backlog overload does not
+penalize the IP. Never silently discard inventory or transaction packets on
+overload. Deferred cooldown actions retain their original actor, map and
+session epoch, so they cannot replay in a different context or change from a
+hero cast to a player cast. Expired still-current player input uses the native
+location correction. The existing protocol cannot correlate every movement or
+spell result; paired request IDs are future work, not part of this change.
+
+- [SendPump](SendPump/Program.cs): deterministic partial writes, one outstanding
+  send, FIFO order, zero/error, limits, abort, actual terminal/version reply
+  order, and a slow loopback reader with exact bytes. The baseline benchmark
+  can use `-p:DefineConstants=BASELINE -- --benchmark` where documented in the fixture.
+- [FrameSafety](FrameSafety/Program.cs): exact maximum frame, overflow rollback,
+  invalid opcode, fragmented unknown/valid frames, compressed frame parity and
+  malformed internal lengths. Server rejects unknown inbound opcodes instead
+  of losing neighboring frames; upstream C# client adapter skips exactly one
+  valid-length unknown server frame. No Godot changes.
+- [InboundQueue](InboundQueue/Program.cs): actual loopback connections with
+  coalesced/fragmented input, rate vs callback count, hard packet/byte bounds,
+  FIFO and fair dispatch, overload, normal cooldown retries, expired and
+  stale actor/map/death/hero context, and authoritative position correction.
+- [NetworkResponsiveness](NetworkResponsiveness/Program.cs): real `MirConnection`
+  handshakes and ordered keepalive responses with synthetic loopback peers.
+  The fixture approximates the existing 10 ms server slice without a real
+  world, test-only packet pacing and deterministic fragmentation; it reports
+  p50/p95/p99 request-to-confirmation time and validates every reply. Run
+  `-- --scale` for 100/200 simultaneous connections. Copy this test folder to
+  the baseline checkout and compare identical runs on an otherwise quiet host.
+  The fixture deliberately bypasses normal listener limits and uses no real
+  accounts. This measures connection handling, not 200 active player capacity.
+
+### Networking measurements (25 December 2026)
+
+Release .NET 8.0.428, same Linux lab. Three alternating baseline/final runs,
+median of individual run percentiles, 10 ms synthetic connection-processing
+slice, TCP loopback, all exact responses verified. Scale workload uses 60
+measured requests per connection after ten warmups; fragmented mode splits one
+in three frames and inserts a deterministic 2–9 ms test-only inter-fragment
+wait. There are no new delays in production code.
+
+| Synthetic connections | Baseline p95 / p99 | Candidate p95 / p99 |
+| --- | ---: | ---: |
+| 100 | 9.29 / 16.55 ms | 9.15 / 11.20 ms |
+| 200 | 9.89 / 19.06 ms | 9.22 / 10.80 ms |
+| 200, fragmented | 17.89 / 21.63 ms | 16.58 / 20.63 ms |
+
+All 90,000 measured scale replies per build were complete and in order. The
+smaller 32-peer comparison was also effectively unchanged (ordinary p95
+9.22→8.88 ms; fragmented 16.52→16.69 ms), all 11,700 replies confirmed per build.
+The separate ordered-writer slow-reader fixture delivered 378,259 bytes in
+exact order including the terminal frame. Three alternating isolated sequential
+keepalive runs saw p95 75.1→51.7 microseconds. Controlled valid-frame framing
+microbenchmarks added about 12 ns decode and 8 ns encode per frame without
+additional allocations. All 129 inbound queue checks and 157 frame safety
+checks passed, in addition to the ordered writer and existing regression suite.
+These are lab network/dispatch measurements, not live internet latency or a
+promise of 200 active combat players. Measure active synthetic gameplay and
+real client responsiveness separately before adjusting live capacity limits.
 
 ## GM login persistence
 

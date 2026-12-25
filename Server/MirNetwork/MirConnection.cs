@@ -1,4 +1,5 @@
 ﻿using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net.Sockets;
 using Server.MirDatabase;
 using Server.MirEnvir;
@@ -30,13 +31,57 @@ namespace Server.MirNetwork
         public GameStage Stage;
 
         private TcpClient _client;
-        private ConcurrentQueue<Packet> _receiveList;
-        private ConcurrentQueue<Packet> _sendList; 
-        private Queue<Packet> _retryList;
+        private ConcurrentQueue<InboundPacket> _receiveList;
+        private ConcurrentQueue<Packet> _sendList;
+        private OrderedSendPump _sendPump;
+        private const int MaxPendingSendBytes = 8 * 1024 * 1024;
+        private const int MaxQueuedSendPackets = 16384;
+        private const int SendBatchBytes = 256 * 1024;
+        private const int SendPassBytes = 2 * 1024 * 1024;
+        private int _queuedSendPackets;
+        private volatile bool _outboundSealed;
+        private volatile bool _outboundOverflow;
+
+        public int PendingSendBytes => _sendPump?.PendingBytes ?? 0;
+        public int SendHighWaterBytes => _sendPump?.HighWaterBytes ?? 0;
+        public int QueuedSendPackets => Volatile.Read(ref _queuedSendPackets);
+        private Queue<InboundPacket> _retryList;
+        private struct InboundPacket
+        {
+            public Packet Packet;
+            public int WireBytes;
+            public HumanObject Actor;
+            public PlayerObject Owner;
+            public Map Map;
+            public long ActorEpoch, OwnerEpoch;
+            public long Expires;
+            public bool Deferred => Actor != null;
+        }
+
+        // Includes queued, currently dispatching and deferred packets. One
+        // socket receive is outstanding; the world thread is the sole consumer.
+        internal const int MaxInboundQueuedPackets = 512;
+        internal const int MaxInboundQueuedBytes = 2 * 1024 * 1024;
+        internal const int MaxDeferredPackets = 128;
+        internal const int MaxInboundPerTurn = 64;
+        private const double InboundTurnBudgetMilliseconds = 2;
+        private int _inboundCount, _inboundBytes, _inboundPeak, _deferredCount;
+        private long _decodedFrames, _receivedWireBytes, _expiredRetries;
+        private int _inboundRejected;
+        private InboundPacket _dispatching;
+        private bool _dispatchInProgress, _deferredCurrent;
+
+        internal int InboundQueuedPackets => Volatile.Read(ref _inboundCount);
+        internal int InboundQueuedBytes => Volatile.Read(ref _inboundBytes);
+        internal int InboundPeak => Volatile.Read(ref _inboundPeak);
+        internal long DecodedFrames => Interlocked.Read(ref _decodedFrames);
+        internal long ReceivedWireBytes => Interlocked.Read(ref _receivedWireBytes);
+        internal long ExpiredRetries => Interlocked.Read(ref _expiredRetries);
+        internal int InboundRejected => Volatile.Read(ref _inboundRejected);
         private uint _lastMeleeRequestID;
 
-        private bool _disconnecting;
-        public bool Connected;
+        private volatile bool _disconnecting;
+        public volatile bool Connected;
         public bool Disconnecting
         {
             get { return _disconnecting; }
@@ -72,8 +117,9 @@ namespace Server.MirNetwork
         public bool StorageSent;
         public Dictionary<long, DateTime> SentRankings = new Dictionary<long, DateTime>();
 
-        private DateTime _dataCounterReset;
-        private int _dataCounter;
+        private long _inboundWindowEnd;
+        private int _decodedInWindow;
+        private long _bytesInWindow;
         private FixedSizedQueue<Packet> _lastPackets;
 
         public MirConnection(int sessionID, TcpClient client)
@@ -87,16 +133,22 @@ namespace Server.MirNetwork
 
             _client = client;
             _client.NoDelay = true;
+            // Capture the socket for this connection, not the nullable field
+            // that can be cleared during disconnect.
+            var sendSocket = client.Client;
+            _sendPump = new OrderedSendPump((bytes, cancellation) =>
+                sendSocket.SendAsync(bytes, SocketFlags.None, cancellation), MaxPendingSendBytes);
 
             TimeConnected = Envir.Time;
             TimeOutTime = TimeConnected + Settings.TimeOut;
 
             _lastPackets = new FixedSizedQueue<Packet>(10);
 
-            _receiveList = new ConcurrentQueue<Packet>();
+            _receiveList = new ConcurrentQueue<InboundPacket>();
             _sendList = new ConcurrentQueue<Packet>();
             _sendList.Enqueue(new S.Connected());
-            _retryList = new Queue<Packet>();
+            _queuedSendPackets = 1;
+            _retryList = new Queue<InboundPacket>();
 
             Connected = true;
             BeginReceive();
@@ -115,7 +167,7 @@ namespace Server.MirNetwork
 
         private void BeginReceive()
         {
-            if (!Connected) return;
+            if (!Connected || Disconnecting) return;
 
             try
             {
@@ -155,24 +207,49 @@ namespace Server.MirNetwork
                 return;
             }
 
-            if (_dataCounterReset < Envir.Now)
+            // Wall-clock-independent rate window: a stalled world tick does
+            // not extend the window. Count actual bytes even for fragmented or
+            // malformed frames, and decoded frames independent of TCP batching.
+            long now = Stopwatch.GetTimestamp();
+            if (now >= _inboundWindowEnd)
             {
-                _dataCounterReset = Envir.Now.AddSeconds(5);
-                _dataCounter = 0;
+                _inboundWindowEnd = now + 5 * Stopwatch.Frequency;
+                _decodedInWindow = 0;
+                _bytesInWindow = 0;
+            }
+            _bytesInWindow += dataRead;
+            Interlocked.Add(ref _receivedWireBytes, dataRead);
+            if (_bytesInWindow > Settings.MaxInboundBytesPer5Seconds)
+            {
+                RejectInbound("wire byte rate exceeded", true);
+                return;
             }
 
-            _dataCounter++;
-
+            var queue = _receiveList;
+            if (queue == null || !Connected || Disconnecting) return;
             try
             {
                 byte[] rawBytes = result.AsyncState as byte[];
 
                 _rawCount += dataRead;
                 int offset = 0;
-                Packet p;
-
-                while ((p = Packet.ReceivePacket(rawBytes, ref offset, _rawCount)) != null)
-                    _receiveList.Enqueue(p);
+                while (true)
+                {
+                    int start = offset;
+                    Packet p = Packet.ReceivePacket(rawBytes, ref offset, _rawCount);
+                    if (p == null) break;
+                    Interlocked.Increment(ref _decodedFrames);
+                    if (++_decodedInWindow > Settings.MaxDecodedPacketsPer5Seconds)
+                    {
+                        RejectInbound("decoded packet rate exceeded", true);
+                        return;
+                    }
+                    if (!TryReserveInbound(p, offset - start, queue))
+                    {
+                        RejectInbound("receive backlog exceeded", false);
+                        return;
+                    }
+                }
 
                 // Only a fragmented final frame needs moving, once per read.
                 _rawCount -= offset;
@@ -182,86 +259,259 @@ namespace Server.MirNetwork
             catch
             {
                 Envir.UpdateIPBlock(IPAddress, TimeSpan.FromHours(24));
-
+                Interlocked.Exchange(ref _inboundRejected, 1);
+                Disconnecting = true;
                 MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.IPAddressDisconnectedInvalidPacket), IPAddress));
-
-                Disconnecting = true;
-                return;
-            }
-
-            if (_dataCounter > Settings.MaxPacket)
-            {
-                Envir.UpdateIPBlock(IPAddress, TimeSpan.FromHours(24));
-
-                List<string> packetList = new List<string>();
-
-                while (_lastPackets.Count > 0)
-                {
-                    _lastPackets.TryDequeue(out Packet pkt);
-
-                    Enum.TryParse<ClientPacketIds>((pkt?.Index ?? 0).ToString(), out ClientPacketIds cPacket);
-
-                    packetList.Add(cPacket.ToString());
-                }
-
-                MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.IPAddressDisconnectedLargePackets), IPAddress, String.Join(",", packetList.Distinct())));
-
-                Disconnecting = true;
                 return;
             }
 
             BeginReceive();
         }
-        private void BeginSend(MemoryStream data)
-        {
-            int length = checked((int)data.Length);
-            if (!Connected || length == 0) return;
 
-            // The socket owns this fresh batch's buffer until SendData.
-            // It is never reused or exposed outside the send operation.
-            try
-            {
-                _client.Client.BeginSend(data.GetBuffer(), 0, length, SocketFlags.None, SendData, Disconnecting);
-            }
-            catch
-            {
-                Disconnecting = true;
-            }
-        }
-        private void SendData(IAsyncResult result)
+        private bool TryReserveInbound(Packet packet, int wireBytes, ConcurrentQueue<InboundPacket> queue)
         {
+            // Reserve both resources before publishing the packet. The game
+            // thread releases a reservation only after dispatch or expiry.
+            int count = Interlocked.Increment(ref _inboundCount);
+            if (count > MaxInboundQueuedPackets)
+            {
+                Interlocked.Decrement(ref _inboundCount);
+                return false;
+            }
+            int bytes = Interlocked.Add(ref _inboundBytes, wireBytes);
+            if (bytes > MaxInboundQueuedBytes)
+            {
+                Interlocked.Add(ref _inboundBytes, -wireBytes);
+                Interlocked.Decrement(ref _inboundCount);
+                return false;
+            }
+            int peak;
+            while (count > (peak = Volatile.Read(ref _inboundPeak)) &&
+                   Interlocked.CompareExchange(ref _inboundPeak, count, peak) != peak) { }
+
+            queue.Enqueue(new InboundPacket { Packet = packet, WireBytes = wireBytes });
+            return true;
+        }
+
+        private void ReleaseInbound(InboundPacket packet)
+        {
+            if (packet.Deferred) _deferredCount--;
+            Interlocked.Add(ref _inboundBytes, -packet.WireBytes);
+            Interlocked.Decrement(ref _inboundCount);
+        }
+
+        private void RejectInbound(string reason, bool rateAbuse)
+        {
+            if (Interlocked.Exchange(ref _inboundRejected, 1) != 0) return;
+            // A stalled server can also cause a queue backlog; disconnect the
+            // session safely, but do not penalize its IP for that condition.
+            if (rateAbuse) Envir.UpdateIPBlock(IPAddress, TimeSpan.FromHours(24));
+            Disconnecting = true;
+            MessageQueue.Enqueue($"Connection {SessionID} ({IPAddress}) inbound {reason}; " +
+                $"queued={InboundQueuedPackets}, bytes={InboundQueuedBytes}, peak={InboundPeak}, " +
+                $"decoded={DecodedFrames}, receivedBytes={ReceivedWireBytes}.");
+        }
+
+        private bool IsCurrentRetryContext(InboundPacket packet)
+        {
+            if (Stage != GameStage.Game || Player == null || packet.Owner != Player ||
+                Player.NetworkActionEpoch != packet.OwnerEpoch || packet.Actor.Dead ||
+                packet.Actor.NetworkActionEpoch != packet.ActorEpoch ||
+                packet.Actor.CurrentMap != packet.Map) return false;
+            HumanObject actor = Player;
+            if (packet.Packet is C.Magic magic && Player.HeroSpawned &&
+                magic.ObjectID == Player.Hero.ObjectID)
+                actor = Player.Hero;
+            return packet.Actor == actor;
+        }
+
+        private void DeferInbound(Packet packet, HumanObject actor, long cooldown)
+        {
+            if (!_dispatchInProgress || !ReferenceEquals(packet, _dispatching.Packet) ||
+                actor == null || actor.Dead || Disconnecting) return;
+            if (!_dispatching.Deferred)
+            {
+                if (_deferredCount >= MaxDeferredPackets)
+                {
+                    RejectInbound("deferred action backlog exceeded", false);
+                    return;
+                }
+                _dispatching.Actor = actor;
+                _dispatching.Owner = Player;
+                _dispatching.Map = actor.CurrentMap;
+                _dispatching.ActorEpoch = actor.NetworkActionEpoch;
+                _dispatching.OwnerEpoch = Player.NetworkActionEpoch;
+                // Allow ordinary cooldowns and temporarily extended actions.
+                // A legacy input cannot survive indefinitely on the retry queue.
+                _dispatching.Expires = Math.Max(Envir.Time + 10000,
+                    Math.Min(Envir.Time + 30000, cooldown + 2000));
+                _deferredCount++;
+            }
+            _retryList.Enqueue(_dispatching);
+            _deferredCurrent = true;
+        }
+
+        private bool ProcessInbound()
+        {
+            var queue = _receiveList;
+            if (queue == null) return false;
+            long start = Stopwatch.GetTimestamp();
+            int handled = 0;
+            while (handled < MaxInboundPerTurn && !Disconnecting &&
+                   (handled == 0 || Stopwatch.GetElapsedTime(start).TotalMilliseconds < InboundTurnBudgetMilliseconds) &&
+                   queue.TryDequeue(out InboundPacket entry))
+            {
+                handled++;
+                if (entry.Deferred)
+                {
+                    bool sameContext = IsCurrentRetryContext(entry);
+                    if (!sameContext || Envir.Time > entry.Expires)
+                    {
+                        // Map changes, death and hero removal already publish
+                        // authoritative state. A timed-out input in the still-live
+                        // player context receives the normal location correction
+                        // rather than silently leaving legacy prediction pending.
+                        if (sameContext && entry.Actor == Player)
+                            Enqueue(new S.UserLocation { Direction = Player.Direction, Location = Player.CurrentLocation });
+                        Interlocked.Increment(ref _expiredRetries);
+                        ReleaseInbound(entry);
+                        continue;
+                    }
+                }
+
+                if (!entry.Deferred)
+                {
+                    _lastPackets.Enqueue(entry.Packet);
+                    TimeOutTime = Envir.Time + Settings.TimeOut;
+                }
+                _dispatching = entry;
+                _deferredCurrent = false;
+                _dispatchInProgress = true;
+                try { ProcessPacket(entry.Packet); }
+                finally
+                {
+                    _dispatchInProgress = false;
+                    if (!_deferredCurrent) ReleaseInbound(entry);
+                    _dispatching = default;
+                }
+                if (_receiveList == null) return false;
+            }
+
+            // Keep native retry-to-tail ordering, but never move one retry
+            // repeatedly through a single dispatch turn or reserve it twice.
+            while (_retryList.Count > 0)
+                queue.Enqueue(_retryList.Dequeue());
+            return true;
+        }
+
+        private bool FlushOutgoing(bool terminal = false)
+        {
+            var queue = _sendList;
+            if (queue == null || _sendPump == null) return true;
             try
             {
-                _client.Client.EndSend(result);
+                int sent = 0;
+                while (!queue.IsEmpty && (terminal || sent < SendPassBytes))
+                {
+                    using var data = new MemoryStream();
+                    using var writer = new BinaryWriter(data);
+                    while (data.Length < SendBatchBytes && queue.TryDequeue(out Packet packet))
+                    {
+                        Interlocked.Decrement(ref _queuedSendPackets);
+                        packet?.WriteFramedPacket(writer);
+                    }
+                    if (data.Length == 0) continue;
+                    int length = checked((int)data.Length);
+                    if (!_sendPump.TryEnqueue(data.GetBuffer(), length))
+                        return false;
+                    sent += length;
+                }
+                if (terminal) _sendPump.Complete();
+                return true;
             }
-            catch
-            { }
+            catch (Exception error)
+            {
+                // A serialization/length error belongs to this connection,
+                // never the authoritative world loop. Do not send that batch.
+                MessageQueue.Enqueue($"Connection {SessionID} outbound serialization failed: {error}");
+                _sendPump.Abort();
+                return false;
+            }
         }
-        
+
+        private bool CheckOutboundHealth()
+        {
+            var failure = _sendPump?.Failure;
+            if (!_outboundOverflow && failure == null) return true;
+            MessageQueue.Enqueue($"Connection {SessionID} outbound transport failed; " +
+                $"queued packets {QueuedSendPackets}, pending bytes {PendingSendBytes}, " +
+                $"high-water bytes {SendHighWaterBytes}: {(failure?.Message ?? "outbound packet limit exceeded")}");
+            Disconnect(20);
+            return false;
+        }
+
+        private void QueueOutbound(Packet packet)
+        {
+            var queue = _sendList;
+            if (queue == null) return;
+            lock (queue)
+            {
+                if (_outboundSealed || _outboundOverflow) return;
+                int count = packet is S.ObjectHero hero && hero.HelmetImage != 0 ? 2 : 1;
+                if (QueuedSendPackets > MaxQueuedSendPackets - count)
+                {
+                    _outboundOverflow = true;
+                    return;
+                }
+                // Keep the hero appearance and its companion packet adjacent.
+                Interlocked.Add(ref _queuedSendPackets, count);
+                queue.Enqueue(packet);
+                if (count == 2 && packet is S.ObjectHero appearance)
+                    queue.Enqueue(new S.PlayerUpdate
+                    {
+                        ObjectID = appearance.ObjectID,
+                        Light = appearance.Light,
+                        Weapon = appearance.Weapon,
+                        WeaponEffect = appearance.WeaponEffect,
+                        Armour = appearance.Armour,
+                        WingEffect = appearance.WingEffect,
+                        HelmetImage = appearance.HelmetImage
+                    });
+            }
+        }
+
         public void Enqueue(Packet p)
         {
             if (p == null) return;
-            if (_sendList != null)
-            {
-                _sendList.Enqueue(p);
-                // ObjectHero keeps its legacy OwnerName tail. The existing protocol-1
-                // appearance packet carries the hero helmet after the actor is known.
-                if (p is S.ObjectHero hero && hero.HelmetImage != 0)
-                    _sendList.Enqueue(new S.PlayerUpdate
-                    {
-                        ObjectID = hero.ObjectID,
-                        Light = hero.Light,
-                        Weapon = hero.Weapon,
-                        WeaponEffect = hero.WeaponEffect,
-                        Armour = hero.Armour,
-                        WingEffect = hero.WingEffect,
-                        HelmetImage = hero.HelmetImage
-                    });
-            }
-
+            QueueOutbound(p);
             if (!p.Observable) return;
             foreach (MirConnection c in Observers)
                 c.Enqueue(p);
+        }
+
+        // A terminal frame follows every previously accepted outgoing frame.
+        // All later game packets are refused before SoftDisconnect generates
+        // additional updates; the normal 500 ms close deadline is retained.
+        private void SendTerminal(Packet terminal, byte reason)
+        {
+            var queue = _sendList;
+            if (queue == null) return;
+            lock (queue)
+            {
+                if (_outboundSealed) return;
+                _outboundSealed = true;
+                Interlocked.Increment(ref _queuedSendPackets);
+                queue.Enqueue(terminal);
+            }
+            Disconnecting = true;
+            if (!CheckOutboundHealth()) return;
+            if (!FlushOutgoing(true))
+            {
+                CheckOutboundHealth();
+                if (Connected) Disconnect(20);
+                return;
+            }
+            SoftDisconnect(reason);
         }
 
         public void Process()
@@ -272,22 +522,11 @@ namespace Server.MirNetwork
                 return;
             }
 
-            while (!_receiveList.IsEmpty && !Disconnecting)
-            {
-                Packet p;
-                if (!_receiveList.TryDequeue(out p)) continue;
+            if (!CheckOutboundHealth()) return;
 
-                _lastPackets.Enqueue(p);
-
-                TimeOutTime = Envir.Time + Settings.TimeOut;
-                ProcessPacket(p);
-
-                if (_receiveList == null)
-                    return;
-            }
-
-            while (_retryList.Count > 0)
-                _receiveList.Enqueue(_retryList.Dequeue());
+            if (InboundRejected != 0) { Disconnect(20); return; }
+            if (!ProcessInbound()) return;
+            if (InboundRejected != 0) { Disconnect(20); return; }
 
             if (Envir.Time > TimeOutTime)
             {
@@ -295,18 +534,21 @@ namespace Server.MirNetwork
                 return;
             }
 
-            if (_sendList == null || _sendList.Count <= 0) return;
-
-            using var data = new MemoryStream();
-            using var writer = new BinaryWriter(data);
-            while (!_sendList.IsEmpty)
+            if (_outboundSealed && _sendPump?.IsDrained == true)
             {
-                Packet p;
-                if (!_sendList.TryDequeue(out p) || p == null) continue;
-                p.WriteFramedPacket(writer);
+                // Finish the TCP write side after the terminal frame has
+                // been accepted by the socket, before aborting pending reads.
+                try { _client.Client.Shutdown(SocketShutdown.Send); }
+                catch (SocketException) { }
+                catch (ObjectDisposedException) { }
+                Disconnect(21);
+                return;
             }
-
-            BeginSend(data);
+            if (!FlushOutgoing())
+            {
+                CheckOutboundHealth();
+                if (Connected) Disconnect(20);
+            }
         }
         private void ProcessPacket(Packet p)
         {
@@ -823,6 +1065,8 @@ namespace Server.MirNetwork
 
             Account = null;
 
+            _outboundSealed = true;
+            _sendPump?.Abort();
             _sendList = null;
             _receiveList = null;
             _retryList = null;
@@ -839,13 +1083,7 @@ namespace Server.MirNetwork
                 return;
             }
             
-            Disconnecting = true;
-
-            using var data = new MemoryStream();
-            using var writer = new BinaryWriter(data);
-            new S.Disconnect { Reason = reason }.WriteFramedPacket(writer);
-            BeginSend(data);
-            SoftDisconnect(reason);
+            SendTerminal(new S.Disconnect { Reason = reason }, reason);
         }
         public void CleanObservers()
         {
@@ -872,12 +1110,7 @@ namespace Server.MirNetwork
             var reply = new S.ClientVersion { Result = VersionResult(p) };
             if (reply.Result != 1)
             {
-                Disconnecting = true;
-                using var data = new MemoryStream();
-                using var writer = new BinaryWriter(data);
-                reply.WriteFramedPacket(writer);
-                BeginSend(data);
-                SoftDisconnect(10);
+                SendTerminal(reply, 10);
                 MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.PlayerDisconnectedWrongClientVersion), SessionID));
                 return;
             }
@@ -1174,7 +1407,7 @@ namespace Server.MirNetwork
             if (Stage != GameStage.Game) return;
 
             if (Player.ActionTime > Envir.Time)
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Player.ActionTime);
             else
                 Player.Turn(p.Direction);
         }
@@ -1183,7 +1416,7 @@ namespace Server.MirNetwork
             if (Stage != GameStage.Game) return;
 
             if (Player.ActionTime > Envir.Time)
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Player.ActionTime);
             else
                 Player.Walk(p.Direction);
         }
@@ -1192,7 +1425,7 @@ namespace Server.MirNetwork
             if (Stage != GameStage.Game) return;
 
             if (Player.ActionTime > Envir.Time)
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Player.ActionTime);
             else
                 Player.Run(p.Direction);
         }
@@ -1486,7 +1719,7 @@ namespace Server.MirNetwork
             }
 
             if (!Player.Dead && (Player.ActionTime > Envir.Time || Player.AttackTime > Envir.Time))
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Math.Max(Player.ActionTime, Player.AttackTime));
             else
                 Player.Attack(p.Direction, p.Spell);
         }
@@ -1495,7 +1728,7 @@ namespace Server.MirNetwork
             if (Stage != GameStage.Game) return;
 
             if (!Player.Dead && (Player.ActionTime > Envir.Time || Player.AttackTime > Envir.Time))
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Math.Max(Player.ActionTime, Player.AttackTime));
             else
                 Player.RangeAttack(p.Direction, p.TargetLocation, p.TargetID);
         }
@@ -1504,7 +1737,7 @@ namespace Server.MirNetwork
             if (Stage != GameStage.Game) return;
 
             if (!Player.Dead && Player.ActionTime > Envir.Time)
-                _retryList.Enqueue(p);
+                DeferInbound(p, Player, Player.ActionTime);
             else
                 Player.Harvest(p.Direction);
         }
@@ -1605,7 +1838,7 @@ namespace Server.MirNetwork
             if (actor.Dead) return;
 
             if (!actor.Dead && (actor.ActionTime > Envir.Time || actor.SpellTime > Envir.Time))
-                _retryList.Enqueue(p);
+                DeferInbound(p, actor, Math.Max(actor.ActionTime, actor.SpellTime));
             else
                 actor.BeginMagic(p.Spell, p.Direction, p.TargetID, p.Location, p.SpellTargetLock);
         }

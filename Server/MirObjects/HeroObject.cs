@@ -222,6 +222,7 @@ namespace Server.MirObjects
             
             if (Node != null)
             {
+                InvalidateDeferredActions();
                 CurrentMap.RemoveObject(this);
 
                 for (int i = Buffs.Count - 1; i >= 0; i--)
@@ -647,6 +648,7 @@ namespace Server.MirObjects
 
             HP = 0;
             Dead = true;
+            InvalidateDeferredActions();
 
             LogTime = Envir.Time;
             BrownTime = Envir.Time;

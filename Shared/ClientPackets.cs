@@ -16,7 +16,10 @@ namespace ClientPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            VersionHash = reader.ReadBytes(reader.ReadInt32());
+            int hashLength = reader.ReadInt32();
+            if (hashLength < 0 || hashLength > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new InvalidDataException("Invalid version hash length.");
+            VersionHash = reader.ReadBytes(hashLength);
             // Version zero is reserved for absent or malformed protocol fields.
             ProtocolVersion = reader.BaseStream.Length - reader.BaseStream.Position == sizeof(ushort)
                 ? reader.ReadUInt16() : (ushort)0;
@@ -311,6 +314,10 @@ namespace ClientPackets
             Message = reader.ReadString();
 
             int count = reader.ReadInt32();
+            // A linked item has an eight-byte ID, at least one string-length
+            // byte, and one grid byte, even when its title is empty.
+            if (count < 0 || count > (reader.BaseStream.Length - reader.BaseStream.Position) / (sizeof(ulong) + 2))
+                throw new InvalidDataException("Invalid linked item count.");
 
             for (int i = 0; i < count; i++)
                 LinkedItems.Add(new ChatItem(reader));
@@ -1753,6 +1760,9 @@ namespace ClientPackets
         protected override void ReadPacket(BinaryReader reader)
         {
             int LineCount = reader.ReadInt32();
+            // Every string includes at least its length byte.
+            if (LineCount < 0 || LineCount > reader.BaseStream.Length - reader.BaseStream.Position)
+                throw new InvalidDataException("Invalid guild notice line count.");
             for (int i = 0; i < LineCount; i++)
                 notice.Add(reader.ReadString());
         }
@@ -2510,7 +2520,12 @@ namespace ClientPackets
 
         protected override void ReadPacket(BinaryReader reader)
         {
-            Image = reader.ReadBytes(reader.ReadInt32());
+            int imageLength = reader.ReadInt32();
+            // Do not allocate from an untrusted declared length: the frame
+            // must also contain both trailing integer fields.
+            if (imageLength < 0 || imageLength > reader.BaseStream.Length - reader.BaseStream.Position - 2 * sizeof(int))
+                throw new InvalidDataException("Invalid issue image length.");
+            Image = reader.ReadBytes(imageLength);
             ImageSize = reader.ReadInt32();
             ImageChunk = reader.ReadInt32();
         }

@@ -23,40 +23,48 @@ public abstract class Packet
         if (offset < 0 || end < offset || end > rawBytes.Length)
             throw new ArgumentOutOfRangeException(nameof(end));
 
-        if (end - offset < 4) return null;
-
-        var length = BitConverter.ToUInt16(rawBytes, offset);
-        var id = BitConverter.ToInt16(rawBytes, offset + 2);
-
-        if (length < 4) throw new InvalidDataException("Invalid packet length.");
-        if (length > end - offset) return null;
-
-        try
+        while (end - offset >= 4)
         {
+            var length = BitConverter.ToUInt16(rawBytes, offset);
+            var id = BitConverter.ToInt16(rawBytes, offset + 2);
+
+            if (length < 4) throw new InvalidDataException("Invalid packet length.");
+            if (length > end - offset) return null;
+
             Packet p = IsServer ? GetClientPacket(id) : GetServerPacket(id);
             if (p == null)
             {
-                // Keep the legacy policy of dropping the whole pending batch
-                // when an unknown ID is encountered.
-                offset = end;
-                return null;
+                // An unknown client opcode is not part of the negotiated
+                // protocol. Fail the connection without consuming later frames.
+                if (IsServer)
+                    throw new InvalidDataException($"Unknown client packet opcode {id}.");
+
+                // Retain upstream client forward compatibility, but skip only
+                // this validated complete frame. Never discard the TCP batch.
+                offset += length;
+                continue;
             }
 
-            // Preserve the legacy compressed-packet decoder's slice (the
-            // compressed server-to-client NPCGoods frame is unchanged).
-            using var ms = p.Compressed ?
-                new MemoryStream(p.DecompressPacket(rawBytes.AsSpan(offset + 4, length - 8).ToArray())) :
-                new MemoryStream(rawBytes, offset + 4, length - 4);
-            using var reader = new BinaryReader(ms);
+            try
+            {
+                // Preserve the legacy compressed-packet decoder's slice (the
+                // compressed server-to-client NPCGoods frame is unchanged).
+                using var ms = p.Compressed ?
+                    new MemoryStream(p.DecompressPacket(rawBytes.AsSpan(offset + 4, length - 8).ToArray())) :
+                    new MemoryStream(rawBytes, offset + 4, length - 4);
+                using var reader = new BinaryReader(ms);
 
-            p.ReadPacket(reader);
-            offset += length;
-            return p;
+                p.ReadPacket(reader);
+                offset += length;
+                return p;
+            }
+            catch (Exception e)
+            {
+                throw new InvalidDataException("Invalid packet payload.", e);
+            }
         }
-        catch (Exception e)
-        {
-            throw new InvalidDataException("Invalid packet payload.", e);
-        }
+
+        return null;
     }
 
     public IEnumerable<byte> GetPacketBytes()
@@ -76,25 +84,43 @@ public abstract class Packet
 
         Stream stream = writer.BaseStream;
         long start = stream.Position;
-        writer.Write((ushort)0);
-        writer.Write(Index);
+        if (start != stream.Length)
+            throw new InvalidOperationException("Packets must be appended to the send batch.");
 
-        if (Compressed)
+        try
         {
-            using var payload = new MemoryStream();
-            using var payloadWriter = new BinaryWriter(payload);
-            WritePacket(payloadWriter);
-            writer.Write(CompressPacket(payload.ToArray()));
-        }
-        else
-        {
-            WritePacket(writer);
-        }
+            writer.Write((ushort)0);
+            writer.Write(Index);
 
-        long end = stream.Position;
-        stream.Position = start;
-        writer.Write((ushort)(end - start));
-        stream.Position = end;
+            if (Compressed)
+            {
+                using var payload = new MemoryStream();
+                using var payloadWriter = new BinaryWriter(payload);
+                WritePacket(payloadWriter);
+                writer.Write(CompressPacket(payload.ToArray()));
+            }
+            else
+            {
+                WritePacket(writer);
+            }
+
+            long end = stream.Position;
+            long length = end - start;
+            if (length > ushort.MaxValue || length < 4)
+                throw new InvalidDataException($"Packet opcode {Index} has invalid frame length {length}.");
+
+            stream.Position = start;
+            writer.Write((ushort)length);
+            stream.Position = end;
+        }
+        catch
+        {
+            // Do not leave a length-wrapped or partially serialized frame in
+            // the owned batch. The caller can only send complete earlier frames.
+            stream.SetLength(start);
+            stream.Position = start;
+            throw;
+        }
     }
 
     protected abstract void ReadPacket(BinaryReader reader);
