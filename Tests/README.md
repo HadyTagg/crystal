@@ -90,9 +90,10 @@ world, and the Windows build check is separate from playing connected clients.
 
 ## Server performance
 
-These checks cover changes without relaxing native gameplay timers, changing
-visibility or changing protocol 2. Keep a baseline build at `420a4b3f` (before
-the performance work), and compare using the same Release SDK and workload.
+These checks cover changes without relaxing native gameplay timers or reducing
+visibility. The historical performance baseline at `420a4b3f` predates the
+protocol-3 upgrade; use matching frame/feature workloads and the same Release
+SDK when comparing. Current native connected tests use protocol 3.
 Benchmark timing is reported rather than used as a flaky CI threshold.
 
 - [CellStorage](CellStorage/Program.cs) checks ordered, isolated cell contents,
@@ -260,8 +261,9 @@ promotion.
 
 ## Networking reliability and responsiveness
 
-Server-only protocol 2 hardening (benchmark baseline `f98ce5bb`). Existing
-valid bytes, game timings and client version remain compatible. The send path
+Historical server-only protocol-2 hardening (benchmark baseline
+`f98ce5bb`). It preserved existing valid bytes and game timings; protocol 3
+retains that transport behavior with its separately required owner attributes. The send path
 has one immediate FIFO writer per connection, handles partial writes, and
 bounds the number of queued packets and retained send buffers. It never waits
 on the world thread for a slow socket. Terminal frames follow preceding
@@ -281,8 +283,9 @@ penalize the IP. Never silently discard inventory or transaction packets on
 overload. Deferred cooldown actions retain their original actor, map and
 session epoch, so they cannot replay in a different context or change from a
 hero cast to a player cast. Expired still-current player input uses the native
-location correction. The existing protocol cannot correlate every movement or
-spell result; paired request IDs are future work, not part of this change.
+location correction. This transport round did not introduce request IDs.
+Current confirmed melee uses the separate C47/S279 request-ID contract;
+movement and spell results are not all correlated.
 
 - [SendPump](SendPump/Program.cs): deterministic partial writes, one outstanding
   send, FIFO order, zero/error, limits, abort, actual terminal/version reply
@@ -374,7 +377,7 @@ The bundled Bichon run includes [helmet checks](Bichon/HelmetChecks.cs) for the 
 
 ## Stock route checks
 
-Run the Bichon suite without an external Jev argument to exercise the stock route adjustments. It loads the seed, saves and reloads the corrected world, then loads an upgraded database containing the previous stock exits. It also checks repeat application, a custom map 388, edited flags and landings, changed maps and the actual HF2 collision grid. The stock world has 463 maps and 1,979 movement records after loading. Width checks cover three precise dungeon additions, safe non-trigger landings, and preservation of custom conflicts, gate profiles and room hashes. Library checks retain its single entrance, preserve all three return rows, and redirect two blocked landing tiles to the third strip’s original walkable apron. Edited rows, occupied destinations and customized room layouts are left untouched. Academy checks retain one trigger per exterior door, use the two corrected secondary thresholds, verify same-group walkability and the adjacent room returns, and retain a custom conflicting source, requirement or room layout.
+Run the Bichon suite without an external Jev argument to exercise the stock route adjustments. It loads the seed, saves and reloads the corrected world, then loads an upgraded database containing the previous stock exits. It also checks repeat application, a custom map 388, edited flags and landings, changed maps and the actual HF2 collision grid. The stock world has 463 maps and 1,979 movement records after loading, including the [31 reviewed single exterior building triggers](../Bichon/README.md#single-functional-exterior-building-entrances). Width checks cover three precise dungeon additions, safe non-trigger landings, and preservation of custom conflicts, gate profiles and room hashes. Library checks retain its single entrance, preserve all three return rows, and redirect two blocked landing tiles to the third strip’s original walkable apron. Edited rows, occupied destinations and customized room layouts are left untouched. Academy checks retain one trigger per exterior door, use the two corrected secondary thresholds, verify same-group walkability and the adjacent room returns, and retain a custom conflicting source, requirement or room layout.
 
 Tavern checks confirm the two stock entry landings correspond to their unchanged exterior-facing stair exits, preserve the harmless duplicate lower entry, test the Kitchen directions, and guard custom routes, flags and nonstock map bytes. The native grids and repeat/save/reload paths are checked.
 

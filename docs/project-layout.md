@@ -25,7 +25,7 @@ The live directory contains mutable maps, database, accounts, guilds, private se
 
 ### Hero helmet appearance
 
-Protocol 2 keeps the original `ObjectHero` (S25) owner-name suffix
+Protocol 3 retains the protocol-2 `ObjectHero` (S25) owner-name suffix
 unchanged. When a supported hero has a visible helmet, the connection
 queues the existing `PlayerUpdate` (S56) for that same hero after S25,
 including for a viewer entering sight or signing back in. Equipment
@@ -37,7 +37,7 @@ unchanged.
 
 ### Confirmed melee cadence
 
-Negotiated protocol 2 leaves the stock C47 direction and spell bytes in
+Current protocol 3 retains the protocol-2 C47 direction and spell bytes in
 place. Mir appends a nonzero little-endian UInt32 request ID, increasing
 for the lifetime of the connection (wrapping past zero). The original
 six-byte frame remains valid with its original queuing. Crystal discards
@@ -96,8 +96,8 @@ sockets carrying the binary Skill mode supply +2 once over the normal ×1
 baseline, for ×3; independent item/guild modifiers remain additive. The
 infinite Skill Bonus indicator advertises ×3 but is non-additive, even while
 its native removal tick is pending. `LevelMagic` uses the same final rate
-and caps the byte experience grant before conversion. No packet or protocol
-change is needed.
+and clamps the multiplier to 0–255, then caps the byte experience grant
+before conversion. No packet or protocol change is needed.
 The first snapshot follows the owner's UserInformation, including after
 relog. The connection checks the queued marker still belongs to the current
 player; observers never get it. A client accepts only the current identity
@@ -111,8 +111,9 @@ state before flush emits no data. No per-tick polling, new stat calculation,
 database write or client requests on window opening. Current vital amounts
 remain on their existing packets. Display effective totals and real capacities;
 raw buff contributions and independent class/gear figures must not be presented
-as additive post-cap totals. Gameplay rates, attack timing and save format
-are unchanged. Deploy matching Mir and Crystal builds together.
+as additive post-cap totals. Snapshot publication itself changes no gameplay
+rates, attack timing or save format. The separate Skill Gain correction above
+intentionally fixes the native training rate and actual awarded experience. Deploy matching Mir and Crystal builds together.
 
 
 ## Confirmed persistent skill modes
@@ -228,7 +229,8 @@ seed, NPC ID or ordinary gameplay range.
   protect responsive players from stalled or overloaded connections. Unknown
   client opcodes and invalid/oversized frames fail closed per connection.
   See [network reliability and responsiveness](../Tests/README.md#networking-reliability-and-responsiveness)
-  for limits and tests; protocol 2 and exact valid packet bytes are preserved.
+  for limits and tests. The original optimization preserved protocol-2 framing;
+  protocol 3 retains those transport layouts.
 
 Run the [performance checks](../Tests/README.md#server-performance) as well as
 existing regression and Windows build checks. Lab measurements are not a

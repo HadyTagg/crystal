@@ -73,7 +73,7 @@ Set-Location C:\Mir2\Server
 
 ## Updating an existing server
 
-Stop through **Control → Stop Server**, wait for shutdown and close the window. Back up the whole runtime directory together. Never copy the seed over a populated world. Keep the source checkout separate from the runtime.
+Never copy the seed over a populated world. Keep the source checkout separate from the runtime. On the development MSI host use the exact verified Crystal `test` revision and the compatible Mir `test` revision; do not silently switch either to `main`. The normal retained-backup update below starts by stopping through **Control → Stop Server**, waiting for shutdown and closing the window. Back up the whole runtime directory together. For an explicitly approved replacement without a retained installation rollback, use the staged steps below instead.
 
 For a checkout that tracks only the former `master` branch, run `git remote set-branches --add origin main test` and `git fetch origin` before the update. The source folder can keep its existing name. Use the current remote URL `https://github.com/HadyTagg/crystal.git` or its SSH equivalent. If local `main` contains unpublished commits, use a fresh source checkout to publish the release. ZIP users should unpack the release into a separate source directory and skip the Git commands.
 
@@ -102,13 +102,21 @@ Set-Location $server
 .\Server.exe
 ```
 
-Existing network, version, account and world settings stay in the runtime directory. The test pair now requires protocol 3; update the Mir client from the matching test branch before connecting. The embedded NPC and quest prose resources are pinned by SHA-256 and their Git paths require raw byte checkout on Windows. Never convert their line endings; use a fresh checkout after changes to their attributes and pass the Bichon checks before publishing.
+Existing network, version, account and world settings stay in the runtime directory. The test pair requires protocol 3; update the Mir client to a compatible verified test revision before connecting. A compatible presentation-only client update does not require rebuilding or restarting Crystal. The embedded NPC and quest prose resources are pinned by SHA-256 and their Git paths require raw byte checkout on Windows. Never convert their line endings; use a fresh checkout after changes to their attributes and pass the Bichon checks before publishing.
 
 The paired original-Bichon update is a deliberate migration, not part of a normal binary refresh. A fresh seed includes the original `Maps/0.map` (SHA-256 `146a7e0af3e8990c2e36324a026a117bf1625b2a502d4e937edd5f090819103d`). Upgrading an existing runtime to this layout requires the matched Mir client and an explicit replacement of just `Maps/0.map` in a stopped backup-based copy. Do not replace a custom map unless that is intended. Preserve the world database, accounts, settings, all other maps and the old runtime together for rollback. Existing saved positions are preserved, so a tile that became blocked can require a GM to relocate the affected character after review.
 
 Crystal reads native doors only for the exact original Bichon file and the standard Bichon map record. Other V0 maps are unchanged. On the original layout the stock High Assassin Cloud (NPC 19) moves from (101, 411) to (100, 408). Custom Cloud positions and the prior stock V100 layout are preserved.
 
-If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. For rollback close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
+If changing the approved client version, refresh the reference file and digest before starting. Repeat the client verification after changes. Where a rollback installation is retained, close Crystal, preserve the failed installation separately and restore the entire matched backup. Database formats can change on save.
+
+### Verified staged replacement (development host)
+
+1. While the old server runs, obtain a clean checkout of the exact authorized revision, check its full commit and tree, run the required native tests, and publish the normal Windows x64 host to a unique temporary output directory. Do not publish directly onto the active runtime.
+2. Stop only Crystal gracefully, wait for shutdown and confirm the old process has released its runtime. Create a separate sibling copy of the **complete stopped runtime** and verify its preserved file hashes before overlaying only the approved new publish artifacts. Preserve the world and account databases, maps, configurations, approved version-reference executable, scripts, guild/conquest data, logs and native `Back Up` account history; that native history is runtime data, not an installation rollback. Do not overlay Jev or reset any account, map or network settings.
+3. Keep the previous installation available temporarily; replace the canonical runtime with the staged copy and start Crystal from that folder in its normal visible Windows UI. Check the build revision, full world startup (463 maps for the recognized stock world), expected accounts and private listener, protocol-3 handshake using the approved digest, and a real disposable login/connected check as appropriate. Record exact server and compatible client revisions and validated hashes/results in the local deployment record outside Git. A running process alone does not prove the paired build or routes are correct.
+4. Keep a rollback installation by default. Only when the owner explicitly requests no retained installation rollback and the replacement has passed verification, remove the exact previous installation and redundant temporary source/build/staging directories. Never remove the active runtime or its native account backup history. On a failed verification retain the previous installation until resolved. A new compatible client-only shader or art update does not trigger another server install.
+
 
 See [stock placements](PLACEMENTS.md) for OldSkull, the Bichon Royal Guard and 48 blocked spawn centres. The editor and server match the layout and stock records on load. Normal saves persist these corrections.
 
