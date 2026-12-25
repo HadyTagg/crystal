@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No helmet from this shelf will shield you.
  
  
 <Close/@exit>

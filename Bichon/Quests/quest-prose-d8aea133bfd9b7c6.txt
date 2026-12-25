@@ -4,8 +4,8 @@ supplies? I need materials
 from the {Caves/Yellow} near {Bichon/Yellow}.
 
 [@TaskDescription]
-Collect 5 {BatTeeth/LightSteelBlue} and {Skulls/LightSteelBlue} from
-{OmaCave/Yellow}, and {ZombieEye/LightSteelBlue} from {BichonDeadMine/Yellow}.
+Collect 5 each of {BatTeeth/LightSteelBlue} and {Skulls/LightSteelBlue} from
+{OmaCave/Yellow}, and five {ZombieEye/LightSteelBlue} from {BichonDeadMine/Yellow}.
 
 [@Completion]
 Thank you, brave traveller.

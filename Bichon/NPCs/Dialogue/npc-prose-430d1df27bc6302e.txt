@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Take your hook and your bloodstained coin elsewhere.
  
  
 <Close/@exit>

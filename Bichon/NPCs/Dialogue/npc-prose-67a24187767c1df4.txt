@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Don't bring bloodstained stones to my counter.
  
  
 <Close/@exit>

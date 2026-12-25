@@ -7,11 +7,11 @@ with those monsters barring the way.
 I'm gathering a force to
 drive them back. Will you help
 by slaying monsters inside {RedCave/Yellow}?
-The fewer monsters they face, the better our chances
+The fewer monsters we face, the better our chances
 of reaching the ruins alive.
 
 [@TaskDescription]
-Eliminate 12 {GhastlyLeecher/Crimson}, {CyanoGhast/Crimson}, 
+Eliminate 12 each of {GhastlyLeecher/Crimson}, {CyanoGhast/Crimson},
 {MutatedManworm/Crimson} and {CrazyManworm/Crimson}.
 
 [@Completion]

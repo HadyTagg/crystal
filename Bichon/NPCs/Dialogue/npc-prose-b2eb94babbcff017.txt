@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I won't lock away goods taken by force.
  
  
 <Close/@exit>

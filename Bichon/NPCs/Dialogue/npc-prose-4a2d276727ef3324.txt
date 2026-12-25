@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I won't mend a clasp for bloodstained coin.
  
  
 <Close/@exit>

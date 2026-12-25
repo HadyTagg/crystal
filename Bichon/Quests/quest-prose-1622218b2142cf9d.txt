@@ -1,7 +1,7 @@
 [@Description]
 
 [@TaskDescription]
-Eliminate 30 {LeftGuard/Crimson} and {RightGuards/Crimson}.
+Eliminate 30 each of {LeftGuard/Crimson} and {RightGuards/Crimson}.
 
 [@Completion]
 

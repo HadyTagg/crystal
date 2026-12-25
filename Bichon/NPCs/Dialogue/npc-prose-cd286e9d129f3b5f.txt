@@ -4,9 +4,9 @@ CHECKQUEST 105 0
 #SAY
 These cold ashes were once someone.
 #ELSESAY
-The remains of LostSoul.
+These are the lost soul's remains.
 #ELSEACT
 SET [524] 1
-LOCALMESSAGE "Return to LostSoul." Hint
+LOCALMESSAGE "Return to the lost soul." Hint
 BREAK
 CLOSE

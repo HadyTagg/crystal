@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Off with you. I'll not work your bloodied steel.
  
  
 <Close/@exit>

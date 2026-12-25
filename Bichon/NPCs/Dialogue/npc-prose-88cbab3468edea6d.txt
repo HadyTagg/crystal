@@ -4,9 +4,9 @@ CHECKQUEST 110 0
 #SAY
 An odd pillar stands here.
 #ELSESAY
-The hairs on your arm rise as you touch it.
+The hairs on your arm stand on end as you touch it.
 #ELSEACT
 SET [521] 1
-LOCALMESSAGE "WierdPillar has been found!" Hint
+LOCALMESSAGE "You have found the odd pillar!" Hint
 BREAK
 CLOSE

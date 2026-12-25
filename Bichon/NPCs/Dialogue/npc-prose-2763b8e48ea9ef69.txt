@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+The cold may bite, but my stitches are not for killers.
  
  
 <Close/@exit>

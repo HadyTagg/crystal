@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Those wrists don't need adornment. Away.
  
  
 <Close/@exit>

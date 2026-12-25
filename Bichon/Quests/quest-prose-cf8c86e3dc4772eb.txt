@@ -4,7 +4,7 @@ south-west to the {Temple/Yellow} and weaken
 the creatures' hold.
 
 [@TaskDescription]
-Eliminate 20 {Dung/Crimson} and {WoomaSoldiers/Crimson}.
+Eliminate 20 each of {Dung/Crimson} and {WoomaSoldiers/Crimson}.
 
 [@Completion]
 You're back. Let's hope your actions have weakened the threat.

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Don't expect a ring to redeem your deeds.
  
  
 <Close/@exit>

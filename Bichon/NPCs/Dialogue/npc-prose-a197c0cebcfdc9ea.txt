@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+There'll be no meal or supplies for you here.
  
  
 <Close/@exit>

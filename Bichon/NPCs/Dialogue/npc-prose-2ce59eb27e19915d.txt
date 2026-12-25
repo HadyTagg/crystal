@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Keep that weapon off my workbench.
  
  
 <Close/@exit>

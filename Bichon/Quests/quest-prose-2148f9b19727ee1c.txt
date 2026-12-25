@@ -3,7 +3,7 @@ A monster-hunting order has been issued.
 Carry it out.
 
 [@TaskDescription]
-Eliminate 4 {GangSpider/Crimson}, {RootSpider/Crimson} and 5
+Eliminate 4 {GangSpider/Crimson} and 5 each of {RootSpider/Crimson},
 {LureSpider/Crimson} and {GreatSpiders/Crimson}.
 
 [@Completion]

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I won't carry a killer past our gates.
  
  
 <Close/@exit>

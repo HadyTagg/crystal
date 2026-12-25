@@ -1,7 +1,7 @@
 [@Description]
 Have you tasted {Bat Wings/LightSteelBlue}? They're a
 delicacy. I've sold plenty lately. Could you
-think you can help me get some more wings?
+help me get some more wings?
 
 [@TaskDescription]
 Collect 10 {BatWings/LightSteelBlue} and return to {Sarah/LimeGreen}.

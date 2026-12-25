@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+My bottles are for the living. Not for murderers.
  
  
 <Close/@exit>

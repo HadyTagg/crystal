@@ -5,7 +5,7 @@ whether they join the Guard or not.
 Will you lend me yours?
 
 [@TaskDescription]
-Eliminate 10 {Omas/Crimson} and {RakingCats/Crimson}.
+Eliminate 10 each of {Omas/Crimson} and {RakingCats/Crimson}.
 
 [@Completion]
 

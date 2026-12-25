@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I keep honest travellers' goods, not a killer's.
  
  
 <Close/@exit>

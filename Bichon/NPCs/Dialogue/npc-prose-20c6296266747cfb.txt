@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+My poisons are not for one who kills for sport.
  
  
 <Close/@exit>

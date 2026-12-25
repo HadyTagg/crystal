@@ -3,7 +3,7 @@ The dead seem to be rising in greater numbers
 lately. Head west to the {MineralMines/Yellow}.
  
 [@TaskDescription]
-Eliminate 10 {CursedPriest/Crimson}, {ShiZombie/Crimson}, 
+Eliminate 10 each of {CursedPriest/Crimson}, {ShiZombie/Crimson},
 {CursedZombies/Crimson}.
 
 [@Completion]

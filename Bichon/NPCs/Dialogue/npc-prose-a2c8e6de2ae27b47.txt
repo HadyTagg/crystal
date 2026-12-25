@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Your rings won't wash the blood off your hands.
  
  
 <Close/@exit>

@@ -8,7 +8,7 @@ leaving them unable to move.
 Will you rid the cave of these horrors?
 
 [@TaskDescription]
-Travel to {RedCave/Yellow} and eliminate 3 {DreamDevourer/Crimson}
+Travel to {RedCave/Yellow} and eliminate 3 each of {DreamDevourer/Crimson}
 and {DarkSoulDevourer/Crimson}.
 
 [@Completion]

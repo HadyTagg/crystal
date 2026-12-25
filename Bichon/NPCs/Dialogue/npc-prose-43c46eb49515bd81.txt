@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No meat for a killer's table. Move along.
  
  
 <Close/@exit>

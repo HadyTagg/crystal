@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Take your bloodied rags off my counter.
  
  
 <Close/@exit>

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+These books are for those who value life. Leave.
  
  
 <Close/@exit>

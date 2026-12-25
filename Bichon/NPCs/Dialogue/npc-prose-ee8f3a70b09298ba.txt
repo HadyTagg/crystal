@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I won't enter a killer's goods into the camp ledger.
  
  
 <Close/@exit>

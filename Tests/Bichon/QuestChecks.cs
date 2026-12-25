@@ -149,7 +149,7 @@ internal static class QuestChecks
         }
         var savedGold = player.Account.Gold;
         var savedPK = player.Info.PKPoints;
-        foreach (var (id, greeting) in new[] { (34, "Luck at a price"), (160, "Mud Wall swallows fortunes") })
+        foreach (var (id, greeting) in new[] { (34, "Fancy trying your luck"), (160, "Mud Wall swallows fortunes") })
         {
             player.Info.PKPoints = 0;
             player.Account.Gold = 10000;

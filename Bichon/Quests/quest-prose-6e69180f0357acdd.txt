@@ -1,6 +1,6 @@
 [@Description]
 Stronger monsters dwell deeper in the tomb.
-{BoneBlademan/Crimson} are faster than the other
+{BoneBlademan/Crimson} skeletons are faster than the other
 creatures. Please eliminate them.
 
 [@TaskDescription]

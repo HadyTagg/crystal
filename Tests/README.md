@@ -28,6 +28,14 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 
 The full Bichon suite verifies [every stock NPC placement](../Bichon/npc-prose-review.json), all 364 distinct placed script identities and all 635 bundled NPC scripts as placed, unplaced or automatic dispatchers. It compares original and reviewed script line indices, links, substitutions, colour tokens, numeric values and logic. Shared INSERT/INCLUDE and quest overlays use exact-byte guards; an edited operator file must remain untouched. Both lottery routes execute via native NPC calls, with all eight choices and real virtual-gold win/loss, insufficient-funds and PK checks. This proves server-side output and mechanics, not live Godot wrapping.
 
+The second quality pass also locks the three Infinite Bout guide identities and
+their native level predicates, entry fee and 3,600-second recall; Captain
+Andrew's legacy raw SET line remains speech; every old generic high-PK refusal
+is gone, and representative quest counts are parsed natively. The narrow
+literal-token exceptions are tied to exact reviewed lines and actual mechanics.
+Exact earlier NPC and quest prose remains accepted in memory; custom edits win.
+No change to the native quest task data, action keys, packet wire or seed.
+
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,

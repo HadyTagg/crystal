@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I'll not provision you for another killing.
  
  
 <Close/@exit>

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+A murderer has no place in this school.
  
  
 <Close/@exit>

@@ -3,7 +3,7 @@ Have you been to the dungeon near {Bichon/Yellow}?
 The {Skeletons/Crimson} are there. The Guard near the
 dungeon reports that the number of {Skeletons/Crimson}
 has been increasing lately. Could you
-can go eliminate 25 {Skeletons/Crimson}? This is for the
+eliminate 25 {Skeletons/Crimson}? This is for the
 safety of {Bichon/Yellow}.
 
 [@TaskDescription]

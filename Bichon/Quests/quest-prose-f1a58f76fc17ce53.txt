@@ -6,8 +6,8 @@ emerging from the {Underground Tomb/Yellow}. Can you
 go there and eliminate them?
 
 [@TaskDescription]
-Eliminate 15 {BlackBoar/Crimson} and {RedBoars/Crimson} in
-{StoneTomb/Yellow}
+Eliminate 15 each of {BlackBoar/Crimson} and {RedBoars/Crimson} in
+{StoneTomb/Yellow}.
 
 [@Completion]
 

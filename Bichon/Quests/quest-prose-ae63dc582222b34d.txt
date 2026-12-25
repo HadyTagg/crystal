@@ -4,7 +4,7 @@ Old rumours say collecting
 repels them from the area.
 
 [@TaskDescription]
-Collect 10 {ZombiesHeart/LightSteelBlue} from {CursedPriest's/Crimson}.
+Collect 10 {ZombiesHeart/LightSteelBlue} from {Cursed Priests/Crimson}.
 
 [@Completion]
 

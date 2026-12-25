@@ -8,7 +8,7 @@ to hunt them down before they claim
 more merchants.
 
 [@TaskDescription]
-Please collect 10 {CannibalStem/LightSteelBlue} and 
+Please collect 10 each of {CannibalStem/LightSteelBlue} and
 {CannibalLeafs/LightSteelBlue} from {CannibalPlants/Crimson}, then deliver them
 to {MirGuide/LimeGreen} in {BichonWall/Yellow}.
 

@@ -408,7 +408,7 @@
       "source": "Jev/Envir/NPCs/BichonProvince/BichonWall/Lottery.txt",
       "sourceSha": "eb0190bc92a166d2109f3f9cdbda97891e9c7d862da989dab4b1eac929e8092b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-8c97f8464d64c9f6.txt",
-      "effectiveSha": "64e81c9434e7573b567cc52dfae72e66cf7bb9f89d38f11fde53183475dcd433"
+      "effectiveSha": "116444c88ea445c756d4820fb17df47a09e0b8c13bf04d1797175a9831939d88"
     },
     {
       "id": 35,
@@ -612,7 +612,7 @@
       "source": "Jev/Envir/NPCs/BichonProvince/BichonWall/OldmanInfinity.txt",
       "sourceSha": "8214843ed986560b981b1b75d8662718efbcf18767ae0cf9d778d42e4fd4edc2",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-c5b7157989d65d9c.txt",
-      "effectiveSha": "4caf9e6a1393b3df0aace0d003a739738425eb64315faafa46adea63faa6cd8b"
+      "effectiveSha": "960cda2e0e0b17d55ac53c4b16aebc49e8d8cc9381ab4a9c76a3f477ad78df96"
     },
     {
       "id": 52,
@@ -816,7 +816,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Fortress/Butcher.txt",
       "sourceSha": "acdfea0aaaa3bbf45c50fe71ffd0403e5059be7df3258545c33b87ca4ec7058c",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-43c46eb49515bd81.txt",
-      "effectiveSha": "4db3615f4a1a670d69c5cb47c3ba574aac40860001955e7157c1bfd34b79e3ac"
+      "effectiveSha": "13cd0d71fbddd28ac86f13a6d3ccac913f83cdad9095ad175da17b882e727a13"
     },
     {
       "id": 69,
@@ -828,7 +828,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Fortress/Blacksmith.txt",
       "sourceSha": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-dc67fd2adef195d3.txt",
-      "effectiveSha": "dc4036923398d9290a1b5861cc5fe0f93b9afb86b62c6d07a835268a8b427fe1"
+      "effectiveSha": "2989dea1ead88e2e71c4961c597f7fd541668cd78db877b32c2a0e125a7097c1"
     },
     {
       "id": 70,
@@ -840,7 +840,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Fortress/Potion.txt",
       "sourceSha": "eebd6502c06d94d88747a0e2414b4e724ef75cdeff1a6d5459cab1b256a20582",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-e9bdfd7e3b3eb7e0.txt",
-      "effectiveSha": "0c814bfc27f0d634c377425e595f3b9e8fbf04b9f7bd4ec5e600e6cadcb0f3f6"
+      "effectiveSha": "f5736b3748e8b0ee6242891ee3cc6f84af8070b5f14c088ae991a9d7ca6f4bd0"
     },
     {
       "id": 71,
@@ -864,7 +864,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Fortress/Drapery.txt",
       "sourceSha": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a982fa4237b5e0c2.txt",
-      "effectiveSha": "4e9fc2e82757d3ee463fb650c2ef6a4f6610bb94984d04b4f36b7bb90d3f773a"
+      "effectiveSha": "af6fd326a05dea9ae7f5bad5abf080f34442926f3d0dc75f946439d3fc27e916"
     },
     {
       "id": 73,
@@ -912,7 +912,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Warehouse.txt",
       "sourceSha": "cb1092e7cefda170fcfb0bb56079d416b2bf92f341cbfcd91f25b31d441626d2",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-b2eb94babbcff017.txt",
-      "effectiveSha": "8933b644cb56015b0041465620af00831b6bd8720a0fd1557f7866a9c4c4ec37"
+      "effectiveSha": "68953d92a81e4377c6bf095dd2f69c350100bbaa306c4c2b9307cf987a279d6f"
     },
     {
       "id": 77,
@@ -924,7 +924,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Drapery.txt",
       "sourceSha": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-56b7a5bb3125e383.txt",
-      "effectiveSha": "0a31ef26faa21a2ab9f5d0fd1ed5a9d11ff669ba24c2849baced48c6a0cb3756"
+      "effectiveSha": "48140f10e6e853a5c740c47e6a8e2172a5e16f86852c660de62196febeeb6ccd"
     },
     {
       "id": 78,
@@ -936,7 +936,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Stones.txt",
       "sourceSha": "730cd3c66dfb3461b00181e0213f8eac983fe7f804b49e1dc2acb2331b4c015c",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-67a24187767c1df4.txt",
-      "effectiveSha": "0231c52c0efc288fd0451b95882b48a432d0b5e1b415f212ef4851db2f74d13d"
+      "effectiveSha": "0c73047487458f65ab8588e38e12129a29de11a48c54698ce595caf550059dd3"
     },
     {
       "id": 79,
@@ -948,7 +948,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Peddlar.txt",
       "sourceSha": "467fd5754168dbfae4b0a8d25ea42cca4d3d86f81570fb512c2e83c1245657e5",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a5997d3d3996dad8.txt",
-      "effectiveSha": "15ac81b48954f6c81bd7a63d90902fd55e81523b853b121399ada01ca2c0f438"
+      "effectiveSha": "857e001474f9fd7327733581fa49b8cc7c006ce734964e42a270679d90d5efdd"
     },
     {
       "id": 80,
@@ -972,7 +972,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Jewellery.txt",
       "sourceSha": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-bdde461c4ad9ee8b.txt",
-      "effectiveSha": "5a222acdef741c223de9636816577d9b35073a17d1ca83374602840461a3372c"
+      "effectiveSha": "b45f904501c224f284d869a880634b9c2c0938422d8d2195ef209f1acceda8db"
     },
     {
       "id": 82,
@@ -984,7 +984,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Potion.txt",
       "sourceSha": "385448bfeaabe2279fd924ef08adf1fb227b52804d29348f7e3ac89dce07e4e0",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0fe9e2e3ad401284.txt",
-      "effectiveSha": "fa4fb3e0a8002440c812a35938fae167c8b650a86f42924c53f117b5c72f9df5"
+      "effectiveSha": "78286cea483ffb392c622f97fbcecf6f26b4951a974b6010aa4ed08b54975036"
     },
     {
       "id": 83,
@@ -996,7 +996,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Potion1.txt",
       "sourceSha": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-1c3ea83e507f0c6a.txt",
-      "effectiveSha": "032b7781a6db7baffc9a68c1822eb1a6b2b97032b336635bbfb97c735cbdffc8"
+      "effectiveSha": "3931ee47ec27b41a0612da2455a38425490c0f0c82495756ff03c3d708159c87"
     },
     {
       "id": 84,
@@ -1008,7 +1008,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Weaponsmith.txt",
       "sourceSha": "ce13f1e38fb95cbf1520474d0e905422c6dea8eae9ff848fcf4fbacebde54ba3",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-5cd0112fbffde31b.txt",
-      "effectiveSha": "a913195054e7daf4c7244688c4605147fe3b0cc32e2c66fcd170d83bb308a44b"
+      "effectiveSha": "3dcaaaf26fbffa924641b52566437f35dabcc6ad662c593892051cfda073bcc6"
     },
     {
       "id": 85,
@@ -1020,7 +1020,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Blacksmith.txt",
       "sourceSha": "b7e02bc11ee91837e02d9423e5b351c82a551fefa0e5ef9271ac58392f7f3d8a",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-dd8191767545fbe4.txt",
-      "effectiveSha": "013dfa1285fdb07dc61f4dd8248fd677334653b8a6f79b149f66954a43c21a47"
+      "effectiveSha": "5e9cf309f81c56cbee03247938522ff56e98e7eb55b124fc9ae301d7c2cd179b"
     },
     {
       "id": 86,
@@ -1032,7 +1032,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/Transporter.txt",
       "sourceSha": "cd93cbf84dfdd0385b509d5ec337c531d9350e7dbbb5eecc149bcdca7eece620",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0dddeb87953fb4a1.txt",
-      "effectiveSha": "86a099935ff524c80b8f20a6d467f0d083eb19a47ca3113e34a861dd22ade752"
+      "effectiveSha": "3e442cd0d7cdbce8ed630a87dbc5c1257771b8fb5f51c7ef96bf1868e92e394f"
     },
     {
       "id": 87,
@@ -1056,7 +1056,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/Castle-GI/TrustMerchant.txt",
       "sourceSha": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0425d16aa3294136.txt",
-      "effectiveSha": "3d43b5601cdf79aca3b924626975f160cc8172beb6d5b0d42546ec92bfbc6bdd"
+      "effectiveSha": "43c7c1806878c038c40dac9a6c3389ee3c73caa2e1cdee6bc2f4166d50986c97"
     },
     {
       "id": 89,
@@ -1068,7 +1068,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Weaponsmith.txt",
       "sourceSha": "f7178734eac8af879218b8c56739e7fe7bc7024982bd0b42e23ebeaf047d7275",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-2ce59eb27e19915d.txt",
-      "effectiveSha": "74e998c29916837280fa471b9f8c7974f3449ec27f7dfef4d8b81d9d4dff7ec5"
+      "effectiveSha": "683349ef6c3fffa09c4ed5b49d5b17cfb847bd0831e9991e6cee356f8d5f8bbe"
     },
     {
       "id": 90,
@@ -1080,7 +1080,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Peddlar.txt",
       "sourceSha": "eed62cc5d2718cb4a83d76dbfc1c2c277e95f7b22bad822d1f66dce960bdca2b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-ceb7c395c5ac1a2c.txt",
-      "effectiveSha": "090540ca95f9048dc3944148f1c97a3146a284b8aa4a3ceae3f03a2190f9e3f6"
+      "effectiveSha": "c943a37aad91504b67c868e07fce8f4908279bdac5cab8ca86829b72decb33bc"
     },
     {
       "id": 91,
@@ -1092,7 +1092,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Jewellery.txt",
       "sourceSha": "f390f76a388d37b85ef954836c9b01ea38fb08e0cdb5fa5828526d5fd6c34b97",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-8a4105ed6c2adb27.txt",
-      "effectiveSha": "fa6677010ad065d8d5d6bac9718fe51b8fe3cbd12f1524bdc7db47c96b5b3611"
+      "effectiveSha": "b1a12dd65b439d491eddedcc89403ddc96d0218355bd222e45ec46b4672e1e0e"
     },
     {
       "id": 92,
@@ -1104,7 +1104,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Drapery.txt",
       "sourceSha": "98f77ffc6ace0f640623545a3cfe28f32ca2fcfd566aa0d10a8da1853e984f7c",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-d96e56951c55c656.txt",
-      "effectiveSha": "8e4053befe29aeeae9ef6887f33536f6a459dc06677c5d6906c0cb0d00995077"
+      "effectiveSha": "8e79f02ff8fb76fad637ff3450c3fb490db413b6e4665fe65daaca9278f0bb47"
     },
     {
       "id": 93,
@@ -1116,7 +1116,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Potion.txt",
       "sourceSha": "ce4ff0d57bdf20d7a300ee5828ac8e4d37a2b136c97d8130a6a1ac5c45e52bef",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-7ee6810c4901268b.txt",
-      "effectiveSha": "16f0c68c6a98df6a831f5b935ef2a2781111d2021afca702fb16d4be16f88796"
+      "effectiveSha": "ce3c766e7ee64f387fa419f1c3616a39d0588ee8efc9adc0fd81269f06b1a1fc"
     },
     {
       "id": 94,
@@ -1128,7 +1128,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Potion1.txt",
       "sourceSha": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-6be949527d6e165d.txt",
-      "effectiveSha": "2ff4581a13822cc0a97cc509fcd0bf501f2bb002425ca899893404547b4f3a03"
+      "effectiveSha": "17663ca9ec849f893322b346e146237dd3405c16856be2ed5f7be649339c2762"
     },
     {
       "id": 95,
@@ -1140,7 +1140,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Books.txt",
       "sourceSha": "890ce8e4a07803caffc3214b5ee34724bd83d447a9128a4446848a033ad010b9",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-5030dc112b402288.txt",
-      "effectiveSha": "3d05748659e3ad983f3084467273025c062eeb5ac1e65d91519d0392f59fe097"
+      "effectiveSha": "d102f40b57a74093fcdcb8cc5e2b4a693a99adbde0a711973f383480ffb17a77"
     },
     {
       "id": 96,
@@ -1152,7 +1152,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Warehouse.txt",
       "sourceSha": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-cfa8e98bc4f9967e.txt",
-      "effectiveSha": "ccd16020142772e66ba68cbf3f513ebe704beed9a349317d0613468768a240c3"
+      "effectiveSha": "8496ae2344a3320c9579cd17f8c560f2f4be6446d3d8c0b9dcba5cd1d89c19d6"
     },
     {
       "id": 97,
@@ -1356,7 +1356,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Dealer.txt",
       "sourceSha": "b4dd11e14b1364739d5cbcb5e5f72394e70b7939cda757b4d239c46726664dc2",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-5e5ba2933907c80c.txt",
-      "effectiveSha": "8e7d4d7b92e854e0d1689e406108939326b786034fe92c9b3a506fc56cda0c8c"
+      "effectiveSha": "2467c595e24ec0eeb10ec916ec95fa93a687676ece9ef7e5815658f543f4dae6"
     },
     {
       "id": 114,
@@ -1380,7 +1380,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/Transporter.txt",
       "sourceSha": "0c1d3a7f879fd3ab77a84d8f172e798157db7d56f0353e90bce8d4a1f8f47e4d",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0e1411859c93a786.txt",
-      "effectiveSha": "5026bf6ec694213e4ade24d6f3ccd41a5922f844f17e987eeb3198a3a67f5060"
+      "effectiveSha": "2730e595d31a0a49483822da542590466e51f4203cb77206a8501025e9dccb87"
     },
     {
       "id": 116,
@@ -1392,7 +1392,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/MasterMK.txt",
       "sourceSha": "a5c5fdbe8b55686863bc4c2f15420ede48bcfb6e7c617bdd534f43834c370f57",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-81ffbe5d800afb5d.txt",
-      "effectiveSha": "f7b798787a8d94e3ebcee63aed28d69a5cfe872f25d0e5c93295a51ae51fd25f"
+      "effectiveSha": "184fc66bc83bae6621fc359c1fe1dbea8049bcbafd10bbabbba477660e87f308"
     },
     {
       "id": 117,
@@ -1404,7 +1404,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/InvestigatorTV.txt",
       "sourceSha": "98cdb39d5c27492391cd3eaaf8c731f2316f0a1f4ed207cd6eb588f0b66cfd3e",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-1b206c34ed8008f5.txt",
-      "effectiveSha": "2a93fd0d66e861994f472bd8b34c2556467730534c28c1c077413e7cd76f70b0"
+      "effectiveSha": "cf23832a3158821c05347ff346f8e2e0d20a84946cc2add9df9727c7d04729c2"
     },
     {
       "id": 118,
@@ -1416,7 +1416,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/TaoistVillage/LeadTrainerTV.txt",
       "sourceSha": "3c26298d0410a8266b4fccaea7a2fe218b3242d9916a3ce4fb0b4df5cfe19ef5",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-25548193c3f4b27e.txt",
-      "effectiveSha": "aa50cdfe2b13f4aca6bdfc95dbd1ed8c0618edf96d8df8fa14257ad5ae95d1df"
+      "effectiveSha": "584839d20d46efb9c843b768d9dd766b16583defec594b9fc19957690a9d233f"
     },
     {
       "id": 119,
@@ -1476,7 +1476,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/SeokchoValley/Grocery.txt",
       "sourceSha": "40c41da2e9657f2da68f72e2de2bdf73bf16a93d89569a67ec1bf7cb217b2306",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a197c0cebcfdc9ea.txt",
-      "effectiveSha": "e2b2694f15f5a7aa6a3c9e097b8b8cb927a07707d0a7008e9cc4522bbd432357"
+      "effectiveSha": "cc6848cb81871187ed26f3a8ee5025f78592fac38a983d5088ec08a4b9d4ae5a"
     },
     {
       "id": 124,
@@ -1488,7 +1488,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/SeokchoValley/Merchant.txt",
       "sourceSha": "e33f0590322cd6f65bfa171a3a932d93f14de39e4b2f2acf79cd46bb4591b2e5",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-f1d8719f95c9c0dc.txt",
-      "effectiveSha": "200d3382c7adc2c3723a542445402cd54c7bccc1650817d06d6e3a1cf97143ca"
+      "effectiveSha": "a2d4e16fd41c58bb8fd7dadc152462cc821e7fda1ed4a5a94edd3ff7c66601c6"
     },
     {
       "id": 125,
@@ -1500,7 +1500,7 @@
       "source": "Jev/Envir/NPCs/WoomyonWoods/SeokchoValley/Warehouse.txt",
       "sourceSha": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-52afa0c1a14da078.txt",
-      "effectiveSha": "4f0d232aa954db3d6dcc8c7a4b547e834baaa2fe7e2a3efb63550e71f496361b"
+      "effectiveSha": "5a8f2d137204c0c110f3a18077c2e08438f4cf748263fc8814e54503ca4f85d6"
     },
     {
       "id": 126,
@@ -1704,7 +1704,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Warehouse.txt",
       "sourceSha": "02e6a7e376be6780d29c2899a750654c7a879be948f781ada2c1dd9f4ea2dac8",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-b5cc20fefe37b913.txt",
-      "effectiveSha": "83d538ded6d83b248a37a85bb5f43a10e6ae98819381e356e512450fc7bdbb59"
+      "effectiveSha": "260e068659c7366c21f59208aa550b5d42bb5a690680327e255d4bce8770acf7"
     },
     {
       "id": 143,
@@ -1716,7 +1716,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Grocery.txt",
       "sourceSha": "e44c9fcf3ae9eece06d5ea51d2c40bc27cb5d590da81a244e5f81b7dbce6cfc7",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a64bf5cb110afdb0.txt",
-      "effectiveSha": "e3cf02a3e2a2de35e670cb3c3deba62ffbbc6552b364df819d816bf44fcc356f"
+      "effectiveSha": "0a92f029c6eeed77fbd82cbb974667012f506c0df5d33b55777ed385dc9544e3"
     },
     {
       "id": 144,
@@ -1728,7 +1728,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Butcher.txt",
       "sourceSha": "933b861991c23a224218771d20e54a1afda2a1a2935bd49a74fc873fee123ea6",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-e10e897e2ed9db42.txt",
-      "effectiveSha": "0c8ace3b514e1174d83dfc015d6f73b496ee6d6f3cefd482bc6bfce9f2ad2837"
+      "effectiveSha": "90200475eb13d5ce3ce87d8cbb14dd470c2f040c477b3d2c562ced987fa5cdc7"
     },
     {
       "id": 145,
@@ -1740,7 +1740,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Potion.txt",
       "sourceSha": "9601114513a11b08dbfd689fc2cd414d34f252accba801fcaf3c1029d730ebbd",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-f70e35a62adc098f.txt",
-      "effectiveSha": "0edd954ac74749231e2f03cb3bc721e4badaea42c7c666e04f70a6786c7970a3"
+      "effectiveSha": "f50ca429ac1064871fa410b3ad59124a3136bfdeb62d0cb13c4ced1e73e3d2a0"
     },
     {
       "id": 146,
@@ -1752,7 +1752,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Transport.txt",
       "sourceSha": "6ab490ab59a5230f546091144874426fb0bc0e8fa98e61e9e58b0c10d13cc34b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-e7479b317cbcec22.txt",
-      "effectiveSha": "d58422d394c50518f5eb8ace3aa7f2caef00411f3a4fa2956000ce3a764e7ebc"
+      "effectiveSha": "1290312633a64b7598b05e7dff1dd2dc3a19d193a4845471103bb694b2c68eaa"
     },
     {
       "id": 147,
@@ -1788,7 +1788,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/TrustMerchant.txt",
       "sourceSha": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-5d47f876e2dda12c.txt",
-      "effectiveSha": "670df7c4c5685573a06e49d03068dff9baf50cbbb31480e315f861d09235f657"
+      "effectiveSha": "7dce62622a35316f15d51f24ceee94de26a7c53a66d934446299b578331f41c1"
     },
     {
       "id": 150,
@@ -1812,7 +1812,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Warehouse1.txt",
       "sourceSha": "9659b888f65b2c1f9935e30c8b7d65ec50433d1524d03c960685dc7b4e1ef633",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-fe58cd1bba4add55.txt",
-      "effectiveSha": "c3154d43bb98858873579e25031d7c0ca15d5bc60cae0d0da1c42c1eb138d72a"
+      "effectiveSha": "799f429c0d54ab25252f8035613be83e87359d7409d8c8738565499c7bf4f933"
     },
     {
       "id": 152,
@@ -1824,7 +1824,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Clothes.txt",
       "sourceSha": "36d3eeb22a4388dbcad6ba68505c1e3b98cfbf4e829c7ab9c995cfc1da4050e6",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a938bf4f96bda3b7.txt",
-      "effectiveSha": "f29b3197cc56e87b7bf377e5b8fbfcdd4263850390beded225175b80f6bfa6b2"
+      "effectiveSha": "697349837eb0b865bd58ad7012c4312c7703c69c47e5e76b4789b2adcd56dd52"
     },
     {
       "id": 153,
@@ -1836,7 +1836,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Bracelet.txt",
       "sourceSha": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-2c04cd84b49e479f.txt",
-      "effectiveSha": "c6cb9f5194c9e7beb65837649dd3e822327d6e084a4705ef411b3bccf87090e3"
+      "effectiveSha": "39e1a1315efc52936b896d33e54de9e78df93ef91d2a9fe977864a9d0919f1af"
     },
     {
       "id": 154,
@@ -1848,7 +1848,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Helmets.txt",
       "sourceSha": "23ba263bec4bdb76157bd952b17440aa9a71fff6be0c2de2601a1946782d3d17",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-6165905b4f8ac35b.txt",
-      "effectiveSha": "544e854f516922d81d2d4e4acb59f1fa16b0754cc44ca0710aee83ead0af1eb3"
+      "effectiveSha": "0d44a177bb27ce4580882973d77d186a5be2cad55f4d55319d69ec420400b658"
     },
     {
       "id": 155,
@@ -1860,7 +1860,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Ring.txt",
       "sourceSha": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-a2c8e6de2ae27b47.txt",
-      "effectiveSha": "341a4d68f68c5dbffd0c2bb382202e766a59f51c1d90ff213c4b652b750333aa"
+      "effectiveSha": "a88b4e7e844786f72cb8980ec2129ec017ea3c13cd39f9f950692fcf6b103f23"
     },
     {
       "id": 156,
@@ -1872,7 +1872,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Bracelet1.txt",
       "sourceSha": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-3c4389e6b8e364a0.txt",
-      "effectiveSha": "bce057c4511353242edef925edb1bc9bf03777a7da17184adc394620c6866a75"
+      "effectiveSha": "a19c70a73ad0a0150e5b27c2ffa12b8db940e20123fc5927741c865c7db7c0b6"
     },
     {
       "id": 157,
@@ -1884,7 +1884,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Necklace.txt",
       "sourceSha": "812b44e578fce5af265c936a81e2f535d141723c9adbd4e4c5dc9f682f9b1d0f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-3973be5b45076cfa.txt",
-      "effectiveSha": "3ccdf2724a943b9c55fce5ba4c6c7aecda74777284b413854b39dd0587e5825b"
+      "effectiveSha": "7d00a1e11b845cc2280c24e3aa5564a7badd9a740eea96d253cf5651c3d3890b"
     },
     {
       "id": 158,
@@ -1896,7 +1896,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Blacksmith.txt",
       "sourceSha": "a7094b0056380c1e716edde9ca562572c5e7019a240dcb1b5da07ac99e8eb7c8",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-3c20965d12eafd4d.txt",
-      "effectiveSha": "41c1e9c2492dcfa9f4c6053ab559e12a3e8406bbb864eeb2a21acfc011c78e96"
+      "effectiveSha": "4cd8360ea2ff7668b8724cc982c22697a0eae78684397be26903c74856dc9641"
     },
     {
       "id": 159,
@@ -1908,7 +1908,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Potion1.txt",
       "sourceSha": "f8fb292469931b1d41bc7c4e135a536887fa67fd8afd32c41b174594859e8499",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-01c787cd931ff175.txt",
-      "effectiveSha": "e64766bd9ad2c8b4928e7d4c990b80d5ce27c96c652dec41beb0e33f07071b74"
+      "effectiveSha": "d426869a71c601d9f1c08872eceeff44a4f2261a26d7e2e9426f589b6592ca91"
     },
     {
       "id": 160,
@@ -1956,7 +1956,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/Warehouse2.txt",
       "sourceSha": "50659f966ed9be1a6250e8e294020027ee8d39defad5f60aa5d8d0d8091cb83f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-26f76ae7b7cf01b0.txt",
-      "effectiveSha": "70eb6eb192fed5c9a14c7331d4cf3b0a03efb34e5583b64b07f073d003fa998b"
+      "effectiveSha": "e35fd52c22bb449f5e0eafc0ebec75d9c9a2206076114c7f482ad7eeaf1a1c76"
     },
     {
       "id": 164,
@@ -1968,7 +1968,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MudWall/MonDelegate.txt",
       "sourceSha": "f6aecf438b163adc255bfd974862b8d24aff291ada5569a3fca7c4c91abff373",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-90320110add29187.txt",
-      "effectiveSha": "1ba50602eeb15186eff21b16adbe104c6fa19382d3e8b4bc3b00b535c666e9df"
+      "effectiveSha": "8f7bae4c53b48f9ba82014180552f4c010606b552a5b7b341a8f1e81bec3c2a7"
     },
     {
       "id": 165,
@@ -1980,7 +1980,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Butcher.txt",
       "sourceSha": "2a0789c47d981c20e4c7101b76be8a1acc60c594e78f9d3b88f6a4ee3a6c8abc",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-14981c96ac951fdb.txt",
-      "effectiveSha": "c5c827606a8bce55f9a740fe1d93bfe558be06854860b0f04a72b2c46666c7b1"
+      "effectiveSha": "21a2c9916cf7e7c1f7802b80f297d6b7cd5e0f14a9b598799e4f7fb8d0f62bb1"
     },
     {
       "id": 166,
@@ -1992,7 +1992,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Peddlar.txt",
       "sourceSha": "4ae05097e117880c730fecda746936fa3b6bab03451d29b233066105710e9feb",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-1dd8a124de27a8e3.txt",
-      "effectiveSha": "bef939d09227066cfd5301aac1298ab29750396eeaaf532a770179be7569546d"
+      "effectiveSha": "c33a679f3d8504204a84f2932322b2fd7a1b852663a5228b3579c6d6dad70d06"
     },
     {
       "id": 167,
@@ -2004,7 +2004,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Blacksmith.txt",
       "sourceSha": "07fd3c8f1891636800dec103d4722a7a8c93317bb28348bcb81f9a77ded8a715",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-1f5b2c0351b7e173.txt",
-      "effectiveSha": "5b46948719850cb7f4b12f0fd7e1ae78f0c9330dd0d173bdad4fb4527266a877"
+      "effectiveSha": "479bd14e2bac509b85f860363c3a37540768a1911bd828e6f1f38dd408d5ba3d"
     },
     {
       "id": 168,
@@ -2016,7 +2016,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Weaponsmith.txt",
       "sourceSha": "ce13f1e38fb95cbf1520474d0e905422c6dea8eae9ff848fcf4fbacebde54ba3",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-44519ff338a045ae.txt",
-      "effectiveSha": "c32a0d7cc7643595de7b63cb099635f9a5b8c398c170a0794b2b5d65b707efc0"
+      "effectiveSha": "96c78beb74d7c3024a689039889979f111ebd06a884415fb8d543e7e07fda0ef"
     },
     {
       "id": 169,
@@ -2028,7 +2028,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Clothes.txt",
       "sourceSha": "a897f939239735aaecbe69c67ce61ee77cd30a87374d29c310db97aed1d28c33",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0da01fb6b6ad7550.txt",
-      "effectiveSha": "7026eee6ae512418941144a1eab71e97813c5181cfcefa12c47d1610f268e5f0"
+      "effectiveSha": "b628b033955fcca18a8466d0f1469f7104fe85ff0af5606e3f6e527d22976c39"
     },
     {
       "id": 170,
@@ -2040,7 +2040,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Helmet.txt",
       "sourceSha": "5de1bda098c4e446e13b765086161d492ea7ae50670e9885828a7559bbd79ba8",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-7c392ae820bccbd5.txt",
-      "effectiveSha": "c88dddeb21981f56b493fd8bc3d8c2614a35f687098ef4d7bdac2039b937916d"
+      "effectiveSha": "e4b28dab39eee758e4c5ddba09859c98cc84b17d9e8b44d1c7eba0d38562a485"
     },
     {
       "id": 171,
@@ -2052,7 +2052,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Potion1.txt",
       "sourceSha": "0fe70031b8a25c7263fb23ee8254d022c1a4dd77040e8c76b8dc9c2ca7ebba17",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-20c6296266747cfb.txt",
-      "effectiveSha": "604b3bd712f43efd1afcc24e096e3a5c92d22b64a80e335b6126122b0c08bfaa"
+      "effectiveSha": "99056be7873ae780eeae23692373beb1340689cfc967b8a3e89d3c0e8b763e3f"
     },
     {
       "id": 172,
@@ -2076,7 +2076,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Warehouse.txt",
       "sourceSha": "9659b888f65b2c1f9935e30c8b7d65ec50433d1524d03c960685dc7b4e1ef633",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-758058090d0fc553.txt",
-      "effectiveSha": "94a850fb4a1ee1532dd35bd41caf71560844e2a2bbfea372386417a67948b139"
+      "effectiveSha": "adc1b484351a3676ba205ef6d845050aed5ad8a119d71945e37e9378e6075be1"
     },
     {
       "id": 174,
@@ -2088,7 +2088,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Bracelet.txt",
       "sourceSha": "48fbd36944d59b55867242af1997fc4587803482e8c7f1a70656396fc5954d53",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-c2fc0735127d3f9e.txt",
-      "effectiveSha": "b3a762041db335dcba862c06b9e59b1030d94cd82679f2d5db1cdb06f525bf4b"
+      "effectiveSha": "ee6caf3c7f307f2c21050628b784cc78634e9ef65afd5486ee207b298b4cfcae"
     },
     {
       "id": 175,
@@ -2100,7 +2100,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Necklace.txt",
       "sourceSha": "50d37604917a4c3de4e717cd370269b3d7a588c3ab07fd20fc5d646ba52669cb",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-77ddd781ee82f8c6.txt",
-      "effectiveSha": "f04bb8462526cb55f4c94e9479c0431dc778f930c4f579407afebd48dea1369e"
+      "effectiveSha": "fe159745faf29d85d66b3fa9af34fc859dc1dccbbdbfdc925c8a4970f7091640"
     },
     {
       "id": 176,
@@ -2112,7 +2112,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Ring.txt",
       "sourceSha": "cf004a15821ff365aef76f2ca1c43c3554fbd4f79ea6cbc03b8dc3c4774c121b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-ca601d8e4fe6d978.txt",
-      "effectiveSha": "5bea2e71817abd083d10dd684c21b95ab8a1f16f7302ed028a47800dc72691fb"
+      "effectiveSha": "0add40e01026e45904f8822a82884aedd49f21dd9049ab86179eda6909dd3c99"
     },
     {
       "id": 177,
@@ -2124,7 +2124,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/SabukWall/Blacksmith1.txt",
       "sourceSha": "c0e8d831e1d7b88588d96693d926fe38a4b93afe9c24d678aef65d9669033861",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-6430ee711e3ddd89.txt",
-      "effectiveSha": "9db98c89f71778d93bb1b4730e8b5f977e5d5b4bd77f49e6ab4efcccef03f75b"
+      "effectiveSha": "9887af4c5d841c7779cdea956e3b8ae7d2a224aaffbfdef1be72087d2a5d9cbb"
     },
     {
       "id": 178,
@@ -2148,7 +2148,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/WierdPillar.txt",
       "sourceSha": "85b4b1da3653848a78dd6cb5b3abe680f12e2b91c2ded1005980884181f32605",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-88cbab3468edea6d.txt",
-      "effectiveSha": "ff6e50ff3200eb605d1d22bae1d755b0507e82f5a54b815a7e7f9a6250ef5bf2"
+      "effectiveSha": "31fca4879ae8365b0f13fc2afdb7a34df95809f13587abe45e09b13cf63a592c"
     },
     {
       "id": 180,
@@ -2160,7 +2160,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/StrangePillar.txt",
       "sourceSha": "38fe7c72a0d942fc7e9039bc2c5e2ef2054331f868523c37da7262dd21605dd9",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-0094aabd0174c7c4.txt",
-      "effectiveSha": "7617bf1b566e3cf392b88068bc2e28193170ca03321216d3adba77785ddaae7a"
+      "effectiveSha": "9f099499f6cffe96f513ed5a006865d78392201fafb331eac4b290b59cb8259a"
     },
     {
       "id": 181,
@@ -2172,7 +2172,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/MysteriousPillar.txt",
       "sourceSha": "4310e4577c03dad6a174599b4ebdc3f2c8a58f3f237f239b73df054ce68415af",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-9943f0731111d6bd.txt",
-      "effectiveSha": "5f1a6521379b80d02acc1190dbb956d0439ab8da99de75a56ed94f43dd7b97b2"
+      "effectiveSha": "aefd09fe8ee2e4d1b874b7e330a8fbc5af3050d5231c123a219dcf1796109d91"
     },
     {
       "id": 182,
@@ -2184,7 +2184,7 @@
       "source": "Jev/Envir/NPCs/MongchonProvince/Ashes.txt",
       "sourceSha": "463cd9a9f232bff4c583f9ab2b0c04ff7192878264d539366b7d071078b4cffd",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-cd286e9d129f3b5f.txt",
-      "effectiveSha": "e0728c217f0721e5e82a0c5580574bd901914a527691b7699508d241eb201208"
+      "effectiveSha": "31fb36f6ef0e80c8545ea5e5c378dc1337b93a34821346845f81019fabf40910"
     },
     {
       "id": 183,
@@ -2808,7 +2808,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Storage.txt",
       "sourceSha": "4024a852bd8d263ba48a4d22c767576573e469fe3bec87caf9232a561cafe084",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-e7c678228051b5fe.txt",
-      "effectiveSha": "d80ac27d9aca2bd5500db0b4473f2de53bc99a1db788c1ea6bff2611226409c4"
+      "effectiveSha": "209dd24002a836ce80b06be1e2305e692f0c9930cae291565aba12549b36834e"
     },
     {
       "id": 235,
@@ -2820,7 +2820,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Blacksmith.txt",
       "sourceSha": "fbf7f30da1858706148edaed257abc0dbdd36447a69ce623091ccf6c70e2d406",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-c02f7dc9d38a5a95.txt",
-      "effectiveSha": "752b20f4e9a9de7c9baa3aa9c6f28803bb811957fc665ec93f15cb21e0bbd864"
+      "effectiveSha": "b3a619b87ad17f4fd69c03cc84f33910863ee28ba82e350f793380fa6985bb36"
     },
     {
       "id": 236,
@@ -2832,7 +2832,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Drapery.txt",
       "sourceSha": "bbe3cc5eaf002a96fefe3359aed598ba9f62f1e3871df5a91b6821bc821e5093",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-2763b8e48ea9ef69.txt",
-      "effectiveSha": "86be7429413ec69dfe0b5bb5d874ad71d663a362dabe37ee004c2e3b2d2520b1"
+      "effectiveSha": "a313be545be10fa79a2224c60f6d872ab41046cbd05bfb8cc56103f0d08be360"
     },
     {
       "id": 237,
@@ -2844,7 +2844,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Accessory.txt",
       "sourceSha": "511a69680445b747c114cd7ecf6e754d466262726af8c17baf01accf1b2f752f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-4a2d276727ef3324.txt",
-      "effectiveSha": "d3531c676c1a65550d858036a356b45f94d49e840c64a24f5b3324794fd5ce82"
+      "effectiveSha": "c71821819dc14e37aa76b253394dffaf5a7213e397876d5475fad7ba080c612a"
     },
     {
       "id": 238,
@@ -2856,7 +2856,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Book.txt",
       "sourceSha": "6eca38dd1c7577c105b1cd5ea9ae0d8ab06ff4469882d8ad7ecf77d4233a0fa8",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-98043de1c369033b.txt",
-      "effectiveSha": "da7e166b14aceb13c90a3f62af7ea5af6e472a4d128565bc6bf97664b07f9558"
+      "effectiveSha": "91b153651b73dd352e6c1e996dcc4d0cc2679be93ed38377f639cea2cb1cd26b"
     },
     {
       "id": 239,
@@ -2868,7 +2868,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/General.txt",
       "sourceSha": "e752d5e4f6fabb43f2b231cc620a3fdc7f8376dfc6f105fdeb0fb38399bf6f78",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-6b9f41755af63523.txt",
-      "effectiveSha": "8cba74a888f25255b8e569b2c71d6c44dc739dd335778ab5d9634e31a4e63f3f"
+      "effectiveSha": "0a002d39ac85f7fd55810c1859c42dba3ff4fa35fa4fed630edd8ac25ff3da21"
     },
     {
       "id": 240,
@@ -2880,7 +2880,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Fisheries.txt",
       "sourceSha": "0fddd475f521f6a2a6fbd60392a97ee2bbbba87fd7b9e02569e7e07662e72f7f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-430d1df27bc6302e.txt",
-      "effectiveSha": "c6098b2432c3dcfa51dc09083894579c63cb27b80d70f413762d8c13b2a950d8"
+      "effectiveSha": "ac18cd67101ac49337474d5247b670137c56493a77d68c7f51532e12a82f7d76"
     },
     {
       "id": 241,
@@ -2892,7 +2892,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/Captain.txt",
       "sourceSha": "579dfb963eb893c12a464a4fec1bb39ba91dec49acf46c98ea304fa1a06ec432",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-29cfa0d8223143a6.txt",
-      "effectiveSha": "bd549689e9412ae0ea85ce07f57a67991eeedb055b20ce1e339e3f9594fc7d53"
+      "effectiveSha": "dd5fa8aa7b1d080922ace17f9fef134e7049cc20b02400a41092699e89d9e62c"
     },
     {
       "id": 242,
@@ -2916,7 +2916,7 @@
       "source": "Jev/Envir/NPCs/WhiteValley/Encampment/TrustMerchant.txt",
       "sourceSha": "66f69b9d827a2d2c1f9e2d06491ad0b4d39ac9619ec3f997c48016f2f7b4d73f",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-ee8f3a70b09298ba.txt",
-      "effectiveSha": "723e12234cba6b8cbc3de644b2cc4637dccdefbe28a6142beff1e44a776cae5c"
+      "effectiveSha": "bfdfd366ded8c32e4c817fa25e097abf57a23e8bc4fb47e2a8c1728fbf5951ac"
     },
     {
       "id": 244,
@@ -2964,7 +2964,7 @@
       "source": "Jev/Envir/NPCs/BichonProvince/Event/MissDo-EM000.txt",
       "sourceSha": "2d0b304656224e0fba445c4a1686a7fdc90df428157dcc3c24fca22f285187ea",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-88517c508cf934b5.txt",
-      "effectiveSha": "9600b3b615fa5b5a264dfa9091b87581c960a17d2c18c89860d57afeedc6f552"
+      "effectiveSha": "c5ca270706f4b8d784c338ec3a2d075992f01b27805c5b00d75f7c3e46894a61"
     },
     {
       "id": 248,
@@ -2976,7 +2976,7 @@
       "source": "Jev/Envir/NPCs/BichonProvince/Event/MissMi-EM000.txt",
       "sourceSha": "0bea6ff25f46dca123c4abb34f25100cdfcaf40aef8798a81d834c2a036cf820",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-2be23b39613bb8b0.txt",
-      "effectiveSha": "6b3fd576ac953e94664ce8252be106082bc8228635b95bdd002a09bbf8edf83f"
+      "effectiveSha": "e74ff0fd519963e1b6048ef2c90e95cdfa97c933dcc9a4a622c0367bf74ff7b2"
     },
     {
       "id": 249,
@@ -2988,7 +2988,7 @@
       "source": "Jev/Envir/NPCs/BichonProvince/Event/MissRe-EM000.txt",
       "sourceSha": "5a56338988c1e9cbdeb8afe00183a2d31217bfdfec304b6ce5d186016a620c5b",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-da582486667703c1.txt",
-      "effectiveSha": "e6f5222cfdb446ca433cb93d88f72a7ca7e7e141694d435a325ec4d38d448367"
+      "effectiveSha": "79035f52f436f13300e61efa7dcbd5a054dc6bbbd3f5c2d9615ebf31dacbc74b"
     },
     {
       "id": 250,
@@ -3300,7 +3300,7 @@
       "source": "Jev/Envir/NPCs/GM/GM-Manager.txt",
       "sourceSha": "d46416d7ce977f872c064675cb8b46a8698e3906b59e5ff097e454e7385502d0",
       "effective": "Bichon/NPCs/Dialogue/npc-prose-13d018161206defd.txt",
-      "effectiveSha": "2bd51800b77241f09bdb0e746136ecbed19b485a2a7d8cfdb493dedcd7c2cadc"
+      "effectiveSha": "b9b5363a67a8bd604c133031e6dbb38c352af32d3bc287aa0c7ec2ad7a8ef34d"
     },
     {
       "id": 276,
@@ -5057,7 +5057,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/5.txt",
       "sourceSha": "0b67dea5bf919ac037ee3da7b1b50dc40b35a0bb1a3e3f8fd6a91b3b4ab6c6af",
       "effective": "Bichon/Quests/quest-prose-9bea8eb6456ab8a4.txt",
-      "effectiveSha": "b382cd29ed69dac608ca59c6ce66831901191c4bc139e2a0751ebb26135068a4"
+      "effectiveSha": "2cd9f9bd8cfeb1fecd54979683dfbe0d62f88e1cceecdea4460c97c36cc74e11"
     },
     {
       "id": 6,
@@ -5087,7 +5087,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/8.txt",
       "sourceSha": "7be794f4e0b0a57ce84afb5f597b733de9be83f01758e2125e1cff0002394211",
       "effective": "Bichon/Quests/quest-prose-67e5c9520e79f5a1.txt",
-      "effectiveSha": "f487942e7e35eb78bc64aef91593d08e9b5d759fa3eecfea8d5ea409e5e3919c"
+      "effectiveSha": "cb560e2f4a7cd95d2812178cf4eb58f93a8b2b4d55a2aa410ff3bc090a2b0ea2"
     },
     {
       "id": 9,
@@ -5117,7 +5117,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/11.txt",
       "sourceSha": "9eba675e47acfbc5cc2f019f6d15ebb9ef71d323638b50eb361bf90115382133",
       "effective": "Bichon/Quests/quest-prose-c7d59776058f23e9.txt",
-      "effectiveSha": "9a89829b891399f5d11f902a6ec218f447e73d846502ccadd0023ce6197fdf00"
+      "effectiveSha": "c2ba2a7abdbc63b7cee1f302664a3c3684914bc5ff5e225c96d14888ca47b10c"
     },
     {
       "id": 12,
@@ -5147,7 +5147,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/14.txt",
       "sourceSha": "eab4ae7b1ecb0bfd3048fa7ad27bd39bf1d2dd93933c70d1546e66a587343056",
       "effective": "Bichon/Quests/quest-prose-0e407129d9619e05.txt",
-      "effectiveSha": "a9ed0c763ecf3de55ab1b0ed08ae2cde30b30d826b7bff3a75fd0f1e2aa429b7"
+      "effectiveSha": "47413e2796746f912fa7904ce90b60efba25cb7327e9f9b2d288e7fed4dc737e"
     },
     {
       "id": 15,
@@ -5177,7 +5177,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/17.txt",
       "sourceSha": "ff3c6c73e54db7a36a0910a153006cc2fe4688ef6fcaa3b93bd29f442d1c5825",
       "effective": "Bichon/Quests/quest-prose-d077a95e6832c538.txt",
-      "effectiveSha": "5f5c3219f6bdb35995366373e013189dc6c9b0d3b17e3f7fbb041840e1379bae"
+      "effectiveSha": "2dec7b7485999171d382d6029830a43fa7cb3b022d7a10650eabd8dfdea1fb1c"
     },
     {
       "id": 18,
@@ -5207,7 +5207,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BorderVillage/20.txt",
       "sourceSha": "d8365506bbc8f4d07664279974c1ead36ba20143ab52107fb2b3f7da1c31507b",
       "effective": "Bichon/Quests/quest-prose-f80959e4bbef5c8c.txt",
-      "effectiveSha": "61d9dab889c59451c9cde08dadaf40debf379aa0283bf3a1eab8da8a3e005105"
+      "effectiveSha": "c725566f39db0f7ae24bdfdc8a240ea6375ac61cc84f72bf6a428ab179225556"
     },
     {
       "id": 21,
@@ -5257,7 +5257,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Wilderness/1.txt",
       "sourceSha": "f7256a4b04540399dfbbca8e08b773942d91e2c9153a362a6d8f2bf2abb6be35",
       "effective": "Bichon/Quests/quest-prose-9c6f76c0e1eefeed.txt",
-      "effectiveSha": "7c4e062d4c42edb3f2ce2796ba51755328cbfeb8efa8485309c9179baa8c8f88"
+      "effectiveSha": "db4ecf6c85d7e2b08fa3b6e87ec3253700572c04e5885c303a61c921312348c9"
     },
     {
       "id": 26,
@@ -5337,7 +5337,7 @@
       "source": "Jev/Envir/Quests/SerpentValley/Village/4.txt",
       "sourceSha": "69686b779b827b2af64e5572c0239da2a0dc86789044b258083ec29335c68fac",
       "effective": "Bichon/Quests/quest-prose-da8298ced37bb525.txt",
-      "effectiveSha": "9c9dc4aad5ccca3ca3d0a058d04f8c2dccc431279caf63abe69d2b762a95d77f"
+      "effectiveSha": "d14a99a09b26f3aedcfdfccc72da2d2d0d277e6a5e0dc0551de0489f005f750c"
     },
     {
       "id": 34,
@@ -5427,7 +5427,7 @@
       "source": "Jev/Envir/Quests/SerpentValley/Village/16.txt",
       "sourceSha": "0f8c44dda7b10cef7a8079ab970474826f35dc79c80eccaa51c333094a83b472",
       "effective": "Bichon/Quests/quest-prose-824d1f1ee47819cc.txt",
-      "effectiveSha": "514e9f591d05213f44be759015a842fff5de9ddbc059bc1ed8f9c740ebc8be0a"
+      "effectiveSha": "8c5775c5f5db21b9db9601a3b7ce3d49c3701949c17f95529d291078ede6dbb7"
     },
     {
       "id": 43,
@@ -5447,7 +5447,7 @@
       "source": "Jev/Envir/Quests/SerpentValley/Village/12.txt",
       "sourceSha": "643c73a2fa54df1b47e4c44b92c815808a869bb74b4e0877b2c811a569acaeb7",
       "effective": "Bichon/Quests/quest-prose-dfc80370afcae313.txt",
-      "effectiveSha": "dfe3eb0e4262f680f8263913e0fb4ce8ae58563887ca8b053f51dfae02946474"
+      "effectiveSha": "8a829286c7b053e37a497258da73757478ca74e7cdd941de3c6f6fa516458a5b"
     },
     {
       "id": 45,
@@ -5497,7 +5497,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BichonWall/11.txt",
       "sourceSha": "fb65e0ebd52271d2c68d7ca5dc44c826aff40098286d2a7569eb4cd9e1ab9005",
       "effective": "Bichon/Quests/quest-prose-e35a836380edf5cf.txt",
-      "effectiveSha": "2e24a864107b60c2e4358578b251c1da68ed9d66816c54ba6316438f8ee899b2"
+      "effectiveSha": "0e8a1bfed322ae2705671e7d006c3aad774df88a312e6ea5bb2131db256407be"
     },
     {
       "id": 50,
@@ -5527,7 +5527,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BichonWall/13.txt",
       "sourceSha": "8e3ebf3b4d1f056fc69e7f7b9105015ace113947c9acfb4e17b0e720d08766f8",
       "effective": "Bichon/Quests/quest-prose-2676aeb58390a8ba.txt",
-      "effectiveSha": "6fa2586ad54f2d25f31ef1676650e9fcbaf475430b4f4e2cf20e6c6d861f5660"
+      "effectiveSha": "78f36f78946f53fdb735774eb2b3b582d4ca693afe28dd05939027147f05677e"
     },
     {
       "id": 53,
@@ -5557,7 +5557,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BichonWall/16.txt",
       "sourceSha": "05720f288bb593f2f5cfb01aec53f353d4136ed10d977e360004a26cd99e4218",
       "effective": "Bichon/Quests/quest-prose-d8aea133bfd9b7c6.txt",
-      "effectiveSha": "08762552e5596285f61cabb7d45e87ef0c80b011dc52cfa2d575e1db3a759379"
+      "effectiveSha": "db4936d2d2cdd33425653d4b7575b6d2bd8216009d4d05cc9d23b6382e73f00f"
     },
     {
       "id": 56,
@@ -5567,7 +5567,7 @@
       "source": "Jev/Envir/Quests/BichonProvince/BichonWall/17.txt",
       "sourceSha": "389cec744514f3d8b0930b3ed0869923c5b63671280d56e319f9bbf08ffaff9f",
       "effective": "Bichon/Quests/quest-prose-107cf87d20d0b104.txt",
-      "effectiveSha": "22cd8b8d13d579ca1cd7fbf4e84bdabe34670881b2c982b03b386dd69a7dde2b"
+      "effectiveSha": "84f326f8f8f3e4f878172ae526a136a093e7872d9fbb91f6b68f34656b6e718a"
     },
     {
       "id": 57,
@@ -5627,7 +5627,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Castle-GI/Town/3.txt",
       "sourceSha": "9995f66bc9590074062b86af36cf3c7cc0199883a932bed847a228184ed18ac7",
       "effective": "Bichon/Quests/quest-prose-5d083cca14f5375c.txt",
-      "effectiveSha": "4c72c7195397ac00457d0afe6b43daba9a0e779cdc2ea0ce5f060b31d8d7e39c"
+      "effectiveSha": "e102999cab9c1926be16374a2c817a67c2052e2744ba1d9cc4c480c9a35668c2"
     },
     {
       "id": 63,
@@ -5677,7 +5677,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Wilderness/InsectCave/2.txt",
       "sourceSha": "bf03f850919d9b0c1cbf18cb82ffbc2ba811c90f4457a62608121da2ef666048",
       "effective": "Bichon/Quests/quest-prose-5aee774b1703ae50.txt",
-      "effectiveSha": "d1d7f2ffdfdb735dbcc1fca2a9b509d05e426022989045623b2c59a826350542"
+      "effectiveSha": "0bc27e69b19bf9c6841cfe01091f89bf49a10e5d984832c1296ad4ae1b9856c8"
     },
     {
       "id": 68,
@@ -5717,7 +5717,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Wilderness/InsectCave/6.txt",
       "sourceSha": "4cfa165945dcc5dba827ea73046ff11c4c1124ab16a85b40d71d61df1ea2083e",
       "effective": "Bichon/Quests/quest-prose-b5315afae274df38.txt",
-      "effectiveSha": "bdc552cf341f20f54718253681ae4b5aea68ef66aad75625a90a7b40bc005c0c"
+      "effectiveSha": "f6e8bd96b018d78941cf6f0afb1a04e3f82d54007e3e3823d92898e7c6f75f73"
     },
     {
       "id": 72,
@@ -5747,7 +5747,7 @@
       "source": "Jev/Envir/Quests/SerpentValley/Serpent Mines/1.txt",
       "sourceSha": "70a1457674ac141b9cbe115f3bb928d63752cb30b09ac81ba843320045c4df32",
       "effective": "Bichon/Quests/quest-prose-536a6faa591a8361.txt",
-      "effectiveSha": "5f1cecde8808a0b1035ef8f80704caef93fc159ec0584f37fa4f6e7496a205bf"
+      "effectiveSha": "e84796cf1dd63e1321265f4f12e634872ec494571fcd8efc8b4d8c60b018707e"
     },
     {
       "id": 75,
@@ -5847,7 +5847,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/TaoistVillage/Tao Village/2.txt",
       "sourceSha": "7c9d90628dd62b7665612cb33ca784ad1386d4dd9412a8877f999478c5b4afc1",
       "effective": "Bichon/Quests/quest-prose-f33b11702b8cb734.txt",
-      "effectiveSha": "30127a5f1d57b16ed3ce8d6cf38b47005de051de3020f6aa8401fd2b17860704"
+      "effectiveSha": "17b602d05b047fa2c49907cd0e14ef368ef866aadbb9fa33b1a896b894044483"
     },
     {
       "id": 85,
@@ -5857,7 +5857,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/TaoistVillage/Tao Village/3.txt",
       "sourceSha": "03bd39d9c1047c64597b21d9a5d47886b529329486c0e30b92625cb5048070f5",
       "effective": "Bichon/Quests/quest-prose-ae63dc582222b34d.txt",
-      "effectiveSha": "cf11cfef92328ffdd0ddfc3843a22febc2a601c002d421bfcea74c2e7836fb80"
+      "effectiveSha": "fc38f38a9301acb79abe62670aa86d7f0c2053ecc6858e19c2f1e40a0dc51a34"
     },
     {
       "id": 86,
@@ -5897,7 +5897,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/TaoistVillage/Tao Village/7.txt",
       "sourceSha": "037c95ebe43021f0e30c3ff5af9c26ffc7239f94bc697511a8faf389dd8c698d",
       "effective": "Bichon/Quests/quest-prose-aa70c381a1b3a628.txt",
-      "effectiveSha": "4c4b38e33a27ec4e0766909f8c00ab09a36226c6e4665e3b5752088163962f70"
+      "effectiveSha": "68497224b0326a69545523a2f476f3f953dadb252a66cc3621d2f3d4649e2a4c"
     },
     {
       "id": 90,
@@ -5927,7 +5927,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/TaoistVillage/Tao Village/10.txt",
       "sourceSha": "dfeb73037c54a3e557dc9d400787c25a672dc426985a6261b7529794f6d06b76",
       "effective": "Bichon/Quests/quest-prose-2148f9b19727ee1c.txt",
-      "effectiveSha": "35511d5d4ace1995ed31616539074744068284e76889df5350045a9e49f880e4"
+      "effectiveSha": "2600d7f3c1e384fe530ca85a8b56c1719833bf970d9c58bd253877fdca6ac49d"
     },
     {
       "id": 93,
@@ -5987,7 +5987,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Castle-GI/Town/5.txt",
       "sourceSha": "d8594a396c3a42c87345a3fe41cd42f903c53d170ee8989a821e23a4104e63f8",
       "effective": "Bichon/Quests/quest-prose-cf8c86e3dc4772eb.txt",
-      "effectiveSha": "016e5114fb529e2fd16cde67243200b43e0748c5df560d3f5d2b1db01cc3f785"
+      "effectiveSha": "1cd1fbc39fc8d5ecf917e9ae74ca995ef487e011a5b9ada77db19765d88f5f82"
     },
     {
       "id": 99,
@@ -5997,7 +5997,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/Castle-GI/Town/6.txt",
       "sourceSha": "6398f5c4a44bc571dcceaf9bc609a272e0641180798bb8ae2397197381c3c0a3",
       "effective": "Bichon/Quests/quest-prose-4d6c4a7474ca4d63.txt",
-      "effectiveSha": "b87514c9e33d0a79fb8c883ce484d34f5fc71241837338b2c9ba23a752f0b2eb"
+      "effectiveSha": "eefd499d6daca3ffb5496ca5e110107cbc10f77c12582cfe196cc6fe5cd9f286"
     },
     {
       "id": 100,
@@ -6097,7 +6097,7 @@
       "source": "Jev/Envir/Quests/MongchonProvince/SabukWall/2.txt",
       "sourceSha": "52302b83d42e85c73aa4459b1697e0ce7214b652215142e27e37af10c26597de",
       "effective": "Bichon/Quests/quest-prose-bed1f8492378464a.txt",
-      "effectiveSha": "16491283dc0743ca167ba0d47b6e769262420fb16e6791248460f59647593225"
+      "effectiveSha": "63521f5576265d63229392ad2739a0a649cbe2f5cd19cc2d72bfc918ab1f5703"
     },
     {
       "id": 110,
@@ -6137,7 +6137,7 @@
       "source": "Jev/Envir/Quests/MongchonProvince/StoneTomb/1.txt",
       "sourceSha": "b6424e890e327cf2503aa527f27cc019c3b102bcb661735e8103cb98cbe2cc5d",
       "effective": "Bichon/Quests/quest-prose-9ca7bd052327b363.txt",
-      "effectiveSha": "bc0a8c416e12ac998deeb4c651059a14bd7ea851f501bd2e425457c67205259b"
+      "effectiveSha": "da03736cf823c385bdf80581b7b94a0399929c45ae661bf5fc845cfecde1219d"
     },
     {
       "id": 114,
@@ -6147,7 +6147,7 @@
       "source": "Jev/Envir/Quests/MongchonProvince/StoneTomb/2.txt",
       "sourceSha": "b21b0d936b5bd91ae410b8d418c23c65d0e845a6084e7c5f441a31da0308af0d",
       "effective": "Bichon/Quests/quest-prose-f1a58f76fc17ce53.txt",
-      "effectiveSha": "9bc7658d5bf14fe5c52e2606998961a1f10d99ae7fd7a58c40f4e768839909dd"
+      "effectiveSha": "875f0df0c57b012c201a4891dfaf04a5349cdbd4991a90e65b77ba326953ae84"
     },
     {
       "id": 115,
@@ -6187,7 +6187,7 @@
       "source": "Jev/Envir/Quests/WoomyonWoods/TaoistVillage/WW Mines/1.txt",
       "sourceSha": "d9970769efd56ac22abdf33e403229091f8a2c84e2a562032ec3d392979f6236",
       "effective": "Bichon/Quests/quest-prose-196d513264826d10.txt",
-      "effectiveSha": "54e0aac9400d04605ecfb3391b60c0ad37ba003a17551adb5604630b236647db"
+      "effectiveSha": "91912cb2b7f5167aaa8d2bda37753106f3a30bfeca9528d12aee9722dd713698"
     },
     {
       "id": 119,
@@ -6237,7 +6237,7 @@
       "source": "Jev/Envir/Quests/PrajnaIsland/PranjaStoneCave/2.txt",
       "sourceSha": "9bb2c741e9bd616e131b79e17113f990085cecc2c9265136b967824c78296254",
       "effective": "Bichon/Quests/quest-prose-6e69180f0357acdd.txt",
-      "effectiveSha": "2f42252a2b9f10ca45228593bf90fd284fbc329195c994eaa5192c09f2b123ea"
+      "effectiveSha": "e10e18eedc770a1a83774770dc65b9e4c180d01cbe2b18dfef112d5d30b8cbdd"
     },
     {
       "id": 124,
@@ -6323,11 +6323,11 @@
       "id": 132,
       "name": "Mobs from Prajna",
       "script": "PrajnaIsland/PranjaTemple/2.txt",
-      "status": "reviewed-unchanged",
+      "status": "reviewed-copy",
       "source": "Jev/Envir/Quests/PrajnaIsland/PranjaTemple/2.txt",
       "sourceSha": "22a0a46743460e0202423365f2514a3e19b693da868394224c7b739f88d235ab",
-      "effective": "Jev/Envir/Quests/PrajnaIsland/PranjaTemple/2.txt",
-      "effectiveSha": "22a0a46743460e0202423365f2514a3e19b693da868394224c7b739f88d235ab"
+      "effective": "Bichon/Quests/quest-prose-f2a91cc3ce1ae65a.txt",
+      "effectiveSha": "976cd0f4dca44ce37544f99c6fdb9fbaa58202c17bb43dca9ec87c808d19152f"
     },
     {
       "id": 133,
@@ -6337,7 +6337,7 @@
       "source": "Jev/Envir/Quests/PrajnaIsland/PranjaTemple/3.txt",
       "sourceSha": "daaed8df6b314503b79ec780b698664c6fa1cd480d4a90b783204a2505bcf2a4",
       "effective": "Bichon/Quests/quest-prose-1622218b2142cf9d.txt",
-      "effectiveSha": "750a679834d13904b04ad9a21686f557b4190d3e3aacedddc47f08cde2ceeb5a"
+      "effectiveSha": "f582c380e6444f855fd41cfa6f07f3200577e0e0b590973edf2b883cf24c3eac"
     },
     {
       "id": 134,
@@ -6347,7 +6347,7 @@
       "source": "Jev/Envir/Quests/PrajnaIsland/PIVillage/5.txt",
       "sourceSha": "b992c92db9691946b38627ce93478fc14c114d720cd1ea4b5e0fc0e3c9597231",
       "effective": "Bichon/Quests/quest-prose-6e977fe4db6e6247.txt",
-      "effectiveSha": "7966df52d62f527305759188701e60a9fa269adefd808e0a9405f4bf0a7a94cf"
+      "effectiveSha": "61036f7d31f3bc763600a98ee1e4cd9c43f4065629e733230df06642825a960f"
     },
     {
       "id": 135,
@@ -6387,7 +6387,7 @@
       "source": "Jev/Envir/Quests/WasteLand/Red Cave/1.txt",
       "sourceSha": "09e260d4bb6e41a43e5ce590ace13195520bc05199cace03f721e847f21e5d26",
       "effective": "Bichon/Quests/quest-prose-63f60540bf25a3eb.txt",
-      "effectiveSha": "f0ba61a81a9fe2e3635dd384448185178cc7c04d7ec7e1a1901f862ea9ea6538"
+      "effectiveSha": "d110724250d4f7e69759df12cf7e7d6b7a397f1b0d5740ac40b26e9502816b27"
     },
     {
       "id": 139,
@@ -6397,7 +6397,7 @@
       "source": "Jev/Envir/Quests/WasteLand/Red Cave/2.txt",
       "sourceSha": "a3c9180f568563fc90de7c68f36d22190721953985df8a8181c5b59c538470fc",
       "effective": "Bichon/Quests/quest-prose-069e1ffe1f9d33f8.txt",
-      "effectiveSha": "2d30513f646b00ddfd28fd6955876727fe9fd6ddbb16d5ac4e0297e913c28a94"
+      "effectiveSha": "ca6e86818e4c41fb4b4fb138a74e674cad1bef1416605185114a3a61f788cad3"
     },
     {
       "id": 140,
@@ -6604,5 +6604,9 @@
     "flags": 0,
     "controlPoints": 0,
     "note": "Native seed contains one conquest definition on map 172 with no generated flag or control-point NPC scripts."
+  },
+  "qualityPass2": {
+    "baseline": "c2af2f66ff7623c575a5a60565b6be3a1c347c2f",
+    "scope": "Distinct role-specific refusals, accurate Infinite Bout requirements and timer, plain player-visible prose, and unambiguous quest counts without altering native flags, commands, rewards or costs."
   }
 }

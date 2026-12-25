@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Mud Wall has enough trouble without supplying you.
  
  
 <Close/@exit>

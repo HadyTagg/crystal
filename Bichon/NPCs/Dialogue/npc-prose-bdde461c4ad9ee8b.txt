@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No jewels for someone with blood on their hands.
  
  
 <Close/@exit>

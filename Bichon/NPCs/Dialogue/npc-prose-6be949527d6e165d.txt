@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+You've done enough harm without my poisons.
  
  
 <Close/@exit>

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Not under my lock. Take your pack away.
  
  
 <Close/@exit>

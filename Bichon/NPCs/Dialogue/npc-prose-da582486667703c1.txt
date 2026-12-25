@@ -1,9 +1,9 @@
 [@Main]
 #SAY
-I'm Miss Do. I guide challengers of levels 1~30.
+I'm Miss Re. My arena opens at level 41.
 The arena will test your strength alone.
 No summons. The entrance fee is 3,000 gold.
-You have 2 hours to survive every stage.
+You have 1 hour to survive every stage.
 May you return alive.
 Pay 3,000 gold <and begin the challenge/@start>.
 <Return to/@oldman> OldManInfinity.
@@ -50,8 +50,8 @@ SET [520] 1
 GOTO @start2
 
 #ELSESAY
-Your level is too high for this arena.
-Try either of my sisters, MissRe or MissMi.
+You're not yet level 41.
+Return when you've grown stronger.
 <Close/@exit>
 
 [@start2]

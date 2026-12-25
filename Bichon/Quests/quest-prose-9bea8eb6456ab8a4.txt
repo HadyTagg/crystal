@@ -5,7 +5,7 @@ I don't know how I'll reach {BichonWall/Yellow}.
 Can you help me?
 
 [@TaskDescription]
-Eliminate 10 {Deer/Crimson} and {Scarecrows/Crimson}.
+Eliminate 10 each of {Deer/Crimson} and {Scarecrows/Crimson}.
 
 [@Completion]
 

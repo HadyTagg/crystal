@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+I won't turn a killer's gold into clean coin.
  
  
 <Close/@exit>

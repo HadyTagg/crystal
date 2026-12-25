@@ -4,7 +4,7 @@ rich place for materials, though far from safe. Please go
 there and collect what I require.
 
 [@TaskDescription]
-Collect 10 {RedThreads/LightSteelBlue} and {BlackThreads/LightSteelBlue}
+Collect 10 each of {RedThreads/LightSteelBlue} and {BlackThreads/LightSteelBlue}
 by killing {VenomSpiders/Crimson} and {GreatSpiders/Crimson}.
 
 [@Completion]

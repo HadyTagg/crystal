@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+My hammer won't mend a murderer's sword.
  
  
 <Close/@exit>

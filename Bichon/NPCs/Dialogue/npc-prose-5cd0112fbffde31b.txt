@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Not another blade for you. Away from my bench.
  
  
 <Close/@exit>

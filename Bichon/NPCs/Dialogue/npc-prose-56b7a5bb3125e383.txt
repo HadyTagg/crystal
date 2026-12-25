@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Your coin won't buy armour from my rack.
  
  
 <Close/@exit>

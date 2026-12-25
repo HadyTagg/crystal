@@ -5,7 +5,7 @@ rest with all that chittering. Will you
 help me?
 
 [@TaskDescription]
-Eliminate 10 {KekTal/Crimson} and {VioletKekTal/Crimson}
+Eliminate 10 each of {KekTal/Crimson} and {VioletKekTal/Crimson}.
 
 [@Completion]
 

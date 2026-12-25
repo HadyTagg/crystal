@@ -7,6 +7,6 @@ An unfamiliar pillar stands here.
 A chill runs through you when you touch the stone.
 #ELSEACT
 SET [523] 1
-LOCALMESSAGE "MysteriousPillar has been found." Hint
+LOCALMESSAGE "You have found the mysterious pillar." Hint
 BREAK
 CLOSE

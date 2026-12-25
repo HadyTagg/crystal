@@ -6,7 +6,7 @@ Could you clear some of those
 snakes?
 
 [@TaskDescription]
-Eliminate 15 {RedViper/Crimson} and {TigerVipers/Crimson}.
+Eliminate 15 each of {RedViper/Crimson} and {TigerVipers/Crimson}.
 
 [@Completion]
 

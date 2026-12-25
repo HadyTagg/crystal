@@ -1,6 +1,6 @@
 [@Description]
 Could you take this {Algea/LightSteelBlue} to
-{MongchonProvince/Yellow}.
+{MongchonProvince/Yellow}?
 
 [@TaskDescription]
 Deliver the {Algea/LightSteelBlue} to {CraftsLady/LimeGreen} in 

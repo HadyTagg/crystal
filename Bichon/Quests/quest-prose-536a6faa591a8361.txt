@@ -3,7 +3,7 @@ Traveller, enter the {SerpentDeadMine/Yellow}
 and eliminate the threat.
 
 [@TaskDescription]
-Eliminate 10 {GhostZombie/Crimson} and {DarkPriestZombie/Crimson}.
+Eliminate 10 each of {GhostZombie/Crimson} and {DarkPriestZombie/Crimson}.
 
 [@Completion]
 

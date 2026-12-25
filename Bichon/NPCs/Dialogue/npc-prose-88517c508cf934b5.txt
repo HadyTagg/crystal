@@ -1,9 +1,9 @@
 [@Main]
 #SAY
-I'm Miss Do. I guide challengers of levels 1~30.
+I'm Miss Do. I admit challengers up to level 30.
 The arena will test your strength alone.
 No summons. The entrance fee is 3,000 gold.
-You have 2 hours to survive every stage.
+You have 1 hour to survive every stage.
 May you return alive.
 Pay 3,000 gold <and begin the challenge/@checklevel>.
 <Return to/@oldman> OldManInfinity.
@@ -51,7 +51,7 @@ GOTO @start2
 
 #ELSESAY
 Your level is too high for this arena.
-Try either of my sisters, MissRe or MissMi.
+Ask my sisters about their own entry requirements.
 <Close/@exit>
 
 [@start2]

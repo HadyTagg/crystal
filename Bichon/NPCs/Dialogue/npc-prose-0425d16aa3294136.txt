@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+A killer's goods don't belong in my ledger.
  
  
 <Close/@exit>

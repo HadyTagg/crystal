@@ -4,7 +4,7 @@ They took everything I owned. Could you
 recover my belongings?
 
 [@TaskDescription]
-Kill {VioletKekTal/Crimson}, {KekTal/Crimson} and {BlueHoroBlasters/Crimson}.
+Hunt {VioletKekTal/Crimson}, {KekTal/Crimson} and {BlueHoroBlasters/Crimson} for a gathering glove, a gathering tool and five green herbs.
 
 [@Completion]
 

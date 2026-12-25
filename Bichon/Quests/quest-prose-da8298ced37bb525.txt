@@ -4,7 +4,7 @@ snakes everywhere! I can't sleep knowing
 they're crawling under my bed.
 
 [@TaskDescription]
-Eliminate 10 {RedSnake/Crimson} and {TigerSnakes/Crimson}.
+Eliminate 10 each of {RedSnake/Crimson} and {TigerSnakes/Crimson}.
 
 [@Completion]
 

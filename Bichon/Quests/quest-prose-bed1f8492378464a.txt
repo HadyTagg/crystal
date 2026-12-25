@@ -1,9 +1,9 @@
 [@Description]
-Well met, Mirian. I'm still missing {Volume 1/LightSteelBlue} and {2/LightSteelBlue}.
+Well met, Mirian. I'm still missing {Volume 1/LightSteelBlue} and {Volume 2/LightSteelBlue}.
 
 [@TaskDescription]
 Return to the {Hidden Entrance/Yellow}
-and retrieve {Volume 1/LightSteelBlue} and {2/LightSteelBlue}.
+and retrieve {Volume 1/LightSteelBlue} and {Volume 2/LightSteelBlue}.
 
 [@Completion]
 

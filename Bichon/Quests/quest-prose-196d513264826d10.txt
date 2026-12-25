@@ -3,8 +3,8 @@ Well met, Mirian. We drive these {Zombies/Crimson} back
 time and again. Will you lend a hand?
  
 [@TaskDescription]
-Eliminate {CursedZombie/Crimson}, {ShiZombie/Crimson} and 
-{HungryZombies/Crimson} in {MineralMines/Yellow}.
+Eliminate fifty {CursedZombie/Crimson}, thirty {ShiZombie/Crimson} and
+twenty-five {HungryZombies/Crimson} in {MineralMines/Yellow}.
 
 [@Completion]
 

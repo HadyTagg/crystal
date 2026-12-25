@@ -4,7 +4,7 @@ I'm still troubled by this threat. I've decided we
 should send these creatures a message.
 
 [@TaskDescription]
-Eliminate 20 {FlamingWoomas/Crimson} and
+Eliminate 20 each of {FlamingWoomas/Crimson} and
 {WoomaFighters/Crimson} in {WoomaTemple/Yellow}.
 
 [@Completion]

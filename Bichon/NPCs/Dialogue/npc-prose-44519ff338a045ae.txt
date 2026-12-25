@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No weapon leaves this shop in a killer's hands.
  
  
 <Close/@exit>

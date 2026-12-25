@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No remedies from my shelf until you've made amends.
  
  
 <Close/@exit>

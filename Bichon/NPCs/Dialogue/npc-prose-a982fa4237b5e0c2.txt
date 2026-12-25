@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+No stitches for the likes of you. Out.
  
  
 <Close/@exit>

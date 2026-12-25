@@ -1,5 +1,5 @@
 [@Description]
-{BlueHoroBlaster/Crimson} live in {InsectCave/Yellow}. Their blood
+{BlueHoroBlaster/Crimson} creatures live in {InsectCave/Yellow}. Their blood
 can be purified and used as
 medicine. Could you bring me 12 {BugBlood/LightSteelBlue}?
 

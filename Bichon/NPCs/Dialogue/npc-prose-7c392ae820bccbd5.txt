@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Find another helmet merchant. I won't serve you.
  
  
 <Close/@exit>

@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+You leave wounds behind you. I won't treat your trade.
  
  
 <Close/@exit>

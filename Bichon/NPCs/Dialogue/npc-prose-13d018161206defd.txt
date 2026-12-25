@@ -3,7 +3,7 @@
 ISADMIN
 #SAY
 It is an honour to serve a Game Master.
-Which service do you require today, <$DATE>?
+Which service do you require? Today is <$DATE>.
 
 <Guild application/@CreateGuildCheck> , <View market/@MARKET> , <Hero management/@Hero>
 <Kill my pets/@KillPets> , <Open my storage/@STORAGE> , <Reset quest flags/@ResetQuestFlags>

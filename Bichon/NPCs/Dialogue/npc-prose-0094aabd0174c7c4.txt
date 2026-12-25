@@ -7,6 +7,6 @@ A strange pillar stands here.
 The stone leaves your fingers cold.
 #ELSEACT
 SET [522] 1
-LOCALMESSAGE "StrangePillar has been found!" Hint
+LOCALMESSAGE "You have found the strange pillar!" Hint
 BREAK
 CLOSE

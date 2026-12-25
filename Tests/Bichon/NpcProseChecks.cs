@@ -14,12 +14,30 @@ internal static class NpcProseChecks
     private static string Text(JsonElement row, string key) => row.GetProperty(key).GetString();
     private static IEnumerable<string> Matches(string line, string regex, int group = 0) =>
         Regex.Matches(line, regex).Select(match => match.Groups[group].Value);
-    private static string[] Tokens(string line) =>
+    private static string[] Tokens(string line, bool includeNumbers = true) =>
         Matches(line, @"<.*?/(\@.*?)>", 1)
         .Concat(Matches(line, @"<\$[^>]+>|%ARG\([^)]*\)|%[A-Za-z][0-9]|\{\{[^}]+\}\}"))
         .Concat(Matches(line, @"\{[^{}]*?/([^{}]+)\}", 1))
-        .Concat(Matches(Regex.Replace(line, @"(?<=\d),(?=\d{3}\b)", ""), @"\d+(?:\.\d+)?"))
+        .Concat(includeNumbers
+            ? Matches(Regex.Replace(line, @"(?<=\d),(?=\d{3}\b)", ""), @"\d+(?:\.\d+)?")
+            : Enumerable.Empty<string>())
         .ToArray();
+
+    // Only these exact displayed legacy errors may change numeric tokens.
+    // The native scripts' unchanged level predicates and time recall are
+    // asserted separately; this is not a general relaxation of the guard.
+    private static readonly Dictionary<(string File, int Line), (string Source, string Target)> FactualSpeechCorrections = new()
+    {
+        [("npc-prose-88517c508cf934b5.txt", 3)] = ("Hello, I am Miss Do. I will be guiding the people of Level 1~30.", "I'm Miss Do. I admit challengers up to level 30."),
+        [("npc-prose-2be23b39613bb8b0.txt", 3)] = ("Hello, I am Miss Do. I will be guiding the people of Level 1~30.", "I'm Miss Mi. Challengers must be level 40 or higher."),
+        [("npc-prose-da582486667703c1.txt", 3)] = ("Hello, I am Miss Do. I will be guiding the people of Level 1~30.", "I'm Miss Re. My arena opens at level 41."),
+        [("npc-prose-88517c508cf934b5.txt", 6)] = ("Time Limit is 2 hours. I hope you will pass all stages and", "You have 1 hour to survive every stage."),
+        [("npc-prose-2be23b39613bb8b0.txt", 6)] = ("Time Limit is 2 hours. I hope you will pass all stages and", "You have 1 hour to survive every stage."),
+        [("npc-prose-da582486667703c1.txt", 6)] = ("Time Limit is 2 hours. I hope you will pass all stages and", "You have 1 hour to survive every stage."),
+        [("npc-prose-2be23b39613bb8b0.txt", 53)] = ("Your level is to high to fight here.", "You're not yet level 40."),
+        [("npc-prose-da582486667703c1.txt", 53)] = ("Your level is to high to fight here.", "You're not yet level 41."),
+        [("npc-prose-29cfa0d8223143a6.txt", 11)] = ("SET [526] 1", "You know the danger in the Snow Cavern. Stay alert."),
+    };
 
     private static readonly Regex MessageAction = new(@"^(\s*(?:LOCALMESSAGE|GLOBALMESSAGE)\s+)""[^""]*""(.*)$",
         RegexOptions.IgnoreCase);
@@ -64,7 +82,16 @@ internal static class NpcProseChecks
                 !trimmed.StartsWith(';') && !trimmed.StartsWith("//") && trimmed is not "{" and not "}" &&
                 (mode == "say" || mode == "speech" || (!quest && mode == "logic" && MessageAction.IsMatch(line)));
             check(visible, $"Change only displayed prose: {updated}:{i + 1}");
-            check(Tokens(before[i]).SequenceEqual(Tokens(after[i])) && MessageShellSame(before[i], after[i]),
+            bool factualCorrection = FactualSpeechCorrections.TryGetValue((Path.GetFileName(updated), i + 1), out var correction) &&
+                before[i] == correction.Source && after[i] == correction.Target;
+            // The legacy ElecMinotaur task cannot be resolved by the native
+            // loader. Remove only its displayed, incorrectly promised target,
+            // not the stock task line. The native parsed targets are asserted below.
+            bool unresolvedTargetCorrection = Path.GetFileName(updated) == "quest-prose-f2a91cc3ce1ae65a.txt" && i + 1 == 4 &&
+                before[i] == "Eliminate 20 {WindMinotaur/Crimson}, {ElecMinotaur/Crimson}, " &&
+                after[i] == "Eliminate 20 each of {WindMinotaur/Crimson},";
+            check((unresolvedTargetCorrection || Tokens(before[i], !factualCorrection).SequenceEqual(Tokens(after[i], !factualCorrection))) &&
+                MessageShellSame(before[i], after[i]),
                 $"Keep exact link targets, variables, colours, numeric values, message action and channel: {updated}:{i + 1}");
         }
     }
@@ -211,6 +238,75 @@ internal static class NpcProseChecks
                 $"Custom quest copy {quest.Index} is untouched.");
             File.Copy(stock, installed, true);
         }
+        // Confirm the identity, native arena predicates and exactly one-hour
+        // recall. Do not repair the stock overlapping/gap in level eligibility.
+        foreach (var arena in new[] {
+            (Id: 247, Name: "Miss Do", Predicate: "LEVEL <= 30"),
+            (Id: 248, Name: "Miss Mi", Predicate: "LEVEL >= 40"),
+            (Id: 249, Name: "Miss Re", Predicate: "LEVEL >= 41")
+        })
+        {
+            var row = placements.Single(r => r.GetProperty("id").GetInt32() == arena.Id);
+            var lines = File.ReadAllLines(Path.Combine(repository, Text(row, "effective")));
+            check(lines[2].Contains(arena.Name) && lines[5] == "You have 1 hour to survive every stage." &&
+                lines[26] == arena.Predicate && lines[62] == "TIMERECALL 3600" &&
+                lines[58] == "CHECKGOLD 3000" && lines[60] == "TAKEGOLD 3000",
+                $"Infinite Bout guide {arena.Name} describes actual level, entry cost and timer.");
+        }
+        var captain = placements.Single(r => r.GetProperty("id").GetInt32() == 241);
+        var captainLines = File.ReadAllLines(Path.Combine(repository, Text(captain, "effective")));
+        check(captainLines[9] == "#SAY" && captainLines[10] == "You know the danger in the Snow Cavern. Stay alert.",
+            "White Valley captain no longer exposes a raw SET instruction as dialogue; it remains speech.");
+        check(placements.All(r => !File.ReadAllLines(Path.Combine(repository, Text(r, "effective")))
+            .Contains("Take your business elsewhere.")), "No former templated refusal remains in a placed NPC.");
+        foreach (var id in new[] { 5, 92, 118, 132 })
+        {
+            var row = quests.Single(r => r.GetProperty("id").GetInt32() == id);
+            var quest = new QuestInfo();
+            quest.ParseFile(File.ReadAllLines(Path.Combine(repository, Text(row, "effective"))).ToList());
+            var counts = quest.KillTasks.Select(task => task.Count).ToArray();
+            var expected = id switch {
+                5 => new[] { 10, 10 }, 92 => new[] { 4, 5, 5, 5 },
+                118 => new[] { 50, 30, 25 }, _ => new[] { 20, 20, 20 }
+            };
+            check(counts.SequenceEqual(expected), $"Quest {id} retains native task counts clarified in prose: {string.Join(", ", quest.KillTasks.Select(task => $"{task.Monster.Name}:{task.Count}"))}");
+            if (id == 132)
+                check(quest.KillTasks.Select(task => task.Monster.Name).SequenceEqual(new[] { "FireMinotaur", "IceMinotaur", "WindMinotaur" }) &&
+                    File.ReadAllLines(Path.Combine(repository, Text(row, "effective"))).Contains("ElecMinotaur 20"),
+                    "Prajna quest prose lists only resolved native objectives; the unresolved stock task is untouched.");
+        }
+
+        // Representative exact prior approved NPC and quest resources remain
+        // recognized, while a subsequent operator edit keeps ownership.
+        const string arenaPriorPath = "BichonProvince/Event/MissMi-EM000.txt";
+        var arenaPrior = Path.Combine(repository, "Tests", "Bichon", "Fixtures", "miss-mi-second-pass-prior.txt");
+        var arenaEntry = npcManifest.RootElement.GetProperty(arenaPriorPath);
+        var arenaDestination = Path.Combine(Settings.NPCPath, arenaPriorPath);
+        check(arenaEntry.GetProperty("previous").EnumerateArray().Any(value => value.GetString() == Hash(arenaPrior)),
+            "Previous accepted Miss Mi revision is pinned.");
+        File.Copy(arenaPrior, arenaDestination, true);
+        check(BichonPatches.ReadNpc(arenaDestination).SequenceEqual(File.ReadAllLines(Path.Combine(fixes, "NPCs", Text(arenaEntry, "resource")))),
+            "Prior approved Miss Mi receives corrected arena wording in memory.");
+        File.AppendAllText(arenaDestination, "\n; Operator customisation");
+        check(BichonPatches.ReadNpc(arenaDestination).SequenceEqual(File.ReadAllLines(arenaDestination)),
+            "Custom Miss Mi text remains operator-owned.");
+        File.Copy(Path.Combine(jev, "Envir", "NPCs", arenaPriorPath), arenaDestination, true);
+
+        const string questPriorPath = "WoomyonWoods/TaoistVillage/Tao Village/10.txt";
+        var questPrior = Path.Combine(repository, "Tests", "Bichon", "Fixtures", "deep-woods-second-pass-prior.txt");
+        using var questManifest = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(fixes, "world-quest-prose.json")));
+        var questEntry = questManifest.RootElement.GetProperty(questPriorPath);
+        var questDestination = Path.Combine(Settings.QuestPath, questPriorPath);
+        check(questEntry.GetProperty("previous").EnumerateArray().Any(value => value.GetString() == Hash(questPrior)),
+            "Previous accepted Deep into the Woods revision is pinned.");
+        File.Copy(questPrior, questDestination, true);
+        check(BichonPatches.ReadQuestProse(questDestination).SequenceEqual(File.ReadAllLines(Path.Combine(fixes, "Quests", Text(questEntry, "resource")))),
+            "Prior approved quest copy receives clarified counts in memory.");
+        File.AppendAllText(questDestination, "\n// Operator customisation");
+        check(BichonPatches.ReadQuestProse(questDestination).SequenceEqual(File.ReadAllLines(questDestination)),
+            "Custom Deep into the Woods quest text remains operator-owned.");
+        File.Copy(Path.Combine(jev, "Envir", "Quests", questPriorPath), questDestination, true);
+
         const string lottery = "MongchonProvince/MudWall/Lottery.txt";
         string prior = Path.Combine(repository, "Tests", "Bichon", "Fixtures", "mud-wall-lottery-prior.txt");
         var latest = npcManifest.RootElement.GetProperty(lottery);

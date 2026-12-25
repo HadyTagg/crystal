@@ -5,7 +5,7 @@ for the noises at night. Could you
 hunt these insects?
 
 [@TaskDescription]
-Travel to {Stone Tomb/Yellow} and eliminate 10
+Travel to {Stone Tomb/Yellow} and eliminate 10 each of
 {BlackMaggot/Crimson} and {WedgeMoth/Crimson}.
  
 [@Completion]

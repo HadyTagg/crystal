@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+Sabuk needs provisions for its defenders, not you.
  
  
 <Close/@exit>

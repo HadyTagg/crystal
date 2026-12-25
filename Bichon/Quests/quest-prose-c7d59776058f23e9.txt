@@ -5,7 +5,7 @@ recommended, but I can't accept just anyone
 as my disciple. You will have to pass my test.
 
 [@TaskDescription]
-Eliminate 10 {Omas/Crimson} and {RakingCats/Crimson}.
+Eliminate 10 each of {Omas/Crimson} and {RakingCats/Crimson}.
 
 [@Completion]
 

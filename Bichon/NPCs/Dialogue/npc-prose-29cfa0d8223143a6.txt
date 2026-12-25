@@ -8,7 +8,7 @@ GOTO @MAIN2
 
 [@MAIN1]
 #SAY
-SET [526] 1
+You know the danger in the Snow Cavern. Stay alert.
 
 [@MAIN2]
 #SAY

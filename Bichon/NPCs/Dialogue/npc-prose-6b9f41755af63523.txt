@@ -2,7 +2,7 @@
 #IF
 CHECKPKPOINT > 199
 #SAY
-Take your business elsewhere.
+The camp has little to spare for a murderer.
  
  
 <Close/@exit>
