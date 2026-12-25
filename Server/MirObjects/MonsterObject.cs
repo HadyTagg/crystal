@@ -1744,22 +1744,7 @@ namespace Server.MirObjects
                 return;
             }
 
-            if (CurrentMap.Players.Count == 0)
-            {
-                Alone = true;
-                return;
-            }
-
-            for (int i = 0; i < CurrentMap.Players.Count; i++)
-            {
-                if (Functions.InRange(CurrentLocation, CurrentMap.Players[i].CurrentLocation, Globals.DataRange * 2))
-                {
-                    Alone = false;
-                    return;
-                }
-            }
-
-            Alone = true;
+            Alone = !CurrentMap.Players.AnyInRange(CurrentLocation, Globals.DataRange * 2);
         }
 
         protected virtual void ProcessStacking()

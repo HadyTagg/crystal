@@ -200,6 +200,10 @@ namespace Server.MirObjects
             get { return Info.CompletedQuests; }
         }
 
+        private object _mapMembershipSync = new();
+        internal object MapMembershipSync => LazyInitializer.EnsureInitialized(ref _mapMembershipSync);
+        internal MapPlayerCollection MapMembership;
+
         public PlayerObject() { }
 
         public PlayerObject(CharacterInfo info, MirConnection connection) : base(info, connection) { }
@@ -4178,7 +4182,7 @@ namespace Server.MirObjects
                 Broadcast(p);
             }
         }
-        private string ProcessChatItems(string text, List<PlayerObject> recipients, List<ChatItem> chatItems)
+        private string ProcessChatItems(string text, IReadOnlyList<PlayerObject> recipients, List<ChatItem> chatItems)
         {
             if (chatItems == null)
             {

@@ -34,7 +34,7 @@ namespace Server.MirEnvir
 
         public List<NPCObject> NPCs = new List<NPCObject>();
         public List<SpellObject> Spells = new List<SpellObject>();
-        public List<PlayerObject> Players = new List<PlayerObject>();
+        public readonly MapPlayerCollection Players = new();
         public List<MapRespawn> Respawns = new List<MapRespawn>();
         public List<DelayedAction> ActionList = new List<DelayedAction>();
         public List<HeroObject> Heroes = new List<HeroObject>();
@@ -494,11 +494,7 @@ namespace Server.MirEnvir
                         MapRespawn info = new MapRespawn(Info.Respawns[i]);
                         if (info.Monster == null) continue;
                         info.Map = this;
-                        info.WalkableCells = WalkableCells.Where(x =>
-                        x.X <= info.Info.Location.X + info.Info.Spread &&
-                        x.X >= info.Info.Location.X - info.Info.Spread &&
-                        x.Y <= info.Info.Location.Y + info.Info.Spread &&
-                        x.Y >= info.Info.Location.Y - info.Info.Spread).ToList();
+                        info.WalkableCells = GetRespawnWalkableCells(info.Info.Location, info.Info.Spread);
 
                         Respawns.Add(info);
 
@@ -543,6 +539,54 @@ namespace Server.MirEnvir
                         if (Cells[x, y].Attribute == CellAttribute.Walk)
                             WalkableCells.Add(new Point(x, y));
             }
+        }
+
+        // GetWalkableCells constructs the cached list in x-major, y-minor order.
+        // Search that same list so the spawn candidates (including their order)
+        // are identical to the previous full-list filter and seeded choices.
+        internal List<Point> GetRespawnWalkableCells(Point location, ushort spread)
+        {
+            // Preserve the previous inclusive int bounds even for invalid data
+            // whose centre is close to the integer limits.
+            int minX = unchecked(location.X - spread), maxX = unchecked(location.X + spread);
+            int minY = unchecked(location.Y - spread), maxY = unchecked(location.Y + spread);
+            var result = new List<Point>();
+            if (minX > maxX || minY > maxY) return result;
+
+            int index = LowerBoundWalkableCell(0, minX, minY);
+            while (index < WalkableCells.Count)
+            {
+                Point cell = WalkableCells[index];
+                if (cell.X > maxX) break;
+                if (cell.Y < minY)
+                {
+                    index = LowerBoundWalkableCell(index + 1, cell.X, minY);
+                    continue;
+                }
+                if (cell.Y > maxY)
+                {
+                    if (cell.X == maxX) break;
+                    index = LowerBoundWalkableCell(index + 1, cell.X + 1, minY);
+                    continue;
+                }
+
+                result.Add(cell);
+                index++;
+            }
+            return result;
+        }
+
+        private int LowerBoundWalkableCell(int first, int x, int y)
+        {
+            int last = WalkableCells.Count;
+            while (first < last)
+            {
+                int mid = first + (last - first) / 2;
+                Point cell = WalkableCells[mid];
+                if (cell.X < x || (cell.X == x && cell.Y < y)) first = mid + 1;
+                else last = mid;
+            }
+            return first;
         }
 
         private void CreateSafeZone(SafeZoneInfo info)
@@ -2479,9 +2523,11 @@ namespace Server.MirEnvir
         {
             if (p == null) return;
 
-            for (int i = Players.Count - 1; i >= 0; i--)
+            using var candidates = Players.GetNearbyCandidates(location, Globals.DataRange);
+            for (int i = candidates.Count - 1; i >= 0; i--)
             {
-                PlayerObject player = Players[i];
+                PlayerObject player = candidates[i];
+                if (player.Info == null) continue;
 
                 if (Functions.InRange(location, player.CurrentLocation, Globals.DataRange))
                     player.Enqueue(p);                   
@@ -2495,9 +2541,11 @@ namespace Server.MirEnvir
             // This special broadcast is used by script-driven NPC artwork updates.
             // Keep the stock near broadcast. Outside it, resolve and filter the actor.
             NPCObject npc = p is S.NPCImageUpdate change ? NPCObject.Get(change.ObjectID) : null;
-            for (int i = Players.Count - 1; i >= 0; i--)
+            using var candidates = Players.GetNearbyCandidates(location, npc != null ? ActorSight.Range : Globals.DataRange);
+            for (int i = candidates.Count - 1; i >= 0; i--)
             {
-                PlayerObject player = Players[i];
+                PlayerObject player = candidates[i];
+                if (player.Info == null) continue;
 
                 if (Functions.InRange(location, player.CurrentLocation, Globals.DataRange))
                     player.Enqueue(p);
@@ -2528,7 +2576,39 @@ namespace Server.MirEnvir
             get { return Attribute == CellAttribute.Walk; }
         }
 
-        public List<MapObject> Objects = new List<MapObject>();
+        // Most world tiles are never occupied. Keep a non-null ordered view,
+        // with one shared immutable empty collection until first occupancy.
+        private CellObjectView _objects;
+        public CellObjectView Objects => _objects ?? CellObjectView.Empty;
+
+        // A concrete read-only view avoids interface dispatch in the frequent
+        // Count/index cell scans. Its backing list is never exposed.
+        public sealed class CellObjectView : IReadOnlyList<MapObject>
+        {
+            internal static readonly CellObjectView Empty = new CellObjectView();
+            private readonly List<MapObject> _items = new List<MapObject>();
+            public int Count => _items.Count;
+            public MapObject this[int index] => _items[index];
+
+            public List<MapObject>.Enumerator GetEnumerator() => _items.GetEnumerator();
+            IEnumerator<MapObject> IEnumerable<MapObject>.GetEnumerator() => GetEnumerator();
+            System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
+            internal bool TryAdd(MapObject item)
+            {
+                if (ReferenceEquals(this, Empty))
+                    throw new InvalidOperationException("Cannot mutate the shared empty cell view.");
+                if (_items.Contains(item)) return false;
+                _items.Add(item);
+                return true;
+            }
+
+            internal bool Remove(MapObject item)
+            {
+                if (ReferenceEquals(this, Empty)) return false;
+                return _items.Remove(item);
+            }
+        }
         public CellAttribute Attribute;
         public sbyte FishingAttribute = -1;
 
@@ -2540,13 +2620,13 @@ namespace Server.MirEnvir
                 return;
             }
 
-            if (Objects.Contains(mapObject))
+            _objects ??= new CellObjectView();
+            if (!_objects.TryAdd(mapObject))
             {
                 ReportCellIssue($"Duplicate MapObject add detected for ObjectID {mapObject.ObjectID}.");
                 return;
             }
 
-            Objects.Add(mapObject);
         }
         public void Remove(MapObject mapObject)
         {
@@ -2556,11 +2636,11 @@ namespace Server.MirEnvir
                 return;
             }
 
-            if (!Objects.Remove(mapObject))
+            if (_objects == null || !_objects.Remove(mapObject))
             {
                 ReportCellIssue($"Failed to remove MapObject {mapObject.ObjectID} from Cell collection.");
             }
-            // DO NOT set Objects = null; keep the list to avoid re-alloc
+            // Retain allocated storage when emptied to avoid churn in active cells.
         }
 
         private static void ReportCellIssue(string message)

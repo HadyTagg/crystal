@@ -8,81 +8,93 @@ public abstract class Packet
     public virtual bool Compressed => false;
     public abstract short Index { get; }
 
+    // Compatibility adapter for existing clients. The server uses the offset
+    // overload so a complete TCP batch is parsed without copying each tail.
     public static Packet ReceivePacket(byte[] rawBytes, out byte[] extra)
     {
-        extra = rawBytes;
+        int offset = 0;
+        Packet packet = ReceivePacket(rawBytes, ref offset, rawBytes.Length);
+        extra = offset == 0 ? rawBytes : rawBytes.AsSpan(offset).ToArray();
+        return packet;
+    }
 
-        Packet p;
+    public static Packet ReceivePacket(byte[] rawBytes, ref int offset, int end)
+    {
+        if (offset < 0 || end < offset || end > rawBytes.Length)
+            throw new ArgumentOutOfRangeException(nameof(end));
 
-        if (rawBytes.Length < 4) return null; //| 2Bytes: Packet Size | 2Bytes: Packet ID |
+        if (end - offset < 4) return null;
 
-        var length = BitConverter.ToUInt16(rawBytes, 0);
-        var id = BitConverter.ToInt16(rawBytes, 2);
+        var length = BitConverter.ToUInt16(rawBytes, offset);
+        var id = BitConverter.ToInt16(rawBytes, offset + 2);
 
-        if (length > rawBytes.Length || length < 2) return null;
+        if (length < 4) throw new InvalidDataException("Invalid packet length.");
+        if (length > end - offset) return null;
 
         try
         {
-            p = IsServer ? GetClientPacket(id) : GetServerPacket(id);
+            Packet p = IsServer ? GetClientPacket(id) : GetServerPacket(id);
             if (p == null)
             {
-                //prevents server from getting stuck in a 'loop' (only on this connection)
-                //if the incomming data is corrupt/invalid > simply remove all data instead of trying to process it over and over again
-                extra = new byte[0];
+                // Keep the legacy policy of dropping the whole pending batch
+                // when an unknown ID is encountered.
+                offset = end;
                 return null;
             }
 
+            // Preserve the legacy compressed-packet decoder's slice (the
+            // compressed server-to-client NPCGoods frame is unchanged).
             using var ms = p.Compressed ?
-                new MemoryStream(p.DecompressPacket(rawBytes[4..(length - 4)])) :
-                new MemoryStream(rawBytes, 4, length - 4);
+                new MemoryStream(p.DecompressPacket(rawBytes.AsSpan(offset + 4, length - 8).ToArray())) :
+                new MemoryStream(rawBytes, offset + 4, length - 4);
             using var reader = new BinaryReader(ms);
 
             p.ReadPacket(reader);
+            offset += length;
+            return p;
         }
         catch (Exception e)
         {
-            throw new InvalidDataException();
+            throw new InvalidDataException("Invalid packet payload.", e);
         }
-
-        extra = new byte[rawBytes.Length - length];
-        Buffer.BlockCopy(rawBytes, length, extra, 0, rawBytes.Length - length);
-
-        return p;
     }
 
     public IEnumerable<byte> GetPacketBytes()
     {
-        if (Index < 0) return new byte[0];
+        if (Index < 0) return Array.Empty<byte>();
+        using var ms = new MemoryStream();
+        using var writer = new BinaryWriter(ms);
+        WriteFramedPacket(writer);
+        return ms.ToArray();
+    }
 
-        byte[] data, mem;
+    // Append a frame directly to an owned, seekable send batch. Writers and
+    // backing buffers are never shared between connections or pending sends.
+    public void WriteFramedPacket(BinaryWriter writer)
+    {
+        if (Index < 0) return;
 
-        using (var ms = new MemoryStream())
+        Stream stream = writer.BaseStream;
+        long start = stream.Position;
+        writer.Write((ushort)0);
+        writer.Write(Index);
+
+        if (Compressed)
         {
-            using (var writer = new BinaryWriter(ms))
-            {
-                WritePacket(writer);
-            }
-
-            mem = Compressed ? CompressPacket(ms.ToArray()) : ms.ToArray();
+            using var payload = new MemoryStream();
+            using var payloadWriter = new BinaryWriter(payload);
+            WritePacket(payloadWriter);
+            writer.Write(CompressPacket(payload.ToArray()));
+        }
+        else
+        {
+            WritePacket(writer);
         }
 
-        using (var ms = new MemoryStream())
-        {
-            ms.SetLength(2);
-            ms.Seek(2, SeekOrigin.Begin);
-            using (var writer = new BinaryWriter(ms))
-            {
-                writer.Write(Index);
-                writer.Write(mem);
-
-                ms.Seek(0, SeekOrigin.Begin);
-                writer.Write((ushort)ms.Length);
-
-                data = ms.ToArray();
-            }
-        }
-
-        return data;
+        long end = stream.Position;
+        stream.Position = start;
+        writer.Write((ushort)(end - start));
+        stream.Position = end;
     }
 
     protected abstract void ReadPacket(BinaryReader reader);

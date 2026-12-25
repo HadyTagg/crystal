@@ -411,14 +411,17 @@ namespace Server.MirObjects
         {
             if (p == null || CurrentMap == null) return;
 
-            for (int i = CurrentMap.Players.Count - 1; i >= 0; i--)
+            bool hasOuterBand = ActorSight.Includes(Race) && ActorSight.IsPresentationPacket(Race, p);
+            using var candidates = CurrentMap.Players.GetNearbyCandidates(CurrentLocation, hasOuterBand ? ActorSight.Range : Globals.DataRange);
+            for (int i = candidates.Count - 1; i >= 0; i--)
             {
-                PlayerObject player = CurrentMap.Players[i];
+                PlayerObject player = candidates[i];
+                if (player.Info == null) continue;
                 if (player == this) continue;
 
                 if (Functions.InRange(CurrentLocation, player.CurrentLocation, Globals.DataRange))
                     player.Enqueue(p);
-                else if (CanSendOuterActorPresentation(p, player))
+                else if (hasOuterBand && CanSendOuterActorPresentation(p, player))
                     player.Enqueue(p);
             }
         }
@@ -428,8 +431,7 @@ namespace Server.MirObjects
             // Use normal actor appearance and visibility semantics. An observer
             // receives no remote representation. NPC reveal/turn packets obey
             // that particular viewer's live quest, class and time restrictions.
-            return ActorSight.Includes(Race) && ActorSight.IsPresentationPacket(Race, packet) &&
-                   ActorSight.IsOuter(CurrentLocation, player.CurrentLocation) &&
+            return ActorSight.IsOuter(CurrentLocation, player.CurrentLocation) &&
                    (packet is S.ObjectRemove || (ActorSight.IsWidened(this) &&
                        (this is not NPCObject npc || npc.CanShowTo(player))));
         }
@@ -438,9 +440,11 @@ namespace Server.MirObjects
         {
             if (!ActorSight.Includes(Race) || CurrentMap == null) return;
 
-            for (int i = CurrentMap.Players.Count - 1; i >= 0; i--)
+            using var candidates = CurrentMap.Players.GetNearbyCandidates(CurrentLocation, ActorSight.Range);
+            for (int i = candidates.Count - 1; i >= 0; i--)
             {
-                PlayerObject viewer = CurrentMap.Players[i];
+                PlayerObject viewer = candidates[i];
+                if (viewer.Info == null) continue;
                 if (viewer == this || !ActorSight.IsOuter(CurrentLocation, viewer.CurrentLocation)) continue;
 
                 if (!ActorSight.IsWidened(this))

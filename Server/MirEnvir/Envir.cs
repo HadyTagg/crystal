@@ -25,6 +25,7 @@ namespace Server.MirEnvir
         public LinkedListNode<MapObject> _current = null;
         // Worker is idle until the main loop schedules its next slice.
         public bool Stop = true;
+        internal bool ThrottleIdle;
     }
     public class RandomProvider
     {
@@ -2247,12 +2248,12 @@ namespace Server.MirEnvir
 
         // A slice processes the native round-robin list, including the original
         // pet exclusion; scheduling/exception handling is separate.
-        private void ProcessMonsterStep(MobThread info)
+        private bool ProcessMonsterStep(MobThread info)
         {
             if (info._current == null)
             {
                 info._current = info.ObjectsList.First;
-                if (info._current == null) return;
+                if (info._current == null) return false;
             }
 
             var next = info._current.Next;
@@ -2262,12 +2263,38 @@ namespace Server.MirEnvir
                 info.LastRunTime = (info.LastRunTime + (Time - info.StartTime)) / 2;
                 info.StartTime = Time;
             }
-            if (Time > info._current.Value.OperateTime && info._current.Value.Master == null)
+            bool processed = Time > info._current.Value.OperateTime && info._current.Value.Master == null;
+            if (processed)
             {
                 info._current.Value.Process();
                 info._current.Value.SetOperateTime();
             }
             info._current = next;
+            return processed;
+        }
+
+        private bool HasGameActivity()
+        {
+            if (Players.Count != 0) return true;
+            lock (Connections)
+                if (Connections.Count != 0) return true;
+            lock (StatusConnections)
+                return StatusConnections.Count != 0;
+        }
+
+        // Time is fixed throughout a monster slice. When there are no sessions,
+        // yield briefly only after an entire pass found nothing due. A subsequent
+        // pass can still observe targets or spawns awakened by another partition.
+        private static bool FinishedIdleMonsterPass(MobThread info, bool processed, ref int idleSteps)
+        {
+            if (!info.ThrottleIdle || processed)
+            {
+                idleSteps = 0;
+                return false;
+            }
+            if (++idleSteps < Math.Max(1, info.ObjectsList.Count)) return false;
+            idleSteps = 0;
+            return true;
         }
 
         private void ThrowIfMonsterWorkerFailed()
@@ -2280,16 +2307,19 @@ namespace Server.MirEnvir
         private void RunMonsterCycle(int timeoutMilliseconds = MonsterWorkerTimeoutMilliseconds)
         {
             var deadline = Stopwatch.ElapsedMilliseconds + timeoutMilliseconds;
+            bool throttleIdle = !HasGameActivity();
             lock (_locker)
             {
                 ThrowIfMonsterWorkerFailed();
                 if (!Running) return;
+                MobThreads[0].ThrottleIdle = throttleIdle;
                 for (var j = 1; j < MobThreads.Length; j++)
                 {
                     var info = MobThreads[j];
                     if (!info.Stop)
                         throw new InvalidOperationException($"Monster worker {j} is not idle before dispatch.");
                     info.EndTime = Time + 10;
+                    info.ThrottleIdle = throttleIdle;
                     info.Stop = false;
                 }
                 Monitor.PulseAll(_locker);
@@ -2298,10 +2328,12 @@ namespace Server.MirEnvir
             // The main thread owns partition zero. Other world operations must
             // not begin until every background partition has completed.
             var primary = MobThreads[0];
+            int idleSteps = 0;
             while (Running)
             {
                 ThrowIfMonsterWorkerFailed();
-                ProcessMonsterStep(primary);
+                bool processed = ProcessMonsterStep(primary);
+                bool idlePass = FinishedIdleMonsterPass(primary, processed, ref idleSteps);
                 lock (_locker)
                 {
                     ThrowIfMonsterWorkerFailed();
@@ -2311,8 +2343,9 @@ namespace Server.MirEnvir
                     if (complete || !Running) return;
                     if (Stopwatch.ElapsedMilliseconds >= deadline)
                         throw new TimeoutException("Monster workers did not complete their scheduled slice.");
-                    // An empty partition has no primary work; avoid a hot spin.
-                    if (primary._current == null)
+                    // Preserve the existing empty-partition wait. Also avoid a
+                    // hot spin after an entire no-work pass when nobody is connected.
+                    if (primary._current == null || idlePass)
                         Monitor.Wait(_locker, 1);
                 }
             }
@@ -2331,9 +2364,19 @@ namespace Server.MirEnvir
                         if (!Running || Volatile.Read(ref _monsterWorkerFailure) != null) return;
                     }
 
+                    int idleSteps = 0;
                     do
                     {
-                        ProcessMonsterStep(info);
+                        bool processed = ProcessMonsterStep(info);
+                        if (FinishedIdleMonsterPass(info, processed, ref idleSteps))
+                        {
+                            lock (_locker)
+                            {
+                                if (Running && Volatile.Read(ref _monsterWorkerFailure) == null &&
+                                    Stopwatch.ElapsedMilliseconds < info.EndTime)
+                                    Monitor.Wait(_locker, 1);
+                            }
+                        }
                     } while (Running && Volatile.Read(ref _monsterWorkerFailure) == null &&
                              Stopwatch.ElapsedMilliseconds <= info.EndTime);
 

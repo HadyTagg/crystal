@@ -50,8 +50,9 @@ namespace Server.MirNetwork
         public readonly long TimeConnected;
         public long TimeDisconnected, TimeOutTime;
 
-        byte[] _rawData = new byte[0];
-        byte[] _rawBytes = new byte[8 * 1024];
+        private const int ReceiveChunkSize = 8 * 1024;
+        private byte[] _rawBytes = new byte[ReceiveChunkSize];
+        private int _rawCount;
 
         public AccountInfo Account;
         public PlayerObject Player;
@@ -118,7 +119,13 @@ namespace Server.MirNetwork
 
             try
             {
-                _client.Client.BeginReceive(_rawBytes, 0, _rawBytes.Length, SocketFlags.None, ReceiveData, _rawBytes);
+                // One receive is outstanding at a time. Leave room for exactly
+                // the previous maximum socket read after a partial frame.
+                if (_rawBytes.Length - _rawCount < ReceiveChunkSize)
+                    Array.Resize(ref _rawBytes, Math.Min(ushort.MaxValue + ReceiveChunkSize,
+                        Math.Max(_rawBytes.Length * 2, _rawCount + ReceiveChunkSize)));
+                _client.Client.BeginReceive(_rawBytes, _rawCount, ReceiveChunkSize, SocketFlags.None,
+                    ReceiveData, _rawBytes);
             }
             catch
             {
@@ -160,15 +167,17 @@ namespace Server.MirNetwork
             {
                 byte[] rawBytes = result.AsyncState as byte[];
 
-                byte[] temp = _rawData;
-                _rawData = new byte[dataRead + temp.Length];
-                Buffer.BlockCopy(temp, 0, _rawData, 0, temp.Length);
-                Buffer.BlockCopy(rawBytes, 0, _rawData, temp.Length, dataRead);
-
+                _rawCount += dataRead;
+                int offset = 0;
                 Packet p;
 
-                while ((p = Packet.ReceivePacket(_rawData, out _rawData)) != null)
+                while ((p = Packet.ReceivePacket(rawBytes, ref offset, _rawCount)) != null)
                     _receiveList.Enqueue(p);
+
+                // Only a fragmented final frame needs moving, once per read.
+                _rawCount -= offset;
+                if (_rawCount > 0 && offset != 0)
+                    Buffer.BlockCopy(rawBytes, offset, rawBytes, 0, _rawCount);
             }
             catch
             {
@@ -203,15 +212,16 @@ namespace Server.MirNetwork
 
             BeginReceive();
         }
-        private void BeginSend(List<byte> data)
+        private void BeginSend(MemoryStream data)
         {
-            if (!Connected || data.Count == 0) return;
+            int length = checked((int)data.Length);
+            if (!Connected || length == 0) return;
 
-            //Interlocked.Add(ref Network.Sent, data.Count);
-
+            // The socket owns this fresh batch's buffer until SendData.
+            // It is never reused or exposed outside the send operation.
             try
             {
-                _client.Client.BeginSend(data.ToArray(), 0, data.Count, SocketFlags.None, SendData, Disconnecting);
+                _client.Client.BeginSend(data.GetBuffer(), 0, length, SocketFlags.None, SendData, Disconnecting);
             }
             catch
             {
@@ -287,13 +297,13 @@ namespace Server.MirNetwork
 
             if (_sendList == null || _sendList.Count <= 0) return;
 
-            List<byte> data = new List<byte>();
-
+            using var data = new MemoryStream();
+            using var writer = new BinaryWriter(data);
             while (!_sendList.IsEmpty)
             {
                 Packet p;
                 if (!_sendList.TryDequeue(out p) || p == null) continue;
-                data.AddRange(p.GetPacketBytes());
+                p.WriteFramedPacket(writer);
             }
 
             BeginSend(data);
@@ -816,7 +826,6 @@ namespace Server.MirNetwork
             _sendList = null;
             _receiveList = null;
             _retryList = null;
-            _rawData = null;
 
             if (_client != null) _client.Client.Dispose();
             _client = null;
@@ -832,10 +841,9 @@ namespace Server.MirNetwork
             
             Disconnecting = true;
 
-            List<byte> data = new List<byte>();
-
-            data.AddRange(new S.Disconnect { Reason = reason }.GetPacketBytes());
-
+            using var data = new MemoryStream();
+            using var writer = new BinaryWriter(data);
+            new S.Disconnect { Reason = reason }.WriteFramedPacket(writer);
             BeginSend(data);
             SoftDisconnect(reason);
         }
@@ -865,7 +873,10 @@ namespace Server.MirNetwork
             if (reply.Result != 1)
             {
                 Disconnecting = true;
-                BeginSend(reply.GetPacketBytes().ToList());
+                using var data = new MemoryStream();
+                using var writer = new BinaryWriter(data);
+                reply.WriteFramedPacket(writer);
+                BeginSend(data);
                 SoftDisconnect(10);
                 MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.PlayerDisconnectedWrongClientVersion), SessionID));
                 return;

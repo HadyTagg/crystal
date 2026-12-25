@@ -7,6 +7,11 @@ dotnet run -c Release --project Tests/Bichon
 dotnet run -c Release --project Tests/GuildTerritory
 dotnet run -c Release --project Tests/ItemSecurity
 dotnet run -c Release --project Tests/ServerReliability
+dotnet run -c Release --project Tests/CellStorage
+dotnet run -c Release --project Tests/SpawnSelection
+dotnet run -c Release --project Tests/NetworkPerformance
+dotnet run -c Release --project Tests/SpatialQueries
+dotnet run -c Release --project Tests/IdlePerformance
 dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contained false -o "$env:TEMP\Crystal-BuildCheck"
 ```
 
@@ -17,7 +22,7 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,
-real accounts or an opened game socket. Its 57 checks cover the real request
+real accounts or an opened game socket. Its 62 checks cover the real request
 dispatcher with unknown map metadata, invalid hero selection, unsupported
 ranking categories and negative or overflowing market-page requests; ordinary
 map, hero, ranking and two-page market replies are also checked. Synthetic
@@ -25,13 +30,87 @@ monster workers exercise two healthy cycles, stop while parked, an injected
 worker exception, bounded cycle and join timeouts, and restart refusal when
 shutdown is unsafe. Temporary account files exercise snapshot identity, same-second
 backups, staging/backup/serialization failures, retry and shutdown sequencing,
-normal account loading and missing-primary recovery refusal.
+normal account loading and missing-primary recovery refusal. The idle worker
+gate is also exercised with login/status connections, a player and return to
+zero sessions.
 
 See [reliability and recovery](../docs/project-layout.md#reliability-and-recovery)
 for the operational behavior. Run these checks alongside the Bichon, guild
 territory and item security suites on any change to the game loop or storage.
 A passing synthetic worker test does not demonstrate stability in a busy live
 world, and the Windows build check is separate from playing connected clients.
+
+## Server performance
+
+These checks cover changes without relaxing native gameplay timers, changing
+visibility or changing protocol 2. Keep a baseline build at `420a4b3f` (before
+the performance work), and compare using the same Release SDK and workload.
+Benchmark timing is reported rather than used as a flaky CI threshold.
+
+- [CellStorage](CellStorage/Program.cs) checks ordered, isolated cell contents,
+  duplicate and missing removal diagnostics and reuse. `-- --benchmark` reports
+  five-run median allocation, retained memory, construction and scans over
+  800,000 cells at 0% and 1% occupancy; copy the test folder to the baseline
+  checkout for the equivalent benchmark (benchmark mode only).
+- [SpawnSelection](SpawnSelection/Program.cs) compares the old full-list filter
+  to the actual cached-grid selection on three bundled maps and synthetic
+  cases, preserving inclusive bounds, exact order and seeded choices. It
+  prints both timings in the same process.
+- [NetworkPerformance](NetworkPerformance/Program.cs) compares bytes with the
+  original framing, test-receives split headers and bodies, checks real loopback
+  version negotiation, ordered keepalives, maximum-size frames and malformed
+  input. `-- --benchmark` adds identical batched send/receive workload medians.
+  Copy it to the baseline checkout and use `-p:DefineConstants=BASELINE -- --benchmark`.
+- [SpatialQueries](SpatialQueries/Program.cs) verifies original join order,
+  exact 16/24/32-tile ranges, dense and sparse layouts, per-viewer NPC visibility,
+  hidden/observer actors, map transfers and disconnect/rejoin. `-- --benchmark`
+  uses actual dispatch and monster-nearby checks with synthetic player
+  positions, not network latency. Copy the folder to baseline for comparison.
+- [IdlePerformance](IdlePerformance/README.md) measures actual worker slices
+  with synthetic monsters in connected and empty-session scenarios; no AI
+  workload is simulated. Check actual world CPU separately.
+- [WorldPerformance](WorldPerformance/README.md) boots the actual full seed on
+  a disposable loopback-only copy and measures startup, process memory and
+  no-client idle CPU. Do not run it in `Jev` or a deployed world.
+
+### 25 December 2026 lab measurements
+
+Release .NET 8.0.428, Linux cloud lab, same seed and default two monster
+partitions for the world runs. Baseline `420a4b3f`. Lab timings vary with host
+load; these figures are not production performance or network-latency claims.
+
+| Workload | Baseline | Candidate | Change |
+| --- | ---: | ---: | ---: |
+| 800,000 fresh cells, allocation (five-run median) | 57.60 MB | 32.00 MB | 44.4% lower |
+| 800,000 cells, 1% occupied | 58.05 MB | 32.90 MB | 43.3% lower |
+| Bichon spawn candidate stage, 360 rows | 329.58 ms | 40.85 ms | 8.1× faster |
+| 3 real maps, total spawn stage medians | 611.46 ms | 151.87 ms | 4.0× faster |
+| 5,000 × 256 outgoing packet batch allocation | 1,206.92 MB | 81.88 MB | 93.2% lower |
+| 2,000 × 512 incoming packet batch allocation | 3,217.73 MB | 345.20 MB | 89.3% lower |
+| 100,000 × 4 incoming packet batch allocation | 125.60 MB | 105.60 MB | 15.9% lower |
+| 20,000 synthetic idle monsters, average 2s CPU | 3,360 ms | 1,610 ms | 52.1% lower |
+| 100,000 actor broadcasts + 10,000 moves, 256 players | 540.34 ms | 63.10 ms | 88.3% less time |
+| 100,000 actor broadcasts + 10,000 moves, 1,024 players | 2,452.36 ms | 131.93 ms | 94.6% less time |
+| 100,000 monster proximity checks, 1,024 players | 153.40 ms | 21.57 ms | 85.9% less time |
+
+Full-world boot loaded 463 maps, 22,182,917 tiles and 6,341 respawn rows in both
+builds, with 76,222–76,225 monsters after settling. Two runs per build, 5s
+settling and 15s idle sample per run; averages below (GB/MB are decimal).
+
+| Metric | Baseline | Candidate |
+| --- | ---: | ---: |
+| Startup wall time | 14.28 s (13.30–15.25) | 9.02 s (6.95–11.08) |
+| Startup managed allocation | 4.90 GB | 3.97 GB |
+| Process RSS after settling | 3.25 GB | 2.51 GB |
+| Process CPU during 15s no-client sample | 20.26 s (18.79–21.73) | 20.55 s (20.54–20.55) |
+
+The whole-world RAM reduction is approximately 742 MB (22.8%); startup took
+about 37% less wall time and allocated 19% less managed memory. The synthetic
+idle-scheduler CPU reduction did **not** translate into a demonstrated
+whole-world idle CPU reduction in these short samples. Crowded-map benchmarks
+measure dispatch and query work, not live player capacity. Do not add or
+multiply the individual percentages. Test real connected players and a longer
+soak before promotion.
 
 ## GM login persistence
 

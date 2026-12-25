@@ -36,7 +36,13 @@ namespace Server.MirObjects
         public override Point CurrentLocation
         {
             get { return Info.CurrentLocation; }
-            set { Info.CurrentLocation = value; }
+            set
+            {
+                if (this is PlayerObject player)
+                    MapPlayerCollection.SetLocation(player, value);
+                else
+                    Info.CurrentLocation = value;
+            }
         }
         public override MirDirection Direction
         {

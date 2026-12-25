@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using Server.MirNetwork;
 using Server;
 using Server.MirDatabase;
 using Server.MirEnvir;
@@ -77,9 +79,32 @@ internal static class MonsterWorkerChecks
                 check(a.Calls == 0 && b.Calls == 0, "Monster workers do not process before a dispatched slice");
                 check(Cycle(normal, 2000) == null && a.Calls == 1 && b.Calls == 1,
                     "Healthy monster cycle services both partitions before returning");
+                var idleMode = typeof(MobThread).GetField("ThrottleIdle", PrivateInstance);
+                bool Throttled() => normal.MobThreads.All(p => (bool)idleMode.GetValue(p));
+                check(Throttled(), "An empty world enables no-work monster pass yielding");
+
                 a.OperateTime = b.OperateTime = 0;
                 check(Cycle(normal, 2000) == null && a.Calls == 2 && b.Calls == 2,
                     "Next monster cycle does not lose the completion pulse");
+
+                // A connected session (even before character login) must keep the
+                // original full-speed scheduler. These are disposable sentinels;
+                // no actual network or connection handler is used here.
+                normal.Connections.Add((MirConnection)RuntimeHelpers.GetUninitializedObject(typeof(MirConnection)));
+                a.OperateTime = b.OperateTime = 0;
+                check(Cycle(normal, 2000) == null && !Throttled() && a.Calls == 3 && b.Calls == 3,
+                    "A game connection restores the original unthrottled scheduler");
+                normal.Connections.Clear();
+                normal.StatusConnections.Add((MirStatusConnection)RuntimeHelpers.GetUninitializedObject(typeof(MirStatusConnection)));
+                check(Cycle(normal, 2000) == null && !Throttled(),
+                    "A status connection also disables idle yielding");
+                normal.StatusConnections.Clear();
+                normal.Players.Add((PlayerObject)RuntimeHelpers.GetUninitializedObject(typeof(PlayerObject)));
+                check(Cycle(normal, 2000) == null && !Throttled(),
+                    "A player in the world also disables idle yielding");
+                normal.Players.Clear();
+                check(Cycle(normal, 2000) == null && Throttled(),
+                    "Idle yielding resumes when all sessions and players have left");
             }
             finally
             {

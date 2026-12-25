@@ -7,7 +7,7 @@
 | [Shared](../Shared/) | Packet framing, enums, data types and serialisation shared by the C# projects |
 | [Jev](../Jev/) | Fresh-install seed. Preserve exact bytes, paths, case and line endings |
 | [Bichon](../Bichon/) | Setup, [script manifest](../Bichon/scripts.json) and [reviewed NPC scripts](../Bichon/NPCs/) embedded by [Server.Library](../Server/Server.Library.csproj) |
-| [Tests](../Tests/README.md) | Seed, migration, territory, item and server reliability regression checks |
+| [Tests](../Tests/README.md) | Seed, migration, territory, item, server reliability and performance checks |
 | [Client](../Client/), [LibraryEditor](../LibraryEditor/), [LibraryViewer](../LibraryViewer/), patchers and [reference notes](reference/) | Upstream C# behaviour and format references. The [Godot project](https://github.com/HadyTagg/mir/tree/test) owns remastered play and the two reference archives |
 
 ## World changes
@@ -98,3 +98,35 @@ not character travel. There is no login-teleport checkbox.
 - Run [ServerReliability](../Tests/README.md#server-reliability) and the
   existing suite before deployment. This is targeted hardening, not a
   guarantee that every exception, I/O failure or concurrency defect is covered.
+
+## Server performance
+
+- [Cell storage](../Server/MirEnvir/Map.cs) exposes a non-null ordered read-only
+  object view; unoccupied cells share an immutable empty view. The first add
+  creates private storage and empty used cells retain it to avoid allocation
+  churn. Collision, ordering and diagnostics remain unchanged. Memory savings
+  depend on occupancy and diminish as more cells have been visited.
+- Spawn-area selection searches the original x-major/y-minor cached walkable
+  list by bounds, rather than filtering the entire map for each respawn. It
+  retains the exact inclusive candidates and ordering for native RNG choices.
+- The hardened monster scheduler briefly waits after an entire no-work pass
+  only when no players, game connections or status connections are present.
+  Existing operate deadlines and worker fault/stop barriers remain in force;
+  connected-player scheduling is unthrottled. No AI or respawn interval is changed.
+- [MapPlayerCollection](../Server/MirEnvir/MapPlayerCollection.cs) maintains map
+  join order and activates 32-tile spatial buckets at 64 players (drops them
+  at 48). Position assignments update membership and bucket state. Nearby
+  broadcasts use ordered pooled candidates, then the original exact ranges and
+  per-viewer rules. Small/dense or inconsistent membership uses the list path.
+  Monster proximity uses an indexed broad phase on busy maps; the 16-tile
+  gameplay, 24-tile presentation and 32-tile monster wake ranges are unchanged.
+- [Packet framing](../Shared/Packet.cs) writes into a connection-owned send
+  batch; incoming frames read through one bounded connection buffer with a
+  single compaction for a partial tail. Packet bytes, IDs, order, version and
+  compressed-frame compatibility are unchanged; malformed sub-header lengths
+  disconnect instead of pinning the input buffer. No shared mutable buffers or
+  packet caching. The legacy partial asynchronous-send behavior is unchanged.
+
+Run the [performance checks](../Tests/README.md#server-performance) as well as
+existing regression and Windows build checks. Lab measurements are not a
+claim of live multiplayer capacity, latency or overnight stability.
