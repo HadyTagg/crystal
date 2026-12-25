@@ -7,7 +7,7 @@
 | [Shared](../Shared/) | Packet framing, enums, data types and serialisation shared by the C# projects |
 | [Jev](../Jev/) | Fresh-install seed. Preserve exact bytes, paths, case and line endings |
 | [Bichon](../Bichon/) | Setup, [script manifest](../Bichon/scripts.json) and [reviewed NPC scripts](../Bichon/NPCs/) embedded by [Server.Library](../Server/Server.Library.csproj) |
-| [Tests](../Tests/README.md) | Seed, migration, territory and item regression checks |
+| [Tests](../Tests/README.md) | Seed, migration, territory, item and server reliability regression checks |
 | [Client](../Client/), [LibraryEditor](../LibraryEditor/), [LibraryViewer](../LibraryViewer/), patchers and [reference notes](reference/) | Upstream C# behaviour and format references. The [Godot project](https://github.com/HadyTagg/mir/tree/test) owns remastered play and the two reference archives |
 
 ## World changes
@@ -73,3 +73,28 @@ locations and its configured no-reconnect maps.
 
 The GUI's Game Master Effect checkbox controls the GM buff's visibility,
 not character travel. There is no login-teleport checkbox.
+
+## Reliability and recovery
+
+- Unknown map metadata, invalid alternate hero indices, unsupported rankings
+  and negative or overflowing market page requests are rejected before unsafe
+  access or state mutation. The wire format, version 2 requirement and normal
+  gameplay replies are unchanged.
+- Each monster worker acknowledges each scheduled slice and publishes any
+  failure before completion. The main loop waits on a coordinated barrier
+  with a bounded timeout. A worker exception is reported and triggers a
+  controlled server stop; an active worker is never interrupted or allowed
+  to mutate the world during cleanup and account saves. If a blocked worker
+  cannot join, stop listeners, retain the last durable saves and require a
+  manual process restart rather than attempt an unsafe in-process restart.
+- The account database still uses the existing byte format. Periodic saves
+  serialize a snapshot on the game thread, stage and flush it to a file next
+  to the primary, retain a completed previous-account backup and replace
+  the primary only once the new snapshot is ready. Failed saves release the
+  save gate, log the error, preserve the existing primary, and allow retry.
+  If the primary is absent but prior staging, previous or dated backup
+  artifacts exist, startup refuses to silently make an empty account
+  database. Verify and restore the appropriate backup offline before starting.
+- Run [ServerReliability](../Tests/README.md#server-reliability) and the
+  existing suite before deployment. This is targeted hardening, not a
+  guarantee that every exception, I/O failure or concurrency defect is covered.

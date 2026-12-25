@@ -12,6 +12,8 @@ Use the [client baseline](https://github.com/HadyTagg/mir/blob/test/docs/project
 
 Crystal validates requests and owns accounts, saves, movement, collision, transitions, visibility, combat, rewards, inventory, transactions, quests, guilds and territory. Godot owns input, presentation and feedback from confirmed state. Implement approved rule changes, fixes and new mechanics in this fork and include them in the standard publish. Keep existing installations safe on repeat loads.
 
+Protect the authoritative game loop and saved characters from malformed requests, worker failure and interrupted account saves; follow the [server reliability and recovery rules](project-layout.md#reliability-and-recovery).
+
 Prioritise gaps observed in connected play. Check trade interruptions, shared loot and harvesting, full inventories, settlement and eligibility with ordinary player permissions. Verify quest prerequisites and territory access against the actual server clock and saved state. Consult [connected evidence](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) before treating an untested case as a defect.
 
 ## Bichon dialogue and labels

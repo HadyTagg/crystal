@@ -1008,13 +1008,15 @@ namespace Server.MirObjects
         }
         public void CheckMapInfo(MapInfo mapInfo)
         {
+            if (Connection == null) return;
             if (!Connection.WorldMapSetupSent)
             {
                 Enqueue(new S.WorldMapSetupInfo { Setup = Settings.WorldMapSetup, TeleportToNPCCost = Settings.TeleportToNPCCost });
                 Connection.WorldMapSetupSent = true;
             }
 
-            if (Connection.SentMapInfo.Contains(mapInfo)) return;
+            // A stale or unknown map index is not a valid metadata request.
+            if (mapInfo == null || Connection.SentMapInfo.Contains(mapInfo)) return;
 
             var map = Envir.GetMap(mapInfo.Index);
             if (map == null) return;
@@ -8436,7 +8438,11 @@ namespace Server.MirObjects
 
         public void MarketPage(int page)
         {
-            if (Dead || Envir.Time < SearchTime) return;
+            if (page < 0 || Dead || Envir.Time < SearchTime) return;
+
+            // Compute the page offset without overflowing a signed wire-request value.
+            long offset = (long)page * 10;
+            if (offset > int.MaxValue) return;
 
             if (MarketPanelType != MarketPanelType.GameShop)
             {
@@ -8465,8 +8471,9 @@ namespace Server.MirObjects
 
             for (int i = 0; i < 10; i++)
             {
-                if (i + page * 10 >= Search.Count) break;
-                listings.Add(Search[i + page * 10]);
+                long index = offset + i;
+                if (index >= Search.Count) break;
+                listings.Add(Search[(int)index]);
             }
 
             foreach (var listing in listings)
@@ -9795,7 +9802,8 @@ namespace Server.MirObjects
 
         public void ChangeHero(int index)
         {
-            if (Info.Heroes.Length <= index) return;
+            // The current hero occupies slot 0; selection requests address alternate slots.
+            if (Info.Heroes == null || index <= 0 || index >= Info.Heroes.Length) return;
             bool respawn = Info.HeroSpawned;
 
             if (Hero != null)

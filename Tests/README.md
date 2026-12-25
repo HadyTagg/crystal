@@ -6,12 +6,32 @@ Run from the repository root with the .NET 8 SDK. Use the candidate `test` revis
 dotnet run -c Release --project Tests/Bichon
 dotnet run -c Release --project Tests/GuildTerritory
 dotnet run -c Release --project Tests/ItemSecurity
+dotnet run -c Release --project Tests/ServerReliability
 dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contained false -o "$env:TEMP\Crystal-BuildCheck"
 ```
 
 - [Bichon](Bichon/Program.cs) checks the [bundled seed](Bichon/Seed.cs), all database map filenames using Windows case-insensitive lookup, database upgrade, repeat loads, custom starts, James, all 46 Bichon bindings, 44 embedded dialogue replacements and ten court menus. It copies the required inputs to a temporary workspace. Run without an external Jev argument to include the seed checksum and all ten [world dialogue repairs](../Bichon/README.md#world-dialogue-repairs). These cases check stock, prepared and custom files, reload Harry’s 18 potion offers and parse the 22 help pages with Crystal’s NPC loader. [Service checks](Bichon/ServiceChecks.cs) cover the Pillar route, guild directory, rent, travel permissions and TimeStonePiece counter. [Placement checks](Bichon/PlacementChecks.cs) verify [the stock fixes](../Bichon/PLACEMENTS.md) against real grids and exercise the saved database, conflicting destinations and operator overrides.
 - [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks including refinement. It verifies the material ID before the deposit receipt, cancellation with a full Bag, refused submissions and collections, and both outcomes of checking a weapon.
 - For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
+
+## Server reliability
+
+[ServerReliability](ServerReliability/Program.cs) runs without a live world,
+real accounts or an opened game socket. Its 57 checks cover the real request
+dispatcher with unknown map metadata, invalid hero selection, unsupported
+ranking categories and negative or overflowing market-page requests; ordinary
+map, hero, ranking and two-page market replies are also checked. Synthetic
+monster workers exercise two healthy cycles, stop while parked, an injected
+worker exception, bounded cycle and join timeouts, and restart refusal when
+shutdown is unsafe. Temporary account files exercise snapshot identity, same-second
+backups, staging/backup/serialization failures, retry and shutdown sequencing,
+normal account loading and missing-primary recovery refusal.
+
+See [reliability and recovery](../docs/project-layout.md#reliability-and-recovery)
+for the operational behavior. Run these checks alongside the Bichon, guild
+territory and item security suites on any change to the game loop or storage.
+A passing synthetic worker test does not demonstrate stability in a busy live
+world, and the Windows build check is separate from playing connected clients.
 
 ## GM login persistence
 

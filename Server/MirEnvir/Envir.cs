@@ -23,7 +23,8 @@ namespace Server.MirEnvir
         public long EndTime = 0;
         public LinkedList<MapObject> ObjectsList = new LinkedList<MapObject>();
         public LinkedListNode<MapObject> _current = null;
-        public bool Stop = false;
+        // Worker is idle until the main loop schedules its next slice.
+        public bool Stop = true;
     }
     public class RandomProvider
     {
@@ -85,7 +86,8 @@ namespace Server.MirEnvir
         public DateTime Now =>
             _startTime.AddMilliseconds(Time);
 
-        public bool Running { get; private set; }
+        private volatile bool _running;
+        public bool Running { get => _running; private set => _running = value; }
 
 
         private static uint _objectID;
@@ -99,7 +101,7 @@ namespace Server.MirEnvir
 
         public RandomProvider Random = new RandomProvider();
 
-        private Thread _thread;
+        private volatile Thread _thread;
         private TcpListener _listener;
         private bool StatusPortEnabled = true;
         public List<MirStatusConnection> StatusConnections = new List<MirStatusConnection>();
@@ -137,7 +139,9 @@ namespace Server.MirEnvir
         public int GuildCount; //This shouldn't be needed?? -> remove in the future
 
         //Live Info
-        public bool Saving = false;
+        // The account file is shared by the editor and game environments.
+        private static readonly SemaphoreSlim AccountSaveGate = new SemaphoreSlim(1, 1);
+        public volatile bool Saving = false;
         public List<Map> MapList = new List<Map>();
         public List<SafeZoneInfo> StartPoints = new List<SafeZoneInfo>();
         public List<ItemInfo> StartItems = new List<ItemInfo>();
@@ -156,6 +160,9 @@ namespace Server.MirEnvir
 
         //multithread vars
         readonly object _locker = new object();
+        private const int MonsterWorkerTimeoutMilliseconds = 10000;
+        private Exception _monsterWorkerFailure;
+        private volatile bool _monsterWorkerShutdownFailed;
         public MobThread[] MobThreads = new MobThread[Settings.ThreadLimit];
         private readonly Thread[] MobThreading = new Thread[Settings.ThreadLimit];
         public int SpawnMultiplier = 1;//set this to 2 if you want double spawns (warning this can easily lag your server far beyond what you imagine)
@@ -1996,6 +2003,7 @@ namespace Server.MirEnvir
 
         private void WorkLoop()
         {
+            bool workersStopped = false;
             try
             {
                 Time = Stopwatch.ElapsedMilliseconds;
@@ -2026,9 +2034,11 @@ namespace Server.MirEnvir
                 if (canstartserver != "true")
                 {
                     MessageQueue.Enqueue(canstartserver);
-                    StopEnvir();
-                    _thread = null;
-                    Stop();
+                    workersStopped = StopMonsterWorkers();
+                    if (workersStopped)
+                        StopEnvir();
+                    else
+                        StopListenersAfterWorkerTimeout();
                     return;
                 }
 
@@ -2049,6 +2059,7 @@ namespace Server.MirEnvir
                     http = new HttpServer();
                     http.Start();
                 }
+                Exception loopFailure = null;
                 try
                 {
                     while (Running)
@@ -2099,20 +2110,8 @@ namespace Server.MirEnvir
 
                         if (Settings.Multithreaded)
                         {
-                            for (var j = 1; j < MobThreads.Length; j++)
-                            {
-                                var Info = MobThreads[j];
-
-                                if (!Info.Stop) continue;
-                                Info.EndTime = Time + 10;
-                                Info.Stop = false;
-                            }
-                            lock (_locker)
-                            {
-                                Monitor.PulseAll(_locker); //changing a blocking condition. (this makes the threads wake up!)
-                            }
-                            //run the first loop in the main thread so the main thread automaticaly 'halts' until the other threads are finished
-                            ThreadLoop(MobThreads[0]);
+                            RunMonsterCycle();
+                            if (!Running) break;
                         }
 
                         var TheEnd = false;
@@ -2181,20 +2180,35 @@ namespace Server.MirEnvir
                 }
                 catch (Exception ex)
                 {
+                    loopFailure = ex;
+                    var line = new StackTrace(ex, true).GetFrame(0)?.GetFileLineNumber() ?? 0;
+                    MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.InnerWorkloopErrorLine), line, ex));
+                }
+
+                // Never disconnect players, clear the world or save while a monster
+                // worker may still be changing it, including the exceptional path.
+                workersStopped = StopMonsterWorkers();
+                if (!workersStopped)
+                {
+                    StopListenersAfterWorkerTimeout();
+                    return;
+                }
+
+                StopHttpService();
+                // A concurrently requested stop can make the main loop exit
+                // before it observes a worker fault. Preserve that diagnostic.
+                if (loopFailure == null && Volatile.Read(ref _monsterWorkerFailure) is Exception workerFailure)
+                {
+                    loopFailure = workerFailure;
+                    MessageQueue.Enqueue(workerFailure);
+                }
+                if (loopFailure != null)
+                {
                     lock (Connections)
                     {
                         for (var i = Connections.Count - 1; i >= 0; i--)
                             Connections[i].SendDisconnect(3);
                     }
-
-                    // Get stack trace for the exception with source file information
-                    var st = new StackTrace(ex, true);
-                    // Get the top stack frame
-                    var frame = st.GetFrame(0);
-                    // Get the line number from the stack frame
-                    var line = frame.GetFileLineNumber();
-
-                    MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.InnerWorkloopErrorLine), line, ex));
                 }
 
                 StopNetwork();
@@ -2215,77 +2229,184 @@ namespace Server.MirEnvir
                 MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.OuterWorkloopErrorLine), line, ex));
             }
 
-            _thread = null;
+            finally
+            {
+                // Also release workers if startup or cleanup failed before the
+                // normal stop path could run. Do not retry a timed-out join.
+                try
+                {
+                    if (!workersStopped && !_monsterWorkerShutdownFailed && !StopMonsterWorkers())
+                        StopListenersAfterWorkerTimeout();
+                }
+                finally
+                {
+                    _thread = null;
+                }
+            }
         }
 
-        private void ThreadLoop(MobThread Info)
+        // A slice processes the native round-robin list, including the original
+        // pet exclusion; scheduling/exception handling is separate.
+        private void ProcessMonsterStep(MobThread info)
         {
-            Info.Stop = false;
+            if (info._current == null)
+            {
+                info._current = info.ObjectsList.First;
+                if (info._current == null) return;
+            }
 
+            var next = info._current.Next;
+            if (info._current == info.ObjectsList.Last)
+            {
+                next = info.ObjectsList.First;
+                info.LastRunTime = (info.LastRunTime + (Time - info.StartTime)) / 2;
+                info.StartTime = Time;
+            }
+            if (Time > info._current.Value.OperateTime && info._current.Value.Master == null)
+            {
+                info._current.Value.Process();
+                info._current.Value.SetOperateTime();
+            }
+            info._current = next;
+        }
+
+        private void ThrowIfMonsterWorkerFailed()
+        {
+            var failure = Volatile.Read(ref _monsterWorkerFailure);
+            if (failure != null)
+                throw new InvalidOperationException("Monster worker failed; stopping Crystal safely.", failure);
+        }
+
+        private void RunMonsterCycle(int timeoutMilliseconds = MonsterWorkerTimeoutMilliseconds)
+        {
+            var deadline = Stopwatch.ElapsedMilliseconds + timeoutMilliseconds;
+            lock (_locker)
+            {
+                ThrowIfMonsterWorkerFailed();
+                if (!Running) return;
+                for (var j = 1; j < MobThreads.Length; j++)
+                {
+                    var info = MobThreads[j];
+                    if (!info.Stop)
+                        throw new InvalidOperationException($"Monster worker {j} is not idle before dispatch.");
+                    info.EndTime = Time + 10;
+                    info.Stop = false;
+                }
+                Monitor.PulseAll(_locker);
+            }
+
+            // The main thread owns partition zero. Other world operations must
+            // not begin until every background partition has completed.
+            var primary = MobThreads[0];
+            while (Running)
+            {
+                ThrowIfMonsterWorkerFailed();
+                ProcessMonsterStep(primary);
+                lock (_locker)
+                {
+                    ThrowIfMonsterWorkerFailed();
+                    bool complete = true;
+                    for (int j = 1; j < MobThreads.Length; j++)
+                        if (!MobThreads[j].Stop) { complete = false; break; }
+                    if (complete || !Running) return;
+                    if (Stopwatch.ElapsedMilliseconds >= deadline)
+                        throw new TimeoutException("Monster workers did not complete their scheduled slice.");
+                    // An empty partition has no primary work; avoid a hot spin.
+                    if (primary._current == null)
+                        Monitor.Wait(_locker, 1);
+                }
+            }
+        }
+
+        private void ThreadLoop(MobThread info)
+        {
             try
             {
-                var stopping = false;
-                if (Info._current == null)
-                    Info._current = Info.ObjectsList.First;
-                stopping = Info._current == null;
-
-                while (Running)
+                while (true)
                 {
-                    if (Info._current == null)
-                        Info._current = Info.ObjectsList.First;
-                    else
-                    {
-                        var next = Info._current.Next;
-
-                        //if we reach the end of our list > go back to the top (since we are running threaded, we dont want the system to sit there for xxms doing nothing)
-                        if (Info._current == Info.ObjectsList.Last)
-                        {
-                            next = Info.ObjectsList.First;
-                            Info.LastRunTime = (Info.LastRunTime + (Time - Info.StartTime)) / 2;
-                            //Info.LastRunTime = (Time - Info.StartTime) /*> 0 ? (Time - Info.StartTime) : Info.LastRunTime */;
-                            Info.StartTime = Time;
-                        }
-                        if (Time > Info._current.Value.OperateTime)
-                        {
-                            if (Info._current.Value.Master == null) //since we are running multithreaded, dont allow pets to be processed (unless you constantly move pets into their map appropriate thead)
-                            {
-                                Info._current.Value.Process();
-                                Info._current.Value.SetOperateTime();
-                            }
-                        }
-                        Info._current = next;
-                    }
-
-                    //if it's the main thread > make it loop till the subthreads are done, else make it stop after 'endtime'
-                    if (Info.Id == 0)
-                    {
-                        stopping = true;
-                        for (var x = 1; x < MobThreads.Length; x++)
-                        {
-                            if (MobThreads[x].Stop == false)
-                            {
-                                stopping = false;
-                            }
-                        }
-                        if (!stopping) continue;
-                        Info.Stop = stopping;
-                        return;
-                    }
-
-                    if (Stopwatch.ElapsedMilliseconds <= Info.EndTime || !Running) continue;
-                    Info.Stop = true;
                     lock (_locker)
                     {
-                        while (Info.Stop) Monitor.Wait(_locker);
+                        while (Running && info.Stop && Volatile.Read(ref _monsterWorkerFailure) == null)
+                            Monitor.Wait(_locker);
+                        if (!Running || Volatile.Read(ref _monsterWorkerFailure) != null) return;
+                    }
+
+                    do
+                    {
+                        ProcessMonsterStep(info);
+                    } while (Running && Volatile.Read(ref _monsterWorkerFailure) == null &&
+                             Stopwatch.ElapsedMilliseconds <= info.EndTime);
+
+                    lock (_locker)
+                    {
+                        info.Stop = true;
+                        Monitor.PulseAll(_locker);
                     }
                 }
             }
             catch (Exception ex)
             {
-                if (ex is ThreadInterruptedException) return;
-
-                MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.ThreadLoopError), ex));
+                // Publish the error before reporting completion. Otherwise the
+                // main loop can dispatch another cycle to a dead worker.
+                if (Running || ex is not ThreadInterruptedException)
+                {
+                    Interlocked.CompareExchange(ref _monsterWorkerFailure,
+                        new InvalidOperationException($"Monster worker {info.Id} failed.", ex), null);
+                }
             }
+            finally
+            {
+                lock (_locker)
+                {
+                    info.Stop = true;
+                    Monitor.PulseAll(_locker);
+                }
+            }
+        }
+
+        private void SignalMonsterWorkersStop()
+        {
+            lock (_locker)
+            {
+                Running = false;
+                Monitor.PulseAll(_locker);
+            }
+        }
+
+        private bool StopMonsterWorkers(int timeoutMilliseconds = MonsterWorkerTimeoutMilliseconds)
+        {
+            SignalMonsterWorkersStop();
+            var deadline = Stopwatch.ElapsedMilliseconds + timeoutMilliseconds;
+            for (int j = 1; j < MobThreading.Length; j++)
+            {
+                var worker = MobThreading[j];
+                if (worker == null || !worker.IsAlive) continue;
+                var remaining = (int)Math.Max(0, deadline - Stopwatch.ElapsedMilliseconds);
+                if (!worker.Join(remaining))
+                {
+                    _monsterWorkerShutdownFailed = true;
+                    MessageQueue.Enqueue($"Monster worker {j} did not stop. World cleanup and saving are unsafe; " +
+                                         "server stopped accepting connections. Restart the server process manually.");
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private void StopListenersAfterWorkerTimeout()
+        {
+            // A genuinely blocked worker cannot be safely killed from C#. Do
+            // not run normal disconnect handlers or save a mutating world.
+            _listener?.Stop();
+            _StatusPort?.Stop();
+            StopHttpService();
+        }
+
+        private static void StopHttpService()
+        {
+            // External Stop() and WorkLoop cleanup must not dispose the same
+            // CancellationTokenSource twice.
+            Interlocked.Exchange(ref http, null)?.Stop();
         }
 
         private void AdjustLights()
@@ -2550,18 +2671,48 @@ namespace Server.MirEnvir
 
         public void SaveAccounts()
         {
-            while (Saving)
-                Thread.Sleep(1);
-
+            AccountSaveGate.Wait();
+            Saving = true;
             try
             {
-                using (var stream = File.Create(AccountPath + "n"))
-                    SaveAccounts(stream);
-                if (File.Exists(AccountPath))
-                    File.Move(AccountPath, AccountPath + "o");
-                File.Move(AccountPath + "n", AccountPath);
-                if (File.Exists(AccountPath + "o"))
-                    File.Delete(AccountPath + "o");
+                // Stage the complete snapshot without modifying the current database.
+                WriteAccountFile(Path.GetFullPath(AccountPath), Path.GetFullPath(AccountsBackUpPath),
+                    Now, SaveAccounts, false);
+            }
+            catch (Exception ex)
+            {
+                MessageQueue.Enqueue(ex);
+            }
+            finally
+            {
+                EndAccountSave();
+            }
+        }
+
+        private void EndAccountSave()
+        {
+            Saving = false;
+            AccountSaveGate.Release();
+        }
+
+        private static void EnsureAccountFileOrFresh(string accountPath, string backupDirectory)
+        {
+            if (File.Exists(accountPath)) return;
+
+            // An interrupted old-version save may have moved the only good database
+            // away. Never silently create an empty account database in that case.
+            if (File.Exists(accountPath + "n") || Directory.Exists(accountPath + "n") ||
+                File.Exists(accountPath + "o") || Directory.Exists(accountPath + "o") ||
+                (Directory.Exists(backupDirectory) && Directory.EnumerateFiles(backupDirectory, "Accounts *.bak").Any()))
+                throw new IOException("Account database is missing but save or backup files exist. " +
+                    "Restore the correct account database from a verified backup before starting.");
+        }
+
+        private static void DeleteUncommittedAccountFile(string path)
+        {
+            try
+            {
+                if (File.Exists(path)) File.Delete(path);
             }
             catch (Exception ex)
             {
@@ -2569,9 +2720,70 @@ namespace Server.MirEnvir
             }
         }
 
+        private static void CreateAccountBackup(string accountPath, string backupDirectory, DateTime time)
+        {
+            Directory.CreateDirectory(backupDirectory);
+            var fileName = $"Accounts {time:yyyy-MM-dd HH-mm-ss}";
+            var backup = Path.Combine(backupDirectory, fileName + ".bak");
+            if (File.Exists(backup) || Directory.Exists(backup))
+                backup = Path.Combine(backupDirectory, fileName + "-" + Guid.NewGuid().ToString("N") + ".bak");
+
+            // An incomplete backup is never published under a .bak name.
+            var temporary = Path.Combine(backupDirectory, Guid.NewGuid().ToString("N") + ".tmp");
+            var owned = false;
+            try
+            {
+                using (var source = File.OpenRead(accountPath))
+                using (var destination = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    owned = true;
+                    source.CopyTo(destination);
+                    destination.Flush(true);
+                }
+                File.Move(temporary, backup);
+                owned = false;
+            }
+            finally
+            {
+                if (owned) DeleteUncommittedAccountFile(temporary);
+            }
+        }
+
+        private static void WriteAccountFile(string accountPath, string backupDirectory,
+            DateTime backupTime, Action<Stream> writeSnapshot, bool createBackup)
+        {
+            EnsureAccountFileOrFresh(accountPath, backupDirectory);
+            var hadPrimary = File.Exists(accountPath);
+            var temporary = accountPath + "n";
+            var owned = false;
+            try
+            {
+                using (var stream = new FileStream(temporary, FileMode.Create, FileAccess.Write, FileShare.None))
+                {
+                    owned = true;
+                    writeSnapshot(stream);
+                    stream.Flush(true);
+                }
+
+                // The previous primary stays at its original path until the new
+                // file has been fully written and (for periodic saves) backed up.
+                if (createBackup && hadPrimary)
+                    CreateAccountBackup(accountPath, backupDirectory, backupTime);
+
+                // Both paths are in the same directory. The overwrite rename
+                // replaces the primary in one operation, without a missing-file gap.
+                File.Move(temporary, accountPath, overwrite: hadPrimary);
+                owned = false;
+            }
+            finally
+            {
+                if (owned) DeleteUncommittedAccountFile(temporary);
+            }
+        }
+
         private void SaveAccounts(Stream stream)
         {
-            using (var writer = new BinaryWriter(stream))
+            using (var writer = new BinaryWriter(stream, new System.Text.UTF8Encoding(false, true), leaveOpen: true))
             {
                 writer.Write(Version);
                 writer.Write(CustomVersion);
@@ -2770,53 +2982,52 @@ namespace Server.MirEnvir
 
         public void BeginSaveAccounts()
         {
-            if (Saving) return;
-
+            if (!AccountSaveGate.Wait(0)) return;
             Saving = true;
 
-
-            using (var mStream = new MemoryStream())
-            {
-                if (File.Exists(AccountPath))
-                {
-                    if (!Directory.Exists(AccountsBackUpPath)) Directory.CreateDirectory(AccountsBackUpPath);
-                    var fileName =
-                        $"Accounts {Now.Year:0000}-{Now.Month:00}-{Now.Day:00} {Now.Hour:00}-{Now.Minute:00}-{Now.Second:00}.bak";
-                    if (File.Exists(Path.Combine(AccountsBackUpPath, fileName))) File.Delete(Path.Combine(AccountsBackUpPath, fileName));
-                    File.Move(AccountPath, Path.Combine(AccountsBackUpPath, fileName));
-                }
-
-                SaveAccounts(mStream);
-                var fStream = new FileStream(AccountPath + "n", FileMode.Create);
-
-                var data = mStream.ToArray();
-                fStream.BeginWrite(data, 0, data.Length, EndSaveAccounts, fStream);
-            }
-        }
-
-        private void EndSaveAccounts(IAsyncResult result)
-        {
-            var fStream = result.AsyncState as FileStream;
             try
             {
-                if (fStream != null)
+                // Serialize on the calling game thread; only the immutable
+                // snapshot is handed to a worker for disk I/O.
+                var accountPath = Path.GetFullPath(AccountPath);
+                var backupDirectory = Path.GetFullPath(AccountsBackUpPath);
+                var backupTime = Now;
+                byte[] data;
+                using (var snapshot = new MemoryStream())
                 {
-                    var oldfilename = fStream.Name.Substring(0, fStream.Name.Length - 1);
-                    var newfilename = fStream.Name;
-                    fStream.EndWrite(result);
-                    fStream.Dispose();
-                    if (File.Exists(oldfilename))
-                        File.Move(oldfilename, oldfilename + "o");
-                    File.Move(newfilename, oldfilename);
-                    if (File.Exists(oldfilename + "o"))
-                        File.Delete(oldfilename + "o");
+                    SaveAccounts(snapshot);
+                    data = snapshot.ToArray();
+                }
+
+                if (!ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    try
+                    {
+                        WriteAccountFile(accountPath, backupDirectory, backupTime,
+                            stream => stream.Write(data, 0, data.Length), true);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageQueue.Enqueue(ex);
+                    }
+                    finally
+                    {
+                        EndAccountSave();
+                    }
+                }))
+                    throw new InvalidOperationException("Could not queue account save.");
+            }
+            catch (Exception ex)
+            {
+                try
+                {
+                    MessageQueue.Enqueue(ex);
+                }
+                finally
+                {
+                    EndAccountSave();
                 }
             }
-            catch (Exception)
-            {
-            }
-
-            Saving = false;
         }
 
         public bool LoadDB()
@@ -2964,6 +3175,7 @@ namespace Server.MirEnvir
             {
                 if (!File.Exists(AccountPath))
                 {
+                    EnsureAccountFileOrFresh(AccountPath, AccountsBackUpPath);
                     SaveAccounts();
                 }
 
@@ -3259,7 +3471,13 @@ namespace Server.MirEnvir
         public void Start()
         {
             if (Running || _thread != null) return;
+            if (_monsterWorkerShutdownFailed)
+            {
+                MessageQueue.Enqueue("Previous monster worker shutdown timed out. Restart the server process before starting another world.");
+                return;
+            }
 
+            Volatile.Write(ref _monsterWorkerFailure, null);
             Running = true;
 
             _thread = new Thread(WorkLoop) { IsBackground = true };
@@ -3268,29 +3486,11 @@ namespace Server.MirEnvir
 
         public void Stop()
         {
-            Running = false;
+            // WorkLoop joins the cooperatively-woken workers before touching
+            // the world. Interrupting an active worker could cut a game action in half.
+            SignalMonsterWorkersStop();
 
-            lock (_locker)
-            {
-                // changing a blocking condition. (this makes the threads wake up!)
-                Monitor.PulseAll(_locker);
-            }
-
-            //simply intterupt all the mob threads if they are running (will give an invisible error on them but fastest way of getting rid of them on shutdowns)
-            for (var i = 1; i < MobThreading.Length; i++)
-            {
-                if (MobThreads[i] != null)
-                {
-                    MobThreads[i].EndTime = Time + 9999;
-                }
-                if (MobThreading[i] != null &&
-                    MobThreading[i].ThreadState != System.Threading.ThreadState.Stopped && MobThreading[i].ThreadState != System.Threading.ThreadState.Unstarted)
-                {
-                    MobThreading[i].Interrupt();
-                }
-            }
-
-            http?.Stop();
+            StopHttpService();
 
             while (_thread != null)
                 Thread.Sleep(1);
@@ -5192,10 +5392,11 @@ namespace Server.MirEnvir
 
         public void GetRanking(MirConnection con, byte RankType, int RankIndex, bool OnlineOnly)
         {
-            if (RankType > 6) return;
+            // Rank zero is the overall list; class ranks are 1 through RankClass.Length.
+            if (RankType > RankClass.Length || RankType >= OnlineRankingCount.Length) return;
             List<RankCharacterInfo> listings = RankType == 0 ? RankTop : RankClass[RankType - 1];
 
-            if (RankIndex >= listings.Count || RankIndex < 0) return;
+            if (listings == null || RankIndex >= listings.Count || RankIndex < 0) return;
 
             S.Rankings p = new S.Rankings
             {
