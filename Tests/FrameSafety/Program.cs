@@ -29,7 +29,7 @@ static byte[] LegacyFrame(Packet packet)
 
 Packet[] incoming =
 {
-    new C.ClientVersion { VersionHash = new byte[] { 1, 2, 3 }, ProtocolVersion = 2 },
+    new C.ClientVersion { VersionHash = new byte[] { 1, 2, 3 }, ProtocolVersion = C.ClientVersion.CurrentProtocolVersion },
     new C.KeepAlive { Time = 13 },
     new C.Run { Direction = MirDirection.Up },
     new C.Attack { RequestID = 9, Direction = MirDirection.Down },

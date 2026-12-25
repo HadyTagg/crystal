@@ -11,7 +11,7 @@ namespace ClientPackets
 
         public byte[] VersionHash;
         // Advance on incompatible wire changes in both Mir and Crystal.
-        public const ushort CurrentProtocolVersion = 2;
+        public const ushort CurrentProtocolVersion = 3;
         public ushort ProtocolVersion;
 
         protected override void ReadPacket(BinaryReader reader)

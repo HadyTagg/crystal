@@ -23,6 +23,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Bichon.Tests" />
     <InternalsVisibleTo Include="SendPump.Tests" />
+    <InternalsVisibleTo Include="EffectiveAttributes.Tests" />
     <EmbeddedResource Include="../Bichon/placements.json;../Bichon/quest-links.json;../Bichon/npc-openings.json;../Bichon/Quests/*.txt;../Bichon/scripts.json;../Bichon/world-scripts.json;../Bichon/world-prose.json;../Bichon/world-system-prose.json;../Bichon/world-quest-prose.json;../Bichon/NPCs/**/*.txt"
                       LogicalName="Bichon.%(Filename)%(Extension)" WithCulture="false" />
   </ItemGroup>

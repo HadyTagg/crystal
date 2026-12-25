@@ -74,6 +74,40 @@ locations and its configured no-reconnect maps.
 The GUI's Game Master Effect checkbox controls the GM buff's visibility,
 not character travel. There is no login-teleport checkbox.
 
+
+### Required owner effective attributes (protocol 3)
+
+Crystal and Mir now require protocol 3 via the unchanged
+`C.ClientVersion` digest + UInt16 version field. A mismatched older client
+(or a new client against an older server) receives result 2 before
+authentication/gameplay. There is no feature advertisement, subscription,
+extra round trip or optional legacy mode. The existing handshake and
+all prior gameplay packet layouts remain unchanged apart from the required
+version value.
+
+S281 **EffectiveAttributes** is owner-only and non-observable: uint32 ObjectID,
+uint16 row count (0–256), then strictly ascending byte `Stat` / signed int32
+value rows. Omitted rows are zero. This is the entire final authoritative
+`HumanObject.Stats` table after skills, equipment, sockets, sets, personal/guild
+buffs, rate modifiers and caps; HP, MP, bag/hand/wear capacities are values from
+the same table. It is not a damage prediction or a source-specific delta.
+The first snapshot follows the owner's UserInformation, including after
+relog. The connection checks the queued marker still belongs to the current
+player; observers never get it. A client accepts only the current identity
+and clears on logout/disconnect.
+
+The existing RefreshStats completion path triggers an entered player's
+publisher; unchanged values are allocation-free comparisons. One normal send
+queue marker coalesces updates until serialization; pending rows can be reused,
+but a handed-off snapshot is immutable. Reverting to the last transmitted
+state before flush emits no data. No per-tick polling, new stat calculation,
+database write or client requests on window opening. Current vital amounts
+remain on their existing packets. Display effective totals and real capacities;
+raw buff contributions and independent class/gear figures must not be presented
+as additive post-cap totals. Gameplay rates, attack timing and save format
+are unchanged. Deploy matching Mir and Crystal builds together.
+
+
 ## Reliability and recovery
 
 - Unknown map metadata, invalid alternate hero indices, unsupported rankings

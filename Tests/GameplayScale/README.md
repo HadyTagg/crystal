@@ -1,7 +1,7 @@
 # Synthetic gameplay scale (disposable loopback world)
 
 This is not a production load test and must never run against an existing game
-world. It starts the actual Crystal engine, authenticates native protocol-2
+world. It starts the actual Crystal engine, authenticates native matching-protocol
 TCP clients, creates one disposable account and male Warrior per connection,
 enters the native starting district, and sends deterministic walk requests.
 
@@ -29,6 +29,8 @@ creates accounts, so a second run needs another fresh temporary copy.
 Arguments: sample seconds (5–120), maximum clients (1–200, default 200), and
 walk pace milliseconds (400–2000, default 800). The default run starts 100
 players, measures them, then admits 100 more and measures 200 together.
+With protocol 3, all clients verify the initial owner/capacity snapshot and any subsequent reports automatically. The baseline harness still works with older matching protocol builds. Every movement uses native requests.
+
 A 500ms pace intentionally stresses the native 600ms successful-move cooldown;
 do not confuse deferred action confirmations with raw server/network latency.
 
@@ -109,3 +111,22 @@ peak inbound packets two. No errors, disconnects or unexpected position
 changes occurred. The original reset was not reproduced with the corrected
 fixture; its specific cause remains unknown. The stress latency includes
 native action deferral and is not a measure of unthrottled networking.
+
+
+## Required protocol 3 owner snapshot (five-second cloud sample)
+
+Same fresh seed and 800ms pacing, 463 maps and approximately 76,230 monsters.
+Every client received exactly one initial 50-byte S281 frame matching the
+authoritative owner, with no repeated frames during movement.
+
+| Population | Native joins | Snapshot matches / frames | Walk confirmations | Legal / corrections | Position parity | p50 / p95 / p99 / max (ms) |
+|---:|---:|---:|---:|---:|---:|---|
+| 100 | 100 | 100 / 100 | 600 / 600 | 181 / 419 | 100 / 100 | 12.62 / 20.30 / 24.44 / 26.53 |
+| 200 | 200 | 200 / 200 | 1,200 / 1,200 | 269 / 931 | 200 / 200 | 12.17 / 21.70 / 26.59 / 31.29 |
+
+No unexpected movement, errors or disconnects. At 200 players, sampled tick
+p95/max was 29/32ms and peak queued send/inbound packets were 6/2.
+This short native movement sample validates initial attributes and unchanged
+movement traffic; the focused EffectiveAttributes benchmark separately
+measures changing buffs and coalescing on 100/200 players. The samples are
+not equivalent-duration latency comparisons to the earlier protocol-2 runs.

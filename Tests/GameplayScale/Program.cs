@@ -23,7 +23,7 @@ Settings.Load();
 Settings.IPAddress = "127.0.0.1";
 Settings.Port = 0;
 Settings.StartHTTPService = false;
-Settings.CheckVersion = false; // disposable seed has no approved client executable; protocol 2 still checked
+Settings.CheckVersion = false; // disposable seed has no approved client executable; mandatory protocol still checked
 Settings.MaxUser = 250;
 if (args[1] == "--prepare")
 {
@@ -47,6 +47,7 @@ int sampleSeconds = int.Parse(args[1]);
 if (sampleSeconds < 5 || sampleSeconds > 120) throw new ArgumentException("Sample seconds 5–120.");
 int maxClients = args.Length > 2 ? int.Parse(args[2]) : 200;
 int paceMs = args.Length > 3 ? int.Parse(args[3]) : 800;
+var checkAttributes = C.ClientVersion.CurrentProtocolVersion >= 3;
 if(paceMs<400||paceMs>2000)throw new ArgumentException("Pace 400–2000 ms.");
 if (maxClients < 1 || maxClients > 200) throw new ArgumentException("1–200 clients.");
 var envir = Envir.Main;
@@ -102,7 +103,7 @@ try
         while (clients.Count < target)
         {
             var batch = Enumerable.Range(clients.Count, Math.Min(10, target - clients.Count))
-                .Select(i => new Bot(i, port, peerIds)).ToArray();
+                .Select(i => new Bot(i, port, peerIds, checkAttributes)).ToArray();
             clients.AddRange(batch);
             await Task.WhenAll(batch.Select(bot => bot.Join()));
             await Drain();
@@ -147,11 +148,17 @@ try
         // Compare client-authoritative last confirmed location to engine's actual
         // position after all outstanding commands completed.
         await Task.Delay(100);
-        int positionMatches = 0;
+        int positionMatches = 0, attributeMatches = 0;
         foreach (var bot in clients)
         {
             var player = envir.Players.SingleOrDefault(p => p.ObjectID == bot.ObjectId);
             if (player != null && player.CurrentLocation == bot.Location) positionMatches++;
+            if (checkAttributes && player != null &&
+                (bot.ReceivesAttributes
+                    ? bot.AttributeFrames > 0 && bot.AttributeOwner == player.ObjectID &&
+                      bot.AttributeHP == player.Stats[Stat.HP] && bot.AttributeMP == player.Stats[Stat.MP]
+                    : bot.AttributeFrames == 0))
+                attributeMatches++;
         }
         await Drain();
         Console.WriteLine(JsonSerializer.Serialize(new { phase = "active", target, nativeJoins = clients.Count,
@@ -163,7 +170,11 @@ try
             peakSendHighWaterBytes=highProperty==null?(long?)null:maxHighWater,
             peakQueuedPackets=queuedProperty==null?(long?)null:maxQueued,
             peakInboundPackets=inboundProperty==null?(long?)null:maxInbound,
-            receivedBytes=clients.Sum(c=>c.PhaseReceivedBytes), monsters=envir.MonsterCount, failures=clients.Where(c=>c.Failure!=null).Select(c=>c.Failure).ToArray(),
+            receivedBytes=clients.Sum(c=>c.PhaseReceivedBytes),
+            attributeMatches = checkAttributes ? attributeMatches : (int?)null,
+            attributeReceivers = clients.Count(c=>c.ReceivesAttributes),
+            attributeFrames = clients.Sum(c=>c.AttributeFrames),
+            attributeBytes = clients.Sum(c=>c.AttributeBytes), monsters=envir.MonsterCount, failures=clients.Where(c=>c.Failure!=null).Select(c=>c.Failure).ToArray(),
             p50Ms = Percentile(.5), p95Ms = Percentile(.95), p99Ms = Percentile(.99), maxMs = samples.Length==0 ? -1 : samples[^1],
             elapsedSeconds = elapsed / 1000, cpuMs = (process.TotalProcessorTime-cpu).TotalMilliseconds,
             rssBefore, rssAfter=process.WorkingSet64, managedBytes=GC.GetTotalMemory(false),
@@ -171,6 +182,7 @@ try
             tickSampleMaxMs=ticks.Max(), tickSampleP95Ms=ticks.Order().ElementAt((int)(.95*(ticks.Count-1))),
             errors=faults.Count, alive=clients.Count(c=>c.Alive) }));
         if (samples.Length != target * commandsPerBot || unexpected != 0 || positionMatches != target ||
+            (checkAttributes && attributeMatches != target) ||
             !envir.Running || envir.PlayerCount != target || clients.Any(c => !c.Alive || c.Failure != null) || faults.Count != 0)
             throw new InvalidOperationException($"Active sample invariant failed. {string.Join(" ", faults.Take(5))}. Recent diagnostics: {string.Join(" ",diagnostics.TakeLast(10))}");
     }
@@ -209,9 +221,19 @@ sealed class Bot : IDisposable
     public List<double> CorrectedMs {get;} = new();
     public long PeerMoves => Interlocked.Read(ref peerMoves);
     public long Accepted, Corrected, Unexpected;
-    public Bot(int number,int port,ConcurrentDictionary<uint,byte> peerIds)
+    public bool ReceivesAttributes {get;}
+    public long AttributeFrames=>Interlocked.Read(ref attributeFrames);
+    public long AttributeBytes=>Interlocked.Read(ref attributeBytes);
+    long attributeFrames,attributeBytes;
+    public uint AttributeOwner {get;private set;}
+    public int AttributeHP {get;private set;}
+    public int AttributeMP {get;private set;}
+    // Additive wire opcodes, use numeric IDs so normal benchmark still
+    // compiles against pre-feature protocol-2 baseline libraries.
+    const short EffectiveAttributes=281;
+    public Bot(int number,int port,ConcurrentDictionary<uint,byte> peerIds,bool receiveAttributes=false)
     {
-        this.number=number; this.port=port; this.peerIds=peerIds;
+        this.number=number; this.port=port; this.peerIds=peerIds; ReceivesAttributes=receiveAttributes;
         account=$"LabAcct{number:D3}";
         socket=new TcpClient(new IPEndPoint(IPAddress.Parse($"127.0.0.{number+2}"),0));
         socket.NoDelay=true;
@@ -254,7 +276,7 @@ sealed class Bot : IDisposable
         stream=socket.GetStream();
         readerTask=ReadLoop();
         await Expect(ServerPacketIds.Connected);
-        await Send(new C.ClientVersion { VersionHash=new byte[16], ProtocolVersion=2 });
+        await Send(new C.ClientVersion { VersionHash=new byte[16], ProtocolVersion=C.ClientVersion.CurrentProtocolVersion });
         var version=await Expect(ServerPacketIds.ClientVersion);
         if(version.Bytes[0]!=1) throw new InvalidOperationException($"Bot {number} version declined.");
         await Send(new C.NewAccount { AccountID=account, Password=password, BirthDate=new DateTime(1990,1,1) });
@@ -275,6 +297,12 @@ sealed class Bot : IDisposable
         reader.ReadByte();reader.ReadByte();reader.ReadUInt16();
         lock(gate) location=new Point(reader.ReadInt32(),reader.ReadInt32());
         peerIds.TryAdd(ObjectId,0);
+        if(ReceivesAttributes)
+        {
+            var attributes=await Expect((ServerPacketIds)EffectiveAttributes);
+            if(BitConverter.ToUInt32(attributes.Bytes)!=ObjectId)
+                throw new InvalidOperationException("Initial snapshot has wrong owner.");
+        }
         keepaliveTask=Keepalive();
     }
     public void ResetCounters()
@@ -323,6 +351,28 @@ sealed class Bot : IDisposable
                 if(len<0)throw new InvalidDataException("Bad server frame");
                 await stream.ReadExactlyAsync(payload.AsMemory(0,len),cancel.Token);
                 Interlocked.Add(ref receivedBytes,len+4);
+                if(id==EffectiveAttributes)
+                {
+                    if(!ReceivesAttributes || len<6)
+                        throw new InvalidDataException("Unsolicited or short attributes packet.");
+                    uint owner=BitConverter.ToUInt32(payload);
+                    int count=BitConverter.ToUInt16(payload,4);
+                    if(count>256 || len!=6+5*count || ObjectId!=0 && owner!=ObjectId)
+                        throw new InvalidDataException("Invalid owner attributes shape.");
+                    int previous=-1,hp=0,mp=0;
+                    for(int row=0;row<count;row++)
+                    {
+                        int at=6+row*5,key=payload[at],value=BitConverter.ToInt32(payload,at+1);
+                        if(key<=previous||value==0)throw new InvalidDataException("Invalid attributes row.");
+                        if(key==12)hp=value;
+                        if(key==13)mp=value;
+                        previous=key;
+                    }
+                    AttributeOwner=owner; AttributeHP=hp; AttributeMP=mp;
+                    Interlocked.Increment(ref attributeFrames); Interlocked.Add(ref attributeBytes,len+4);
+                    control.Writer.TryWrite(new Frame(id,payload.AsSpan(0,len).ToArray()));
+                    continue;
+                }
                 if(id==Id(ServerPacketIds.ObjectWalk)||id==Id(ServerPacketIds.ObjectRun))
                 {
                     uint actor=BitConverter.ToUInt32(payload,0);

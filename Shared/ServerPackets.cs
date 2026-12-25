@@ -60,6 +60,46 @@ namespace ServerPackets
             writer.Write(Result);
         }
     }
+    // A complete owner-only sparse snapshot of the final server Stats table.
+    // Never share the mutable HumanObject.Stats dictionary with the send queue.
+    public sealed class EffectiveAttributes : Packet
+    {
+        public uint ObjectID;
+        public KeyValuePair<Stat, int>[] Values = Array.Empty<KeyValuePair<Stat, int>>();
+        public override short Index => (short)ServerPacketIds.EffectiveAttributes;
+        public override bool Observable => false;
+
+        protected override void ReadPacket(BinaryReader reader)
+        {
+            ObjectID = reader.ReadUInt32();
+            int count = reader.ReadUInt16();
+            if (count > 256 || reader.BaseStream.Length - reader.BaseStream.Position != count * 5)
+                throw new InvalidDataException("Invalid effective attributes size.");
+            Values = new KeyValuePair<Stat, int>[count];
+            int previous = -1;
+            for (int i = 0; i < count; i++)
+            {
+                int stat = reader.ReadByte();
+                int value = reader.ReadInt32();
+                if (stat <= previous || value == 0)
+                    throw new InvalidDataException("Invalid effective attribute row.");
+                Values[i] = new KeyValuePair<Stat, int>((Stat)stat, value);
+                previous = stat;
+            }
+        }
+
+        protected override void WritePacket(BinaryWriter writer)
+        {
+            writer.Write(ObjectID);
+            writer.Write(checked((ushort)Values.Length));
+            foreach (var row in Values)
+            {
+                writer.Write((byte)row.Key);
+                writer.Write(row.Value);
+            }
+        }
+    }
+
     public sealed class Disconnect : Packet
     {
         public override short Index

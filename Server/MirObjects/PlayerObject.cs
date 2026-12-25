@@ -204,6 +204,20 @@ namespace Server.MirObjects
         internal object MapMembershipSync => LazyInitializer.EnsureInitialized(ref _mapMembershipSync);
         internal MapPlayerCollection MapMembership;
 
+        private bool _effectiveAttributesReady;
+        private EffectiveAttributesPublisher _effectiveAttributes;
+
+        internal void PublishEffectiveAttributes()
+        {
+            if (!_effectiveAttributesReady || Connection == null ||
+                Connection.Stage != GameStage.Game || !ReferenceEquals(Connection.Player, this))
+                return;
+
+            _effectiveAttributes ??= new EffectiveAttributesPublisher();
+            if (_effectiveAttributes.Offer(ObjectID, Stats))
+                Connection.Enqueue(new EffectiveAttributesFlush(this, _effectiveAttributes));
+        }
+
         public PlayerObject() { }
 
         public PlayerObject(CharacterInfo info, MirConnection connection) : base(info, connection) { }
@@ -1187,6 +1201,10 @@ namespace Server.MirObjects
             GetItemInfo(Connection);
             GetMapInfo(Connection);
             GetUserInfo(Connection);
+            // Protocol 3 is mandatory. Every accepted owner gets the initial
+            // final snapshot following UserInformation, with no client polling.
+            _effectiveAttributesReady = true;
+            PublishEffectiveAttributes();
 
             Spawned();
 

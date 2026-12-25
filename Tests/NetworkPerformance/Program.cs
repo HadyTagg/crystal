@@ -39,7 +39,7 @@ Packet[] outgoing =
 };
 Packet[] incoming =
 {
-    new C.ClientVersion { VersionHash = new byte[] { 0, 2, 5, 7 }, ProtocolVersion = 2 },
+    new C.ClientVersion { VersionHash = new byte[] { 0, 2, 5, 7 }, ProtocolVersion = C.ClientVersion.CurrentProtocolVersion },
     new C.Walk { Direction = (MirDirection)3 },
     new C.Run { Direction = (MirDirection)6 },
     new C.Attack { RequestID = 931, Direction = (MirDirection)1 },

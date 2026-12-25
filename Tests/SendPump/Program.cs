@@ -122,14 +122,14 @@ static void TerminalOrdering()
     {
         try
         {
-            Send(peer, new C.ClientVersion { ProtocolVersion = 65534, VersionHash = new byte[] {1} });
+            Send(peer, new C.ClientVersion { ProtocolVersion = 2, VersionHash = new byte[] {1} });
             // Wait for actual decoder to queue the version; Process then seals
             // the outgoing queue without bypassing the greeting.
             WaitUntil(() =>
             {
                 connection.Process();
                 return connection.Disconnecting;
-            }, "Wrong version wasn't rejected");
+            }, "Previous protocol 2 was not rejected");
             var expected = Frame(new S.Connected()).Concat(Frame(new S.ClientVersion { Result = 2 })).ToArray();
             Check(Read(peer, expected.Length).SequenceEqual(expected), "Version rejection ordered and exact");
         }

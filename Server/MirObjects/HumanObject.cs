@@ -1777,6 +1777,10 @@ namespace Server.MirObjects
             AttackSpeed = 1400 - ((Stats[Stat.AttackSpeed] * 60) + Math.Min(370, (Level * 14)));
 
             if (AttackSpeed < 550) AttackSpeed = 550;
+
+            // Stats is now the authoritative combined, capped result. Do not
+            // recompute or poll for display; only entered protocol-3 players publish.
+            if (this is PlayerObject player) player.PublishEffectiveAttributes();
         }
         public virtual void RefreshGuildBuffs() { }
 

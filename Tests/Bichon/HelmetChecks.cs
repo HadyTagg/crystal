@@ -24,8 +24,8 @@ internal static class HelmetChecks
             var hello = new C.ClientVersion { VersionHash = hash, ProtocolVersion = C.ClientVersion.CurrentProtocolVersion };
             var current = hello.GetPacketBytes().ToArray();
             check(current.Length == 26 && BitConverter.ToInt32(current, 4) == hash.Length &&
-                  current[8..^2].SequenceEqual(hash) && current[^2..] is [2, 0],
-                "Append protocol 2 as a little-endian UInt16 outside the approved hash");
+                  current[8..^2].SequenceEqual(hash) && current[^2..] is [3, 0],
+                "Append protocol 3 as a little-endian UInt16 outside the approved hash");
 
             byte Result(params byte[] suffix)
             {
@@ -37,13 +37,13 @@ internal static class HelmetChecks
             foreach (bool compare in new[] { true, false })
             {
                 Settings.CheckVersion = compare;
-                check(Result(2, 0) == 1, "Accept the current wire version with an approved digest");
-                check(Result() == 2 && Result(2) == 2 && Result(2, 0, 0) == 2 && Result(2, 0, 0, 0) == 2,
+                check(Result(3, 0) == 1, "Accept the current wire version with an approved digest");
+                check(Result() == 2 && Result(3) == 2 && Result(3, 0, 0) == 2 && Result(3, 0, 0, 0) == 2,
                     "Reject missing, truncated and oversized protocol fields");
-                check(Result(0, 0) == 2 && Result(1, 0) == 2 && Result(3, 0) == 2 && Result(0, 2) == 2,
+                check(Result(0, 0) == 2 && Result(1, 0) == 2 && Result(2, 0) == 2 && Result(4, 0) == 2 && Result(0, 3) == 2,
                     "Reject reserved, old, newer and byte-swapped wire versions");
                 current[8]++;
-                check(Result(2, 0) == (compare ? 0 : 1) && Result() == 2,
+                check(Result(3, 0) == (compare ? 0 : 1) && Result() == 2,
                     "Keep hash checking independent and report protocol mismatches first");
                 current[8]--;
             }

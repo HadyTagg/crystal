@@ -11,6 +11,7 @@ dotnet run -c Release --project Tests/CellStorage
 dotnet run -c Release --project Tests/SpawnSelection
 dotnet run -c Release --project Tests/DoorIndex
 dotnet run -c Release --project Tests/NetworkPerformance
+dotnet run -c Release --project Tests/EffectiveAttributes -- --benchmark
 dotnet run -c Release --project Tests/SendPump
 dotnet run -c Release --project Tests/FrameSafety
 dotnet run -c Release --project Tests/InboundQueue
@@ -96,6 +97,43 @@ Benchmark timing is reported rather than used as a flaky CI threshold.
 - [WorldPerformance](WorldPerformance/README.md) boots the actual full seed on
   a disposable loopback-only copy and measures startup, process memory and
   no-client idle CPU. Do not run it in `Jev` or a deployed world.
+
+### Effective owner attributes
+
+[EffectiveAttributes](EffectiveAttributes/Program.cs) exercises the actual
+native RefreshStats path, caps/rates, active and expired/paused buffs, debuffs,
+broken and equipped gear, passive skills, paired set, level growth, character
+replacement, owner-only packets, signed sparse serialization, duplicate and
+burst coalescing. The optional five-run median benchmark runs 120 simulated
+one-second rounds with 100/200 players, comparing native refresh with no publisher (baseline seam)
+against mandatory protocol-3 refresh and real snapshot serialization; it does not
+include socket delay or live player behavior. Normal mode changes one buff
+per player per 12 seconds; burst mode changes five times per player per
+round before the existing send queue drains once.
+
+| Population / load | Native baseline CPU / protocol-3 CPU | Baseline / protocol-3 allocated | Protocol-3 frames / bytes over 120s |
+| --- | --- | --- | --- |
+| 100 normal | 40 / 40ms | 19.68 / 20.63MB | 1,000 / 67,500 (0.563KB/s) |
+| 200 normal | 70 / 80ms | 46.27 / 54.27MB | 2,000 / 135,000 (1.125KB/s) |
+| 100 burst | 130 / 200ms | 119.55 / 149.32MB | 12,000 / 840,000 (7KB/s) |
+| 200 burst | 340 / 380ms | 239.10 / 298.63MB | 24,000 / 1,680,000 (14KB/s) |
+
+Synthetic CPU timing is coarse (process CPU) and not a promise of live
+capacity. At 200, the allocation increases were about 8MB/120s normal and
+59.5MB/120s burst (about 67KB/s and 496KB/s respectively); one pending row
+array is reused during a burst, and further allocation profiling would be
+appropriate if real gameplay exhibits frequent changes. Unchanged refreshes
+emit zero frames. No polling was added to the game loop.
+
+The full disposable [GameplayScale](GameplayScale/README.md) fixture detects
+the required protocol and, for version 3, validates owner/capacity snapshots
+for every TCP client. The previous protocol-2 experimental mixed mode was
+not published; old clients are now rejected before login. In the five-second
+protocol-3 run, all 100/200 players’ initial snapshots matched, exactly one
+50-byte frame each, with no repeated snapshots during walking. All 600/1,200
+commands resolved and all final positions matched; p95 was 20.30/21.70ms.
+The 104 focused authoritative-attribute checks passed.
+
 
 ### 25 December 2026 lab measurements
 
@@ -299,7 +337,7 @@ The Python command generates an optional dialogue fixture for the Godot replay. 
 
 ## Remote helmet checks
 
-The bundled Bichon run includes [helmet checks](Bichon/HelmetChecks.cs) for the [required client revision](../docs/project-vision.md#remote-helmets-on-test), field order, unchanged hero payload, Jev aliases, swaps, breakage, repair, removal and the 24-tile appearance broadcast. Use a private server with version checking enabled for live acceptance. Confirm a missing or mismatched protocol revision gives result 2 with the correct digest. With protocol 2, check that a wrong digest gives result 0 and the approved digest gives result 1. The in-memory test also verifies that switching off executable checks cannot bypass the protocol requirement. With two updated ordinary clients in sight, equip BronzeHelmet, swap to SpiritHelmet and remove it. Re-enter view and sign back in with the helmet worn and again after removal. Check that a refused equip leaves both views unchanged.
+The bundled Bichon run includes [helmet checks](Bichon/HelmetChecks.cs) for the [required client revision](../docs/project-vision.md#remote-helmets-on-test), field order, unchanged hero payload, Jev aliases, swaps, breakage, repair, removal and the 24-tile appearance broadcast. Use a private server with version checking enabled for live acceptance. Confirm a missing or mismatched protocol revision gives result 2 with the correct digest. With protocol 3, check that a wrong digest gives result 0 and the approved digest gives result 1. The in-memory test also verifies that switching off executable checks cannot bypass the protocol requirement. With two updated ordinary clients in sight, equip BronzeHelmet, swap to SpiritHelmet and remove it. Re-enter view and sign back in with the helmet worn and again after removal. Check that a refused equip leaves both views unchanged.
 
 ## Stock route checks
 

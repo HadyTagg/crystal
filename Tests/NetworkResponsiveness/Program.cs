@@ -85,7 +85,7 @@ static async Task Measure(int clients, bool fragment)
             var stream = peer.GetStream();
             var token = deadline.Token;
             await Expect(stream, Frame(new S.Connected()), token);
-            await stream.WriteAsync(Frame(new C.ClientVersion { VersionHash = new byte[] { 0, 2, 5, 7 }, ProtocolVersion = 2 }), token);
+            await stream.WriteAsync(Frame(new C.ClientVersion { VersionHash = new byte[] { 0, 2, 5, 7 }, ProtocolVersion = C.ClientVersion.CurrentProtocolVersion }), token);
             await Expect(stream, Frame(new S.ClientVersion { Result = 1 }), token);
             Interlocked.Increment(ref completedHandshakes);
             if (Volatile.Read(ref completedHandshakes) == clients) ready.TrySetResult();

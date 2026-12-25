@@ -418,6 +418,14 @@ namespace Server.MirNetwork
                     while (data.Length < SendBatchBytes && queue.TryDequeue(out Packet packet))
                     {
                         Interlocked.Decrement(ref _queuedSendPackets);
+                        if (packet is EffectiveAttributesFlush attributes)
+                        {
+                            // A marker holds no wire payload. Coalesce every
+                            // change until this existing send pass and never
+                            // send a departed character's pending snapshot.
+                            packet = Stage == GameStage.Game && ReferenceEquals(Player, attributes.Owner)
+                                ? attributes.Publisher.Take() : null;
+                        }
                         packet?.WriteFramedPacket(writer);
                     }
                     if (data.Length == 0) continue;
@@ -1120,6 +1128,7 @@ namespace Server.MirNetwork
 
             Stage = GameStage.Login;
         }
+
         private void ClientKeepAlive(C.KeepAlive p)
         {
             Enqueue(new S.KeepAlive

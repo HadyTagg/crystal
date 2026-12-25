@@ -1713,6 +1713,7 @@ public enum ServerPacketIds : short
     StorageUnlockResult,
     StoragePasswordResult,
     MeleeAttackResult,
+    EffectiveAttributes = 281,
 }
 
 public enum ClientPacketIds : short
