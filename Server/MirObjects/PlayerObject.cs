@@ -1841,7 +1841,7 @@ namespace Server.MirObjects
 
                             NPC.CheckVisible(this);
 
-                            if (NPC.VisibleLog[Info.Index] && NPC.Visible) Enqueue(ob.GetInfo(), c);
+                            if (NPC.CanShowTo(this)) Enqueue(ob.GetInfo(), c);
                         }
                         else
                         {
@@ -8027,7 +8027,7 @@ namespace Server.MirObjects
 
                 ob.CheckVisible(this);
 
-                if (!ob.VisibleLog[Info.Index] || !ob.Visible) return;
+                if (!ob.CanShowTo(this)) return;
 
                 var scriptID = NPCScriptID;
                 if (objectID != NPCObjectID || key == NPCScript.MainKey)
@@ -11434,7 +11434,7 @@ namespace Server.MirObjects
                 npc = CurrentMap.NPCs[i];
                 break;
             }
-            if (npc == null || !npc.VisibleLog.TryGetValue(Info.Index, out bool visible) || !visible || !npc.Visible) return;
+            if (npc == null || !npc.HasVisibleEntryFor(this)) return;
 
             if (!info.CanAccept(this))
             {
@@ -11531,7 +11531,7 @@ namespace Server.MirObjects
                 npc = CurrentMap.NPCs[i];
                 break;
             }
-            if (npc == null || !npc.VisibleLog.TryGetValue(Info.Index, out bool visible) || !visible || !npc.Visible) return;
+            if (npc == null || !npc.HasVisibleEntryFor(this)) return;
 
             List<UserItem> rewardItems = new List<UserItem>();
 

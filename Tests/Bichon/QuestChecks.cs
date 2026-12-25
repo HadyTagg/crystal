@@ -267,6 +267,25 @@ internal static class QuestChecks
         player.Info.Level = 16;
 
         Visit(37);
+        // The previous sight log is not authority after a player loses an
+        // eligibility flag. Normal dialogue and quest entry stay inaccessible.
+        var giver = npcs[37];
+        int originalGiverFlag = giver.Info.FlagNeeded, testFlag = Globals.FlagIndexCount - 1;
+        bool originalFlag = player.Info.Flags[testFlag];
+        giver.Info.FlagNeeded = testFlag;
+        player.Info.Flags[testFlag] = false;
+        giver.VisibleLog[player.Info.Index] = true;
+        int priorResponses = player.Packets.OfType<S.NPCResponse>().Count();
+        player.CallNPC(giver.ObjectID, NPCScript.MainKey);
+        check(player.Packets.OfType<S.NPCResponse>().Count() == priorResponses && !giver.VisibleLog[player.Info.Index],
+            "Stale positive NPC sight cannot open flag-ineligible dialogue");
+        giver.VisibleLog[player.Info.Index] = true;
+        player.AcceptQuest(22);
+        check(!Active(22), "Stale positive NPC sight cannot accept a flag-ineligible quest");
+        giver.Info.FlagNeeded = originalGiverFlag;
+        player.Info.Flags[testFlag] = originalFlag;
+        Visit(37);
+
         player.AcceptQuest(26);
         check(!Active(26), "Refuse Antidote before native prerequisite completion");
         player.Info.Level = 5;
@@ -361,6 +380,20 @@ internal static class QuestChecks
                 check(Active(id), $"Quest {id} does not resolve through a visible non-recipient");
             }
             Visit(finish);
+            if (id == 22)
+            {
+                var receiver = npcs[finish];
+                int originalReceiverFlag = receiver.Info.FlagNeeded;
+                bool restoreFlag = player.Info.Flags[testFlag];
+                receiver.Info.FlagNeeded = testFlag;
+                player.Info.Flags[testFlag] = false;
+                receiver.VisibleLog[player.Info.Index] = true;
+                player.FinishQuest(id, def.SelectRewards.Count > 0 ? 0 : -1);
+                check(Active(id), "Stale positive NPC sight cannot hand in a flag-ineligible quest");
+                receiver.Info.FlagNeeded = originalReceiverFlag;
+                player.Info.Flags[testFlag] = restoreFlag;
+                Visit(finish);
+            }
             player.FinishQuest(id, def.SelectRewards.Count > 0 ? 0 : -1);
             check(!Active(id) && player.CompletedQuests.Count(x => x == id) == 1,
                 $"Quest {id} completes once with the expected recipient");

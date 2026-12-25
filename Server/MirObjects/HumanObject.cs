@@ -2457,7 +2457,7 @@ namespace Server.MirObjects
                     if (ob.Race == ObjectType.Merchant && Race == ObjectType.Player)
                     {
                         NPCObject NPC = (NPCObject)ob;
-                        if (!NPC.Visible || !NPC.VisibleLog[Info.Index]) continue;
+                        if (!NPC.CanShowTo((PlayerObject)this)) continue;
                     }
                     else
                     {
@@ -2595,7 +2595,7 @@ namespace Server.MirObjects
                         if (ob.Race == ObjectType.Merchant && Race == ObjectType.Player)
                         {
                             NPCObject NPC = (NPCObject)ob;
-                            if (!NPC.Visible || !NPC.VisibleLog[Info.Index]) continue;
+                            if (!NPC.CanShowTo((PlayerObject)this)) continue;
                         }
                         else
                             if (!ob.Blocking || (CheckCellTime && ob.CellTime >= Envir.Time)) continue;

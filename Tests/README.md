@@ -40,7 +40,7 @@ No change to the native quest task data, action keys, packet wire or seed.
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,
-real accounts or an opened game socket. Its 74 checks cover the real request
+real accounts or an opened game socket. Its 75 checks cover the real request
 dispatcher with unknown map metadata, invalid hero selection, unsupported
 ranking categories and negative or overflowing market-page requests; ordinary
 map, hero, ranking and two-page market replies are also checked. Synthetic
@@ -52,6 +52,25 @@ normal account loading and missing-primary recovery refusal. The idle worker
 gate is also exercised with login/status connections, a player and return to
 zero sessions. Newly due deadlines, worker ownership changes, atomic schedule
 revision and real monitor wakeups are checked before idle parking.
+
+The native [NPC visibility regression](ServerReliability/NpcVisibilityChecks.cs)
+reproduces the character-1 missing sight-cache key that previously crashed
+the server on Walk and Run (both traversed cells). It verifies authoritative
+collision and correction for eligible NPCs with no/false cache, pass-through
+for currently hidden or ineligible NPCs with no/true cache, separate character
+records, flag/level/class/conquest requirements and invalid custom flags,
+without creating notification entries during collision. First sight, removal
+and restoration still suppress duplicate notifications. The Bichon quest suite
+also verifies a stale positive sight record cannot open gated dialogue, accept
+or hand in a newly ineligible quest; existing seen-recipient and range
+requirements remain intact.
+
+The short five-second native 800ms-paced gameplay-scale rerun after the NPC
+collision correction logged 100/100 and 200/200 joins, 600/600 and 1,200/1,200
+walk confirmations, respectively, all final positions matching the world,
+zero unexpected positions/errors/disconnects, and p95 confirmation latency
+21.02ms / 22.07ms (tick p95 23ms / 25ms). This is a regression smoke check,
+not a sustained production-capacity claim.
 
 See [reliability and recovery](../docs/project-layout.md#reliability-and-recovery)
 for the operational behavior. Run these checks alongside the Bichon, guild

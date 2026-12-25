@@ -33,6 +33,8 @@ namespace Server.MirObjects
         public long TurnTime, UsedGoodsTime, VisTime, SpeechTime;
         public bool Visible = true;
 
+        // Notification history is sparse: a player may collide with a merchant
+        // before any sight event. Never treat this cache as collision authority.
         public Dictionary<int, bool> VisibleLog = new Dictionary<int, bool>();
 
         public ConquestObject Conq;
@@ -426,7 +428,8 @@ namespace Server.MirObjects
         private bool IsEligibleFor(PlayerObject player)
         {
             return !(Conq != null && Conq.WarIsOn && !Info.ConquestVisible)
-                   && (Info.FlagNeeded == 0 || player.Info.Flags[Info.FlagNeeded])
+                   && (Info.FlagNeeded == 0 || (Info.FlagNeeded > 0 && Info.FlagNeeded < player.Info.Flags.Length
+                                                && player.Info.Flags[Info.FlagNeeded]))
                    && (Info.MinLev == 0 || player.Level >= Info.MinLev)
                    && (Info.MaxLev == 0 || player.Level <= Info.MaxLev)
                    && (Info.ClassRequired == "" || player.Class.ToString() == Info.ClassRequired);
@@ -435,6 +438,13 @@ namespace Server.MirObjects
         internal bool CanShowTo(PlayerObject player)
         {
             return Visible && IsEligibleFor(player);
+        }
+
+        // Quest requests retain their established previously-seen recipient
+        // requirement, but a stale positive sight record cannot grant access.
+        internal bool HasVisibleEntryFor(PlayerObject player)
+        {
+            return CanShowTo(player) && VisibleLog.TryGetValue(player.Info.Index, out bool visible) && visible;
         }
 
         public void CheckVisible(PlayerObject Player, bool Force = false)
@@ -452,8 +462,9 @@ namespace Server.MirObjects
 
             if (Visible && (Force || !canSee) && inRange) Player.Enqueue(GetInfo());
 
-            // Eligibility, not view distance, controls the existing NPC
-            // collision check. Preserve the original log semantics.
+            // Keep the existing eligibility-history semantics for sight
+            // notifications. Collision and access use current eligibility,
+            // not whether a cache entry has been populated.
             VisibleLog[Player.Info.Index] = true;
         }
 

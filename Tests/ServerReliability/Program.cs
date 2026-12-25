@@ -6,6 +6,7 @@ void Check(bool condition, string message)
     if (!condition) throw new InvalidOperationException(message);
     checks++;
 }
+NpcVisibilityChecks.Run(Check);
 MonsterWorkerChecks.Run(Check);
 AccountSaveChecks.Run(Check);
 Console.WriteLine($"PASS: {checks} server reliability checks.");

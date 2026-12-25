@@ -110,6 +110,17 @@ are unchanged. Deploy matching Mir and Crystal builds together.
 
 ## Reliability and recovery
 
+NPC collision and access must use the actor's current visibility and per-player
+flag, level, class and conquest eligibility. The sparse `VisibleLog` is notification
+history, not proof of collision or authorization; a merchant may be encountered
+before a sight notification. Walk and Run evaluate the actual rule on every
+traversed merchant cell and never index an assumed cache key or seed history
+to permit movement. Nearby dialogue checks current eligibility, and quests
+retain the previously-seen recipient, current eligibility and normal distance
+and gameplay checks. See the [native regression](../Tests/README.md#server-reliability).
+This fixes a missing character key crash without changing the wire protocol,
+seed, NPC ID or ordinary gameplay range.
+
 - Unknown map metadata, invalid alternate hero indices, unsupported rankings
   and negative or overflowing market page requests are rejected before unsafe
   access or state mutation. The wire format, version 2 requirement and normal
