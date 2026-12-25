@@ -1,0 +1,27 @@
+[@Description]
+The monster attacks are growing worse.
+Could you put an end to the threat?
+
+[@TaskDescription]
+Travel the island and eliminate 15 {ToxicGhouls/Crimson}
+and 10 {RoninGhouls/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+ToxicGhoul 15
+RoninGhoul 10
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+18500
+
+[@GoldReward]
+18500

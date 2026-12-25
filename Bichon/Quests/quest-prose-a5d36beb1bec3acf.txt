@@ -1,0 +1,27 @@
+[@Description]
+Students take foolish risks. One of ours has gone
+missing.
+
+[@TaskDescription]
+Search for the missing student.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3860
+
+[@GoldReward]
+7000
+
+// Pickup - 
+// Hand In - CrushedBones 12 36 368

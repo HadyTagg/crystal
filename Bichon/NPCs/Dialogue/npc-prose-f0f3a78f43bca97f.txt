@@ -25,4 +25,4 @@ Leave your current guild before trying again.
 #ELSEACT
 ADDTOGUILD NewbieGuild
 ADDNAMELIST ../NameLists/NewbieGuild.txt
-LocalMessage "Congratulations, You have joined the NewbieGuild." Hint
+LocalMessage "Congratulations, you have joined the NewbieGuild." Hint

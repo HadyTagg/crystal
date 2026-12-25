@@ -17,7 +17,7 @@ Bichon Province, Mongchon Province, Tao Village,
 Prajna Island and Past Bichon.
 A listing here is visible in all five places.
  
-<View Market/@Market>
+<View market/@Market>
 
 
 

@@ -1,0 +1,28 @@
+[@Description]
+You're beginning to look like a trained Taoist.
+I've asked Peter to give you some work
+to do. The reward should serve you well.
+
+[@TaskDescription]
+Speak to {MirGuide Peter/LimeGreen} at coordinates 328:258.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+48
+
+[@GoldReward]
+60
+
+// Pickup - HighPriest_Jude 0 429 475
+// Hand In - MirGuide_Peter 0 328 258

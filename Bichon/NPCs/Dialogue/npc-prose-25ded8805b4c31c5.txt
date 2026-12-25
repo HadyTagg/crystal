@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Need something for the road? Take a look.
+Need remedies before your next venture? Take a look.
  
 <View/@BuySell> stock.
  
@@ -20,7 +20,7 @@ Need something for the road? Take a look.
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

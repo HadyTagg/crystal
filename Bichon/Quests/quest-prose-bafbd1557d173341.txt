@@ -1,0 +1,31 @@
+[@Description]
+Traveller, hear an old man's story. I moved
+to {Woomyon Woods/Yellow} 40 years ago. Back then I could
+hunt all the monsters around my home,
+but I'm old now, and too weak to risk
+stepping outside my house.
+
+[@TaskDescription]
+Eliminate 10 {OmaFighters/Crimson} for {MasterShok/LimeGreen}.
+
+[@Completion]
+
+[@KillTasks]
+OmaFighter 10
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+1100
+
+[@GoldReward]
+1100
+
+// Pickup - Master_Shok 1 312 73
+// Hand In - Master_Shok 1 312 73

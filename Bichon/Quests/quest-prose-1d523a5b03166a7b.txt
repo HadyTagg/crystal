@@ -1,0 +1,31 @@
+[@Description]
+Traveller, it's still too dangerous out there.
+Could you do me another favour?
+
+[@TaskDescription]
+Eliminate 10 {HookingCats/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+HookingCat 10
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+BronzeWarriorSword
+StrongHoaSword
+StrongWoodenBow
+
+[@ExpReward]
+150
+
+[@GoldReward]
+38
+
+// Pickup - Blacksmith_Smith 0 296 613
+// Hand In - Blacksmith_Smith 0 296 613

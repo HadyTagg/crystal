@@ -2,7 +2,7 @@
 #SAY
 You made it through the trees. Now buy enough to make it back.
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
 <Ask/@Ask> about supplies.
  
 <Close/@exit>
@@ -11,10 +11,10 @@ You made it through the trees. Now buy enough to make it back.
 #SAY
 What are you buying or selling?
 
-I see you're holding: {<$TORCH>/CORAL}
-I see you're holding: {<$AMULET>/CORAL}
+Your torch: {<$TORCH>/CORAL}
+Your amulet: {<$AMULET>/CORAL}
 
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 
@@ -53,7 +53,7 @@ but it can still get you out alive.
 #SAY
 A RandomTeleport scroll moves you
 to a random spot on the same map.
-In a dungeon it won't take you
+On a dungeon's 1st floor it won't take you
 to a different floor. If you're
 cornered and still have potions,
 it might buy you some room.

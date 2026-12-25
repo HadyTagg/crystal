@@ -4,7 +4,7 @@
 I can open the gate for you,
 if you have the nerve to go through.
 
-<Take me in/@Go>  <No thankyou/@Exit>
+<Take me in/@Go>  <No, thank you/@Exit>
 
 [@Go]
 #ACT

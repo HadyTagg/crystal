@@ -1,5 +1,5 @@
 [@Main]
-<Use./@main-1> teleport to village stores
+<Use/@main-1> the teleporter to visit village shops.
 
 [@main-1]
 #SAY
@@ -8,7 +8,7 @@ ready. Choose a shop.
 
 <Weapon shop/@Weapon>   <Reagent store/@reagent>
 
-I will be back <later/@Exit>
+I'll be back <later/@Exit>.
 
 [@reagent]
 #ACT

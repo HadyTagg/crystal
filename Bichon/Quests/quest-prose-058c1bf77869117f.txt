@@ -1,0 +1,33 @@
+[@Description]
+Well met, traveller. You've earned quite a name
+around here. Could you help me as well?
+The demand for medicine is rising,
+and we're running out of ingredients.
+We're particularly short of {Webs/LightSteelBlue},
+which come from {SpittingSpiders/Crimson}. Could you
+bring me some?
+
+[@TaskDescription]
+Collect 10 {Webs/LightSteelBlue} from {SpittingSpiders/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+Web 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+500
+
+[@GoldReward]
+500
+
+// Pickup - Alchemist_Samuel 0 324 291
+// Hand In - Alchemist_Samuel 0 324 291

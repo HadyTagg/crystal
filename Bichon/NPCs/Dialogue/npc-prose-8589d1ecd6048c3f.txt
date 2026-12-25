@@ -1,0 +1,48 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I will not help the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+If you mean to walk through time, you'll need a piece
+of TimeStone. It can carry you
+into the past. But below level 33,
+even the stone cannot take you there. It is
+expensive. If you cannot buy one, hunt monsters
+for it. Time and patience may save your gold.
+<Buy/@buystone> a TimeStonePiece.
+<Sell/@sell> a TimeStonePiece.
+<Close/@exit>
+
+
+[@buystone]
+#say
+20,000 gold for a piece. Will you pay it?
+<Yes/@buystonenow>\
+<No, too expensive/@exit>
+
+[@buystonenow]
+#IF
+CHECKGOLD > 20000
+#ACT
+TAKEGOLD 20000
+GIVEITEM TimeStonePiece 1
+
+
+[@sell]
+#SAY
+I only buy TimeStonePiece. Check the price before you sell.
+<Back/@main>     <Close/@exit>
+
+[Types]
+0
+
+[SellItems]
+TimeStonePiece

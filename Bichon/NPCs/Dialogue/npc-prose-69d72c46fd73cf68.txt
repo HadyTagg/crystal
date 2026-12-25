@@ -13,14 +13,14 @@ GOTO @Main-1
 #SAY
 Let me see your hands. The vials are there if you can still hold one.
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What are you buying or selling?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

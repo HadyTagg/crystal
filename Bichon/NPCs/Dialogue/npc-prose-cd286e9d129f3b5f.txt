@@ -2,11 +2,11 @@
 #IF
 CHECKQUEST 105 0
 #SAY
-Someone's ashes.
+These cold ashes were once someone.
 #ELSESAY
-The Remains of LostSoul.
+The remains of LostSoul.
 #ELSEACT
 SET [524] 1
-LOCALMESSAGE "Return to the LostSoul" Hint
+LOCALMESSAGE "Return to LostSoul." Hint
 BREAK
 CLOSE

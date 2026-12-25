@@ -13,7 +13,7 @@ LEVEL > 54
 LEVEL < 70
 #SAY
 A mysterious stone carved with ancient symbols.
-"The still dont remain still for <long./@zumatemplea>"
+"The dead do not stay still for <long./@zumatemplea>"
 {ZumaHeart/LightSteelBlue} Required {Level55~70./KHAKI}
  
 <Close/@exit>

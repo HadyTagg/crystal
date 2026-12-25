@@ -1,18 +1,18 @@
 [@Main]
 #SAY
-<Use./@main-1> the teleporter to visit the shops.
+<Use/@main-1> the teleporter to visit the shops.
 <News/@ask> from the village.
 
 Learn about <Rebirth/@RebirthMain>.
 
 <<Create Hero/@CreateHero/Green>>
-<<ReviveHero/@ReviveHero/Red>>
-<<SealHero/@SealHero/Yellow>>
+<<Revive hero/@ReviveHero/Red>>
+<<Seal hero/@SealHero/Yellow>>
 
 [@main-1]
 #SAY
 <Weapon shop/@go-weap>   <Armour shop/@go-cloth>   <Inn/@go-inn>
-<Accessory shop/@go-access>   <Reagent Store/@go-pot>   <Bichon Inner Wall/@go-palace>
+<Accessory shop/@go-access>   <Reagent store/@go-pot>   <Bichon Inner Wall/@go-palace>
 <Book store/@go-book>  <Butcher's shop/@go-meat>   <Hairdresser/@go-hairdresser>
 
 <Close/@Exit>

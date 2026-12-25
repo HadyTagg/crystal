@@ -1,0 +1,9 @@
+[@MAIN]
+{
+#IF
+CHECKPKPOINT > 199
+#ACT
+ENTERMAP
+#ELSEACT
+LocalMessage "An unseen evil force pushes you back." Hint
+}

@@ -1,0 +1,899 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I will not help the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Welcome to Mir. The valley is no place for the careless.
+I teach newcomers how to survive its dangers.
+What guidance do you need?
+
+<Hunting by level/@hunting>
+<Combat and skills/@combat>
+<Basic information/@basic>
+
+[@hunting]
+#SAY
+Choose hunting grounds your strength can handle.
+Ask me if you're unsure where to go.
+<level 1~11/@level1-11>
+<level 11~21/@level11-21>
+<level 21~30/@level21-30>
+<level 31~40/@level31-40>
+<level 41+/@level41>
+
+<Go to Main/@main>
+
+[@level1-11]
+#SAY
+Start close to town and venture farther only when ready.
+Bichon-Province, WoomyonWoods, Mongchon-Province, TaoVillage,
+and CastleGi-Ryoong are the main hunting fields.
+Press B to see the world map.
+
+<LV1~3/@lvl1-3>      <LV3~7/@lvl3-7>      <LV7~11/@lvl7-11>
+
+<Back/@hunting>                           <Go to Main/@main>
+
+[@lvl1-3]
+#SAY
+For a safer hunt, try hens, deer and sheep near town.
+They do not attack until you hit them.
+Carve fresh <meat/@slicemeat> from them and take it to the butcher.
+You'll earn gold for your trouble.
+
+<Back/@level1-11>                              <Go to Main/@main>
+
+[@slicemeat]
+#SAY
+Carving meat: You can harvest meat from hens and deer.
+Hold Alt+left click on the carcass and wait for the cut to finish.
+
+Mining: Equip a PickAxe and left-click to start mining.
+The minerals you collect can be used as raw materials for
+crafting or sold.
+
+<Back/@basic>              <Go to Next/@slicemeatnext>
+
+[@slicemeatnext]
+#SAY
+Medicinal materials: You can gather remedies from the bodies of
+some monsters by carving them as you would meat.
+( SpittingSpider, CannibalPlant, CaveMaggot )
+
+Items: Some monsters yield useful items
+when you carve their bodies.
+( SpiderBat, ToxicGhoul, Dung, etc )
+
+<Back/@basic>                <Go to Main/@main>
+
+[@lvl3-7]
+#SAY
+Once you go far away from town, hunt HookingCat, RakingCat, Yob, Wolf,
+ShellNipper, Keratoid and other creatures.
+
+<Back/@level1-11>            <Go to Main/@main>
+
+[@lvl7-11]
+#SAY
+You can learn a special skill from Level 7.
+Once you're stronger, try Oma, ForestYeti, CannibalPlant,
+VisceralWorm, SpittingSpider and other creatures.
+Beware the venom of Spitting Spider.
+
+<Back/@level1-11>              <Go to Main/@main>
+
+[@level11-21]
+#SAY
+Try a dungeon from level 11. It will be dark. A Candle
+and Portal Scroll are essential.
+Take plenty of potions, too; you'll be
+far from town.
+
+<LV 11~14/@lvl11-14>      <LV 14~17/@lvl14-17>      <LV 17~22/@lvl17-22>
+
+<Back/@hunting>                    <Go to Main/@main>
+
+[@lvl11-14]
+#SAY
+For a safer hunt, try RedSnake or
+TigerSnake in SerpentValley, or OmaFighter.
+If you're a Wizard who has learnt Hellfire,
+try travelling by raft.
+
+<Back/@level11-21>         <Go to Main/@main>
+
+[@lvl14-17]
+#SAY
+For more experience, try OmaCave north-west
+of Bichon Province, Mir's first dungeon. CaveBat,
+CaveMaggot and Skeleton lurk there.
+Bring a Candle, Portal Scroll and plenty of potions.
+It's a long way back to town.
+Watch for CaveMaggot poison. It can paralyse you.
+
+<Back/@level11-21>                 <Go to Main/@main>
+
+[@lvl17-22]
+#SAY
+Try Dead Mine, west of Bichon Province, or InsectCave
+south-west of WoomyonWoods.
+These places are dangerous. A fallen Zombie can
+rise again more than once.
+A Wizard's Thunderbolt is especially effective here.
+
+<Back/@level11-21>                   <Go to Main/@main>
+
+[@level21-30]
+#SAY
+Try DeathValley, WoomaTemple or
+MineralMine in the early level 20s.
+From level 30 to 35, try AngledStoneTomb or Treepath.
+Expect a brutal fight.
+
+<Back/@hunting>                      <Go to Main/@main>
+
+[@level31-40]
+#SAY
+PrajnaIsland is good hunting from level 30 to 40.
+Prajna field and PrajnaStoneCave are good for the
+early level 30s.
+Try PrajnaTemple from level 35 to 40.
+RedValley is another option at this level.
+
+<Back/@hunting>                   <Go to Main/@main>
+
+[@level41]
+#SAY
+When you're ready, head to ZumaTemple, east of Mongchon
+Province. Take a party; the place is dangerous alone.
+Once you know those depths, use the TimeStone to reach PastBichon
+from Prajna field.
+You'll face horrors and a dragon wreathed in flame.
+
+<Back/@hunting>                   <Go to Main/@main>
+
+[@combat]
+#SAY
+Only a capable fighter survives in Mir. First,
+get to know your combat skills.
+Ask me about them whenever you need guidance.
+
+<Learning skills/@skilllearning>
+<Warrior skills/@warrskill>
+<Wizard skills/@wizskill>
+<Taoist skills/@taoskill>
+<Combat techniques/@combattech>
+
+<Go to Main/@main>
+
+[@skilllearning]
+#SAY
+1) Find a skill book for your level. Beginner and mid-level books are sold
+in the town bookshop. Hunt monsters for the advanced ones.
+The book is consumed when the skill is learnt.
+2) Double-click the skill book in your inventory.
+If it matches your class and level,
+the book disappears and a message confirms success.
+3) Press F11 to open the skill screen and activate the skill.
+Choose a key for the quick slot.
+
+<Back/@combat>                                    <Go to Next/@skilllearningnext>
+
+[@skilllearningnext]
+#SAY
+4) Choose a skill to learn how it works.
+
+<Back/@combat>                       <Go to Main/@main>
+
+[@warrskill]
+#SAY
+Warrior skills:
+Choose a skill to learn more.
+Warriors use melee skills.
+
+<Fencing 7/@fencing>      <ShoulderDash 30/@sdash>     <LionsRoar 36/@lionsroar>
+<Slaying 15/@slaying>     <TwinDrakeBlade 32/@tdb>     <CrossHalfmoon 38/@chm>
+<Thrusting 22/@thrusting>     <Entrapment 32/@entrapment>     <BladeAvalanche 38/@BA>
+<Halfmoon 26/@halfmoon>     <FlamingSword 35/@fsword>     <Rage 44/@rage>
+<ProtectionField 39/@profield>
+
+<Back/@combat>                 <Go to Main/@main>
+
+[@wizskill]
+#SAY
+Wizard skills (page 1):
+Wizard spells strike from a distance, and some hit
+multiple enemies. They consume a great deal of MP.
+
+<Fireball 7/@fireball>     <Hellfire 16/@hellfire>     <FireWall 24/@fwall>
+<Repulsion 12/@repulse>     <Thunderbolt 17/@tbolt>     <Lightning 26/@lightning>
+<ElecShock 13/@eshock>     <Teleport 19/@tele>     <FrostCrunch 28/@fcrunch>
+<GreatFireBall 15/@gfball>     <FireBang 22/@fbang>     <Thunderstorm 30/@tstorm>
+
+<Back/@combat>              <Go to Next/@wizskill2>
+
+[@wizskill2]
+#SAY
+Wizard skills (page 2):
+
+<MagicShield 31/@mshield>     <Mirroring 41/@mirror>
+<TurnUndead 32/@turnundead>     <FlameField 42/@ffield>
+<Vampirism 33/@vamp>     <Blizzard 44/@blizzard>
+<IceStorm 35/@icestorm>   <MeteorStrike 49/@meteor>
+<FlameDisruptor 38/@fdisrupt>
+
+<Back/@combat>                   <Go to Main/@main>
+
+[@taoskill]
+#SAY
+Taoist skills (page 1):
+Only Taoists can use talismans or poison for their skills.
+
+<Healing 7/@healing>     <SummonSkeleton 19/@summonskel>     <Revelation 23/@rev>
+<SpiritSword 9/@ssword>     <Hiding 20/@hiding>     <BlessedArmour 25/@blessarm>
+<Poisoning 14/@poison>     <MassHiding 21/@masshide>     <EnergyRepulsor 27/@energyrep>
+<SoulFireBall 18/@sfb>   <SoulShield 22/@soulshield>   <TrapHexagon 28/@traphex>
+
+<Back/@combat>                         <Go to Next/@taoskill2>
+
+[@taoskill2]
+#SAY
+Taoist skills (page 2):
+
+<Purification 30/@puri>     <MassHealing 31/@massheal>     <Hallucination 31/@halluc>
+<UltimateEnhancer 33/@ultimateenhance>     <SummonShinsu 35/@summonshin>     <Reincarnation 37/@rein>
+<SummonHolyDeva 38/@summondeva>     <Curse 40/@curse>     <PoisonCloud 43/@poisoncloud>
+
+<Back/@combat>                         <Go to Main/@main>
+
+[@fencing]
+#SAY
+Fencing (Level 7)
+
+Your aim improves as you practise.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@slaying]
+#SAY
+Slaying (Level 15)
+
+Your attacks become more accurate and powerful
+with practice.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@thrusting]
+#SAY
+Thrusting (Level 22)
+
+Strike two enemies in a row. Click to turn the skill on or off.
+This uses no MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@halfmoon]
+#SAY
+HalfMoon (Level 26)
+
+Strike 4 nearby enemies at once. This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@sdash]
+#SAY
+ShoulderDash (Level 30)
+
+Charge shoulder-first into enemies, inflicting damage if
+they hit an obstacle. Higher-level enemies resist it.
+This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@tdb]
+#SAY
+TwinDrakeBlade (Level 32)
+
+Strike repeatedly with the force of
+two drakes rising into the sky.
+You may briefly stun your enemy.
+(Stunned enemies take 1.5 times the usual damage
+when hit.)
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@entrapment]
+#SAY
+Entrapment (Level 32)
+
+Pull one nearby enemy closer.
+This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@fsword]
+#SAY
+FlamingSword (Level 35)
+
+Strike with devastating force.
+Tap the skill key repeatedly and left-click the target within 15 seconds.
+This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@lionsroar]
+#SAY
+LionsRoar (Level 36)
+
+May paralyse enemies in a 5x5 square.
+It won't affect higher-level enemies.
+This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@chm]
+#SAY
+CrossHalfMoon (Level 38)
+
+Strike nearby enemies in all 8 directions at once.
+Press the skill key. This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@BA]
+#SAY
+BladeAvalanche (Level 38)
+
+Strike enemies across several areas from a distance.
+This uses MP.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@rage]
+#SAY
+Rage (Level 44)
+
+Draw on your inner strength for a temporary burst of power.
+Defence and duration depend on your skill level.
+Wait a while before using the skill again.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@profield]
+#SAY
+ProtectionField (Level 39)
+
+Focus your inner strength and let it spread through your body.
+It helps shield you from enemy attacks.
+Defence and duration depend on your skill level.
+Wait a while before using the skill again.
+
+<Back/@warrskill>                     <Go to Main/@main>
+
+[@fireball]
+#SAY
+Fireball (Level 7)
+
+A Wizard's basic, long-range fire spell.
+Hurl a fireball at a distant target.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@repulse]
+#SAY
+Repulsion (Level 12)
+
+Push away monsters and players in all 8 directions.
+It won't affect higher-level enemies.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@eshock]
+#SAY
+ElecShock (Level 13)
+
+A sudden electric shock may paralyse or confuse enemies
+in an instant. It can also tame monsters.
+It won't affect higher-level enemies.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@gfball]
+#SAY
+GreatFireBall (Level 15)
+
+A more powerful version of Fireball.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@hellfire]
+#SAY
+Hellfire (Level 16)
+
+Throw a column of flame straight ahead (5 squares).
+This uses MP.
+                                
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@tbolt]
+#SAY
+Thunderbolt (Level 17)
+
+Call down a thunderbolt to strike your target.
+It is especially effective against the restless dead.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@tele]
+#SAY
+Teleport (Level 19)
+
+Teleport instantly to a random place in a Marian Province.
+Practice improves the chance of landing near a town.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@fbang]
+#SAY
+FireBang (Level 22)
+
+Fill a 3x3 square with a flash of intense fire,
+hitting every enemy in range at once.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@fwall]
+#SAY
+FireWall (Level 24)
+
+Raise a wall of flame around a 3x3 target area.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@lightning]
+#SAY
+Lightning (Level 26)
+Hurl a bolt of lightning from your hands.
+It damages everything in its path (9-10 enemies).
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@fcrunch]
+#SAY
+FrostCrunch (Level 28)
+
+Use bitter cold to freeze your foes.
+The spell freezes enemies at random, and those caught
+are greatly slowed.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@tstorm]
+#SAY
+Thunderstorm (Level 30)
+
+Use this spell against the restless dead.
+It hits in a 5x5 square around you (up to 24 enemies).
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@mshield]
+#SAY
+MagicShield (Level 31)
+
+Create a shield to protect yourself from monster attacks.
+Your skill level determines how long it lasts.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@turnundead]
+#SAY
+TurnUndead (Level 32)
+
+Use this spell against the restless dead.
+At maximum skill level, it can kill with a single hit.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@vamp]
+#SAY
+Vampirism (Level 33)
+Drain an enemy's strength to restore your own.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@icestorm]
+#SAY
+IceStorm (Level 35)
+
+Call up a snowstorm over the target area (a 5x5 square).
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@fdisrupt]
+#SAY
+FlameDisruptor (Level 38)
+
+Strike your enemy with a powerful column of flame,
+even through physical obstacles.
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@mirror]
+#SAY
+Mirroring (Level 41)
+
+Summon a double of yourself to fight at your side. Press the skill key
+again to dismiss it.
+Your double consumes MP until it disappears.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@ffield]
+#SAY
+FlameField (Level 42)
+
+Unleash flames in a 5x5 square (up to 24 enemies).
+This uses MP.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@blizzard]
+#SAY
+Blizzard (Level 44)
+
+Call a bitter storm down on monsters in the area.
+Ice lashes every creature caught within it.
+The spell takes time to cast.
+A blow can interrupt the spell while you're casting.
+Damage increases with skill level.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@meteor]
+#SAY
+MeteorStrike (Level 49)
+
+Rain fiery meteors on monsters in the area.
+The flames burn everything caught within.
+It takes time to cast and hits harder than Blizzard.
+A blow can interrupt the spell while you're casting.
+Damage increases with skill level.
+
+<Back/@wizskill>                     <Go to Main/@main>
+
+[@healing]
+#SAY
+Healing (Level 7)
+Heal yourself or other players.
+This uses MP.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@ssword]
+#SAY
+SpiritSword (Level 9)
+
+Improve attack accuracy.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@poison]
+#SAY
+Poisoning (Level 14)
+
+Poison enemies to damage them over time.
+This consumes MP and poison.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@sfb]
+#SAY
+SoulFireBall (Level 18)
+
+Strike from a distance, much as a Wizard casts Fireball,
+by hurling an amulet.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@summonskel]
+#SAY
+SummonSkeleton (Level 19)
+
+Shape a familiar with powerful magic, then summon
+a mighty spirit into it.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@hiding]
+#SAY
+Hiding (Level 20)
+
+Hide your tracks to slip past monsters unseen.
+Moving or attacking breaks the effect.
+To draw foes into 1-on-1 fights, hide and strike
+from a distance. Only the monsters you hit will approach you.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@masshide]
+#SAY
+MassHiding (Level 21)
+
+An advanced form of Hiding that also conceals other players.
+Conceal up to 9 people within a 3x3 square.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@soulshield]
+#SAY
+SoulShield (Level 22)
+
+Strengthen your magical defence.
+Practice and SC make the effect last longer.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@rev]
+#SAY
+Revelation (Level 23)
+Reveal the HP of other players and monsters.
+Practice and SC make the effect last longer.
+This uses MP.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@blessarm]
+#SAY
+BlessedArmour (Level 25)
+
+Raise your physical defence and that of nearby
+players. The effect lasts longer as you practise.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@energyrep]
+#SAY
+EnergyRepulsor (Level 27)
+
+A wave of energy sends anything close by
+reeling backwards in all 8 directions.
+It won't affect higher-level enemies.
+This uses MP.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@traphex]
+#SAY
+TrapHexagon (Level 28)
+
+Seal a monster away from the world.
+The trap disappears if you approach the hexagon.
+A trapped monster can escape if struck from a distance.
+The glowing hexagon marks the trap's boundary.
+It won't affect higher-level enemies.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@puri]
+#SAY
+Purification (Level 30)
+
+Purge poison or corruption brought on by dark forces.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@massheal]
+#SAY
+MassHealing (Level 31)
+
+Heal within a 3x3 square (up to 9 players).
+This uses MP.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@halluc]
+#SAY
+Hallucination (Level 31)
+
+Confuse foes so they fight each other.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@ultimateenhance]
+#SAY
+UltimateEnhancer (Level 33)
+
+Boost physical attacks.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@summonshin]
+#SAY
+SummonShinsu (Level 35)
+
+Summon Shinsu, a powerful fire-breathing beast,
+to serve as your familiar.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@summondeva]
+#SAY
+SummonHolyDeva (Level 38)
+
+Summon a HolyDeva.
+This consumes MP and an amulet.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@curse]
+#SAY
+Curse (Level 40)
+
+Reduce a monster's attacks (attack speed, DC, MC, SC).
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@rein]
+#SAY
+Reincarnation (Level 37)
+
+A skilled Taoist can revive a fallen player.
+Casting takes time and stops if you're hit.
+Clear the area first. Have allies watch over you.
+Success depends on skill level. Bring an Amulet of Revival.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@poisoncloud]
+#SAY
+PoisonCloud (Level 43)
+
+Throw an amulet to blanket the area in a cloud of poison.
+You'll need great focus and skill in Taoism.
+Wait a while before using the skill again.
+It requires Grey Poison.
+
+<Back/@taoskill>                     <Go to Main/@main>
+
+[@basic]
+#SAY
+Start here if you're new to Mir.
+
+<Basic controls (looting, etc.)/@basiccontrol>
+<Shops and NPC services/@shop>
+<Gathering (carving, mining)/@slicemeat>
+<Crafting and upgrades/@craft>
+<Inspect other players/@checkother>
+<Commands (party, guild, chat)/@command>
+
+<Go to Main/@main>
+
+[@basiccontrol]
+#SAY
+Basic controls:
+
+*Pick up an item: Left-click it on the ground. If your inventory is full or too heavy,
+the item stays where it is.
+If another player has priority, wait your turn.
+*Drop an item: Open your inventory and left-click the item
+then click the ground.
+
+<Back/@basic>                               <Go to Main/@main>
+
+[@shop]
+#SAY
+<Item shop/@34678>
+*Weapon  *Accessory  *Clothing  *Blacksmith  *Reagent  *Peddler
+<Special shop/36487>
+*Butcher  *Lottery  *Bookstore  *Warehouse
+<Special structure/@37894>
+*Palace  *Competition room
+<Special NPC/@37682>
+*Crafting  *Signpost  *Coordinates  *Guard
+
+<Back/@basic>                               <Go to Main/@main>
+
+[@craft]
+#SAY
+Crafting and upgrades
+
+More information will follow.
+
+<Back/@basic>                               <Go to Main/@main>
+
+[@checkother]
+#SAY
+Use <Ctrl+right click> to see another player's equipment,
+guild and other details.
+
+<Back/@basic>                               <Go to Main/@main>
+
+[@command]
+#SAY
+<Chat/@54678>          <Group/@46783>          <Guild/@54768>
+
+*Private chat          *Group shout          *Guild shout
+*Shout                             *Block guild chat
+*Ban private chat                            *Withdraw guild
+*Ban shout
+
+<Back/@basic>                               <Go to Main/@main>
+
+[@combattech]
+#SAY
+Draw one monster away from the pack before you strike.
+Leave a clear path behind you in case you need to retreat.
+<Back/@combat>     <Close/@exit>
+
+[@34678]
+#SAY
+Ask a blacksmith about weapons and a draper about armour.
+Check the price and the number of items before you buy.
+<Back/@shop>     <Close/@exit>
+
+[@37894]
+#SAY
+Looking to form a guild? Visit the Administrator at Bichon Palace.
+Ask about the gold and materials you will need.
+<Back/@shop>     <Close/@exit>
+
+[@37682]
+#SAY
+A craftsman can show you which materials a recipe needs.
+Ask an innkeeper about storing items before a long journey.
+<Back/@shop>     <Close/@exit>
+
+[@54678]
+#SAY
+For a private message, type / followed by the character's name,
+then a space and your message. Check the name before sending.
+<Back/@command>     <Close/@exit>
+
+[@46783]
+#SAY
+When you are in a group, start your message with !!
+to speak to your companions.
+<Back/@command>     <Close/@exit>
+
+[@54768]
+#SAY
+If you belong to a guild, start your message with !~
+to speak to your guildmates.
+<Back/@command>     <Close/@exit>
+
+[Quests]
+110

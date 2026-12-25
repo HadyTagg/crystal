@@ -1,0 +1,27 @@
+[@Description]
+This necklace is my {LifeStone/LightSteelBlue}. That's why I've
+returned. Please find my {LifeStone/LightSteelBlue}.
+
+[@TaskDescription]
+Hunt {GiantWorms/Crimson} and retrieve the {OldNecklace/LightSteelBlue}.
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+OldNecklace 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+8000
+
+[@GoldReward]
+8000
+
+// Pickup - LostSoul D601 202 204
+// Hand In - LostSoul D601 202 204

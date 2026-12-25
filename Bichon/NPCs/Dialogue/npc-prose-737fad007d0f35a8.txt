@@ -11,8 +11,8 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Good day, <$USERNAME>.
-I'm looking for all kinds of materials.
+<$USERNAME>, don't leave useful scraps to rot.
+I buy all manner of materials.
  
 The right materials make useful kit
 when you've a long road ahead.

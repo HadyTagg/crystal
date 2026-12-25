@@ -1,0 +1,32 @@
+[@Description]
+Mirian, a darker evil lurks within
+{Stone Temple/Yellow}. There's a stone
+in the depths said to open a passage
+into the {Ancient Layer/Yellow}.
+
+[@TaskDescription]
+Find the stone within {Stone Temple/Yellow}.
+
+[@Completion]
+
+[@FlagTasks]
+525 "Find the Stone in Stone Temple"
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+9612
+
+[@GoldReward]
+13600
+
+// Pickup - MonghconDelegate_Michael 3 330 332
+// Hand In - MongchonDelegate_Michael 3 330 332

@@ -5,10 +5,10 @@ I'm the Guild Territory Merchant.
 I handle territory rentals and sales.
 
 <What is/@info> a guild territory?
-I want to <rent/@rent> a guild territory.
-I want to <go/@move> to my guild territory.
-I want to check the <list/@agitbuy> of guild territories.
-I want to <trade/@trade> my guild territory.
+<Arrange a rental/@rent> for my guild.
+<Travel/@move> to my guild territory.
+View the <list/@agitbuy> of guild territories.
+<Trade/@trade> my guild territory.
 
 [@info]
 #SAY

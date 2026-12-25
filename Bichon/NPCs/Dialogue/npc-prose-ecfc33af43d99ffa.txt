@@ -11,8 +11,8 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Come by the forge, traveller. 
-Does your blade need work?
+Come closer, traveller. The coals are still hot.
+Does your blade need the hammer?
 
 Your weapon: {<$WEAPON>/CORAL}
 

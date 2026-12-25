@@ -16,8 +16,8 @@ I'll help you stay alive out there.
 What would you like to know?
 
 <<Hunting/@hunting>>
-<<Combat & Skill/@combat>>
-<<Basic Information/@basic>>
+<<Combat and skills/@combat>>
+<<Basic information/@basic>>
 
 -------------------------------------------------------------------------------------------------------
 
@@ -148,13 +148,13 @@ Learn to fight or Mir will bury you.
 Start with the combat skills below.
 What do you want to learn?
 
-<Skill learning & method/@skilllearning>
+<Learning skills/@skilllearning>
 <<Warrior skills/@warrskill>>
 <<Wizard skills/@wizskill>>
 <<Taoist skills/@taoskill>>
 <<Assassin skills/@sinskill>>
 <<Archer skills/@arcskill>>
-<Combat Technic/@combattech>
+<Combat techniques/@combattech>
 
 <Go to Main/@main>
 
@@ -251,7 +251,7 @@ carefully.
 <DoubleSlash 15/@doubleslash>     <HeavenlySword 30/@heavenlysword>     <MoonLight 36/@moonlight>
 <Haste 20/@haste>     <FireBurst 33/@fireburst>     <MPEater 38/@mpeater>
 <FlashDash 25/@flashdash>     <Trap 33/@trap>     <SwiftFeet 40/@swiftfeet>
-<DarkBody 46/@darkbody>     <CresentSlash 50/@cresentslash>     <Hemorrhage 47/@hemorrhage>
+<DarkBody 46/@darkbody>     <CrescentSlash 50/@cresentslash>     <Hemorrhage 47/@hemorrhage>
 <MoonMist 60/@moonmist>
 
 <Back/@combat>              <Go to Main/@main>
@@ -376,7 +376,7 @@ This uses MP.
 #SAY
 CrossHalfMoon (Level 38)
 
-Strike all nearby enemies in the 8 o'clock direction.
+Strike nearby enemies in all 8 directions.
 Press the skill key. This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
@@ -424,7 +424,7 @@ Hurl a fireball at a distant target.
 #SAY
 Repulsion (Level 12)
 
-Push away monsters and other players in the 8 o'clock direction.
+Push away monsters and other players in all 8 directions.
 It won't affect higher-level enemies.
 This uses MP.
 
@@ -598,10 +598,10 @@ This uses MP.
 #SAY
 Blizzard (Level 44)
 
-Rain fiery meteors on all monsters in the area.
-The flames burn everything within the area.
-It takes a long time to cast but deals more damage than Blizzard.
-The spell is cancelled if you're hit while casting it.
+Call a bitter storm down on monsters in the area.
+The ice lashes creatures caught within it.
+The storm takes time to build.
+A blow can break your concentration.
 Damage increases with your skill level.
 
 <Back/@wizskill>                     <Go to Main/@main>
@@ -718,7 +718,7 @@ This consumes MP and an amulet.
 EnergyRepulsor (Level 27)
 
 Send out a wave of energy to knock nearby targets
-back in the 8 o'clock direction.
+back in all 8 directions.
 It won't affect higher-level enemies.
 This uses MP.
 
@@ -1016,12 +1016,12 @@ I'll say more later.
 #SAY
 Start here if you're new to Mir.
 
-<Basic control(rooting etc)/@basiccontrol>
-<Shop & NPC function/@shop>
-<Collection (slice meat, mining etc)/@slicemeat>
-<Production(Craft&upgrade)/@craft>
-<Check other user info./@checkother>
-<Command(part, guild, chat and etc)/@command>
+<Basic controls (looting, etc.)/@basiccontrol>
+<Shops and NPC services/@shop>
+<Gathering (carving, mining)/@slicemeat>
+<Crafting and upgrades/@craft>
+<Inspect other players/@checkother>
+<Commands (party, guild, chat)/@command>
 
 <Go to Main/@main>
 

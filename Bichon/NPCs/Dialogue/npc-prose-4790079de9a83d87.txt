@@ -12,7 +12,7 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 Looking for a necklace or a new clasp?
-I see you're wearing: {<$NECKLACE>/CORAL}
+Your necklace: {<$NECKLACE>/CORAL}
 
 <View/@BuySell> stock.
 <Repair/@Repair> a necklace.

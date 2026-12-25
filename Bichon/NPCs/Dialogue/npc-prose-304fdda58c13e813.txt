@@ -16,14 +16,14 @@ goods where they need to go.
 Pay the fee and I'll get you
 there quickly and safely.
  
-I'll use this <Service/@tele>
-Maybe next <Time/@exit> 
+I'll take your <service/@tele>.
+Perhaps <another time/@exit>.
 
 [@tele]
 #SAY
 Where are you headed?
  
-My service fee is 2000 gold.
+My fare is 2,000 gold.
 
 <<BorderVillage/@Border>>
 <<BichonWall/@BichonWall>>
@@ -88,7 +88,7 @@ GOTO @gold
 
 [@gold]
 #SAY
-You are short of gold. I can’t take you.
+You're short of gold. I can't take you.
 
 <Exit/@Exit>
 

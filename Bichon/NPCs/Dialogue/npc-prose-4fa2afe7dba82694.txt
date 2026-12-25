@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Come in, traveller. What do you need from the warehouse?
+You're safe behind these doors. What needs storing?
  
 <Access/@Storage> storage.
 You have <$PARCELAMOUNT> parcels awaiting collection.

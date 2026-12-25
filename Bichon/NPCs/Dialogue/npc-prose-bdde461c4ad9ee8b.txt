@@ -12,14 +12,14 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 Lay the pieces out. I'll look at the settings first.
-I see you're wearing: 
+You're wearing:
 {L: <$RING_L> R: <$RING_R>/CORAL}
 {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
 {<$NECKLACE>/CORAL}
 
 
-<View/@BuySell> Store.
-<Repair/@Repair> Jewellery.
+<View/@BuySell> stock.
+<Repair/@Repair> jewellery.
  
 <Close/@exit>
 
@@ -38,7 +38,7 @@ These are the items you can still buy back.
 
 [@Repair]
 #SAY
-You can repair various kinds of Jewellery.
+Which piece of jewellery needs repairing?
   
 <Back/@main>
 

@@ -1,0 +1,29 @@
+[@Description]
+I was attacked a few days ago and
+poisoned. I bought the {Antidote/LightSteelBlue}, but the creatures
+took my bag.
+
+[@TaskDescription]
+Kill {KekTals/Crimson} and find {Soho's/LimeGreen} {Antidote/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+Antidote 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3800
+
+[@GoldReward]
+3800
+
+// Pickup - Traveller_Soho D2042 114 155
+// Hand In - Traveller_Soho D2042 114 155

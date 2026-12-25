@@ -13,8 +13,8 @@ GOTO @Main-1
 #SAY
 Take a look at the wares. Tell me what you're after.
  
-<View/@BuySell> Store.
-<Repair/@Repair> Item.
+<View/@BuySell> stock.
+<Repair/@Repair> an item.
  
 <Close/@exit>
 

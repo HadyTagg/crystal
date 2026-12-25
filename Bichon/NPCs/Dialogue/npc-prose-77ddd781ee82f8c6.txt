@@ -12,10 +12,10 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 Check the clasp. You don't want to lose it on the road.
-I see you're wearing: {<$NECKLACE>/CORAL}
+Your necklace: {<$NECKLACE>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Necklace.
+<View/@BuySell> stock.
+<Repair/@Repair> a necklace.
  
 <Close/@Exit>
 

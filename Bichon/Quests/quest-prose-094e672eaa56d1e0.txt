@@ -1,0 +1,30 @@
+[@Description]
+Well met, traveller. Have you heard of the
+Wizard Instructor in this region?
+He is the master of all Wizards. I hear
+he's looking for a new disciple.
+It may only be a rumour.
+
+[@TaskDescription]
+Speak with {MasterMage/LimeGreen} at coordinates 314:474.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+48
+
+[@GoldReward]
+60
+
+// Pickup - Assistant_Jane 0 284 606
+// Hand In - ArchMage_Robert 0 8 11

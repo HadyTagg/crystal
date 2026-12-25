@@ -1,0 +1,28 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+Not a drop of my wine for you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Ah, that's good wine.
+Better than the water we drank on patrol.
+There's no wine like {snakeWine/LightSteelBlue}.
+The brew with a {Red Snake/Crimson} and a {Tiger Snake/Crimson}
+is the best of the lot.
+That was about... 20... no, 48 years ago...
+ 
+(He's drunk. Let's leave him be.)
+ 
+<Close/@exit>
+
+[Quests]
+-27
+35
+-37

@@ -12,7 +12,7 @@ SunPotion
 
 [@BuySell]
 #SAY
-Please select the Recipe you either want to Buy or Sell.
+Choose the recipe you'd like to buy or sell.
 <Buy Back/@BuyBack>
 
 [RECIPE]

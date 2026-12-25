@@ -1,0 +1,39 @@
+[@Description]
+You've helped so many folk in
+{Bichon/Yellow}. Have you time to help me
+as well? Long ago I had a friend I
+hunted with. We went to {BichonDeadMine/Yellow}
+one day and were surrounded by
+dangerous creatures. We tried to escape, but 
+there were too many of them. My friend was
+wounded and stayed behind
+while I escaped to fetch help. I tried,
+but no one was brave enough
+to go back with me. It's too late now,
+but could you find what's left of my friend?
+He always wore his necklace.
+
+[@TaskDescription]
+Try to find {Vincent's/LimeGreen} friend, last seen on
+{B2 of DeadMine/Yellow}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+1848
+
+[@GoldReward]
+2220
+
+// Pickup - 
+// Hand In - OldSkeleton D404 104 101

@@ -8,14 +8,14 @@ Are you ready to leave?
 
 [@no]
 #SAY
-Please turn back and never come back.
+Turn back now, and do not return.
 
 <Exit/@exit>
 
 [@yes]
 #SAY
-You must prepare yourself
-Please let me know when you're ready and i'll take you.
+You must prepare yourself first.
+Tell me when you're ready, and I'll take you in.
 
 <I'm ready/@transport> <I'm still not ready/@exit>
 

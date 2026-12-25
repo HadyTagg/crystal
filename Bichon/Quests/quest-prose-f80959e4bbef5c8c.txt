@@ -1,0 +1,33 @@
+[@Description]
+A recommendation? That's a rare thing.
+We need every able hand in this war,
+whether they join the Guard or not.
+Will you lend me yours?
+
+[@TaskDescription]
+Eliminate 10 {Omas/Crimson} and {RakingCats/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+Oma 10
+RakingCat 10
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+OldLoafer
+Focus
+
+[@SelectRewards]
+
+[@ExpReward]
+180
+
+[@GoldReward]
+45
+
+// Pickup - Captain_Jerald 0 320 476
+// Hand In - Captain_Jerald 0 320 476

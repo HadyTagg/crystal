@@ -27,7 +27,7 @@ GOTO @Main-1
 {<$USERNAME>/GREENYELLOW}, I'm {<$NPCNAME>/SEAGREEN}. I buy what the road brings me.
 Have anything worth carrying to the next town?
  
-<Sell/@Sell> Items.
+<Sell/@Sell> items.
 <Close/@exit>
 
 [@Sell]

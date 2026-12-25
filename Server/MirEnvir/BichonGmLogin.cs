@@ -19,13 +19,13 @@ internal static partial class BichonPatches
     // remain intact and the R001 script can still be used by explicit routes.
     internal static List<string> ReadDefaultPlayerInsert(string path)
     {
-        if (!SameScriptPath(path, Path.Combine(Settings.EnvirPath, LoginScript)))
-            return File.ReadAllLines(path).ToList();
+        if (!SameScriptPath(path, Path.Combine(Settings.EnvirPath, LoginScript.Replace('\\', '/'))))
+            return ReadNpcDependency(path);
 
         var bytes = File.ReadAllBytes(path);
         var lines = ReadLines(new MemoryStream(bytes));
         if (Matches(SHA256.HashData(bytes), StockLogin) &&
-            FileMatches(Path.Combine(Settings.EnvirPath, R001Script), StockR001))
+            FileMatches(Path.Combine(Settings.EnvirPath, R001Script.Replace('\\', '/')), StockR001))
             lines.Remove(R001Include);
 
         return lines;

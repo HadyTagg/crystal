@@ -16,19 +16,19 @@ Let me check the register. What have you come for?
 <Access/@Storage> Storage
 <Purchase/@Buy>
 You have <$PARCELAMOUNT> parcels awaiting collection.
-<Send/@SendParcel> Parcel
-<Collect/@CollectParcel> Parcels
+<Send/@SendParcel> a parcel.
+<Collect/@CollectParcel> your parcels.
 
 
 [@Storage]
 #SAY
-What item do you want to store or withdraw?
+What would you like to store or withdraw?
  
 <Back/@Main> - <Close/@exit>
 
 [@Buy]
 #SAY
-What would like to purchase?
+What would you like to buy?
  
 <Back/@Main> - <Close/@exit>
 

@@ -11,19 +11,19 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Kyle. I make my way as a wandering warrior.
-I carry people and goods over hard roads.
-Pay the fare and I'll see you there safely.
+Kyle. The road is my trade.
+I carry people and goods between the lonely towns.
+Coin first. I'll bring you safely to the other side.
 Shall we set out?
  
-Use the <Service/@tele>.
-Another <Time/@exit>.
+Use my <travel service/@tele>.
+<Another time/@exit>.
 
 [@tele]
 #SAY
 Where would you like to go?
 
-The fare is 2000 gold.
+The fare is 2,000 gold.
 
 <<BorderVillage/@Border>>
 <<SerpentValley/@Serpent>>

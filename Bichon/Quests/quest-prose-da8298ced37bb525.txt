@@ -1,0 +1,31 @@
+[@Description]
+Please help me. I've only just moved here, and there are
+snakes everywhere! I can't sleep knowing
+they're crawling under my bed.
+
+[@TaskDescription]
+Eliminate 10 {RedSnake/Crimson} and {TigerSnakes/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+TigerSnake 10
+RedSnake 10
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+SolidArmour
+
+[@ExpReward]
+1000
+
+[@GoldReward]
+250
+
+// Pickup - Merchant_Robert 2 505 479
+// Hand In - Merchant_Robert 2 505 479

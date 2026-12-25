@@ -1,9 +1,9 @@
 [@Main]
 #SAY
-<$USERNAME>. I'm Jerald.
+<$USERNAME>. Captain Jerald.
 I command a regiment of archers.
-They brought us here for the war.
-I'd like to get us home soon.
+War dragged us to this country.
+I mean to bring my company home alive.
 
 <Close/@Exit>
 

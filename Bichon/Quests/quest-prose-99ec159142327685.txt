@@ -1,0 +1,31 @@
+[@Description]
+The {Prajna Island/Yellow} {VillageChief/LimeGreen} has asked
+for the {PrajnaHistory/LightSteelBlue} book back.
+I'm afraid we've been ransacked,
+and many treasures have been stolen.
+The creature that attacked us was a {Blue BigApe/Crimson}.
+
+[@TaskDescription]
+Kill {EvilApeSobo/Crimson} and retrieve {PrajnaHistory/LightSteelBlue}.
+Travel to {RedValley/Yellow} and search for the attacker.
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+PrajnaHistory 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+26000
+
+[@GoldReward]
+20000
+
+// Pickup - LeadTrainer_Harry 1002 11 8
+// Hand In - LeadTrainer_Harry 1002 11 8

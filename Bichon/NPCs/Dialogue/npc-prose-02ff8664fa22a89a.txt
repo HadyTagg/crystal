@@ -2,7 +2,7 @@
 Kneel, little thing. I can tear
 time open and send you through.
 <To the Past!/@tele>
-<I will stay here/@exit>
+<I'll stay here/@exit>
 
 [@tele]
 #IF

@@ -1,7 +1,7 @@
 [@Main]
 #SAY
-I'm Master Mage Don. What's your name?
-Come in. You're welcome under my roof.
+I am Master Mage Don. Who seeks my counsel?
+Come inside, before the cold bites deeper.
 
 <Close/@exit>
 

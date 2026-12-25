@@ -4,8 +4,8 @@
 CHECKQUEST 135 0
 #ACT
 SET [525] 1
-LocalMessage "You've found the Stone in StoneTemple" Hint
-LocalMessage "Return to the MongchonDelegate" Hint
+LocalMessage "You've found the stone in StoneTemple." Hint
+LocalMessage "Return to the MongchonDelegate." Hint
 GOTO @Check2
 #ELSEACT
 GOTO @Check2
@@ -24,7 +24,7 @@ LEVEL > 21
 LEVEL < 43
 #SAY
 A mysterious stone carved with ancient symbols.
-"The noise rumbles the faint whispers are <creepy/@stonetomba>"
+"Faint whispers rise from the <darkness/@stonetomba> amid the rumbling."
 {StoneHeart/LightSteelBlue} Required {Level22~43./KHAKI}
  
 <Close/@exit>

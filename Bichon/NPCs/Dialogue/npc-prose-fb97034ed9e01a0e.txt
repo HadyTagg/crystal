@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Welcome, traveller. What do you need from the warehouse?
+Step up, traveller. What needs keeping under lock?
  
 <Access/@Storage> storage.
 <Exchange/@mbind> gold bars, bundles and chests.

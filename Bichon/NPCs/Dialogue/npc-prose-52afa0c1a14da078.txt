@@ -15,8 +15,8 @@ Wait while I open the ledger. Are you here to store something?
  
 <Access/@Storage> Storage
 You have <$PARCELAMOUNT> parcels awaiting collection.
-<Send/@SendParcel> Parcel
-<Collect/@CollectParcel> Parcels
+<Send/@SendParcel> a parcel.
+<Collect/@CollectParcel> your parcels.
  
 <Close/@exit>
 
@@ -24,7 +24,7 @@ You have <$PARCELAMOUNT> parcels awaiting collection.
 
 [@Storage]
 #SAY
-What item do you want to store or withdraw?
+What would you like to store or withdraw?
  
 <Back/@Main> - <Close/@exit>
 

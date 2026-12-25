@@ -15,8 +15,8 @@ Put it on the counter. I count everything before it goes behind the door.
  
 <Access/@Storage> Storage
 You have <$PARCELAMOUNT> parcels awaiting collection.
-<Send/@SendParcel> Parcel
-<Collect/@CollectParcel> Parcels
+<Send/@SendParcel> a parcel.
+<Collect/@CollectParcel> your parcels.
  
 <Close/@exit>
 

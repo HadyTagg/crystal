@@ -13,18 +13,18 @@ GOTO @Main-1
 #SAY
 Come out of the draught. What supplies do you need?
 
-I see you're holding: {<$TORCH>/CORAL}
-I see you're holding: {<$AMULET>/CORAL}
+Your torch: {<$TORCH>/CORAL}
+Your amulet: {<$AMULET>/CORAL}
 
-<View/@BuySell> Store. 
-<Ask/@Ask> about Item
+<View/@BuySell> stock.
+<Ask/@Ask> about an item.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 
@@ -36,58 +36,58 @@ These are the items you can still buy back.
 
 [@Ask]
 #SAY
-I deal with <Candle/candle>,<Dungeonescape/dungeonescape>,
-<RandomTeleport/randomteleport>,<RepairOil/repairoil> and so on forth.
-I have heard that there are <Townteleport/townteleport> which come
-from monsters only
+I stock <Candle/candle>, <Dungeonescape/dungeonescape>,
+<RandomTeleport/randomteleport>, <RepairOil/repairoil> and more.
+As for <Townteleport/townteleport>, I've heard they come
+only from monsters.
  
 <Back/@Main>
 
 [@candle]
 #SAY
-Candles are needed when it's dark. without a candle
-you can not see anything-even your foot for darkness.
+Light a candle when darkness falls. Without one,
+you won't even see your own feet.
  
 <Back/@Ask>
 
 [@dungeonescape]
 #SAY
-A Dungeonescape scroll is a magic paper that moves you promptly
-to certain fields near the last village you visited.
-The power of Dungeonescape scroll is weak compared with
-TownTeleport scrolls but it could still save your liefe.
+A Dungeonescape scroll takes you swiftly
+to fields near the last village you visited.
+It isn't as powerful as a
+TownTeleport scroll, but it can still save your life.
  
 <Back/@Ask>
 
 [@randomteleport]
 #SAY
-A Randomteleport scroll is a magic paper that can
-make you randonly move to another place in the same map.
-For example if you were in a dungeon 1st floor, you will
-move to another place on that floor by using the RT.
-If situation is dangerous but you still have potions, use this
-to help you out of a tight situation.
+A Randomteleport scroll sends you
+to a random place on the same map.
+Use one on the 1st floor of a dungeon and you'll
+land elsewhere on that floor.
+If danger is closing in but you have potions left, use one
+to buy yourself a moment to breathe.
  
 <Back/@Ask>
 
 [@repairoil]
 #SAY
-A RepairOil makes the durabillity of you hand weapon rise,
-but this oil doesn't special repair your weapon, so
-remember that then maximum durabillity of the weapon
-goes down as time goes by.
-If the weapon at your hand was not expensive,
-repair with this oil sometimes during hunting.
-This will make hunts last longer.
+RepairOil restores some durability to the weapon in your hand.
+It cannot perform a special repair, so
+the weapon's maximum durability
+will still wear down over time.
+If the weapon in your hand was cheap,
+use the oil from time to time during a hunt.
+It may keep you out there longer.
  
 <Back/@Ask>
 
 [@townteleport]
 #SAY
-TownTeleport scrolls carn't be made now because the ancient
-skill is lost.... however....
-I have heard that it may come randomly from Monsters
-and you can return to a village promptly by using it...
+TownTeleport scrolls can no longer be made;
+the ancient craft is lost.
+I've heard monsters sometimes carry them.
+Use one to return to a village at once.
  
 <Back/@Ask>
 

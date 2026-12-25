@@ -1,0 +1,34 @@
+[@Description]
+{OmaCave/Yellow} lies in the western part of
+{BichonProvince/Yellow}. The cave is crawling with fierce
+monsters. Inside, it's dark and almost a maze.
+Do you think you're ready to prove your
+courage?
+
+[@TaskDescription]
+Kill {Skeletons/Crimson} in {OmaCave/Yellow} and collect
+{SkeletonBones/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+SkeletonBone 15
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+SharpSword
+SharpTrident
+SharpScimitar
+SharpSabre
+ToughBow
+
+[@ExpReward]
+1400
+
+[@GoldReward]
+350

@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System.Drawing;
-using System.Security.Cryptography;
 using System.Text.Json;
 using Server.MirDatabase;
 using Server.MirObjects;
@@ -67,9 +66,6 @@ internal sealed class BichonQuests
         && installed.FlagNeeded == 0 && installed.MinLev == 0 && installed.MaxLev == 0 && installed.ClassRequired == ""
         && !installed.TimeVisible && installed.Conquest == 0;
 
-    private static bool HashMatches(string path, string expected) =>
-        File.Exists(path) && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)))
-            .Equals(expected, StringComparison.OrdinalIgnoreCase);
 
     internal static BichonQuests Prepare(Envir world)
     {
@@ -128,7 +124,7 @@ internal sealed class BichonQuests
             if (entries.Length > 1 || (entries.Length == 1 && !row.Matches(entries[0]))) return false;
             var path = Path.Combine(Settings.QuestPath, row.Path + ".txt");
             if (row.Authored) return !File.Exists(path);
-            return entries.Length == 1 && HashMatches(path, row.Sha);
+            return entries.Length == 1 && BichonPatches.IsRecognizedQuestProse(path, row.Sha);
         }
 
         foreach (var group in links.GroupBy(q => q.Authored ? 3 : q.Id == 50 ? 4 : q.Id >= 51 ? 2 : 1))

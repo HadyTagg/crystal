@@ -13,11 +13,11 @@ GOTO @Main-1
 #SAY
 You stand in Bichon Wall Palace.
 I am the Administrator. State your business.
-<Request Guild creation/@CREATEGUILD>
-<Request Guild war/@REQUESTWAR>
+<Request guild creation/@CREATEGUILD>
+<Request guild war/@REQUESTWAR>
 A war costs {Gold/Gold} <$GUILDWARFEE> and lasts <$GUILDWARTIME> minutes.
-<Request Sabuk conquest war/@requestcastlewar>
-<Ask how to create a Guild/@buildguildexp> || <Ask about Guild war/@guildwarexp>
+<Request a Sabuk conquest war/@requestcastlewar>
+<Ask about creating a guild/@buildguildexp> || <Ask about guild war/@guildwarexp>
 
  
 

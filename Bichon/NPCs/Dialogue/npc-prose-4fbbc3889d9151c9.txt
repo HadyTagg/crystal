@@ -2,7 +2,7 @@
 #SAY
 If you're going below ground, check your lamp before you need it.
  
-<View/@BuySell> the wares. 
+<View/@BuySell> the wares.
 <Repair/@Repair> your gear.
 <Ask/@Ask> about supplies.
  
@@ -11,7 +11,7 @@ If you're going below ground, check your lamp before you need it.
 [@BuySell]
 #SAY
 Mind the lamp. What are you buying or selling?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

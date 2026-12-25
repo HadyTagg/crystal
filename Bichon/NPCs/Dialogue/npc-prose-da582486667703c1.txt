@@ -1,11 +1,11 @@
 [@Main]
 #SAY
-I'm Miss Do. I guide challengers of Level 1~30.
-The arena tests your strength alone.
-No summons. The entrance fee is 3000 Gold.
-You've 2 hours to get through every stage.
-I hope you make it home safely.
-Pay 3000 Gold <and challenge./@start>
+I'm Miss Do. I guide challengers of levels 1~30.
+The arena will test your strength alone.
+No summons. The entrance fee is 3,000 gold.
+You have 2 hours to survive every stage.
+May you return alive.
+Pay 3,000 gold <and begin the challenge/@start>.
 <Return to/@oldman> OldManInfinity.
 <Let me think some more/@exit>
 
@@ -51,7 +51,7 @@ GOTO @start2
 
 #ELSESAY
 Your level is too high for this arena.
-Try one of my sisters, MissRe or MissMi.
+Try either of my sisters, MissRe or MissMi.
 <Close/@exit>
 
 [@start2]
@@ -63,5 +63,5 @@ MONCLEAR EM003
 TIMERECALL 3600
 MOVE EM003 13 16
 #ELSESAY
-You don't have the 3000 Gold entrance fee.
+You don't have the 3,000 gold entrance fee.
 <Close/@exit>

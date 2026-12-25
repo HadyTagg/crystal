@@ -2,7 +2,7 @@
 What brought you this far?
 Getting in is usually easier than finding your way out.
 
-<Talk with/@talkwith_1>
+<Talk/@talkwith_1>
 <Leave/@Exit>
 
 
@@ -36,10 +36,10 @@ you can try the entrance.
 
 [@talkwith_3]
 #SAY
-Hey you... I'll let you get into the dungeon
-You will be right here after 3 hours.. Take care of yourself
+Very well. I'll let you into the dungeon.
+You'll return here after 3 hours. Keep your wits about you.
 
-<Get in/@talkwith_4>
+<Enter/@talkwith_4>
    
 [@talkwith_4]
 #SAY

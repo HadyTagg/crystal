@@ -12,17 +12,17 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 Hold out your hands. I'll find a ring that fits.
-I see you're wearing: {L: <$RING_L> R: <$RING_R>/CORAL}
+Rings: {L: <$RING_L> R: <$RING_R>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Ring.
+<View/@BuySell> stock.
+<Repair/@Repair> a ring.
  
 <Close/@Exit>
 
 [@BuySell]
 #SAY
 Which ring would you like to buy or sell?
-<Buy Back/@BuyBack>. 
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

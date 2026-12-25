@@ -13,8 +13,8 @@ GOTO @Main-1
 #SAY
 Are you after tackle? Tell me what you need.
  
-<Purchase/@Buy> Fishing Stuff.
-<Sell/@sell> Fish.
+<Purchase/@Buy> fishing supplies.
+<Sell/@sell> fish.
  
 <Close/@exit>
 
@@ -28,14 +28,14 @@ Choose what you want to buy.
 
 [@sell]
 #SAY
-Lay down your fishies to be sold
+Lay out the fish you wish to sell.
  
  
  <Back/@main>
 
 [@BuyBack]
 #SAY
-Item's you are still able to purchase back.
+You can still buy back these items.
  
 <Back/@Main>
 

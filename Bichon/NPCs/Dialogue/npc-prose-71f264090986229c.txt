@@ -14,8 +14,8 @@ GOTO @Main-1
 Peter, inspector out of Bichon. If
 anything moves that shouldn't, report
 it. I need witnesses, not guesses.
- <Ask/@ask1> what he is investigating
- <Ask/@ask2> about the Bottomless Pit
+ <Ask/@ask1> what he's investigating.
+ <Ask/@ask2> about the Bottomless Pit.
  <Close/@exit>
 
 [@ask1]

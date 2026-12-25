@@ -11,19 +11,19 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Jason. I'm a wandering warrior.
-I take people and goods over rough roads.
-Pay the fare and I'll get you there safely.
-Ready to set out?
+Jason. I've walked these roads as a warrior.
+I carry people and goods past the worst of the wilds.
+Pay the fare and I'll get you there safely.
+Ready to brave the road?
  
-Use the <Service/@tele>.
-Another <Time/@exit>.
+Use my <travel service/@tele>.
+<Another time/@exit>.
 
 [@tele]
 #SAY
 Where would you like to go?
 
-The fare is 2000 gold.
+The fare is 2,000 gold.
  
 <<BorderVillage/@Border>>
 <<SerpentValley/@Serpent>>

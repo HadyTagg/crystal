@@ -4,38 +4,38 @@ CONQUESTOWNER 1
 #SAY
 The SabukWall ledger is ready, <$CONQUESTOWNER(1)>.
 
-SabukWall Tax Income:                   SabukWall NPC Tax Rate:
+SabukWall tax income:                   SabukWall merchant tax rate:
 $ <$CONQUESTGOLD(1)> {Gold/Yellow}                                              % <$CONQUESTRATE(1)> {Gold/Yellow}
 
- <Withdraw fund/@withdrawal>                                   <Sabuk Taxes/@tax>
+ <Withdraw funds/@withdrawal>                                   <Sabuk taxes/@tax>
  
 Next Conquest Date:
 
 * <$CONQUESTSCHEDULE(1)> {Attacking Guild/Orange}
 
- <Repair Castle/@repaircastle>             <Rehire Archers/@reliveachers>      <Exit/@exit>
+ <Repair castle/@repaircastle>             <Rehire archers/@reliveachers>      <Exit/@exit>
 
 #ELSEACT
-LocalMessage "Come back when you own Sabuk Wall!" Hint
+LocalMessage "Return when your guild holds Sabuk Wall." Hint
 
 ;--------------------------------------------------
 [@withdrawal]
 #SAY
-Here you can Move your Cash from Sabuk to your Guild Bank.
+Transfer Sabuk's treasury funds into your guild bank.
 
-<Withdraw fund/@withdrawal1>
+<Withdraw funds/@withdrawal1>
 
 [@withdrawal1]
 #IF
 CHECKPERMISSION 1
 #ACT
-LocalMessage "You have withdrawn <$CONQUESTGOLD(1)> Sabuk Gold!" Hint
+LocalMessage "You have withdrawn <$CONQUESTGOLD(1)> Sabuk gold." Hint
 TAKECONQUESTGOLD 1
 
 ;--------------------------------------------------
 [@tax]
 #SAY
-Here the guild leader can change the Sabuk Tax!
+The guild leader can set Sabuk's tax rate here.
 
 <Tax to 10%/@tax1>		<Tax to 15%/@tax2>
 
@@ -47,7 +47,7 @@ CONQUESTOWNER 1
 CHECKPERMISSION 1
 #ACT
 SETCONQUESTRATE 1 10
-GLOBALMESSAGE "By the order of <$CONQUESTOWNER(1)> Sabuk Taxes are <$CONQUESTRATE(1)>! " Announcement 
+GLOBALMESSAGE "By order of <$CONQUESTOWNER(1)>, Sabuk's tax rate is <$CONQUESTRATE(1)>!" Announcement 
 
 [@tax2]
 #IF
@@ -55,7 +55,7 @@ CONQUESTOWNER 1
 CHECKPERMISSION 1
 #ACT
 SETCONQUESTRATE 1 15
-GLOBALMESSAGE "By the order of <$CONQUESTOWNER(1)> Sabuk Taxes are <$CONQUESTRATE(1)>! " Announcement
+GLOBALMESSAGE "By order of <$CONQUESTOWNER(1)>, Sabuk's tax rate is <$CONQUESTRATE(1)>!" Announcement
 
 [@tax3]
 #IF
@@ -63,7 +63,7 @@ CONQUESTOWNER 1
 CHECKPERMISSION 1
 #ACT
 SETCONQUESTRATE 1 20
-GLOBALMESSAGE "By the order of <$CONQUESTOWNER(1)> Sabuk Taxes are <$CONQUESTRATE(1)>! " Announcement
+GLOBALMESSAGE "By order of <$CONQUESTOWNER(1)>, Sabuk's tax rate is <$CONQUESTRATE(1)>!" Announcement
 
 [@tax4]
 #IF
@@ -71,7 +71,7 @@ CONQUESTOWNER 1
 CHECKPERMISSION 1
 #ACT
 SETCONQUESTRATE 1 25
-GLOBALMESSAGE "By the order of <$CONQUESTOWNER(1)> Sabuk Taxes are <$CONQUESTRATE(1)>! " Announcement
+GLOBALMESSAGE "By order of <$CONQUESTOWNER(1)>, Sabuk's tax rate is <$CONQUESTRATE(1)>!" Announcement
 
 
 
@@ -79,7 +79,7 @@ GLOBALMESSAGE "By the order of <$CONQUESTOWNER(1)> Sabuk Taxes are <$CONQUESTRAT
 ;gate regulation
 
 [@treatdoor]
-Here you can open and close your Main Gate!
+Open or close your main gate here.
 <Main/@main>
 
 [@openmaindoor]
@@ -87,7 +87,7 @@ Here you can open and close your Main Gate!
 CONQUESTOWNER 1
 #ACT
 OPENGATE 1 1 
-LocalMessage "You have Opened the Main Gate!" Hint
+LocalMessage "The main gate has been opened." Hint
 
 
 [@closemaindoor]
@@ -95,7 +95,7 @@ LocalMessage "You have Opened the Main Gate!" Hint
 CONQUESTOWNER 1
 #ACT
 CLOSEGATE 1 1
-LocalMessage "You have Closed the Main Gate!" Hint
+LocalMessage "The main gate has been closed." Hint
 
 
 
@@ -105,8 +105,8 @@ LocalMessage "You have Closed the Main Gate!" Hint
 
 [@repaircastle]
 #SAY
-The Wall Funds must be transfered to your Guild Bank,
-for Repairs and Archers.
+The wall's funds must be transferred to your guild bank
+to pay for repairs and archers.
 
 Where do you want to make repairs?
 
@@ -127,18 +127,18 @@ Where do you want to make repairs?
 AFFORDGATE 1 1
 #ACT
 CONQUESTGATE 1 1
-LocalMessage "You have Repaired Main Gate!" Hint
+LocalMessage "The main gate has been repaired." Hint
 #ELSEACT
-LocalMessage "You Dont have the funds to Repair Main Gate!" Hint
+LocalMessage "You haven't the funds to repair the main gate." Hint
 
 [@wl]
 #IF
 AFFORDWALL 1 1
 #ACT
 CONQUESTWALL 1 1
-LocalMessage "You have Repaired Left Wall!" Hint
+LocalMessage "The left wall has been repaired." Hint
 #ELSEACT
-LocalMessage "You Dont have the funds to Repair Left Wall!" Hint
+LocalMessage "You haven't the funds to repair the left wall." Hint
 
 
 [@wr]
@@ -146,24 +146,24 @@ LocalMessage "You Dont have the funds to Repair Left Wall!" Hint
 AFFORDWALL 1 3
 #ACT
 CONQUESTWALL 1 3
-LocalMessage "You have Repaired Right Wall!" Hint
+LocalMessage "The right wall has been repaired." Hint
 #ELSEACT
-LocalMessage "You Dont have the funds to Repair Right Wall!" Hint
+LocalMessage "You haven't the funds to repair the right wall." Hint
 
 [@wc]
 #IF
 AFFORDWALL 1 2
 #ACT
 CONQUESTWALL 1 2
-LocalMessage "You have Repaired Center Wall!" Hint
+LocalMessage "The centre wall has been repaired." Hint
 #ELSEACT
-LocalMessage "You Dont have the funds to Repair Center Wall!" Hint
+LocalMessage "You haven't the funds to repair the centre wall." Hint
 
 ;-----------------------
 [@reliveachers]
 #SAY
-The Wall Funds must be transfered to your Guild Bank,
-for Repairs and Archers.
+The wall's funds must be transferred to your guild bank
+to pay for repairs and archers.
 <Page Two/@p2> <Main/@main>
 
 {Archer One/lightgreen}                         {Archer Four/lightgreen}
@@ -179,7 +179,7 @@ for Repairs and Archers.
 
 [@p2]
 #SAY
-Here you can Bring your achers back to life!
+You can restore your fallen archers here.
 <Page One/@reliveachers> <Main/@main>
 
 {Archer Seven/lightgreen}                          {Archer Ten/lightgreen}
@@ -198,105 +198,105 @@ Here you can Bring your achers back to life!
 AFFORDGUARD 1 1
 #ACT
 CONQUESTGUARD 1 1
-LocalMessage "You have rehired Archer One!" Hint
+LocalMessage "You have rehired Archer One." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer One!" Hint
+LocalMessage "You haven't the funds to rehire Archer One." Hint
 
 [@ach2]
 #IF
 AFFORDGUARD 1 2
 #ACT
 CONQUESTGUARD 1 2
-LocalMessage "You have rehired Archer Two!" Hint
+LocalMessage "You have rehired Archer Two." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Two!" Hint
+LocalMessage "You haven't the funds to rehire Archer Two." Hint
 
 [@ach3]
 #IF
 AFFORDGUARD 1 3
 #ACT
 CONQUESTGUARD 1 3
-LocalMessage "You have Rehired Archer Three!" Hint
+LocalMessage "You have rehired Archer Three." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Three!" Hint
+LocalMessage "You haven't the funds to rehire Archer Three." Hint
 
 [@ach4]
 #IF
 AFFORDGUARD 1 4
 #ACT
 CONQUESTGUARD 1 4
-LocalMessage "You have rehired Archer Four!" Hint
+LocalMessage "You have rehired Archer Four." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Four!" Hint
+LocalMessage "You haven't the funds to rehire Archer Four." Hint
 
 [@ach5]
 #IF
 AFFORDGUARD 1 5
 #ACT
 CONQUESTGUARD 1 5
-LocalMessage "You have rehired Archer Five!" Hint
+LocalMessage "You have rehired Archer Five." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Five!" Hint
+LocalMessage "You haven't the funds to rehire Archer Five." Hint
 
 [@ach6]
 #IF
 AFFORDGUARD 1 6
 #ACT
 CONQUESTGUARD 1 6
-LocalMessage "You have rehired Archer Six!" Hint
+LocalMessage "You have rehired Archer Six." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Six!" Hint
+LocalMessage "You haven't the funds to rehire Archer Six." Hint
 
 [@ach7]
 #IF
 AFFORDGUARD 1 7
 #ACT
 CONQUESTGUARD 1 7
-LocalMessage "You have rehired Archer Seven!" Hint
+LocalMessage "You have rehired Archer Seven." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Seven!" Hint
+LocalMessage "You haven't the funds to rehire Archer Seven." Hint
 
 [@ach8]
 #IF
 AFFORDGUARD 1 8
 #ACT
 CONQUESTGUARD 1 8
-LocalMessage "You have rehired Archer Eight!" Hint
+LocalMessage "You have rehired Archer Eight." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Eight!" Hint
+LocalMessage "You haven't the funds to rehire Archer Eight." Hint
 
 [@ach9]
 #IF
 AFFORDGUARD 1 9
 #ACT
 CONQUESTGUARD 1 9
-LocalMessage "You have rehired Archer Nine!" Hint
+LocalMessage "You have rehired Archer Nine." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Nine!" Hint
+LocalMessage "You haven't the funds to rehire Archer Nine." Hint
 
 [@ach10]
 #IF
 AFFORDGUARD 1 10
 #ACT
 CONQUESTGUARD 1 10
-LocalMessage "You have rehired Archer Ten!" Hint
+LocalMessage "You have rehired Archer Ten." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Ten!" Hint
+LocalMessage "You haven't the funds to rehire Archer Ten." Hint
 
 [@ach11]
 #IF
 AFFORDGUARD 1 11
 #ACT
 CONQUESTGUARD 1 11
-LocalMessage "You have rehired Archer Eleven!" Hint
+LocalMessage "You have rehired Archer Eleven." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Eleven!" Hint
+LocalMessage "You haven't the funds to rehire Archer Eleven." Hint
 
 [@ach12]
 #IF
 AFFORDGUARD 1 12
 #ACT
 CONQUESTGUARD 1 12
-LocalMessage "You have rehired Archer Twelve!" Hint
+LocalMessage "You have rehired Archer Twelve." Hint
 #ELSEACT
-LocalMessage "You dont have the funds to rehire Archer Twelve!" Hint
+LocalMessage "You haven't the funds to rehire Archer Twelve." Hint

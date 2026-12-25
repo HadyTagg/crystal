@@ -13,13 +13,13 @@ GOTO @Main-1
 #SAY
 Lay out the stones if you're here to sell.
  
-<Sell/@sell> Stones.
+<Sell/@sell> stones.
  
 <Close/@exit>
 
 [@Sell]
 #SAY
-Show me which Stones you wish to sell.
+Show me which stones you wish to sell.
  
 <Back/@main>
 

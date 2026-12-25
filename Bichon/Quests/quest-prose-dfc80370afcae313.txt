@@ -1,0 +1,32 @@
+[@Description]
+You've come to help me? Will you really
+help? Thank you. I never stay in one
+place, so I've no neighbours to turn to.
+My daughter was bitten by a {RedSnake/Crimson} and the
+venom is killing her. I've heard of a
+skilled doctor, {Sandford/LimeGreen}, in {PrajnaIsland/Yellow}.
+
+[@TaskDescription]
+Visit {Sandford/LimeGreen} and retrieve the cure for my
+daughter.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+807
+
+[@GoldReward]
+1110
+
+// Pickup - Merchant_Robert 2 505 479
+// Hand In - 

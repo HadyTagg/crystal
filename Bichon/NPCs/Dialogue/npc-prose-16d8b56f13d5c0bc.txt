@@ -15,8 +15,8 @@ Welcome to Mir. Learn the roads before you stray from them.
 I teach newcomers where to hunt and how to fight.
 What do you need to know?
 
-<Hunting info by each level/@hunting>
-<Combat & Skill info/@combat>
+<Hunting by level/@hunting>
+<Combat and skills/@combat>
 <Basic information/@basic>
 
 [@hunting]
@@ -53,7 +53,7 @@ will pay for it.
 
 [@slicemeat]
 #SAY
-Slicing meat: You can take meat from animals such as chicken and Deer.
+Carving meat: You can carve animals such as hens and deer.
 Use (Alt+left click) on the carcass, then wait for the cut to finish.
 
 Mining: Equip a PickAxe, then left-click to start mining.
@@ -77,7 +77,7 @@ of some monsters.
 [@lvl3-7]
 #SAY
 Once you go far away from town, hunt HookingCat, RakingCat, Yob, Wolf,
-ShellNipper, Keratoid and etc.
+ShellNipper, Keratoid and other creatures.
 
 <Back/@level1-11>            <Go to Main/@main>
 
@@ -103,28 +103,28 @@ a long way from town.
 
 [@lvl11-14]
 #SAY
-If you wish for a safe hunt, try RedSnake,
-TigerSnake, and in SerpentValley and OmaFighter.
-If you are a Wizard who learned Hellfire skill,
-raft driving is most recommended.
+For a safer hunt, try RedSnake or
+TigerSnake in SerpentValley, or OmaFighter.
+If you're a Wizard who has learnt Hellfire,
+try travelling by raft.
 
 <Back/@level11-21>         <Go to Main/@main>
 
 [@lvl14-17]
 #SAY
-If you wish for higher exp. Go OmaCave northwest
-of Bichon-province. This is the first dungeon in Mir world where CaveBat,
-CaveMaggot, and Skeleton appear.
-Bring Candle, Portal Scroll and enough potions.
-It is located far away from town.
+For more experience, try OmaCave north-west
+of Bichon Province, Mir's first dungeon. CaveBat,
+CaveMaggot and Skeleton lurk there.
+Bring a Candle, Portal Scroll and plenty of potions.
+It's a long way back to town.
 Watch for CaveMaggot poison. It can paralyse you.
 
 <Back/@level11-21>                 <Go to Main/@main>
 
 [@lvl17-22]
 #SAY
-Go to Dead Mine at the west of Bichon-Province or InsectCave at the
-southwest of WoomyonWoods.
+Try Dead Mine, west of Bichon Province, or InsectCave
+south-west of WoomyonWoods.
 These places are dangerous because a fallen Zombie can keep
 getting up again.
 A Wizard's Thunderbolt is particularly effective here.
@@ -133,71 +133,71 @@ A Wizard's Thunderbolt is particularly effective here.
 
 [@level21-30]
 #SAY
-It is recommended to go DeathValley, WoomaTemple,
-MineralMine at the first half of Level 20.
-And go AngledStoneTomb or Treepath at Level 30 to 35.
-Unstoppable tense atmosphere during the battle will be given.
+Try DeathValley, WoomaTemple or
+MineralMine in the early level 20s.
+From level 30 to 35, try AngledStoneTomb or Treepath.
+Expect a brutal fight.
 
 <Back/@hunting>                      <Go to Main/@main>
 
 [@level31-40]
 #SAY
-PrajnaIsland is the best hunting area at the Level of 30 to 40.
-Prajna field, PrajnaStoneCave are good for the first
-half of Level 30.
-Go to PrajnaTemple at Level 35 to 40.
-RedValley would be an alternative choice at this level.
+PrajnaIsland is good hunting from level 30 to 40.
+Prajna field and PrajnaStoneCave are good for the
+early level 30s.
+Try PrajnaTemple from level 35 to 40.
+RedValley is another option at this level.
 
 <Back/@hunting>                   <Go to Main/@main>
 
 [@level41]
 #SAY
-Once you achieved this level, go to ZumaTemple at the East of Mongchon
-Province. Party is recommended since soloing here is very difficult.
-By the time you get used to this place, go to PastBichon by the TimeStone
-in Prajna field.
-You will meet scary monsters and fire dragon.
+When you're ready, head to ZumaTemple, east of Mongchon
+Province. Take a party; the place is dangerous alone.
+Once you know those depths, use the TimeStone to reach PastBichon
+from Prajna field.
+You'll face horrors and a dragon wreathed in flame.
 
 <Back/@hunting>                   <Go to Main/@main>
 
 [@combat]
 #SAY
-You must be a tough fighter to survive in Mir world. The first requirement is
-making yourself familiar with variety skills & combat.
-skills. Ask me anytime, I will be glad to guide you.
+Only a capable fighter survives in Mir. First,
+get to know your combat skills.
+Ask me about them whenever you need guidance.
 
-<Skill learning & method/@skilllearning>
-<Warrior skill/@warrskill>
-<Wizard skill/@wizskill>
-<Taoist skill/@taoskill>
-<Combat Technic/@combattech>
+<Learning skills/@skilllearning>
+<Warrior skills/@warrskill>
+<Wizard skills/@wizskill>
+<Taoist skills/@taoskill>
+<Combat techniques/@combattech>
 
 <Go to Main/@main>
 
 [@skilllearning]
 #SAY
-1) Get skill book of your level. (Beginner of Mid Level skill book is sold at the
-bookstore in town. High level skill book will be acquired during monster hunt.)
-The skill book will be dissappeared showing the message.
-2) Double click at skill book in your inventory.
-If it matches with your job and level,
-it will be disappeared and success message will appear.
-3) Open skill screen(F11), activate learned skill.
-(Decide which key will be used for quick slot.)
+1) Find a skill book for your level. Beginner and mid-level books are sold
+in the town bookshop. Hunt monsters for the advanced ones.
+The book is consumed when the skill is learnt.
+2) Double-click the skill book in your inventory.
+If it matches your class and level,
+the book disappears and a message confirms success.
+3) Press F11 to open the skill screen and activate the skill.
+Choose a key for the quick slot.
 
 <Back/@combat>                                    <Go to Next/@skilllearningnext>
 
 [@skilllearningnext]
 #SAY
-4) Detailed explanation is displayed in skill type section.
+4) Choose a skill to learn how it works.
 
 <Back/@combat>                       <Go to Main/@main>
 
 [@warrskill]
 #SAY
-Warrior skill type:
-Select any skill you wish to know.
-Remember, Warrior skills are all melee type.
+Warrior skills:
+Choose a skill to learn more.
+Warriors use melee skills.
 
 <Fencing 7/@fencing>      <ShoulderDash 30/@sdash>     <LionsRoar 36/@lionsroar>
 <Slaying 15/@slaying>     <TwinDrakeBlade 32/@tdb>     <CrossHalfmoon 38/@chm>
@@ -209,9 +209,9 @@ Remember, Warrior skills are all melee type.
 
 [@wizskill]
 #SAY
-Wizard skill page 1:
-Characteristic of Wizard skills are all long range attack and some does
-multiple attack. But it consumes much MP.
+Wizard skills (page 1):
+Wizard spells strike from a distance, and some hit
+multiple enemies. They consume a great deal of MP.
 
 <Fireball 7/@fireball>     <Hellfire 16/@hellfire>     <FireWall 24/@fwall>
 <Repulsion 12/@repulse>     <Thunderbolt 17/@tbolt>     <Lightning 26/@lightning>
@@ -222,7 +222,7 @@ multiple attack. But it consumes much MP.
 
 [@wizskill2]
 #SAY
-Wizard skill page 2:
+Wizard skills (page 2):
 
 <MagicShield 31/@mshield>     <Mirroring 41/@mirror>
 <TurnUndead 32/@turnundead>     <FlameField 42/@ffield>
@@ -234,8 +234,8 @@ Wizard skill page 2:
 
 [@taoskill]
 #SAY
-Taoist skill page 1:
-Only Taoists can use tallisman or poison as one of the skills.
+Taoist skills (page 1):
+Only Taoists can use talismans or poison for their skills.
 
 <Healing 7/@healing>     <SummonSkeleton 19/@summonskel>     <Revelation 23/@rev>
 <SpiritSword 9/@ssword>     <Hiding 20/@hiding>     <BlessedArmour 25/@blessarm>
@@ -246,7 +246,7 @@ Only Taoists can use tallisman or poison as one of the skills.
 
 [@taoskill2]
 #SAY
-Taoist skill page 2:
+Taoist skills (page 2):
 
 <Purification 30/@puri>     <MassHealing 31/@massheal>     <Hallucination 31/@halluc>
 <UltimateEnhancer 33/@ultimateenhance>     <SummonShinsu 35/@summonshin>     <Reincarnation 37/@rein>
@@ -258,7 +258,7 @@ Taoist skill page 2:
 #SAY
 Fencing (Level 7)
 
-HItting accuracy will be increased in accordance with practice level.
+Your aim improves as you practise.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -266,8 +266,8 @@ HItting accuracy will be increased in accordance with practice level.
 #SAY
 Slaying (Level 15)
 
-HItting accuracy and destructive power will be increased
-in accordance with practice level.
+Your attacks become more accurate and powerful
+with practice.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -275,8 +275,8 @@ in accordance with practice level.
 #SAY
 Thrusting (Level 22)
 
-Attack two people straight in a row. Click to activate or deactivate the skill.
-No MP will be consumed.
+Strike two enemies in a row. Click to turn the skill on or off.
+This uses no MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -284,7 +284,7 @@ No MP will be consumed.
 #SAY
 HalfMoon (Level 26)
 
-Damage 4 enemies at once near by. MP will be consumed.
+Strike 4 nearby enemies at once. This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -292,9 +292,9 @@ Damage 4 enemies at once near by. MP will be consumed.
 #SAY
 ShoulderDash (Level 30)
 
-Push away enemies by charging them with his shoulder, inflicting damage if
-they hit any obstacles. Skill will be ineffective at higher level enemy.
-MP will be consumed.
+Charge shoulder-first into enemies, inflicting damage if
+they hit an obstacle. Higher-level enemies resist it.
+This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -302,11 +302,11 @@ MP will be consumed.
 #SAY
 TwinDrakeBlade (Level 32)
 
-The art of making multiple power attacks that have the energy equivalent to
-two identical drakes rising the sky.
-It has a low chance of making the enemy stunned for a while.
-(Stunned Enemies get 1.5 times more damage than when they are hit under
-normal condition).
+Strike repeatedly with the force of
+two drakes rising into the sky.
+You may briefly stun your enemy.
+(Stunned enemies take 1.5 times the usual damage
+when hit.)
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -314,8 +314,8 @@ normal condition).
 #SAY
 Entrapment (Level 32)
 
-Pull one enemy nearby.
-MP will be consumed.
+Pull one nearby enemy closer.
+This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -323,9 +323,9 @@ MP will be consumed.
 #SAY
 FlamingSword (Level 35)
 
-Powerful hit on enemy.
-Keep clicking skill key and left click the target in 15 seconds.
-MP will be consumed.
+Strike with devastating force.
+Tap the skill key repeatedly and left-click the target within 15 seconds.
+This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -333,9 +333,9 @@ MP will be consumed.
 #SAY
 LionsRoar (Level 36)
 
-Paralyze enemies within 5x5 square range for certain probability.
-Skill will be ineffective at higher level enemy.
-MP will be consumed.
+May paralyse enemies in a 5x5 square.
+It won't affect higher-level enemies.
+This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -343,8 +343,8 @@ MP will be consumed.
 #SAY
 CrossHalfMoon (Level 38)
 
-All the enemies nearby 8 o'clock direction at once.
-Skill key must be clicked. MP will be consumed.
+Strike nearby enemies in all 8 directions at once.
+Press the skill key. This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -352,8 +352,8 @@ Skill key must be clicked. MP will be consumed.
 #SAY
 BladeAvalanche (Level 38)
 
-Multiple area attack against enemies a distance away.
-MP will be consumed.
+Strike enemies across several areas from a distance.
+This uses MP.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -361,9 +361,9 @@ MP will be consumed.
 #SAY
 Rage (Level 44)
 
-Enhances your inner force to increase its power for a certain time.
-Defense power and duration time will depend on the skill level.
-Once the skill has been used, you will have to wait to use it again.
+Draw on your inner strength for a temporary burst of power.
+Defence and duration depend on your skill level.
+Wait a while before using the skill again.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -371,10 +371,10 @@ Once the skill has been used, you will have to wait to use it again.
 #SAY
 ProtectionField (Level 39)
 
-Concentrate inner force and spreads it to all the parts of your body. 
-This will enhance the protection from enemies.
-Defense power and duration time will depend on the skill level.
-Once the skill has been used, you will have to wait to use it again.
+Focus your inner strength and let it spread through your body.
+It helps shield you from enemy attacks.
+Defence and duration depend on your skill level.
+Wait a while before using the skill again.
 
 <Back/@warrskill>                     <Go to Main/@main>
 
@@ -382,8 +382,8 @@ Once the skill has been used, you will have to wait to use it again.
 #SAY
 Fireball (Level 7)
 
-Long distance flaming attack which is basic skill of Wizard as a beginner.
-Flame attack can damage the target distance away.
+A Wizard's basic, long-range fire spell.
+Hurl a fireball at a distant target.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -391,9 +391,9 @@ Flame attack can damage the target distance away.
 #SAY
 Repulsion (Level 12)
 
-Allows you to push away mobs and people at 8 o'clock direction.
-Skill will be ineffective at higher level enemy.
-MP will be consumed.
+Push away monsters and players in all 8 directions.
+It won't affect higher-level enemies.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -401,10 +401,10 @@ MP will be consumed.
 #SAY
 ElecShock (Level 13)
 
-A skill that paralyses or confuses enemies by emitting a strong electric shock
-in a flash. It's also useful for taming monsters.
-Skill will be ineffective at higher level enemy.
-MP will be consumed.
+A sudden electric shock may paralyse or confuse enemies
+in an instant. It can also tame monsters.
+It won't affect higher-level enemies.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -412,8 +412,8 @@ MP will be consumed.
 #SAY
 GreatFireBall (Level 15)
 
-More powerful skill of the basic fireball.
-MP will be consumed.
+A more powerful version of Fireball.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -421,8 +421,8 @@ MP will be consumed.
 #SAY
 Hellfire (Level 16)
 
-Throws a column of flame straight ahead of the caster. (5 square range)
-MP will be consumed.
+Throw a column of flame straight ahead (5 squares).
+This uses MP.
                                 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -430,9 +430,9 @@ MP will be consumed.
 #SAY
 Thunderbolt (Level 17)
 
-Attacks enemies by calling a thunderbolt that will hit the target from the sky.
-Specialized on undead type monsters.
-MP will be consumed.
+Call down a thunderbolt to strike your target.
+It is especially effective against the restless dead.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -440,9 +440,9 @@ MP will be consumed.
 #SAY
 Teleport (Level 19)
 
-Allows a wizard to move instantly to a random place in a Marian Province.
-Skill training will increase the chance of landing near towns.
-MP will be consumed.
+Teleport instantly to a random place in a Marian Province.
+Practice improves the chance of landing near a town.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -450,9 +450,9 @@ MP will be consumed.
 #SAY
 FireBang (Level 22)
 
-Create a 3x3 square high temperature fire flash,
-instantly damaging every enemy in range.
-MP will be consumed.
+Fill a 3x3 square with a flash of intense fire,
+hitting every enemy in range at once.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -460,17 +460,17 @@ MP will be consumed.
 #SAY
 FireWall (Level 24)
 
-A strong flame around targeted area with 3x3 square range.
-MP will be consumed.
+Raise a wall of flame around a 3x3 target area.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
 [@lightning]
 #SAY
 Lightning (Level 26)
-Throws a boly of lightning forwards from the casters hands.
-It damages all objects(9-10 enemies) in its path.
-MP will be consumed.
+Hurl a bolt of lightning from your hands.
+It damages everything in its path (9-10 enemies).
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -478,10 +478,10 @@ MP will be consumed.
 #SAY
 FrostCrunch (Level 28)
 
-The art of freezing that uses the force of ice.
-When it is cast, it randomly freezes enemies and after they are frozen, their
-speed drops significantly.
-MP will be consumed.
+Use bitter cold to freeze your foes.
+The spell freezes enemies at random, and those caught
+are greatly slowed.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -489,9 +489,9 @@ MP will be consumed.
 #SAY
 Thunderstorm (Level 30)
 
-Specialized skill on Undead type monsters.
-5x5 square range attack around player(max.24 enemies).
-MP will be consumed.
+Use this spell against the restless dead.
+It hits in a 5x5 square around you (up to 24 enemies).
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -499,9 +499,9 @@ MP will be consumed.
 #SAY
 MagicShield (Level 31)
 
-Creates a shield which protects damage from monsters.
-Duration time depends on the skill level.
-MP will be consumed.
+Create a shield to protect yourself from monster attacks.
+Your skill level determines how long it lasts.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -509,17 +509,17 @@ MP will be consumed.
 #SAY
 TurnUndead (Level 32)
 
-Specialized in undead type monsters.
-As the skill level reaches max, one shot one kill will be possible.
-MP will be consumed.
+Use this spell against the restless dead.
+At maximum skill level, it can kill with a single hit.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
 [@vamp]
 #SAY
 Vampirism (Level 33)
-Absorbs strength of enemy to recover players strength.
-MP will be consumed.
+Drain an enemy's strength to restore your own.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -527,8 +527,8 @@ MP will be consumed.
 #SAY
 IceStorm (Level 35)
 
-Brings snow storm in a targetted area (5x5 square).
-MP will be consumed.
+Call up a snowstorm over the target area (a 5x5 square).
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -536,9 +536,9 @@ MP will be consumed.
 #SAY
 FlameDisruptor (Level 38)
 
-Create a powerful column on enemy no matter of any obstacles.
-(Physical objects).
-MP will be consumed.
+Strike your enemy with a powerful column of flame,
+even through physical obstacles.
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -546,9 +546,9 @@ MP will be consumed.
 #SAY
 Mirroring (Level 41)
 
-Create an image and fight enemy together. Image appears when skill is
-clicked, click once more will remove image.
-MP will continously be consumed while the image is in use.
+Summon a double of yourself to fight at your side. Press the skill key
+again to dismiss it.
+Your double consumes MP until it disappears.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -556,8 +556,8 @@ MP will continously be consumed while the image is in use.
 #SAY
 FlameField (Level 42)
 
-5x5 square range attack with a dreadful flame. (Max. 24 enemies at once)
-MP will be consumed.
+Unleash flames in a 5x5 square (up to 24 enemies).
+This uses MP.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -565,11 +565,11 @@ MP will be consumed.
 #SAY
 Blizzard (Level 44)
 
-Attacks all monsters in a certain area with meteors of fire falling from the sky.
-This will burn all the objects within the area.
-It has a very long casting time but gives a higher damage than the Blizzard skill.
-If the caster is attacked while using the skill, it will be cancelled.
-The damage inflicted raises with the skill level.
+Call a bitter storm down on monsters in the area.
+Ice lashes every creature caught within it.
+The spell takes time to cast.
+A blow can interrupt the spell while you're casting.
+Damage increases with skill level.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
@@ -577,19 +577,19 @@ The damage inflicted raises with the skill level.
 #SAY
 MeteorStrike (Level 49)
 
-Attacks all monsters in a certain area with meteors of fire falling from the sky.
-This will burn all the objects within the area. 
-It has a very long casting time but gives a higher damage than the Blizzard skill.
-If the caster is attacked while using the skill, it will be cancelled. 
-The damage inflicted raises with the skill level.
+Rain fiery meteors on monsters in the area.
+The flames burn everything caught within.
+It takes time to cast and hits harder than Blizzard.
+A blow can interrupt the spell while you're casting.
+Damage increases with skill level.
 
 <Back/@wizskill>                     <Go to Main/@main>
 
 [@healing]
 #SAY
 Healing (Level 7)
-Heal himself or other players.
-MP will be consumed.
+Heal yourself or other players.
+This uses MP.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -597,7 +597,7 @@ MP will be consumed.
 #SAY
 SpiritSword (Level 9)
 
-Increase attack accuracy.
+Improve attack accuracy.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -605,8 +605,8 @@ Increase attack accuracy.
 #SAY
 Poisoning (Level 14)
 
-Poison that keeps giving damage over certain time to enemies.
-MP and Poison will be consumed.
+Poison enemies to damage them over time.
+This consumes MP and poison.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -614,9 +614,9 @@ MP and Poison will be consumed.
 #SAY
 SoulFireBall (Level 18)
 
-Executes long-distance attacks like a wizards fireball skill,
+Strike from a distance, much as a Wizard casts Fireball,
 by hurling an amulet.
-MP and amulet will be consumed.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -624,9 +624,9 @@ MP and amulet will be consumed.
 #SAY
 SummonSkeleton (Level 19)
 
-Create a familiar by making his shape through strong magic and resurrecting
-a spirit of strong power into this shape.
-MP and amulet will be consumed.
+Shape a familiar with powerful magic, then summon
+a mighty spirit into it.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -634,10 +634,10 @@ MP and amulet will be consumed.
 #SAY
 Hiding (Level 20)
 
-Makes invisible to mobs by hiding traces. Hiding will allow player not to be
-seen if unless do not move or attack after exercising this skill.
-It's a useful skill to make any situation 1 on 1, as you can hide and use a
-distance attack and only attacked mobs will approach you.
+Hide your tracks to slip past monsters unseen.
+Moving or attacking breaks the effect.
+To draw foes into 1-on-1 fights, hide and strike
+from a distance. Only the monsters you hit will approach you.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -645,9 +645,9 @@ distance attack and only attacked mobs will approach you.
 #SAY
 MassHiding (Level 21)
 
-Upgrade version of hiding skill which also affect other players to be invisible.
-Max. 9 people can be invisible if all are in 3x3 square area.
-MP and amulet will be consumed.
+An advanced form of Hiding that also conceals other players.
+Conceal up to 9 people within a 3x3 square.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -655,18 +655,18 @@ MP and amulet will be consumed.
 #SAY
 SoulShield (Level 22)
 
-Increases magic defensive power.
-Its duration will be extended according to practice levels and SC power.
-MP and amulet will be consumed.
+Strengthen your magical defence.
+Practice and SC make the effect last longer.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
 [@rev]
 #SAY
 Revelation (Level 23)
-Reveals other HP (players or mobs).
-Its duration will be extended according to practice levels and SC power.
-MP will be consumed.
+Reveal the HP of other players and monsters.
+Practice and SC make the effect last longer.
+This uses MP.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -674,9 +674,9 @@ MP will be consumed.
 #SAY
 BlessedArmour (Level 25)
 
-Increases physical defensive power which also affects people around
-the player. Duration time increases are practices level.
-MP and amulet will be consumed.
+Raise your physical defence and that of nearby
+players. The effect lasts longer as you practise.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -684,10 +684,10 @@ MP and amulet will be consumed.
 #SAY
 EnergyRepulsor (Level 27)
 
-A wave of energy that sends anything stood next to them
-at 8o'clock direction reeling backwards.
-This skill is ineffective at higher level enemy.
-MP will be consumed.
+A wave of energy sends anything close by
+reeling backwards in all 8 directions.
+It won't affect higher-level enemies.
+This uses MP.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -695,12 +695,12 @@ MP will be consumed.
 #SAY
 TrapHexagon (Level 28)
 
-Trap a mob - confining it from the outer world.
-This trap will disappear if approach nearby hexagon.
-Trapped mob can evade it when they are attacked from distance.
-The trap Hexagon emits light to indicate its boundary.
-His skill is ineffective at higher level enemy.
-MP and amulet will be consumed.
+Seal a monster away from the world.
+The trap disappears if you approach the hexagon.
+A trapped monster can escape if struck from a distance.
+The glowing hexagon marks the trap's boundary.
+It won't affect higher-level enemies.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -708,8 +708,8 @@ MP and amulet will be consumed.
 #SAY
 Purification (Level 30)
 
-Purifies poisoned or corrupted body by dark foce.
-MP and amulet will be consumed.
+Purge poison or corruption brought on by dark forces.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -717,8 +717,8 @@ MP and amulet will be consumed.
 #SAY
 MassHealing (Level 31)
 
-Heal several players at once 3X3 square max. 9 people.
-MP will be consumed.
+Heal within a 3x3 square (up to 9 players).
+This uses MP.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -726,8 +726,8 @@ MP will be consumed.
 #SAY
 Hallucination (Level 31)
 
-Distracts enemy in chaos to fight each other.
-MP and amulet will be consumed.
+Confuse foes so they fight each other.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -735,8 +735,8 @@ MP and amulet will be consumed.
 #SAY
 UltimateEnhancer (Level 33)
 
-Increases physical attack.
-MP and amulet will be consumed.
+Boost physical attacks.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -744,9 +744,9 @@ MP and amulet will be consumed.
 #SAY
 SummonShinsu (Level 35)
 
-Summons a powerful fire breathing beast called Shinsu that will act as
-his or her own familiar.
-MP and amulet will be consumed.
+Summon Shinsu, a powerful fire-breathing beast,
+to serve as your familiar.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -754,8 +754,8 @@ MP and amulet will be consumed.
 #SAY
 SummonHolyDeva (Level 38)
 
-Summons a HolyDeva.
-MP and amulet will be consumed.
+Summon a HolyDeva.
+This consumes MP and an amulet.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -763,7 +763,7 @@ MP and amulet will be consumed.
 #SAY
 Curse (Level 40)
 
-Reduces mob attacks (Attack Speed, DC, MC, SC)
+Reduce a monster's attacks (attack speed, DC, MC, SC).
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -771,10 +771,10 @@ Reduces mob attacks (Attack Speed, DC, MC, SC)
 #SAY
 Reincarnation (Level 37)
 
-A supreme skill of Taoists which can revive a dead player.
-This skill requires long casting time and cast can be cancelled if attacked.
-So it is suggested to clean up the area and cast the skill with alliance protection.
-Success rate depends on the skill level. It requires an Amulet of Revival.
+A skilled Taoist can revive a fallen player.
+Casting takes time and stops if you're hit.
+Clear the area first. Have allies watch over you.
+Success depends on skill level. Bring an Amulet of Revival.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
@@ -782,63 +782,63 @@ Success rate depends on the skill level. It requires an Amulet of Revival.
 #SAY
 PoisonCloud (Level 43)
 
-Throw the amulet and a very strong poison cloud will appear in the area.
-This requires high concentration of Taoism and mentality.
-Once the skill has been used, you will have to wait to use it again.
+Throw an amulet to blanket the area in a cloud of poison.
+You'll need great focus and skill in Taoism.
+Wait a while before using the skill again.
 It requires Grey Poison.
 
 <Back/@taoskill>                     <Go to Main/@main>
 
 [@basic]
 #SAY
-These are the basic info. You must know as beginner.
+Start here if you're new to Mir.
 
-<Basic control(rooting etc)/@basiccontrol>
-<Shop & NPC function/@shop>
-<Collection (slice meat, mining etc)/@slicemeat>
-<Production(Craft&upgrade)/@craft>
-<Check other user info./@checkother>
-<Command(part, guild, chat and etc)/@command>
+<Basic controls (looting, etc.)/@basiccontrol>
+<Shops and NPC services/@shop>
+<Gathering (carving, mining)/@slicemeat>
+<Crafting and upgrades/@craft>
+<Inspect other players/@checkother>
+<Commands (party, guild, chat)/@command>
 
 <Go to Main/@main>
 
 [@basiccontrol]
 #SAY
-Basic control:
+Basic controls:
 
-*Item root: Left click to root the item in ground. If inventory is full or heavy
-enough, you can't root anymore.
-If other has priority, it will take some time to root the item.
-*Item dispose: Open the inventory and left click the item
-that will be disposed and click ground.
+*Pick up an item: Left-click it on the ground. If your inventory is full or too heavy,
+the item stays where it is.
+If another player has priority, wait your turn.
+*Drop an item: Open your inventory and left-click the item
+then click the ground.
 
 <Back/@basic>                               <Go to Main/@main>
 
 [@shop]
 #SAY
 <Item shop/@34678>
-*Weapon  *Accessory  *Clothing  *Blacksmith  *Regent  *Peddler
+*Weapon  *Accessory  *Clothing  *Blacksmith  *Reagent  *Peddler
 <Special shop/36487>
-*Meat store  *Lottery  *Bookstore  *Warehouse
+*Butcher  *Lottery  *Bookstore  *Warehouse
 <Special structure/@37894>
-*Palace  *Competing room
+*Palace  *Competition room
 <Special NPC/@37682>
-*CraftLady  *SignPost  *Coordinate  *Guard
+*Crafting  *Signpost  *Coordinates  *Guard
 
 <Back/@basic>                               <Go to Main/@main>
 
 [@craft]
 #SAY
-Production (Craft & Upgrade)
+Crafting and upgrades
 
-This will be provided later.
+More information will follow.
 
 <Back/@basic>                               <Go to Main/@main>
 
 [@checkother]
 #SAY
-Check other user info. <Ctrl+right click> to check the equipped item,
-guild information and etc.
+Use <Ctrl+right click> to see another player's equipment,
+guild and other details.
 
 <Back/@basic>                               <Go to Main/@main>
 

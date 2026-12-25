@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I'll sell no pearls to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Have you a creature in need of pearls?
+<Trade/@PEARLBUY> creature pearls.
+ 
+<Close/@exit>
+ 
+[@PEARLBUY]
+#SAY
+Which pearls do you want?
+ 
+<Back/@Main>
+
+[Types]
+36
+
+[Trade]
+WonderBox(L)
+WonderBox(M)
+WonderBox(H)

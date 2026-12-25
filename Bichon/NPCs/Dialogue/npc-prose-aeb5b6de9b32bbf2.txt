@@ -2,7 +2,7 @@
 Bow before me, little thing.
 I can take you through time and space, into the future.
 <To the future!/@tele>
-<I will stay here/@exit>
+<I'll stay here/@exit>
 
 [@tele]
 #IF

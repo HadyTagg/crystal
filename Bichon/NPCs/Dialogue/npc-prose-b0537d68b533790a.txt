@@ -1,0 +1,46 @@
+[@MAIN]
+#IF
+GROUPLEADER
+#ACT
+GROUPGOTO @grouphere
+break
+#ELSESAY
+(A faint whisper stirs on the wind.)
+"Only party leaders with their parties may pass here."
+
+[@grouphere]
+#IF
+GROUPCOUNT > 4
+CHECKMAP FOX02
+CHECKRANGE 223 304 5
+#ACT
+goto @checkorb
+break
+#ELSESAY
+(A faint whisper stirs on the wind.)
+"You lead a party, but your companions are absent.
+All must be within 5 spaces of me before you may pass."
+
+[@checkorb]
+#IF
+CHECKITEM AdmissionOrb 1
+#SAY
+(A faint whisper stirs on the wind.)
+"Your party is gathered and you lead them.
+You carry the forbidden Orb..."
+You may pass, hunter!
+<Pass/@pass>                          <Do not pass/@exit>
+#ELSESAY
+(A faint whisper stirs on the wind.)
+"Only parties wielding the forbidden Orb may pass here."
+
+[@pass]
+#IF
+CHECKITEM AdmissionOrb 1
+#ACT
+TAKEITEM AdmissionOrb 1
+GROUPTELEPORT FOX03 47 21
+break
+#ELSESAY
+(A faint whisper stirs on the wind.)
+"Only parties wielding the forbidden Orb may pass here."

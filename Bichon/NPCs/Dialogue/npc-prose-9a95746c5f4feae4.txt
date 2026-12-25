@@ -1,0 +1,29 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I don't deal with killers.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Well met, <$USERNAME>. I buy Awakening items.
+ 
+<Sell/@Sell> Awakening items.
+<Disassemble/@Disassemble> items.
+ 
+[@Sell]
+#SAY
+Which item are you selling?
+ 
+<Back/@main>
+
+[@Disassemble]
+#SAY
+Which item shall I strip down?
+ 
+<Back/@Main>

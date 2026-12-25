@@ -4,7 +4,7 @@ CHECKITEM DragonScale 1
 #ACT
 TAKEITEM DragonScale 1
 #SAY
-<Enter the Dragons Lair./@tele>
+<Enter the Dragon's Lair./@tele>
 #ELSESAY
 You cannot pass without the {DragonScale/LightSteelBlue}.
 <Close/@exit>

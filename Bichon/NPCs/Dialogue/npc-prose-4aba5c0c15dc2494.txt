@@ -13,14 +13,14 @@ GOTO @Main-1
 #SAY
 What are you running short of?
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

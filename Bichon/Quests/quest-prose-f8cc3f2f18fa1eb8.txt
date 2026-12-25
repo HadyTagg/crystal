@@ -1,0 +1,27 @@
+[@Description]
+I'm a fool! I've lost the oldest books in these lands.
+I was visiting {SabukWall/Yellow} when I fell. The
+next thing I knew, I was surrounded by {Zombies/Crimson}.
+
+[@TaskDescription]
+Find the hidden entrance in {SabukWall/Yellow} and retrieve
+the {BichonTales/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+BichonTales(3) 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+9000
+
+[@GoldReward]
+9000

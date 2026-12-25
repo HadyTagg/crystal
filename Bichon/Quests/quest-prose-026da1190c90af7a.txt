@@ -1,0 +1,36 @@
+[@Description]
+Let me test you once more.
+Survive the ordeal I've prepared and bring me some
+EvilApeOil. Then I'll tell you how to
+find the RedMoonSword.
+
+[@TaskDescription]
+
+[@Completion]
+The bottle holds the foul blood of a RedMoonEvil I killed.
+Disguise yourself as a demon by
+smearing it on your clothes and holding an EvilHeart.
+That will let you obtain the RedMoonSword. To slay RedMoonEvil
+and destroy the source of its evil will be your task.
+You'll struggle to kill a RedMoonEvil alone.
+Band together with other heroes.
+
+[@KillTasks]
+
+[@ItemTasks]
+EvilApeOil 1
+
+[@FlagTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+
+[@GoldReward]
+
+// Pickup - BigTaoist D10061 11 16
+// Hand In - BigTaoist D10061 11 16

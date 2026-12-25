@@ -1,0 +1,27 @@
+[@Description]
+I've had reports of {ForestYetis/Crimson}
+attacking the younger Warriors.
+Do you think you can help?
+
+[@TaskDescription]
+Eliminate 5 {ForestYetis/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+ForestYeti 5
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+PrecisionPendant
+
+[@SelectRewards]
+
+[@ExpReward]
+200
+
+[@GoldReward]
+50

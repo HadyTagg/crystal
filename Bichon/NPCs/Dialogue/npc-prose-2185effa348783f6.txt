@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Can I mend or sell you a ring?
+Need a ring mended, or perhaps a new one?
 Rings: {L: <$RING_L> R: <$RING_R>/CORAL}
 
 <View/@BuySell> stock.

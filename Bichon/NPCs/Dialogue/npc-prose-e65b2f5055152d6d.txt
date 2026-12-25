@@ -330,13 +330,13 @@ GOTO @say2
 [@say1]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say2]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start2>
 <I've had enough. Let me go./@oldman>
@@ -361,13 +361,13 @@ GOTO @say4
 [@say3]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say4]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start3>
 <I've had enough. Let me go./@oldman>
@@ -392,13 +392,13 @@ GOTO @say6
 [@say5]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say6]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start4>
 <I've had enough. Let me go./@oldman>
@@ -422,13 +422,13 @@ GOTO @say8
 [@say7]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say8]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start5>
 <I've had enough. Let me go./@oldman>
@@ -453,13 +453,13 @@ GOTO @say10
 [@say9]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say10]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start6>
 <I've had enough. Let me go./@oldman>
@@ -483,13 +483,13 @@ GOTO @say12
 [@say11]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say12]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start7>
 <I've had enough. Let me go./@oldman>
@@ -513,13 +513,13 @@ GOTO @say14
 [@say13]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say14]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start8>
 <I've had enough. Let me go./@oldman>
@@ -544,13 +544,13 @@ GOTO @say16
 [@say15]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say16]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start9>
 <I've had enough. Let me go./@oldman>
@@ -574,13 +574,13 @@ GOTO @say18
 [@say17]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say18]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start10>
 <I've had enough. Let me go./@oldman>
@@ -604,13 +604,13 @@ GOTO @say20
 [@say19]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say20]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start11>
 <I've had enough. Let me go./@oldman>
@@ -634,13 +634,13 @@ GOTO @say22
 [@say21]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say22]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start12>
 <I've had enough. Let me go./@oldman>
@@ -664,13 +664,13 @@ GOTO @say24
 [@say23]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say24]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start13>
 <I've had enough. Let me go./@oldman>
@@ -692,13 +692,13 @@ GOTO @say26
 [@say25]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say26]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start14>
 <I've had enough. Let me go./@oldman>
@@ -722,13 +722,13 @@ GOTO @say28
 [@say27]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say28]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start15>
 <I've had enough. Let me go./@oldman>
@@ -750,13 +750,13 @@ GOTO @say30
 [@say29]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say30]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start16>
 <I've had enough. Let me go./@oldman>
@@ -778,13 +778,13 @@ GOTO @say32
 [@say31]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say32]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start17>
 <I've had enough. Let me go./@oldman>
@@ -806,13 +806,13 @@ GOTO @say34
 [@say33]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say34]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start18>
 <I've had enough. Let me go./@oldman>
@@ -834,13 +834,13 @@ GOTO @say36
 [@say35]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say36]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start19>
 <I've had enough. Let me go./@oldman>
@@ -862,13 +862,13 @@ GOTO @say38
 [@say37]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say38]
 #SAY
 You've cleared this stage.
-There are more ahead.
+But more horrors wait ahead.
 Will you go on?
 <Proceed./@start20>
 <I've had enough. Let me go./@oldman>
@@ -890,13 +890,13 @@ GOTO @say40
 [@say39]
 #SAY
 There are still monsters standing.
-You stay in this chamber
+You must stay in this chamber
 until the last one falls.
 <Okay./@exit>
 [@say40]
 #SAY
 You defeated every one of them.
-I didn't think anybody had that strength.
+I didn't think anyone had such strength.
 It's an honour to meet you.
 When the continent faces a crisis,
 I hope it has a hero like you.

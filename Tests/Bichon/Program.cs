@@ -655,6 +655,10 @@ try
             CheckScript(entry.Name, repair);
         }
         Check(checkedProse.Count == prose.RootElement.EnumerateObject().Count(), "Every prose overlay was verified");
+        // Reload clean metadata for the exhaustive placement/quest review.
+        File.Copy(Path.Combine(jev, "Server.MirDB"), "Server.MirDB", true);
+        Check(world.LoadDB(), "Load stock identities for comprehensive prose coverage");
+        NpcProseChecks.Run(jev, fixes, world, Check);
         ServiceChecks.Run(jev, fixes, Check);
         QuestChecks.Run(jev, Check);
     }

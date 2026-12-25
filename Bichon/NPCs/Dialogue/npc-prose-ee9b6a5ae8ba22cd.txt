@@ -11,8 +11,8 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Good to see you, <$USERNAME>.
-I'll buy the materials you bring.
+<$USERNAME>, lay your spoils on the counter.
+I buy useful materials.
  
 The right materials can make useful kit
 if you've a hard road ahead.

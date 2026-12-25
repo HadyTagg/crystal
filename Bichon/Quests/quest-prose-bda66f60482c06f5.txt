@@ -1,0 +1,31 @@
+[@Description]
+Many Warriors died fighting in {Prajna Cave/Yellow}.
+A few years ago,
+we saw those fallen Warriors claw their way back to
+life, but they remember nothing and
+attack anyone who enters the cave.
+Please lay them to rest.
+
+[@TaskDescription]
+Head east to the {PrajnaStoneCave/Yellow} and eliminate
+15 {BoneArchers/Crimson} and 15 {BoneSpearman/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+BoneArcher 15
+BoneSpearman 15
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+19500
+
+[@GoldReward]
+19500

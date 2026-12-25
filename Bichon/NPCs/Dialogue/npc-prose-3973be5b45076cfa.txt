@@ -12,10 +12,10 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 Let's see what you're wearing around your neck.
-I see you're wearing: {<$NECKLACE>/CORAL}
+Your necklace: {<$NECKLACE>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Necklace.
+<View/@BuySell> stock.
+<Repair/@Repair> a necklace.
  
 <Close/@Exit>
 

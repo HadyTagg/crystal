@@ -1,0 +1,29 @@
+[@Description]
+Well met, traveller. I've another task that suits your
+talents. I lost my beloved necklace in {InsectCave/Yellow}.
+Will you find it and bring it back to me?
+
+[@TaskDescription]
+Kill {SpiderFrogs/Crimson} and collect {BluJadeNecklace/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+BluJadePendant 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3800
+
+[@GoldReward]
+3800
+
+// Pickup - Merchant_Helen 1 292 84
+// Hand In - Merchant_Helen 1 292 84

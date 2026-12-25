@@ -1,0 +1,44 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I will not wake a weapon for a killer.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Well met, <$USERNAME>. I am the Awakening Master.
+<Awaken/@Awakening> an item.
+<Disassemble/@Disassemble> an item.
+ 
+=== Resetting items ===
+<Downgrade/@Downgrade> or <Reset/@Reset> an item.
+
+[@Disassemble]
+#SAY
+Choose an item to disassemble.
+ 
+<Back/@Main>
+
+[@Downgrade]
+#SAY
+Choose an item to downgrade.
+ 
+<Back/@Main>
+
+[@Reset]
+#SAY
+Choose an item to reset.
+ 
+<Back/@Main>
+
+
+[@Awakening]
+#SAY
+Choose an item. A failed awakening destroys it.
+
+<Back/@Main>

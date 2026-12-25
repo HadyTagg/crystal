@@ -1,0 +1,33 @@
+[@Description]
+Thank you for returning my son's {Robe/LightSteelBlue}. I have another task,
+if you're willing. My son sought treasure in the
+{SerpentDeadMine/Yellow}. A letter in his robes says he'd found
+the gold. Please go back and retrieve the {StolenGold/LightSteelBlue}.
+
+[@TaskDescription]
+Kill {RotNdZombie/Crimson} located on {SerpentDeadMine 2F/Yellow}
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+StolenGold 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+BlackCrystalRing
+EyeofGoldenSnake
+BlackPearlRing 
+
+[@ExpReward]
+4800
+
+[@GoldReward]
+4800
+
+// Pickup - InnKeeper_Robin 0146 5 10
+// Hand In - InnKeeper_Robin 0146 5 10

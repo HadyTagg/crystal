@@ -1,0 +1,32 @@
+[@Description]
+Has anyone told you about {Death Valley/Yellow}? It's a
+place of sheer cliffs and jagged rocks. The insects
+there grow to unnatural sizes. I've been
+studying them for years. I tried to collect a
+{Specimen/LightSteelBlue} of {WhimperingBee/Crimson} a few days ago, but
+the creatures attacked me.
+
+[@TaskDescription]
+Eliminate {WhimperingBees/Crimson} to collect the
+{BugSpecimen/LightSteelBlue} in {Death Valley/Yellow}.
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+BugSpecimen 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+8800
+
+[@GoldReward]
+8800
+
+// Pickup - Merchant_Daniel 3 361 335
+// Hand In - Merchant_Daniel 3 361 335

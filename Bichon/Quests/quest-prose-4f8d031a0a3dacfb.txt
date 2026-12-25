@@ -1,0 +1,31 @@
+[@Description]
+There's a small farm near {Bichon/Yellow}. It is
+being overrun by insects. Reports
+suggest they come from {InsectCave/Yellow}.
+Could you hunt them in {InsectCave/Yellow} for me?
+
+[@TaskDescription]
+Follow the path north to {WoomyonWoods/Yellow} and
+eliminate 25 {SpiderFrogs/Crimson} in {InsectCave/Yellow}.
+
+[@Completion]
+
+[@KillTasks]
+SpiderFrog 25
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3100
+
+[@GoldReward]
+3100
+
+// Pickup - Examiner_Tony 0 340 257
+// Hand In - Examiner_Tony 0 340 257

@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-What brings you to my counter?
+What brings you to my counter, traveller?
 <Access/@Storage> your storage.
 <Exchange/@mbind> gold items.
 <Purchase/@Buy> goods.
@@ -87,7 +87,7 @@ SET [534] 1
 I can't tell you what the marks mean.
 But there's an old fool at the tavern, by all accounts.
 I hear he's been asking about an ancient tongue.
-<Thank You/@exit>
+<Thank you/@exit>
 
 [Types]
 1

@@ -3,7 +3,7 @@
 I'm the guard at the Swamp entrance, Mirian.
  
 <Bribe/@next1> to enter the swamp.
-<Show Relic/@next2> - (Quest Reward Item).
+<Show Relic/@next2> (quest reward).
 <Close/@exit>
 
 [@next1]
@@ -30,13 +30,13 @@ You don't have enough coin.
 #IF
 CHECKITEM SwampRelic
 #SAY
-Ah that Relic, such a beautiful piece of work.
-Be safe traveler.
+Ah, that Relic. Fine workmanship, indeed.
+Tread carefully, traveller.
 
 <Enter/@next2_1> the swamp.
 <Close/@exit>
 #ELSESAY
-Please don't try trick me.
+Don't try to deceive me.
  
 <Close/@exit>
 

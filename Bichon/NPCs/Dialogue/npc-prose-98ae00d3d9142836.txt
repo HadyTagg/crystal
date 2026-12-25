@@ -28,7 +28,7 @@ If you're going after them,
 find their leader first.
 You'll need a Bichon Token for the cave.
 <Buy Bichon Token/@Buy>
-<Will get next time/@Exit>
+<Another time/@Exit>
 
 
 [@Buy]

@@ -1,0 +1,31 @@
+[@Description]
+My teacher sent me to find ingredients for
+medicine. They can only be gathered from
+{RoninGhoul/Crimson}, but I dare not go near them.
+Could you get some {CorpsFlower/LightSteelBlue} for me?
+
+[@TaskDescription]
+Travel to PrajnaIsland and collect 10 {CorpsFlower/LightSteelBlue} by
+hunting {RoninGhouls/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+CorpsFlower 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+18500
+
+[@GoldReward]
+18500
+
+// Pickup - Alchemist_Samuel 324 291
+// Hand In - Alchemist_Samuel 324 291

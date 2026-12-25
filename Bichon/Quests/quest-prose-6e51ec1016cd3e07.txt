@@ -1,0 +1,31 @@
+[@Description]
+A {RedSnake/Crimson} bite? Tell {Robert/LimeGreen} that the teeth
+of the {RedSnake/Crimson} are the main ingredient for the
+cure. Time is short. Hunt some
+{RedSnakes/Crimson} for their teeth.
+
+[@TaskDescription]
+Collect {RedSnakeTeeth/LightSteelBlue} for the cure.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+RedSnakeTeeth 1
+
+[@CarryItems]
+
+[@FixedRewards]
+BoxofHolyWater(3)
+
+[@SelectRewards]
+
+[@ExpReward]
+1200
+
+[@GoldReward]
+300
+
+// Pickup - 
+// Hand In - Merchant_Robert 2 505 479

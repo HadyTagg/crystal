@@ -36,7 +36,7 @@ I've waited a long time for you.
 Death won't free you from what's yours to do.
 Will you take my orders, knowing what they may cost you?
  
-<I'll follow your orders with pleasure/@Quest1>
+<I'll take your orders/@Quest1>
 
 [@Quest1]
 #SAY
@@ -44,7 +44,7 @@ Duty kept me here when I could have gone.
 You've brought a JadeCrystal. My name is Abel.
 They called me Thunderman when I was alive. I began
 my martial training at 5 years old. By the time I was
-30 years old, I had stopped being afraid of anyone. 
+30 years old, I had stopped fearing anyone.
 I was proud of what I could do, and I made enemies for it. 
 By then I was done with living among people.
 <Next/@Quest2>
@@ -72,14 +72,14 @@ I was still too proud to see it.
 
 [@Quest4]
 #SAY
-The enemy heard I had extorted a treasure and they rushed me, to 
-kill with anger The people who got into the RedMoon Valley on that 
-day were affected by the RedMoonEvil, the origin of the demon, 
-Consequently,madness of murder dominated their spirit. People 
-murdered each others, enemies and friends alike the heaps of corpses 
-blocked the way and the flow of blood became a river of red I 
-managed to escape from it because I held a HolySword, a priceless 
-sword, But I had murdered several people already by that time.
+My enemies learnt I'd taken the treasure. They came
+to kill me in their anger. Everyone who entered RedMoon Valley
+that day fell under the RedMoonEvil, source of the demon's power.
+A murderous madness took hold of them.
+Friend turned on friend. Enemies slaughtered one another, until
+heaps of corpses blocked the way and blood ran like a river.
+I escaped because I held the priceless HolySword,
+but by then I too had killed several people.
 <Next/@Quest5>
 
 [@Quest5]
@@ -91,29 +91,29 @@ Its power turned me into the thing I had come to kill.
 The HolySword could no longer shield me from what was growing 
 inside me. The blade turned too. It became 
 the RedMoonSword. All of it was my doing.
-<Then how can I killed the RedMoonEvil/@Quest6>
+<Then how can I kill RedMoonEvil?/@Quest6>
 
 [@Quest6]
 #SAY
-Although RedMoonEvil defeated me and the HolySword at the time,
-The HolySword filled with taoist power injured RedMoonEvil fatally.
-In spite of the passage of time, RedMoonEvil has not fully
-recovered from the wound Therefore you who are not affected
-with evil energy are able to kill the monster RedMoonEvil is a
-demonic creature giving serious problems to the human community
-We should get rid of it absolutely. Now keep in mind what I say
-<Give me an order, Please./@Quest7>
+RedMoonEvil defeated me and the HolySword that day,
+but Taoist power in the blade left the demon mortally wounded.
+For all the years that have passed, RedMoonEvil has not fully
+recovered from that wound. You still have a chance:
+unlike me, you have not been tainted by its evil.
+RedMoonEvil is a blight on every human settlement.
+It must be destroyed. Mark my words carefully.
+<Tell me what to do./@Quest7>
 
 [@Quest7]
 #SAY
-Since I became a demon of a man due to the blood of RedMoonEvil...
-The RedMoonSword led me to wander over RedMoon Valley and 
-Murder. Fighting and slaying for over 100 years when i faught against
-a certain RedEvilApe the RedMoonSword was finally broken I recovered
-my spirit from grasp of the huge demonic power and I aquired a
-skill to let my soul remain even after my body Died. Now I would
-like to ask you, get back the RedMoonChip and bring it to me
-If left alone, other person will become a victim like me....
+RedMoonEvil's blood made a demon of me.
+The RedMoonSword drove me to wander RedMoon Valley,
+fighting and murdering for over 100 years. When I fought
+a RedEvilApe, the RedMoonSword finally broke. I wrested
+my spirit from the demon's grasp and mastered a skill
+that lets my soul endure even though my body died.
+Now I ask you: recover the RedMoonChip and bring it to me.
+Leave it there and another soul will suffer as I did.
 <Close/@Quest8>
 
 [@Quest8]

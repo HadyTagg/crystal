@@ -11,19 +11,19 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Gilbert. I'm a wandering warrior by trade.
-I carry people and goods quickly and safely.
-Pay the fee and I'll escort you there.
+Gilbert. A wandering warrior, not a courtly guide.
+I carry folk and goods along these rough roads.
+Pay the fare and I'll see you through.
 Do we have a bargain?
  
-I'll use this <Service/@tele>
-Maybe next <Time/@exit> 
+I'll take your <service/@tele>.
+Perhaps <another time/@exit>.
 
 [@tele]
 #SAY
 Where do you need to go?
 
-Passage costs 2000 gold.
+Passage costs 2,000 gold.
 
 <<BichonWall/@BichonWall>>
 <<SerpentValley/@Serpent>>

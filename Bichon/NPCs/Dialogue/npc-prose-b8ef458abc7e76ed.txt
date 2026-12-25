@@ -17,7 +17,7 @@ Province, Mongchon Province, Tao Village
 and Past Bichon. List your goods here
 and all five merchants can see them.
  
-<View Market/@Market>.
+<View market/@Market>.
 
 
 
@@ -34,7 +34,7 @@ an item. 3. Listings are removed automatically after 100
 4. You can list up to 30
    items for sale.
 5. Trust money can be set between
-   1,000 - 50,000,000 {Gold/Gold}. 
+   1,000 and 50,000,000 {Gold/Gold}.
 <Back/@main>
 
 [@Market]

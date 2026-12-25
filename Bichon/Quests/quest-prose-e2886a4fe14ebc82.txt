@@ -1,0 +1,30 @@
+[@Description]
+Would you do me a favour? Could you
+deliver these to {Bradly/LimeGreen} in {SerpentValley/Yellow}?
+He's run out of {RepairOil/LightSteelBlue}, and needs it
+to repair weapons. Please hurry.
+
+[@TaskDescription]
+Deliver {RepairOil/LightSteelBlue} to {Bradly/LimeGreen}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+RepairOil 2
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+411
+
+[@GoldReward]
+600
+
+// Pickup - Blacksmith_Bill 0 302 221
+// Hand In - Merchant_Bradley 0120 7 8

@@ -1,0 +1,30 @@
+[@Description]
+{BlueHoroBlaster/Crimson} live in {InsectCave/Yellow}. Their blood
+can be purified and used as
+medicine. Could you bring me 12 {BugBlood/LightSteelBlue}?
+
+[@TaskDescription]
+Kill {BlueHoroBlasters/Crimson} in {InsectCave/Yellow} and collect 12
+{BugBlood/LightSteelBlue}
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+BugBlood 12
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3800
+
+[@GoldReward]
+3800
+
+// Pickup - Merchant_Helen 1 292 84
+// Hand In - Merchant_Helen 1 292 84

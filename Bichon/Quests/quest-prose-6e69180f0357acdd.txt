@@ -1,0 +1,27 @@
+[@Description]
+Stronger monsters dwell deeper in the tomb.
+{BoneBlademan/Crimson} are faster than the other
+creatures. Please eliminate them.
+
+[@TaskDescription]
+Return to the cave and eliminate 15
+{BoneBlademan/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+BoneBlademan 15
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+19000
+
+[@GoldReward]
+19000

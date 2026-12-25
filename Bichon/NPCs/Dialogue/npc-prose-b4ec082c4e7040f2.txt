@@ -38,10 +38,10 @@ GOTO @MAIN-3
 #ACT
 SET [535] 1
 #SAY
-Hmm... I've seen those marks before.
+Hmm... Those old marks look familiar.
 Sir Mogu asked after them long ago.
 Ask him at the tavern.
-<Thank You/@exit>
+<Thank you/@exit>
 
 [@THX2]
 #ACT
@@ -50,7 +50,7 @@ SET [538] 1
 
 [@MAIN-3]
 #SAY
-More to come.
+There is more to tell, another time.
 
 [Quests]
 -154

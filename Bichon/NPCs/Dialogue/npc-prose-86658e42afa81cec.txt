@@ -25,8 +25,8 @@ Do a job for me and I'll escort you to the Emperor.
 #SAY
 You'd bribe the commander of the 7th Rank?
 Do you know what that could cost you?
-<Yes/@yes> I'm aware. 
-<No/@no> I'm not aware.
+<Yes/@yes>, I'm aware.
+<No/@no>, I'm not.
 <Close/@exit>
 
 [@no]

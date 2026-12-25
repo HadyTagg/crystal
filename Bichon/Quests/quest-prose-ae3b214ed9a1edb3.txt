@@ -1,0 +1,31 @@
+[@Description]
+Bring me {RedMoonChip/LightSteelBlue}.
+It is part of an ominous demonic sword.
+Seek out the sword before someone
+else gets it.
+
+[@TaskDescription]
+Kill {RedEvilApes/Crimson} to find the {RedMoonChip/LightSteelBlue}.
+At 11:27, step into the corner to pass through
+the hidden door.
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+RedMoonChip 1
+
+[@FlagTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+
+[@GoldReward]
+
+// Pickup - BigTaoist D10061 11 16
+// Hand In - BigTaoist D10061 11 16

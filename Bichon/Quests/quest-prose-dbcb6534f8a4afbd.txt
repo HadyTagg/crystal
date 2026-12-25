@@ -1,0 +1,32 @@
+[@Description]
+I can't see very well. My sight grows
+worse as I age. I've heard it might improve if
+I eat bug eyes. Could you fetch {BugEyes/LightSteelBlue}?
+They say the {HoroBlaster/Crimson} and {BlueHoroBlaster/Crimson}
+have the best ones.
+
+[@TaskDescription]
+Kill {HoroBlaster/Crimson} and {BlueHoroBlaster/Crimson} and collect
+12 {BugEye/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+BugEye 12
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3800
+
+[@GoldReward]
+3800
+
+// Pickup - Master_Shok 1 312 73
+// Hand In - Master_Shok 1 312 73

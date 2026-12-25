@@ -15,8 +15,8 @@ Put down your pack. Are you here for storage or a parcel?
  
 <Access/@Storage> Storage
 
-You have <$PARCELAMOUNT> parcels waiting for you.
-Please visit Jessica inside the Inn
+You have <$PARCELAMOUNT> parcels awaiting collection.
+See Jessica inside the inn.
  
 <Close/@exit>
 
@@ -24,7 +24,7 @@ Please visit Jessica inside the Inn
 
 [@Storage]
 #SAY
-What item do you want to store or withdraw?
+What would you like to store or withdraw?
  
 <Back/@Main> - <Close/@exit>
 

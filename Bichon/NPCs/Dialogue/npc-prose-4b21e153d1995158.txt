@@ -15,7 +15,7 @@ What have you come to learn?
  
 <View/@BuySell> stock.
 Read an <explanation/@helpbooks> of the skills each class can learn.
-Ask for <Information/@information>.
+Ask for more <information/@information>.
  
 <Close/@exit>
 
@@ -192,7 +192,7 @@ SET [533] 1
 I know those marks.
 Sir Mogu asked about that old tongue years ago.
 You'll find him at the tavern.
-<Thank You/@exit>
+<Thank you/@exit>
 
 
 [Types]

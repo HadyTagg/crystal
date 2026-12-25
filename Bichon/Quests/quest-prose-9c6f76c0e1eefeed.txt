@@ -1,0 +1,34 @@
+[@Description]
+You've come. Thank you, traveller.
+I called for you because we need
+help keeping {WoomyonWoods/Yellow} safe. You
+probably saw the {CannibalPlants/Crimson}
+on the way from {BichonWall/Yellow}. We need
+to hunt them down before they claim
+more merchants.
+
+[@TaskDescription]
+Please collect 10 {CannibalStem/LightSteelBlue} and 
+{CannibalLeafs/LightSteelBlue} from {CannibalPlants/Crimson}, then deliver them
+to {MirGuide/LimeGreen} in {BichonWall/Yellow}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+CannibalStem 10
+CannibalLeaf 10
+
+[@CarryItems]
+
+[@FixedRewards]
+SteelBangle
+
+[@SelectRewards]
+
+[@ExpReward]
+450
+
+[@GoldReward]
+113

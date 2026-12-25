@@ -1,0 +1,27 @@
+[@Description]
+I need your help with an unusual order.
+Travel to the local cave and collect some
+{CleanSkulls/LightSteelBlue}.
+
+[@TaskDescription]
+Collect 20 {CleanSkulls/LightSteelBlue} by hunting {BoneArchers/Crimson},
+{BoneBlademan/Crimson} and {BoneSpearman/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+CleanSkull 20
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+18500
+
+[@GoldReward]
+18500

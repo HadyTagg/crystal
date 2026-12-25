@@ -1,0 +1,32 @@
+[@Description]
+Well met, traveller. Have you heard of the
+Taoist Instructor in this region?
+He is the master of all Taoists. I hear
+he's looking for a new disciple.
+It may only be a rumour.
+
+[@TaskDescription]
+Speak with {HighTaoist/LimeGreen}. He was last seen at
+coordinates 546:559, but was heading
+north-west.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+48
+
+[@GoldReward]
+60
+
+// Pickup - Assistant_Jane 0 284 606
+// Hand In - HighPriest_Jude 0 429 475

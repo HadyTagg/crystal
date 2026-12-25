@@ -1,0 +1,33 @@
+[@Description]
+The Scyther seems to follow a pattern...
+Perhaps someone in {CastleBichon/Yellow} can decipher the
+ancient symbols.
+
+[@TaskDescription]
+Return to {CastleBichon/Yellow}
+and enquire about the symbols.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@FlagTasks]
+533 "Enquire at the Library."
+534 "Enquire at the Inn."
+535 "Finally Understand how the Scyther Works."
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+3900
+
+[@GoldReward]
+
+// Pickup - MysteriousStone D003 351 234
+// Hand In - MysteriousStone D003 351 234

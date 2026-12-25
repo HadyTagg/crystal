@@ -144,7 +144,7 @@ namespace Server.MirDatabase
 
             if (File.Exists(fileName))
             {
-                List<string> lines = File.ReadAllLines(fileName).ToList();
+                List<string> lines = BichonPatches.ReadQuestProse(fileName);
 
                 ParseFile(lines);
             }
@@ -155,6 +155,9 @@ namespace Server.MirDatabase
         public void ClearInfo()
         {
             Description.Clear();
+            TaskDescription.Clear();
+            ReturnDescription.Clear();
+            CompletionDescription.Clear();
             KillTasks = new List<QuestKillTask>();
             ItemTasks = new List<QuestItemTask>();
             FlagTasks = new List<QuestFlagTask>();

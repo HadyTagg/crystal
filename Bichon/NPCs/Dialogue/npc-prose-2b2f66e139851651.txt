@@ -12,7 +12,7 @@ GOTO @Main-1
 [@Main-1]
 #SAY
 I'm Bill, a master artisan. 
-I've forged weapons for years.
+Years at the forge have taught me what steel can bear.
 
 Your weapon: {<$WEAPON>/CORAL}
 

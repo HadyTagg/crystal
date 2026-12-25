@@ -1,6 +1,6 @@
 [@MAIN]
 #SAY
-Have you come for a haircut?
+A trim, traveller? The road has done you few favours.
 I was sent to see how the townsfolk were getting by.
 Many have barely enough to live on,
 never mind coin to spare for a haircut.

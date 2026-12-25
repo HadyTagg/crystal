@@ -1,0 +1,20 @@
+[@MAIN]
+{
+#SAY
+Here's what's left in the cellar. Wine warms the bones.
+ 
+<Close/@exit>
+
+[Types]
+13
+
+[Trade]
+WhiteWine
+RedWine
+Wine
+SnakeWine
+CannibalWine
+SpiderWine
+MongchonWine
+BloodWine
+}

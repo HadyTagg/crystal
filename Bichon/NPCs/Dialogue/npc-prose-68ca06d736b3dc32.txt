@@ -29,7 +29,7 @@ GOTO @MAIN-3
 #SAY
 Very well. I'll tell you what I remember.
 What do you want to know?
-<I'd like to hear about the HolySword/@Quest>
+<I'd like to hear about the HolySword./@Quest>
 
 [@Quest]
 #IF
@@ -49,7 +49,7 @@ If the HolySword still exists, I can think of only one place.
 It's too dangerous. I won't send you there.
 Curiosity is one thing. If you die there,
 I'll know whose words sent you.
-<I can cover any problem by myself/@quest2>
+<I can face the danger alone./@quest2>
 
 [@quest2]
 #IF
@@ -65,7 +65,7 @@ CHECK [1144] 1
 #SAY
 You killed a RootSpider. Good. I can tell you now.
 Ask what you came to ask.
-<Can you tell me who is the villain who stole the HolySword?/@next_quest>
+<Who stole the HolySword?/@next_quest>
 #ELSESAY
 Kill a RootSpider in TreePath. Once you've done 
 what I asked, I'll tell you what I know. 
@@ -75,44 +75,44 @@ what I asked, I'll tell you what I know.
 [@next_quest]
 #IF
 #SAY
-No information about him remains. I just heard that the former
-Rev.taoist of this school thought he was pitiful and permitted
-him to stay here. Because he was running away as he had committed
-a serious crime before. But he betrayed that trust and stole the
-sword, the best sword of this school, and dissapeared.
-<Can you tell me What HolySword is?/@next_quest1>
+No record of him survives. I heard only that the former
+Reverend Taoist of this school took pity on him and let him
+stay here. He was fleeing after committing
+a serious crime. He betrayed that kindness, stole
+the finest sword in the school and vanished.
+<What is the HolySword?/@next_quest1>
 
 [@next_quest1]
 #IF
 #SAY
-The chronicle or specification for the HolySword vanished since
-the sword disappeared from here long time ago. So I don't know
-it's detail either. People say it cayses storms to blow dragons to
-appear. But thats just hot air. And also an expression of pride and
-love for the disappeared best sword of this school.
-<Can you tell me where the HolySword is?/@next_quest2>
+The records of the HolySword went missing when
+the sword vanished long ago. I know no more of its nature.
+Some say it summons storms and calls forth dragons,
+but that is likely boasting: pride and affection
+for the finest blade our school has ever lost.
+<Where might the HolySword be?/@next_quest2>
 
 [@next_quest2]
 #IF
 #SAY
-According to the former Rev.taoist of this school, the person who
-stole the HolySword went forward in to the Redmoon Valley across a
-Tree path. Then a big group of heroes went there to pursue him but
-no one came back. By perfroming magical astrology I found out there
-was a very strong demon in Redmoon valley and that it seemed to be
-related to the tragedy.
-<I see and appreciate your answer/@next_quest3>
+The former Reverend Taoist told me the thief who
+stole the HolySword went through Tree Path into Redmoon Valley.
+A large band of heroes pursued him, but
+none returned. Through magical astrology I learnt that
+a powerful demon dwelt in Redmoon Valley and seemed
+to lie at the heart of the tragedy.
+<I understand. Thank you./@next_quest3>
 
 [@next_quest3]
 #IF
 #SAY
-A long time ago, the Redmoon valley was a the habitat of the JadeCrystal
-Before the demonic power came there. If a certain special power got into
-the JadeStick then taoistic defenses will come out of it,  It requires a
-JadeCrystal holding. Some special taoistic power to pass there, Only a
-taoist of the highest order is able to make a key JadeCrystal. It is 
-Possible that the heroes who went into the Redmoon Valley left a sign 
-with a JadeCrystal there. Keep this in mind.
+Long ago, Redmoon Valley was home to the JadeCrystal,
+before the demonic power came. When a certain power enters
+the JadeStick, Taoist defences awaken within it. Passage requires
+a JadeCrystal imbued with a special Taoist power. Only a
+Taoist of the highest order can make such a JadeCrystal key.
+Perhaps the heroes who entered Redmoon Valley left a sign
+there with a JadeCrystal. Remember that.
 <Close/@exit>
 #ACT
 SET [529] 1
@@ -120,7 +120,7 @@ SET [529] 1
 
 [@MAIN-1]
 #SAY
-I'm Perry, the Rev.Taoist of this school. Seeing a young hero
+I'm Perry, the Reverend Taoist of this school. Seeing a young hero
 like you takes me back to my own youth.
 I still think of the thief Abel. The memory makes my blood boil.
 You may be too young to know what he did.
@@ -128,107 +128,107 @@ Do you want me to tell you about him?
 <Hear/@hear> the story
 <Skip/@nohear> the story
 [@nohear]
-Well, everything is gone and useless now.
-Get out of here please! 
+All of it is gone now. What use is remembering?
+Leave me, please.
 <Ask/@pre_hear> for the tale again
 Just <Get out/@exit>
 
 
 [@pre_hear]
-You want to hear the tale again.
-Well if that's what you want. 
+You want to hear the tale again?
+Very well, if that's your wish.
 <Listen/@next>
 
 [@hear]
-You are so curious to find out what
-happend before you where born.
-Ok I'll tell you what I can remember. 
+You're curious about things that
+happened before you were born.
+I'll tell you what I can remember.
 <Next/@next>
 
 
 [@next]
-It must be approximately 90 years ago now.
-When I was only a young fellow in my early twenties.
-But my martial art skill was so good as to place me within
-the top ten people with Taoist skills.
-It is true.  
+It must have been about 90 years ago,
+when I was a young man in my early twenties.
+My martial arts were strong enough to place me among
+the ten greatest Taoists of the day.
+That's the truth of it.
 <Next/@next1>
 
 [@next1]
-It was rumored around Bichon Province that a villain stole
-the secret know-how and treasures of each prominent Taoist
-School, his name was Abel 
+Rumours spread through Bichon Province that a villain had stolen
+the secret teachings and treasures of each prominent Taoist
+school. His name was Abel.
 <Next/@next2>
 
 [@next2]
-As the damage grew, many heroes struggled to arrest
-Abel and together decided to catch him in a trap. But
-we all made a mistake and underestimated him
-we never dreamed that he would have
-mastered the best martial art skill of all. 
+As the harm spread, many heroes tried to arrest
+Abel. We decided to lure him into a trap, but
+every one of us underestimated him.
+We never imagined he had
+mastered the highest martial art.
 <Next/@next3>
 
 [@next3]
-We organized a new group consisting of high level heroes after
-the first group consisted of middle level heroes failed to arrest him.
-Finaly we found him in Woomyon Woods. Listen carefully.
+We assembled a band of high-level heroes after
+the first band of mid-level heroes failed to arrest him.
+Finally, we found him in Woomyon Woods. Listen well.
 <Next/@next4>
 
 [@next4]
-Fourteen heroes surrounded him but he was never scared.
-What a great man he was!
-We tried persuading him to surrender to us
-but he didn't answer, consequently a fight began
+Fourteen heroes surrounded him, yet he showed no fear.
+He was formidable, I'll grant him that.
+We urged him to surrender,
+but he gave no answer. The fight began.
 <Next/@next5>
 
 [@next5]
-We could not stop him because not only
-was his martial art skill really the best
-but also the heroes were not in harmony to attack him.
-So, I made a decision to fight man to man.
-The heroes stepped back.
-A one on one fight between me and him began.
+We couldn't stop him. His skill was not only
+the finest we'd ever faced,
+but our own company fought without unity.
+So I chose to face him alone.
+The other heroes stepped back.
+He and I began our duel.
 <Next/@next6>
 
 [@next6]
-At the end of a fierce fight I was heavily wounded.
+By the end of the savage fight, I was badly wounded,
 but I had injured his leg.
-I saw he could not even stand so I relaxed my attention
-Then Abel floated in the air as with a kind of
-high level martial art and dissapeared
-We traced his blood but we failed to find him again
+He could barely stand, and I let my guard drop.
+Then Abel rose into the air through some
+advanced martial technique and vanished.
+We followed his blood trail, but never found him again.
 <Next/@next7>
 
 [@next7]
-Abel disappeared and the secret know-how was gone with him.
-It was rumored that a certain party who wanted the secret
-know-how exclusively for themselves hid Abel away.
-It caused lot of groups to fight against each other.
-Although this fight lasted for ten years no one ever found out
+Abel vanished, and the secret teachings went with him.
+Rumour had it that a group seeking those secrets
+for themselves had hidden Abel away.
+Rival groups turned against one another.
+Though the fighting lasted ten years, nobody found
 a single clue to his whereabouts.
-Finally this fight was over without any satisfactory conclusion.
+At last it ended, without answers.
 <Next/@next8>
 
 [@next8]
-So far there is no one who has seen Abel since this incident
-though it would be a permanent riddle. But there is a rumor
-It says a big cave was found out in the Tree path these days,
-and the secret know-how.
-Abel stole long time ago is hidden there.
+Nobody has seen Abel since that day.
+Perhaps it will remain a riddle forever. Yet there's a rumour:
+a vast cave has recently been found in Tree Path,
+and the secret teachings
+Abel stole long ago may lie hidden there.
 <Next/@next9>
 
 [@next9]
-But there are many strong monsters there,
-and they will try and kill you if you enter.
-Now I am too old. For am I not a Rev.Taoist
-who is responsible for this Taoist School.
-I'll go there and check it out..
+Powerful monsters dwell there,
+and they'll kill you if you enter.
+I'm too old now, and I am the Reverend Taoist
+responsible for this school.
+I must investigate it somehow.
 <Next/@next10>
 
 [@next10]
 #IF
 #SAY
-The story is over, now get out of here.
+That is the end of my tale. Leave me now.
 <Ok/@exit>
 
 [Quests]

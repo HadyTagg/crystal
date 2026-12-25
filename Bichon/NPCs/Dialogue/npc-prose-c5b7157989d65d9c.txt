@@ -8,12 +8,12 @@ Bout? There'll be blood. <Next/@next>
 
 [@next]
 #SAY
-The fee is '3000 {Gold/Gold}'. Too much?
-You can get 3000 {Gold/Gold} just by collecting and
+Entry costs 3,000 {Gold/Gold}. Too much?
+You can earn 3,000 {Gold/Gold} by gathering and
 selling 10 Brown Chestnuts!
 
 <What is the/@info1> Infinite Bout?
-<I Will Challenge/@challenge1>
+<I'll take the challenge/@challenge1>
 <Maybe next time/@Exit>
 
 [@info1]
@@ -52,7 +52,7 @@ If you fall in the Bout,
 the gear you're wearing may be lost.
 Do you still mean to go in?
 
-<Sure, Bring it on!/@challenge2>
+<I'm ready. Bring it on!/@challenge2>
 
 [@challenge2]
 #SAY

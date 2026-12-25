@@ -14,24 +14,24 @@ GOTO @Main-1
 Set the helmet down. I'll see how it takes a blow.
 I see you're wearing: {<$HELMET>/CORAL}
 
-<Purchase/@BuySell> Helmets.
-<Repair/@Repair> Helmet.
+<Purchase/@BuySell> helmets.
+<Repair/@Repair> a helmet.
  
 <Close/@Exit>
 
 [@BuySell]
-What Helmet do you want to buy or sell?
+Which helmet would you like to buy or sell?
 <Buy Back/@BuyBack>
  
 <Back/@Main>
 
 [@BuyBack]
-Please Choose which item you wish to repurchase.
+Choose the item you'd like to buy back.
  
 <Back/@Main>
 
 [@Repair]
-You can repair Helmets here.
+Which helmet needs repairing?
 
 <Back/@Main>
 

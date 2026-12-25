@@ -7,15 +7,15 @@ that lurks on the 4th floor?
 
 [@no]
 #SAY
-I'm afraid if you haven't heard of the beast
-then it's best I don't help you get to his lair.
+If you've not heard what the beast can do,
+I won't be the one to send you to its lair.
 
-<I have heard the tails/@yes> <Exit/@exit>
+<I have heard the tales/@yes> <Exit/@exit>
 
 [@yes]
 #SAY
-You must prepare yourself for he is unforgiving
-Please let me know when you're ready and i'll take you.
+Prepare yourself. It knows no mercy.
+Tell me when you're ready, and I'll take you in.
 
 <I'm ready/@transport> <I'm still not ready/@exit>
 

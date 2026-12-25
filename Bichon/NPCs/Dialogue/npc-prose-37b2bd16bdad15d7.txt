@@ -1,7 +1,7 @@
 [@main]
 #SAY
-Looks like these bones have
-lain here a long time.
+These bones look as though they've
+lain here a very long time.
 
 [Quests]
 -63

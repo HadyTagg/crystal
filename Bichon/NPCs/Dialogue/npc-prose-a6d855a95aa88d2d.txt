@@ -2,14 +2,14 @@
 #SAY
 Keep your voice down. Show me the wound, not the story.
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What are you buying or selling?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

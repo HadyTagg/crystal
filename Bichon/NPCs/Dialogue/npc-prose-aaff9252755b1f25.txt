@@ -1,0 +1,9 @@
+[@MAIN]
+{
+#IF
+CHECKQUEST 154 COMPLETE
+#ACT
+ENTERMAP
+#ELSEACT
+LocalMessage "[Commander Luke] Halt! You may not enter until you've spoken to me." Hint
+}

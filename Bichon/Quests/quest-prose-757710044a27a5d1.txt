@@ -1,0 +1,27 @@
+[@Description]
+Traveller, a little help, please. I was in {TreePath/Yellow}
+chopping {Wood/LightSteelBlue} when something startled me. I dropped
+my {Axe/LightSteelBlue}.
+
+[@TaskDescription]
+Find and kill {BloodyLureSpider/Crimson} and retrieve
+the {WornAxe/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+WornAxe 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+7000
+
+[@GoldReward]
+7000

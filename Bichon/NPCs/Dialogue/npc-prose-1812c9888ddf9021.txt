@@ -1,0 +1,46 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I've no trade with wicked folk.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+How was the hunt, then?
+ 
+<Sell/@Sell> meat.
+<Ask/@Meathelp> how to collect meat.
+ 
+<Close/@Exit>
+
+[@Sell]
+#SAY
+I pay well for sound meat.
+If it's filthy or charred,
+it won't fetch much here.
+ 
+<Back/@Main>
+
+[@Meathelp]
+#SAY
+You can collect meat from {Hens/Crimson}, {Deer/Crimson}, {Sheep/Crimson} and {Wolves/Crimson}.
+First, kill the animal.
+Hold ALT and left-click
+the carcass for a few seconds.
+Look for the meat in your bag.
+Magic burns the meat and leaves it at quality 0.
+ 
+<Back/@Main>
+
+[Types]
+15
+
+[Quests]
+-41
+56
+-56

@@ -1,6 +1,6 @@
 [@main]
 #SAY
- We sail soon. This boat calls at many ports.
+ We sail soon. This vessel calls at many ports.
  If you're coming, step aboard.
  
  <To Prajna Island/@brdmove> Pay 2,000 Gold and board.
@@ -17,7 +17,7 @@
 [@talkPI]
  Monsters run loose on Prajna Island.
  Some go to win themselves a name.
- The people who live there call it hell.
+ Those who live there call it hell.
 
  <Back/@talk>
 

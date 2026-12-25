@@ -13,14 +13,14 @@ GOTO @Main-1
 #SAY
 Mind the glass. Which potion do you need?
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

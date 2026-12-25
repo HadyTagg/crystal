@@ -1,0 +1,32 @@
+[@Description]
+There have been increasing numbers of
+{SpittingSpiders/Crimson} outside town. Their venom is deadly,
+and the antidote can only be made
+from the {PoisonSack/LightSteelBlue}.
+
+[@TaskDescription]
+Find {PoisonSacks/LightSteelBlue} by hunting
+{SpittingSpiders/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+PoisonSack 10
+
+[@CarryItems]
+
+[@FixedRewards]
+StrongLeatherBelt
+
+[@SelectRewards]
+
+[@ExpReward]
+500
+
+[@GoldReward]
+125
+
+// Pickup - 
+// Hand In - MirGuide_Peter 0 328 258

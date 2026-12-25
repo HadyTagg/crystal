@@ -1,0 +1,37 @@
+[@Description]
+We've recently discovered a place called
+{AncientRuins/Yellow}. The only way there
+is through EvilHeart.
+I cannot pass through EvilHeart
+with those monsters barring the way.
+I'm gathering a force to
+drive them back. Will you help
+by slaying monsters inside {RedCave/Yellow}?
+The fewer monsters they face, the better our chances
+of reaching the ruins alive.
+
+[@TaskDescription]
+Eliminate 12 {GhastlyLeecher/Crimson}, {CyanoGhast/Crimson}, 
+{MutatedManworm/Crimson} and {CrazyManworm/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+GhastlyLeecher 12
+CyanoGhast 12
+MutatedManworm 12
+CrazyManworm 12
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+105000
+
+[@GoldReward]
+60000

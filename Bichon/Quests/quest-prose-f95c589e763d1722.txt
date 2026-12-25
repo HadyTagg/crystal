@@ -1,0 +1,32 @@
+[@Description]
+You remind me of my granddaughter. She went to
+{Bichon/Yellow} to earn a living. I heard she was working
+at a butcher's shop. Could you tell her
+that I'm doing well?
+
+[@TaskDescription]
+Talk to {Sarah/LimeGreen} in {BichonWall/Yellow}.
+
+[@Completion]
+Thank you, traveller. I was beginning to worry about
+my grandad.
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+StrongLeatherShoes 
+
+[@SelectRewards]
+
+[@ExpReward]
+876
+
+[@GoldReward]
+300
+
+// Pickup - Master_Shok 1 312 73
+// Hand In - Merchant_Sarah 0 313 271

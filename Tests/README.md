@@ -24,6 +24,10 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 - [Guild territory](GuildTerritory/Program.cs) covers the purchase packet and settlement. [Item security](ItemSecurity/Program.cs) covers server-side inventory checks including refinement. It verifies the material ID before the deposit receipt, cancellation with a full Bag, refused submissions and collections, and both outcomes of checking a weapon.
 - For real sessions follow the [client acceptance guide](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) with an isolated world and disposable accounts.
 
+## NPC and quest dialogue
+
+The full Bichon suite verifies [every stock NPC placement](../Bichon/npc-prose-review.json), all 364 distinct placed script identities and all 635 bundled NPC scripts as placed, unplaced or automatic dispatchers. It compares original and reviewed script line indices, links, substitutions, colour tokens, numeric values and logic. Shared INSERT/INCLUDE and quest overlays use exact-byte guards; an edited operator file must remain untouched. Both lottery routes execute via native NPC calls, with all eight choices and real virtual-gold win/loss, insufficient-funds and PK checks. This proves server-side output and mechanics, not live Godot wrapping.
+
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,

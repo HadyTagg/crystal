@@ -22,7 +22,7 @@ ask the master of this school.
 
 [@Main-2]
 #SAY
-The HolyWeapon... I would never believe it.
+The HolyWeapon... I can scarcely believe it.
 <Close/@Exit>
 
 [@Main-3]
@@ -30,8 +30,8 @@ The HolyWeapon... I would never believe it.
 The Holysword? Don't put stock in what the apprentices say.
 To those of us who live by Taoist practice,
 it's iron. Nothing more.
-<Then, is the sword an actual thing?/@next> 
-<I see, I wont depend on it/@deney>
+<Then is the sword real?/@next> 
+<I see. I won't put my faith in it./@deney>
 
 
 [@deney]

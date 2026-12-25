@@ -13,14 +13,14 @@ GOTO @Main-1
 #SAY
 Tell me what ails you. Out here a small wound doesn't stay small.
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What are you buying or selling?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

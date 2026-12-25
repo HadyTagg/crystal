@@ -11,21 +11,21 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Hello there <$USERNAME>,
-I'm currently on the look out for many types of materials
+<$USERNAME>, what have you brought from the woods?
+I buy all kinds of useful materials.
  
-Did you know material's can make many wonderful items
-which can help on your travels?
-I pay well.. if ever wish to sell anything come back
-and ill take alook.
+Good materials make tools and gear
+that can keep you alive on the road.
+I pay fairly. If you've something to sell, bring it
+to my counter and I'll look it over.
  
-<Sell/@Sell> Materials.
+<Sell/@Sell> materials.
  
 <Close/@exit>
 
 [@Sell]
 #SAY
-Show me the Material's..
+Let me see your materials.
 
 [RECIPE]	
 (HP)DrugXL

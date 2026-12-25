@@ -20,7 +20,7 @@ Tell me what hurts. Or look through my stock first.
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

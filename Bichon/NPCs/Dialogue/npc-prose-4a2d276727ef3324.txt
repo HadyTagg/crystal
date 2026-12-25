@@ -13,8 +13,8 @@ GOTO @Main-1
 #SAY
 Let's make sure the clasp holds before you take it into the cold.
  
-<View/@BuySell> Store.
-<Repair/@Repair> Jewellery.
+<View/@BuySell> stock.
+<Repair/@Repair> jewellery.
  
 <Close/@exit>
 
@@ -33,7 +33,7 @@ These are the items you can still buy back.
 
 [@Repair]
 #SAY
-You can repair various kinds of Jewellery.
+Which piece of jewellery needs repairing?
   
 <Back/@main>
 

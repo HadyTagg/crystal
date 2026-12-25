@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Has your coat worn thin? 
+Has your coat worn thin in the wilds?
 
 Armour: {<$ARMOUR>/CORAL}
 Helmet: {<$HELMET>/CORAL}

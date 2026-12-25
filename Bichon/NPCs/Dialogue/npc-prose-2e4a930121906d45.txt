@@ -1,0 +1,48 @@
+[@Main]
+#IF
+ISADMIN
+#SAY
+Welcome, {<$USERNAME>/KHAKI}. I am {<$NPCNAME>/KHAKI}.
+Your torch: {<$TORCH>/CORAL}
+<Buy/@Buy> Grocery
+<Sell/@Sell> Grocery
+
+#ELSEACT
+MOVE 0 300 300
+
+[@Buy]
+#SAY
+Buy.
+ 
+<Back/@Main>
+
+[@Sell]
+#SAY
+Sell.
+ 
+<Back/@Main>
+
+
+[Types]
+8
+12
+17
+
+[Trade]
+Candle
+Torch
+EnternalFlame
+PeddlerTorch
+DragonTorch
+RepairOil
+WarGodOil
+BenedictionOil
+RandomTeleport
+DungeonEscape
+TownTeleport
+TeleportHome
+AncTeleport
+GreenPoison
+RedPoison
+Amulet
+AmuletOfRevival

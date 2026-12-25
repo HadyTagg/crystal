@@ -1,0 +1,26 @@
+[@Description]
+Traveller, I have a favour to ask. I lost
+my sister's ring while hunting in {OmaCave/Yellow}.
+
+[@TaskDescription]
+Find {OliviasRing/LightSteelBlue} in {OmaCave/Yellow}.
+
+[@Completion]
+
+
+[@KillTasks]
+
+[@ItemTasks]
+OliviasRing 1
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+1400
+
+[@GoldReward]
+1400

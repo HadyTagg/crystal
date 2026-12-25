@@ -14,7 +14,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Have you come to buy a creature egg?
+Are you seeking a creature egg?
  
 <List/@Buy> the eggs for sale.
  

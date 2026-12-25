@@ -15,8 +15,8 @@ Put the blade down flat. I want to hear the steel, not the tale.
 
 I see you're wearing: {<$WEAPON>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Weapon.
+<View/@BuySell> stock.
+<Repair/@Repair> a weapon.
  
 <Close/@exit>
 

@@ -1,0 +1,26 @@
+[@Description]
+Have you heard of the {SerpentDeadMine/Yellow}? I keep
+hearing chains rattling in the mine. It's
+driving me mad.
+
+[@TaskDescription]
+Eliminate 15 {ChainGhouls/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+ChainGhoul 15
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+4800
+
+[@GoldReward]
+4800

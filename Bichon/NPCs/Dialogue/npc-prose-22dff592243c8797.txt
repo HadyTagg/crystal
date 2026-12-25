@@ -10,8 +10,8 @@ Rental days remaining: <$GUILDGTRENTALDAYSLEFT>.
 [@summon]
 #SAY
 The guild is scattered across Mir. I'll call them home now.
-<Total summon/@agitrecall>
-<Individual summon/@agitonerecall>
+<Summon all members/@agitrecall>
+<Summon one member/@agitonerecall>
 <Back/@main>
 
 [@extend]
@@ -25,14 +25,14 @@ the guild loses its claim to the territory.
 <Back/@main>
 
 #ELSEACT
-LocalMessage "Come back when you own this territory!" Hint
+LocalMessage "Return when your guild owns this territory." Hint
 
 [@agitextend]
 #IF
 HASGT
 #ACT
 EXTENDGT
-LOCALMESSAGE "Rental extend 7 additional days." Hint
+LOCALMESSAGE "Rental extended by 7 days." Hint
 
 [@agitrecall]
 #ACT
@@ -53,6 +53,6 @@ Once a sale goes through, the deed passes
 to the buyer 24 hours later.
 The former guild master and members
 will be removed from the territory when the deed passes.
-<Apply for sale of Guild territory/@@agitforsale>
-<Cancel sale of Guild territory/@agitforsalecancel>
+<List guild territory for sale/@@agitforsale>
+<Cancel sale of guild territory/@agitforsalecancel>
 <Back/@main>

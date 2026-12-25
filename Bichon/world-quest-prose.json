@@ -1,0 +1,747 @@
+{
+  "BichonProvince/BichonWall/1.txt": {
+    "resource": "quest-prose-553fd57d2a3e51ee.txt",
+    "source": "742dc8cb6c5f24c7aff41493cc12504fd07eea4db226fd1317eaf6591d176fd3",
+    "updated": "a1f94163d51c0f25073184a4929bcba499921c5918cc45d52754edd190245507"
+  },
+  "BichonProvince/BichonWall/10.txt": {
+    "resource": "quest-prose-10d87b2d75f98b42.txt",
+    "source": "ed18b1e88306acd7aba31e9ba0f61a37a2d61bf8ed117ae4c2f955a1e7a4a07a",
+    "updated": "83f24a6dfa7bb0ff396274ad3452f22b1d4b83625b55864dd11d00aec03386cd"
+  },
+  "BichonProvince/BichonWall/11.txt": {
+    "resource": "quest-prose-e35a836380edf5cf.txt",
+    "source": "fb65e0ebd52271d2c68d7ca5dc44c826aff40098286d2a7569eb4cd9e1ab9005",
+    "updated": "2e24a864107b60c2e4358578b251c1da68ed9d66816c54ba6316438f8ee899b2"
+  },
+  "BichonProvince/BichonWall/12.txt": {
+    "resource": "quest-prose-42e0f70fbc7d7282.txt",
+    "source": "bd30123d064a8bf8a15f424327f0f9566b9c1c0c1a36f971116d52b54da56fb8",
+    "updated": "53b11e3c4c22237136a337458f9df64bea830c2499cc595f96f2c102504d6271"
+  },
+  "BichonProvince/BichonWall/13.txt": {
+    "resource": "quest-prose-2676aeb58390a8ba.txt",
+    "source": "8e3ebf3b4d1f056fc69e7f7b9105015ace113947c9acfb4e17b0e720d08766f8",
+    "updated": "6fa2586ad54f2d25f31ef1676650e9fcbaf475430b4f4e2cf20e6c6d861f5660"
+  },
+  "BichonProvince/BichonWall/14.txt": {
+    "resource": "quest-prose-79ad75a1f020776a.txt",
+    "source": "d5dca3d459d3a820c0a5950f4b80cc29c86f28cbe93655d726995e1bebeb08bb",
+    "updated": "eb782b7d46c4eae687501dc4367e7facd84a9c11c4d5ec457e91fea84370558a"
+  },
+  "BichonProvince/BichonWall/15.txt": {
+    "resource": "quest-prose-1c38a16e6f73a799.txt",
+    "source": "abee5a74cc8b551e7f21f2fa039ead8b494349c76bb68ff4f4025f05f9fa4082",
+    "updated": "3082550d2ae31013b0874eb7d943204871e48850aca97e80dbc46265377c718d"
+  },
+  "BichonProvince/BichonWall/16.txt": {
+    "resource": "quest-prose-d8aea133bfd9b7c6.txt",
+    "source": "05720f288bb593f2f5cfb01aec53f353d4136ed10d977e360004a26cd99e4218",
+    "updated": "08762552e5596285f61cabb7d45e87ef0c80b011dc52cfa2d575e1db3a759379"
+  },
+  "BichonProvince/BichonWall/17.txt": {
+    "resource": "quest-prose-107cf87d20d0b104.txt",
+    "source": "389cec744514f3d8b0930b3ed0869923c5b63671280d56e319f9bbf08ffaff9f",
+    "updated": "22cd8b8d13d579ca1cd7fbf4e84bdabe34670881b2c982b03b386dd69a7dde2b"
+  },
+  "BichonProvince/BichonWall/18.txt": {
+    "resource": "quest-prose-abe5f03058ae8a34.txt",
+    "source": "a88a956f12b0acc346c631b330aca96c97e48771461a424eab3f8dfdd1024483",
+    "updated": "8a2eb72421a97cfe0b40a04e0ea09a2805e4500ba6a328e37c1e05f4277a7b5e"
+  },
+  "BichonProvince/BichonWall/19.txt": {
+    "resource": "quest-prose-51d3ff290f0cd014.txt",
+    "source": "f8e4f76e13aa2308bc0fef53e2d393039ee7067e724c063065756424a41fa1a4",
+    "updated": "5d4d6fc4d420aa8fdb439c61341878e90f630ca821494a3e7afbab777a14d92c"
+  },
+  "BichonProvince/BichonWall/2.txt": {
+    "resource": "quest-prose-953861ba7945b370.txt",
+    "source": "45f0dc9f3b41563b27e6d057b35c51f2cee79a0c5e8a04f9fb04fee2755f05e9",
+    "updated": "63d0cc78d3c1eae9e291b9d7a7896c382582079921d084582356ef9042578a5d"
+  },
+  "BichonProvince/BichonWall/20.txt": {
+    "resource": "quest-prose-4f8d031a0a3dacfb.txt",
+    "source": "aed5b426d2758aa680f3513376aacc36f51c3d3a78cf7bcc635f4b482ecff592",
+    "updated": "81263ef39bf4890c05242b986b253dfbb32e61fcbcafc0b6cba3bd4be42c0f83"
+  },
+  "BichonProvince/BichonWall/21.txt": {
+    "resource": "quest-prose-5c5944e9eefb4e4e.txt",
+    "source": "59660026ff50833c8c30e70c8f69fc1101d0f61ee0d5ebd3068a3497b2933d09",
+    "updated": "85420c8bc7617a076b1dc71527ac2575961dbb5245cf16d18cbe22a2dd68dde8"
+  },
+  "BichonProvince/BichonWall/22.txt": {
+    "resource": "quest-prose-caf56a8793cb7e90.txt",
+    "source": "94ca013a6c3a375719aab28d4f30e2782a7e541d87d0360fda3aeb29a204c5ef",
+    "updated": "9cc08c7e81f9baf6f1c33318c9b4c7545fd9ad61ec69e8ae145346b0abcd5ba1"
+  },
+  "BichonProvince/BichonWall/23.txt": {
+    "resource": "quest-prose-c48c84e60e0d7904.txt",
+    "source": "c72cbb49100db35022a5284b4244d15f5743f9e51e79489ced4e64abe8b2ac9d",
+    "updated": "b0683029ca91d9af227046d73de257557e3a8222d1991df43fdce3636aeadccd"
+  },
+  "BichonProvince/BichonWall/24.txt": {
+    "resource": "quest-prose-3d061b0482cb2b6a.txt",
+    "source": "b15b5740414f6bee00b04ac9d6847f629e1aa064fe664676bd56b2e0924970dc",
+    "updated": "d5c04bfbce7df1c28c81c483cd2204da338408b28e360a6ce1a856f65efd3f36"
+  },
+  "BichonProvince/BichonWall/25.txt": {
+    "resource": "quest-prose-99c2c171f05736c1.txt",
+    "source": "fdcadc3b1ff52c786df2f78a5b114d6f21921b2278449d59744bb99d958a6901",
+    "updated": "f4264c9c924f64879d0977c5582c8340dcb569d867662bf99ed14b63b671d7bb"
+  },
+  "BichonProvince/BichonWall/3.txt": {
+    "resource": "quest-prose-b77d257444e0879d.txt",
+    "source": "fc204232a1ff186f78ad2e535f9f9a48e4aa6a0d5d9ad8f219fa9fd850aa142c",
+    "updated": "a9af8fcbea41fa4085ea411d07821a88635393a191438a9a84dfcdc12db0682b"
+  },
+  "BichonProvince/BichonWall/4.txt": {
+    "resource": "quest-prose-0aac9720e180f7c0.txt",
+    "source": "77f70cd5e6dec0bbf7b03e03b29d438a263e8b45f8d166a8b215a00edd5999ec",
+    "updated": "ecba83a756a7b478961652d68234e9cd41f93a92040a4156791b42d5fee52168"
+  },
+  "BichonProvince/BichonWall/5.txt": {
+    "resource": "quest-prose-3679f17cd7b69f91.txt",
+    "source": "a12bfe184c0d368a08f9eb28d7926aa751ff5baf125e20bed66de3d1f45611cb",
+    "updated": "3e5386432c4f69c816a955ea9e60da63a8501522336bacc9b7794a6e1197dbd6"
+  },
+  "BichonProvince/BichonWall/6.txt": {
+    "resource": "quest-prose-058c1bf77869117f.txt",
+    "source": "0e1922a1922dd46aaea9317184a33975dd0cbe03df48472a85e106123b92312d",
+    "updated": "e195f99bd7f212261f8194e44f98006466988e4a2eb953aabe2aefa4496b7065"
+  },
+  "BichonProvince/BichonWall/7.txt": {
+    "resource": "quest-prose-e2886a4fe14ebc82.txt",
+    "source": "4f3986b6132d7d9d5c76f6630f7b55871ccca8b1473f5d34e0b45b368e32f1c4",
+    "updated": "bc4f4add7980975d0839d5f73f450e23166528329406c3004bf0c52dc9ab9530"
+  },
+  "BichonProvince/BichonWall/9.txt": {
+    "resource": "quest-prose-7f6a7f88aff8f4ef.txt",
+    "source": "93886d9499fbad1d13676f2c39bcbb234a31e03d0587f4d238e8dbc23cbba672",
+    "updated": "e7564d81c2b97de0bee3fcca863609aca7dc78a74c33b6cc7f74011c86ae0ffb"
+  },
+  "BichonProvince/BichonWall/Board/1.txt": {
+    "resource": "quest-prose-12057b8fa5628620.txt",
+    "source": "f3170c1b42477375b578bd65e7880a15c1b197e642cce05f3c6a70480a9883ae",
+    "updated": "37ebf4e036b46e10059691c4028b4dc60e756310073a637bbc1e3a96ed49d6ed"
+  },
+  "BichonProvince/BichonWall/Board/2.txt": {
+    "resource": "quest-prose-35b1e9e651d7138e.txt",
+    "source": "e0b19e015e751caf9cd488b009fbcafbd12627b4cbcf7c45d17e80ad7022d413",
+    "updated": "4fa6b8fe83a6965fe339e50362d285261716e85d8f56039f18ebf8d12bd62b0a"
+  },
+  "BichonProvince/BorderVillage/1.txt": {
+    "resource": "quest-prose-61658e2465ba7d70.txt",
+    "source": "fd678ed9713362e9bf88f11e31948a3c1e6e766cc91b353fedbcc16d8e346990",
+    "updated": "54cf6fa57e9bd356b1a13ece59e9b19b211563c0aa1b75699f35807ea2cf4c59"
+  },
+  "BichonProvince/BorderVillage/10.txt": {
+    "resource": "quest-prose-094e672eaa56d1e0.txt",
+    "source": "c26191947573a88b059ad917416e3e3796318fe89d0a99bac3d66b7b8dab8a96",
+    "updated": "710081da330798c57c278d30f3bde280144d40dceb36931af980aa17bb789072"
+  },
+  "BichonProvince/BorderVillage/11.txt": {
+    "resource": "quest-prose-c7d59776058f23e9.txt",
+    "source": "9eba675e47acfbc5cc2f019f6d15ebb9ef71d323638b50eb361bf90115382133",
+    "updated": "9a89829b891399f5d11f902a6ec218f447e73d846502ccadd0023ce6197fdf00"
+  },
+  "BichonProvince/BorderVillage/12.txt": {
+    "resource": "quest-prose-acea7d66c114ba2f.txt",
+    "source": "44f253b73e07b558afbe3a4e949bcee83b3838faacfec18cb56f678ba30bb345",
+    "updated": "11972fa62242250ee2e439ab6d2281dc17f06a80e2b344110dba7d223acb4c92"
+  },
+  "BichonProvince/BorderVillage/13.txt": {
+    "resource": "quest-prose-0e58763966ae4dbb.txt",
+    "source": "506a8d7b2468d0573daff19e64747b577e53b867fba5c08bbbf669e2b6b63f24",
+    "updated": "8383d8da193d80bce91dec7d11145601faadde4eca30286b16a0852187e1c8fa"
+  },
+  "BichonProvince/BorderVillage/14.txt": {
+    "resource": "quest-prose-0e407129d9619e05.txt",
+    "source": "eab4ae7b1ecb0bfd3048fa7ad27bd39bf1d2dd93933c70d1546e66a587343056",
+    "updated": "a9ed0c763ecf3de55ab1b0ed08ae2cde30b30d826b7bff3a75fd0f1e2aa429b7"
+  },
+  "BichonProvince/BorderVillage/15.txt": {
+    "resource": "quest-prose-3389a75bd38f7850.txt",
+    "source": "762a935b77b00a51c57a2dde26893d7dcd752d2ef444d4f419a37ced4244c856",
+    "updated": "d8e7c8b25d6e89122a2ae645f675510fe3fd315a6ac9b880a11590724b538835"
+  },
+  "BichonProvince/BorderVillage/16.txt": {
+    "resource": "quest-prose-109f82eb92483db7.txt",
+    "source": "f88e833dba7ad22a5e12e6288513485a09b7d01ed5e1245be18c4b6792f62ef2",
+    "updated": "ce24b9d104854ddd430f7a9fb0f45c4578e3a57acc00b76263c7d1fe7e003898"
+  },
+  "BichonProvince/BorderVillage/17.txt": {
+    "resource": "quest-prose-d077a95e6832c538.txt",
+    "source": "ff3c6c73e54db7a36a0910a153006cc2fe4688ef6fcaa3b93bd29f442d1c5825",
+    "updated": "5f5c3219f6bdb35995366373e013189dc6c9b0d3b17e3f7fbb041840e1379bae"
+  },
+  "BichonProvince/BorderVillage/18.txt": {
+    "resource": "quest-prose-6dd16176fc0b812b.txt",
+    "source": "bd391a024f685e62d199a1b276dbc2046ccbc03ee3ef62d3cc1397492f3ce119",
+    "updated": "5b56427d9fd4ad53d960e63a9eef83e3b13fe3caad51b6e2758a9146439a7549"
+  },
+  "BichonProvince/BorderVillage/19.txt": {
+    "resource": "quest-prose-dfbd63c3e6799c0a.txt",
+    "source": "8d937625cc64c9ad837ebe15c2f8e57e903d41529a87b37c4bfe05d8f525ddef",
+    "updated": "11f543226d58392ba95c82b6fabb04343848e91a271e8a90bb0cee5a811ff09b"
+  },
+  "BichonProvince/BorderVillage/2.txt": {
+    "resource": "quest-prose-9101a8818a0969ba.txt",
+    "source": "f9894cd64b2f70feb145a902a47159cf3f0ed4d8c1bd79fe5e1902d77d7d1101",
+    "updated": "638bd9502819cf28ef3df3ca6ee07904e4a565876c40d2905a3b7bfbbcf683a4"
+  },
+  "BichonProvince/BorderVillage/20.txt": {
+    "resource": "quest-prose-f80959e4bbef5c8c.txt",
+    "source": "d8365506bbc8f4d07664279974c1ead36ba20143ab52107fb2b3f7da1c31507b",
+    "updated": "61d9dab889c59451c9cde08dadaf40debf379aa0283bf3a1eab8da8a3e005105"
+  },
+  "BichonProvince/BorderVillage/21.txt": {
+    "resource": "quest-prose-d1efa545154d7488.txt",
+    "source": "7687ee9e3cea15258fdff4d010e4aa59903a285bdc48b6b0e40fa2e766437e5e",
+    "updated": "9abcd9c24fae20b2a57b7f35b0328f9f39b370caf9c0efcefef486ee456a1615"
+  },
+  "BichonProvince/BorderVillage/22.txt": {
+    "resource": "quest-prose-37d0b05849c75524.txt",
+    "source": "f21bbf4d9a5a9011a3bb67a75be242b0ce181b8f8b38b4d70d963fec27453630",
+    "updated": "2d99c1c310013d37803d0ac9cfc4f2016a4e83e418dbb4586da01d79ab9082f2"
+  },
+  "BichonProvince/BorderVillage/3.txt": {
+    "resource": "quest-prose-773ddac5e85dcb22.txt",
+    "source": "c57d564a0cf9b571dfbaa019c1079faad8e289723feeb0e2bee87ebced2d0b93",
+    "updated": "e63c9202d983806885628cb37d16f2e16effd8d3f7b3f98dd8cf8fbdb6e15120"
+  },
+  "BichonProvince/BorderVillage/4.txt": {
+    "resource": "quest-prose-6712299fd8247258.txt",
+    "source": "ab380d8affc134dce6b0ef87ce12f478ea8cb9c1985fa6d0b1009d04d5c6fa65",
+    "updated": "c6f62f66ba6ee39969070ee566ab34a82750918d929fb8e15e843786bb3fa74b"
+  },
+  "BichonProvince/BorderVillage/5.txt": {
+    "resource": "quest-prose-9bea8eb6456ab8a4.txt",
+    "source": "0b67dea5bf919ac037ee3da7b1b50dc40b35a0bb1a3e3f8fd6a91b3b4ab6c6af",
+    "updated": "b382cd29ed69dac608ca59c6ce66831901191c4bc139e2a0751ebb26135068a4"
+  },
+  "BichonProvince/BorderVillage/6.txt": {
+    "resource": "quest-prose-1d523a5b03166a7b.txt",
+    "source": "6f569d67c091062b32221988b23cec92f2d7b5524a84b6d3754878f105f0b355",
+    "updated": "7a9d298155b37997f9f0aebb439fe1a72c98c5cd61120032cff74a1f1683c09c"
+  },
+  "BichonProvince/BorderVillage/7.txt": {
+    "resource": "quest-prose-6ff193f87bd61996.txt",
+    "source": "181a9342bf0a2c0e2b612f9257d5f0fbaeb96f3cdd5dd6357570a942d5184239",
+    "updated": "f6a89b9d21d76aa4f04942c7f802c10b82feb713dfafc1f48e9d09a043cbfd84"
+  },
+  "BichonProvince/BorderVillage/8.txt": {
+    "resource": "quest-prose-67e5c9520e79f5a1.txt",
+    "source": "7be794f4e0b0a57ce84afb5f597b733de9be83f01758e2125e1cff0002394211",
+    "updated": "f487942e7e35eb78bc64aef91593d08e9b5d759fa3eecfea8d5ea409e5e3919c"
+  },
+  "BichonProvince/BorderVillage/9.txt": {
+    "resource": "quest-prose-061567ba65436e94.txt",
+    "source": "b4da99053f121b176f9104da21517589ecf648d68816a648906a8cc4bf706b65",
+    "updated": "15d51ce778d27cdfe105c3068b9bf55ca2f2cf262e4b6acd076c2359cb6240de"
+  },
+  "BichonProvince/DeadMine/1.txt": {
+    "resource": "quest-prose-f99cdbffe66c6243.txt",
+    "source": "cb557beeca71df0eb00831515f45a7411687fd3ea75605aa4ae31a07bbf7d2ba",
+    "updated": "834fe42334cb3e588be694c07286f9a4026e7547d8dea21a22b28d8e1a30cf72"
+  },
+  "BichonProvince/DeadMine/2.txt": {
+    "resource": "quest-prose-ebab63294b2f27ce.txt",
+    "source": "24978bb1757ae8d86b6071a1f37dd06d4576e6968c3318e8911b179fc49ba402",
+    "updated": "498402c8b826f0b520ab5ddf678dcb8388a52cc91fa11d5c28262885b69b353f"
+  },
+  "BichonProvince/OmaCavern/1.txt": {
+    "resource": "quest-prose-41c2f725f12fb0cc.txt",
+    "source": "d7503ddff62d3d9a02d608e9a68abf7ad271433c302951e3f8458a0c3426b125",
+    "updated": "73b3ce5fd4d344d75ba43af69d0a5f396b15d138b9321248bd670cb49059d536"
+  },
+  "BichonProvince/OmaCavern/2.txt": {
+    "resource": "quest-prose-148eba595ea0694f.txt",
+    "source": "048381310851bfe8191c0c3004b0347ba5deb56367673d3c35f4d7fb7d48d571",
+    "updated": "0aa54b751ff5ce21951ed4d1fd864e98607bad41578b7b044160e29abd34a624"
+  },
+  "HolySword/1.txt": {
+    "resource": "quest-prose-115390f1deab85c6.txt",
+    "source": "cfbe258b973c2321ccd97ba252ba797c1002c0119580aa0b268c3c6ee7bf5563",
+    "updated": "41f380f0908a1dbe48e07e468362415f6fabdc8c673c2ff9d7889221714b93cd"
+  },
+  "HolySword/2.txt": {
+    "resource": "quest-prose-e2cde4df1ab1dc50.txt",
+    "source": "04431c47e9b99d5b00f6ebdc8eb58c3714c515c352192d5da42c730d2843d44c",
+    "updated": "f6e621c5c7282cc43fcadafc8d662ddc6e121f447339c223a731925f5e327e56"
+  },
+  "HolySword/3.txt": {
+    "resource": "quest-prose-c28f5350ae518fe2.txt",
+    "source": "28541e8c10928b0429356287fa1c6482f7fcd0dd69a0b636d4b0c82ff1ec7d2f",
+    "updated": "c11c8861206fd383c79d8088274cb9dc3abb0ed38a9bb4fba129e2eafa6cfc35"
+  },
+  "HolySword/4.txt": {
+    "resource": "quest-prose-1e5e41e335bd56a6.txt",
+    "source": "9bea13b0835077c9b397563dfe80040f18e4c21a63c2f5cf744e8b25f4ee1daf",
+    "updated": "787a6207d482615b8153cbf57526e23000e17dbce04f48f636694229351bef6a"
+  },
+  "HolySword/5.txt": {
+    "resource": "quest-prose-673f7dfc8ca1d47c.txt",
+    "source": "99c8125fc10e3dc31a8af97fd78c1e1a3cc57b58ae0f9ed6c41247977432a480",
+    "updated": "a1a3d4d9a8fd51d72a015deb8afeb582df7c9eb0ef8d6a332868dbd7c296799d"
+  },
+  "HolySword/6.txt": {
+    "resource": "quest-prose-ae3b214ed9a1edb3.txt",
+    "source": "6418a9eb44d24865deb52782a3d0bf654102a5bd3671fa0369986ad039e64869",
+    "updated": "b85aa3d2f9ba16872031aedbaba4c6e3b6bea59cb18c805ea497845d773b56bb"
+  },
+  "HolySword/7.txt": {
+    "resource": "quest-prose-026da1190c90af7a.txt",
+    "source": "2b951da8cde89464397e7565ef72dac3ce3c1e26a5653d336a5ed8ed6ac03595",
+    "updated": "6c6ec4eba0591804ab9d376a460269fdd66dc1d16c03b82ff1e638432532bae2"
+  },
+  "HolySword/8.txt": {
+    "resource": "quest-prose-002315a2236d9043.txt",
+    "source": "0d91c8209cde3d18f907372b1ab1144460ee98401fc366df6d10271af55b9d17",
+    "updated": "33dc143fe8c001d9d2a4116d76550664375e1dfa33bdd94a5fb51b5dffd2313c"
+  },
+  "HolySword/9.txt": {
+    "resource": "quest-prose-d42b19095c8f282b.txt",
+    "source": "475a7b228e8d829b0d8b89a163070455e30013b8c1391a839dac969fb25c0c7b",
+    "updated": "d3c9aea6761014656b54e99fff7cdb5a5a0330f22ab22b51b7513f3ba4a92e6d"
+  },
+  "MongchonProvince/Bug Cave/1.txt": {
+    "resource": "quest-prose-8e39395be3aed78e.txt",
+    "source": "ea4238187128d85df561c0b178b579ac0f9bfa1274496e9040739acef8ed7c09",
+    "updated": "ced40a7a58b6dfe1b06e3f8d62c0039774d923443c5de651eb472680f45f62ac"
+  },
+  "MongchonProvince/Bug Cave/2.txt": {
+    "resource": "quest-prose-7a11c441853a835f.txt",
+    "source": "3782e63ba8bd4f216dcd59debcd5d277668807c40f6fcba05dd58e81daf9a79d",
+    "updated": "a86c61040d379b13970955da2f6fed7d913b9efcfd6cbb7e9ba491b3416a648e"
+  },
+  "MongchonProvince/Bug Cave/3.txt": {
+    "resource": "quest-prose-8ff39c233a0240d9.txt",
+    "source": "db3d76b2d8c723dc1d0ab66875ee0f1a2238cc539f51babfd3d038dbb173fd72",
+    "updated": "3cc7d9223c16ab859fabe7f8742ac0a32e8f52773306796a3e2bec85a7576b45"
+  },
+  "MongchonProvince/Bug Cave/4.txt": {
+    "resource": "quest-prose-23d33d7d29906fe5.txt",
+    "source": "38972be7597ae725015cbcb8d7fa38f4855d4d49f867e853d467d2ce502ebf6d",
+    "updated": "09a24e756a0758e0623233d66a66fb40d48764f355fc7d2fa6e871f57daef574"
+  },
+  "MongchonProvince/Bug Cave/5.txt": {
+    "resource": "quest-prose-40ac0d0f786acda7.txt",
+    "source": "505a3fcd9ff71a157544c5d987d1dd44e4b4b0f2a7ef5a14234d0c3d43103a02",
+    "updated": "4d3b6c0011291a79e753811a114a105b1d9a0837b0537a70a1735bd96026dbb4"
+  },
+  "MongchonProvince/MudWall/1.txt": {
+    "resource": "quest-prose-f0113f179f94ad8d.txt",
+    "source": "bb82770516feebff4addb08e06b2250e924ac1777c6f62576ca52980be4cfef2",
+    "updated": "7740c643040b566de3d9a1ea91f101fcb013dc62fa321c37b019d38a52657e35"
+  },
+  "MongchonProvince/MudWall/Board/1.txt": {
+    "resource": "quest-prose-b852997d68876b79.txt",
+    "source": "51e77e40009bf3d3935b757bfb9af26ce599b741b939b6647671e30d3e63351f",
+    "updated": "cfe7ddaba9a121cf3396fe921a63bdfcc2a6a6139dbd2d3737a9c0fbf3eab8c6"
+  },
+  "MongchonProvince/SabukWall/1.txt": {
+    "resource": "quest-prose-f8cc3f2f18fa1eb8.txt",
+    "source": "6581e53a78f840ca8ccda5e54fb40db51175d3a8b87fe675632d50914f5cd6ba",
+    "updated": "db53f286b35f31463ea75d27c7f071906c22ccc73e87fcce82436373c15baf1f"
+  },
+  "MongchonProvince/SabukWall/2.txt": {
+    "resource": "quest-prose-bed1f8492378464a.txt",
+    "source": "52302b83d42e85c73aa4459b1697e0ce7214b652215142e27e37af10c26597de",
+    "updated": "16491283dc0743ca167ba0d47b6e769262420fb16e6791248460f59647593225"
+  },
+  "MongchonProvince/SabukWall/3.txt": {
+    "resource": "quest-prose-0c389c0964da3817.txt",
+    "source": "edd3e5d75f7bd1430de0e5b773d9d16fa85a24a216f0762129808e2f9d4d86df",
+    "updated": "ca1e525d1baf0ac0014dfc00d9573c5e5f098cc45d41a904780e1675228d6c51"
+  },
+  "MongchonProvince/SabukWall/4.txt": {
+    "resource": "quest-prose-1eea738f5c226128.txt",
+    "source": "2227249eff12480a89fcd33be184608a3bdee99f7da097564d511a3c71cf91b2",
+    "updated": "e43e2aaed534a9a84637a053106dcb1a0271399a921cbc205d2feeab0d25fe08"
+  },
+  "MongchonProvince/SabukWall/5.txt": {
+    "resource": "quest-prose-a5ea6dd3f9020e7e.txt",
+    "source": "c490b335085000f8b838d0982983d64bb7e864c0c2220f1d9295e73b9dd80e9e",
+    "updated": "8c018646a11a8885623b69b468d142bdb78220c29c6d53a52c514b5d9641715e"
+  },
+  "MongchonProvince/StoneTomb/1.txt": {
+    "resource": "quest-prose-9ca7bd052327b363.txt",
+    "source": "b6424e890e327cf2503aa527f27cc019c3b102bcb661735e8103cb98cbe2cc5d",
+    "updated": "bc0a8c416e12ac998deeb4c651059a14bd7ea851f501bd2e425457c67205259b"
+  },
+  "MongchonProvince/StoneTomb/2.txt": {
+    "resource": "quest-prose-f1a58f76fc17ce53.txt",
+    "source": "b21b0d936b5bd91ae410b8d418c23c65d0e845a6084e7c5f441a31da0308af0d",
+    "updated": "9bc7658d5bf14fe5c52e2606998961a1f10d99ae7fd7a58c40f4e768839909dd"
+  },
+  "MongchonProvince/StoneTomb/3.txt": {
+    "resource": "quest-prose-db2454a5f07e1b88.txt",
+    "source": "c2f06b3c40fff831996f45516facdb42f436d6206ba2cfa942716c548b42f4cf",
+    "updated": "3953ca321002af7f2b1148ec75d7406e8cb2dfa1bf44ec1d3cd9c7bd6a72d1ec"
+  },
+  "MongchonProvince/StoneTomb/4.txt": {
+    "resource": "quest-prose-0e739bd3226e7a6c.txt",
+    "source": "a7dba32a89f45146e0bec04388bb51486751053d39be045b9e362b88a9177560",
+    "updated": "1db917b34f062cffaf1e4e54e0ca443d62eb6c75cbec2027ccab33100ba802d8"
+  },
+  "MongchonProvince/StoneTomb/5.txt": {
+    "resource": "quest-prose-981cbcf4ebcc0dc8.txt",
+    "source": "9dd5cf4bf7a5fc01e391ebc1a935454ebcd797e4239e24c5f8a70f4097dd9f8f",
+    "updated": "400f44a2ca6522c7c4ed93439ef208448ea1eb4710885e3369f35fd630f0efba"
+  },
+  "MongchonProvince/StoneTomb/6.txt": {
+    "resource": "quest-prose-f39580240f50f3a9.txt",
+    "source": "3b5baa9f556ad80163cb60af5bd802cbbcc8a845b4786a0769b104583f9af89b",
+    "updated": "7598582b5969057ad5621b53510ed50b069cdad41019402fc8b631740499115a"
+  },
+  "PrajnaIsland/PIVillage/1.txt": {
+    "resource": "quest-prose-6e51ec1016cd3e07.txt",
+    "source": "f7e5c4a505e3855536965a1eb56511149ccf8520e8440e1117d83e6f2023d810",
+    "updated": "31b085ece4d46b2f09fd87da12638c8bb45d5a9321fb500677700796af4530b0"
+  },
+  "PrajnaIsland/PIVillage/2.txt": {
+    "resource": "quest-prose-5666ad213c2e16a4.txt",
+    "source": "8c9543449d8c7d8050b671a081fae9f1dc86e0cbb6b5aaaf8fc9b9c765d068c4",
+    "updated": "021b123b7da9706144c1c6a5a8a9b23a8cd0cf34c4d29167e113aa99f04c003a"
+  },
+  "PrajnaIsland/PIVillage/3.txt": {
+    "resource": "quest-prose-2fc8128c099f3026.txt",
+    "source": "0e811d2c9c03babe2f24e2584731cd90c5ad615719ea14186b153d2908d22e77",
+    "updated": "20d69c89ba958265744d806e12a079bf688212e171c5269ece92056930009287"
+  },
+  "PrajnaIsland/PIVillage/5.txt": {
+    "resource": "quest-prose-6e977fe4db6e6247.txt",
+    "source": "b992c92db9691946b38627ce93478fc14c114d720cd1ea4b5e0fc0e3c9597231",
+    "updated": "7966df52d62f527305759188701e60a9fa269adefd808e0a9405f4bf0a7a94cf"
+  },
+  "PrajnaIsland/PranjaStoneCave/1.txt": {
+    "resource": "quest-prose-bda66f60482c06f5.txt",
+    "source": "ec3e5d8b7d62514d57998876b74a719f9bcb91ee3e83408de14f2b8ec9f27ef1",
+    "updated": "3b18ab34bc1f7fda3ea40d2862e184c7ef427b8a510c7f28b68ee24b48e92394"
+  },
+  "PrajnaIsland/PranjaStoneCave/2.txt": {
+    "resource": "quest-prose-6e69180f0357acdd.txt",
+    "source": "9bb2c741e9bd616e131b79e17113f990085cecc2c9265136b967824c78296254",
+    "updated": "2f42252a2b9f10ca45228593bf90fd284fbc329195c994eaa5192c09f2b123ea"
+  },
+  "PrajnaIsland/PranjaStoneCave/3.txt": {
+    "resource": "quest-prose-0c37d1a1655356a9.txt",
+    "source": "e550b1065ac0615167a2f555f54dad633c08119906d75e1bb1c3bd8da11c8cf5",
+    "updated": "647b690a3edf27e8dc0b5709df758d727bcbd6e9e47674b98eb636fa8a96d3b0"
+  },
+  "PrajnaIsland/PranjaTemple/1.txt": {
+    "resource": "quest-prose-2c8c8e529a3cbd46.txt",
+    "source": "33a84b05db2c32b8b9cc41e6752cffe4731af70b1a31d4ad84728f99f2ca0909",
+    "updated": "fe1f316c573d3ff554d6eaf6a6245c59e0c1d88a0996b42d0b017eff67676d45"
+  },
+  "PrajnaIsland/PranjaTemple/3.txt": {
+    "resource": "quest-prose-1622218b2142cf9d.txt",
+    "source": "daaed8df6b314503b79ec780b698664c6fa1cd480d4a90b783204a2505bcf2a4",
+    "updated": "750a679834d13904b04ad9a21686f557b4190d3e3aacedddc47f08cde2ceeb5a"
+  },
+  "SerpentValley/Serpent Mines/1.txt": {
+    "resource": "quest-prose-536a6faa591a8361.txt",
+    "source": "70a1457674ac141b9cbe115f3bb928d63752cb30b09ac81ba843320045c4df32",
+    "updated": "5f1cecde8808a0b1035ef8f80704caef93fc159ec0584f37fa4f6e7496a205bf"
+  },
+  "SerpentValley/Serpent Mines/2.txt": {
+    "resource": "quest-prose-27d9c843d0cba13a.txt",
+    "source": "0770eebe664fe48af8b97334147b013e8445e947f64589e06ab030164edaaaf5",
+    "updated": "67d0804098a2f8586fc95eba6e581cd5cd51841d95ea00062987a324951e9e02"
+  },
+  "SerpentValley/Serpent Mines/3.txt": {
+    "resource": "quest-prose-3283e4a0238bec9d.txt",
+    "source": "6f39243bf52c3508d1c40b8691dded794776e9c53dd384c184f26b708584280d",
+    "updated": "90b5c45924eab86f7f180cb9198c36e7b7ebd4515460da8e06b65a3be8110faa"
+  },
+  "SerpentValley/Serpent Mines/4.txt": {
+    "resource": "quest-prose-22eda3037c0737c2.txt",
+    "source": "4f5f93f5acca58dcc698240bfc2b5139e9b51f56541a69c9230ef1cfebd7780a",
+    "updated": "36909a9da0b121eb8e573f5e92c8bcd6d0eb8a730792d65060a4964d01751a15"
+  },
+  "SerpentValley/Serpent Mines/5.txt": {
+    "resource": "quest-prose-45e9728f6db1293d.txt",
+    "source": "bc91f3db25b985526fd0138114f271705bd459d025ff86820330b3486aefdb80",
+    "updated": "914fe37d062850ab6a2552ea96715eb4e1787d3c92fd2eead1834792d43d263a"
+  },
+  "SerpentValley/Serpent Mines/6.txt": {
+    "resource": "quest-prose-4073af1960c2cb10.txt",
+    "source": "f8b2a56919e152feb63326891cc52461bb982aa70beec491d5d0ede10ef610a3",
+    "updated": "32598298b114d5f075997545ce9660d7bfec320de5559e47e0dba2560537e294"
+  },
+  "SerpentValley/Serpent Mines/7.txt": {
+    "resource": "quest-prose-38bb64b33af2dc94.txt",
+    "source": "b0dc20e128d2c091a392861f8dc3fe8c7172614ac269a9605fe658146af93d20",
+    "updated": "a789d3a35eb2f31a2410bf4ec2e3e97bffd91ee0405b1cf25f4b561a470557d6"
+  },
+  "SerpentValley/Serpent Mines/8.txt": {
+    "resource": "quest-prose-3db3470c4e405b23.txt",
+    "source": "503903dbd288c3daf795530a39ef7d3f0f66e93b5512c1388bb9f82a14269b76",
+    "updated": "be4288d3a1ccb1dda2dd2cacac5e17556d6d540677b006b32287c0a1a1d33692"
+  },
+  "SerpentValley/Village/1.txt": {
+    "resource": "quest-prose-53da166d613e76b5.txt",
+    "source": "866a68545a3621d6bda7b611e09c9970bf69825ce18372a7c57f5595bf61785c",
+    "updated": "c83915047bc5862169c40ce6a2b843d14d859031cf18728644d574e817d6d1b3"
+  },
+  "SerpentValley/Village/10.txt": {
+    "resource": "quest-prose-746103471110bf59.txt",
+    "source": "b4c71d75d5140c22bf7518113d92cc45e25684b4fddfbe4b1da10b351664a459",
+    "updated": "1bf0e81af44b165527bf8f2b6c7cf6caa8811dd7d83eedbfe6961ea0eb650d0b"
+  },
+  "SerpentValley/Village/11.txt": {
+    "resource": "quest-prose-b1d77e9567a8128b.txt",
+    "source": "03381dec91a9dd94084d7f135a2ef3dc5a67b7b2e6b51b1ef9e42a7f8d33af31",
+    "updated": "283c14fc589d203a8a5cfbf24c89b15be5beeace692b91200c7c8583aeb4152d"
+  },
+  "SerpentValley/Village/12.txt": {
+    "resource": "quest-prose-dfc80370afcae313.txt",
+    "source": "643c73a2fa54df1b47e4c44b92c815808a869bb74b4e0877b2c811a569acaeb7",
+    "updated": "dfe3eb0e4262f680f8263913e0fb4ce8ae58563887ca8b053f51dfae02946474"
+  },
+  "SerpentValley/Village/13.txt": {
+    "resource": "quest-prose-6a24a2f7610549e4.txt",
+    "source": "296a3adae618392ec2e0888fc0e25c2b7079f36e274b62171e2bba423080d22b",
+    "updated": "3ec32fd62c8546468b8c601603c60de6b0f5f39f6d7b35adfe0bae83d2d52c5e"
+  },
+  "SerpentValley/Village/14.txt": {
+    "resource": "quest-prose-4c06b5b5e3871453.txt",
+    "source": "2b05d9c93faa7360ae750c4266aba7168b81c1f752e737377cfbab15d1177722",
+    "updated": "559799d00f865cbddb4198560070a074c651ddfe979a452a205f1d30f63ef5b4"
+  },
+  "SerpentValley/Village/15.txt": {
+    "resource": "quest-prose-60ee61d6652f247f.txt",
+    "source": "a26658e757539fded6db091fa22c7cb6d54147a983e73aa51ea0ec7e230077db",
+    "updated": "c66e5cefcbf4b9dd6bed5739b7a51bb01c2d10a4f8bcf87be3dad1826d184cfa"
+  },
+  "SerpentValley/Village/16.txt": {
+    "resource": "quest-prose-824d1f1ee47819cc.txt",
+    "source": "0f8c44dda7b10cef7a8079ab970474826f35dc79c80eccaa51c333094a83b472",
+    "updated": "514e9f591d05213f44be759015a842fff5de9ddbc059bc1ed8f9c740ebc8be0a"
+  },
+  "SerpentValley/Village/2.txt": {
+    "resource": "quest-prose-17f8e2e70ee1dc9c.txt",
+    "source": "83f878f00373221680aa45148dae26b4bc408b5dd459454933346476a373014d",
+    "updated": "18c81df1e27d99fc5b3f434b98826ffa9f051b934cdafffbcc5cff8df0bd0191"
+  },
+  "SerpentValley/Village/3.txt": {
+    "resource": "quest-prose-cb060fa4c7ab40bc.txt",
+    "source": "5e90c12e028ca80680d287f99db3e45b672dd072ee816a3d0103d511a4a76a12",
+    "updated": "7985b4a7764b250e3c62495ec75ccb91a89f77d53c8155d17b29b48cc8bf23f6"
+  },
+  "SerpentValley/Village/4.txt": {
+    "resource": "quest-prose-da8298ced37bb525.txt",
+    "source": "69686b779b827b2af64e5572c0239da2a0dc86789044b258083ec29335c68fac",
+    "updated": "9c9dc4aad5ccca3ca3d0a058d04f8c2dccc431279caf63abe69d2b762a95d77f"
+  },
+  "SerpentValley/Village/5.txt": {
+    "resource": "quest-prose-310e852ded84d067.txt",
+    "source": "3da3aedb34a75b046d57e716f1482a5d6e5fe0c4b6a93db102a269192fcfbc20",
+    "updated": "8f86580e021b52b327a0b20b88058eb555417d304371a58ada00f4f028db28c3"
+  },
+  "SerpentValley/Village/6.txt": {
+    "resource": "quest-prose-1f4a6ed26e7c8047.txt",
+    "source": "f0cf31e6f787590f3dca0ac08552bd63ca33db09d9572ab3d9949a3f19cc5e23",
+    "updated": "50e5e808cf11e9d015e8ff6771774a02431de55fdb7c75341b0031c78f5ff671"
+  },
+  "SerpentValley/Village/7.txt": {
+    "resource": "quest-prose-3e8bc70af530d3c4.txt",
+    "source": "c158bf57f39d98d1d630937ab7bb61277585ad4351a73e60b4139713a0de3553",
+    "updated": "308d0b02934d23bd4632e92c8a9c930559c75b19700ed14e417dce317531b3b5"
+  },
+  "SerpentValley/Village/8.txt": {
+    "resource": "quest-prose-0db02ebaca9cc29d.txt",
+    "source": "f6acfba0a660825a925d514c14411867e533fd51627c40e9a4c39bb14b0ed1af",
+    "updated": "550cd7667baad0d88c4d80afc6222c5512b868ebbd95e44116ec5bb96fc0a090"
+  },
+  "SerpentValley/Village/9.txt": {
+    "resource": "quest-prose-be6f07697d957293.txt",
+    "source": "a8bc82bcf8591a47a3b8b186f5e311804ab8792c0afac1b8cee6c516ad319dac",
+    "updated": "d9107f8376faffed01ffb7b318add960cd390f958f6aef265b3554317c1932d6"
+  },
+  "WasteLand/Red Cave/1.txt": {
+    "resource": "quest-prose-63f60540bf25a3eb.txt",
+    "source": "09e260d4bb6e41a43e5ce590ace13195520bc05199cace03f721e847f21e5d26",
+    "updated": "f0ba61a81a9fe2e3635dd384448185178cc7c04d7ec7e1a1901f862ea9ea6538"
+  },
+  "WasteLand/Red Cave/2.txt": {
+    "resource": "quest-prose-069e1ffe1f9d33f8.txt",
+    "source": "a3c9180f568563fc90de7c68f36d22190721953985df8a8181c5b59c538470fc",
+    "updated": "2d30513f646b00ddfd28fd6955876727fe9fd6ddbb16d5ac4e0297e913c28a94"
+  },
+  "WoomyonWoods/Castle-GI/Town/1.txt": {
+    "resource": "quest-prose-6e5e602a12ff1e78.txt",
+    "source": "c57f2cf3784c52e9131701ded33469a80c8caf9c4e70548060948cc46a082e4d",
+    "updated": "c004405e89bb35a64109780b6b3ea66ab78dcbaa421f8e6af9a28bff8f5bd4d5"
+  },
+  "WoomyonWoods/Castle-GI/Town/2.txt": {
+    "resource": "quest-prose-f85d2bd3c8e24c11.txt",
+    "source": "9ab65f3906cf67ba0f859eaa9c6719ee50b977214c0418e81eb1ac924005ec05",
+    "updated": "aca126a2db4a552d5a73e7568217930efc3fcaadaca43816f63d1d6801739514"
+  },
+  "WoomyonWoods/Castle-GI/Town/3.txt": {
+    "resource": "quest-prose-5d083cca14f5375c.txt",
+    "source": "9995f66bc9590074062b86af36cf3c7cc0199883a932bed847a228184ed18ac7",
+    "updated": "4c72c7195397ac00457d0afe6b43daba9a0e779cdc2ea0ce5f060b31d8d7e39c"
+  },
+  "WoomyonWoods/Castle-GI/Town/4.txt": {
+    "resource": "quest-prose-ae6c3ba93b539223.txt",
+    "source": "061f5fdc7377689c5b90c16855d9ab0a79cf942d65f17a7f2bb0b5ac13254df1",
+    "updated": "1ef7ca2720b640d343bc6b6fc77e9169175025c7ba1b80d73cbb3f2310ddfcca"
+  },
+  "WoomyonWoods/Castle-GI/Town/5.txt": {
+    "resource": "quest-prose-cf8c86e3dc4772eb.txt",
+    "source": "d8594a396c3a42c87345a3fe41cd42f903c53d170ee8989a821e23a4104e63f8",
+    "updated": "016e5114fb529e2fd16cde67243200b43e0748c5df560d3f5d2b1db01cc3f785"
+  },
+  "WoomyonWoods/Castle-GI/Town/6.txt": {
+    "resource": "quest-prose-4d6c4a7474ca4d63.txt",
+    "source": "6398f5c4a44bc571dcceaf9bc609a272e0641180798bb8ae2397197381c3c0a3",
+    "updated": "b87514c9e33d0a79fb8c883ce484d34f5fc71241837338b2c9ba23a752f0b2eb"
+  },
+  "WoomyonWoods/Castle-GI/Town/7.txt": {
+    "resource": "quest-prose-727a18d2002f3352.txt",
+    "source": "12957586917f015d617ee2200011e970a5b2c38dcf854aadae81f4a9b765a3ec",
+    "updated": "38bb885a58e0f6b72ba58cffeb3293762fbe2e9c5fa93bfeb82087784fd4127f"
+  },
+  "WoomyonWoods/Castle-GI/Town/8.txt": {
+    "resource": "quest-prose-57d4a49f5c5a1f6f.txt",
+    "source": "3705bca97aab88df3f76cbdc630a5ca1da60927658b8c9f345113e8783bb2c0d",
+    "updated": "f4f2ffce2e578fc750f7bb3c59ae30c234bd235704c22131119ccb834edc7f6e"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/10.txt": {
+    "resource": "quest-prose-2148f9b19727ee1c.txt",
+    "source": "dfeb73037c54a3e557dc9d400787c25a672dc426985a6261b7529794f6d06b76",
+    "updated": "35511d5d4ace1995ed31616539074744068284e76889df5350045a9e49f880e4"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/11.txt": {
+    "resource": "quest-prose-a5d36beb1bec3acf.txt",
+    "source": "7beece394ecf7dd333a3a132fb2f9fa61ee643e906b7c3a6d9040f3c481a35d2",
+    "updated": "e121885e287dddeeb546157ba4ac80bb22d3b361ea5f54e1afe83ce546a55e72"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/12.txt": {
+    "resource": "quest-prose-97e3acc451b67966.txt",
+    "source": "c8f1fb6cf83d4ee7d8b49c2d65b67e987891a2a89695e02bfdc400f54222352b",
+    "updated": "f276a184dabc1bb778f9894ca7cdb32d20369361b6d405e0b85ffcd15e0a3472"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/13.txt": {
+    "resource": "quest-prose-03deb438ef297f2a.txt",
+    "source": "68d64e23306fc2cd88a91432814f2ccfe4f10c9c4f410d7bc5fc529e31e612dd",
+    "updated": "8e098619a8561924baace1383ac830efaeceb684b90947cd0acd23a249e8994e"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/14.txt": {
+    "resource": "quest-prose-cbcd85cb695d6c6e.txt",
+    "source": "b29c0fa2eba9237a24ec09ab7f1c173987aaf04249d39a6abd1798857689fdd0",
+    "updated": "73ddb6fd6fe3a26506c1cd37411c4fab9562b9dd46d5ffb1f3f0eee19ec66001"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/15.txt": {
+    "resource": "quest-prose-99ec159142327685.txt",
+    "source": "f804eea3c979ec1745a54ca66cadc05d9a330069acafc1b780b96822613084de",
+    "updated": "67013f4d72566a18651ee48a166d7c9e669eea7e70c4fb76564356ffd2425959"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/16.txt": {
+    "resource": "quest-prose-75d27411bdda2949.txt",
+    "source": "bfb6d85a32dadb727e722003239a44533345186b76fd1f762444a7cf9881eccc",
+    "updated": "3acc452c102e0acb6daede37e5f26a3d3ab9054a6f8a0af6255f1ae2b54ffd4c"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/2.txt": {
+    "resource": "quest-prose-f33b11702b8cb734.txt",
+    "source": "7c9d90628dd62b7665612cb33ca784ad1386d4dd9412a8877f999478c5b4afc1",
+    "updated": "30127a5f1d57b16ed3ce8d6cf38b47005de051de3020f6aa8401fd2b17860704"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/3.txt": {
+    "resource": "quest-prose-ae63dc582222b34d.txt",
+    "source": "03bd39d9c1047c64597b21d9a5d47886b529329486c0e30b92625cb5048070f5",
+    "updated": "cf11cfef92328ffdd0ddfc3843a22febc2a601c002d421bfcea74c2e7836fb80"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/4.txt": {
+    "resource": "quest-prose-43fd22f4be5b24ef.txt",
+    "source": "3e5ba601a00a526859b37e2ba7b1d4c254f99ebb5668423c4911ee60b8b95e82",
+    "updated": "9e9086226b289ab84adda215778469bc078eaeaae29f2be045dfb874fc44bcb2"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/5.txt": {
+    "resource": "quest-prose-b79a284d2bdc3f7c.txt",
+    "source": "52b59da34db5739654abb6d23ac5f9c4e27eec411577606e4de9c538245bd5a2",
+    "updated": "4e6b43d9d424eedcf771bcd8264d4cb80ff239fc1808f510c7a0fa62b2e4eec9"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/6.txt": {
+    "resource": "quest-prose-1180ce874f25ae0a.txt",
+    "source": "007509ca4490f3a1a3788dc25eca87601d815e2fec95f4f968f8783950bcb82b",
+    "updated": "1017d59a3dd1b26b55de8f3d1e1280a13c1d8c82a6bec86b291a183c0ffd355e"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/7.txt": {
+    "resource": "quest-prose-aa70c381a1b3a628.txt",
+    "source": "037c95ebe43021f0e30c3ff5af9c26ffc7239f94bc697511a8faf389dd8c698d",
+    "updated": "4c4b38e33a27ec4e0766909f8c00ab09a36226c6e4665e3b5752088163962f70"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/8.txt": {
+    "resource": "quest-prose-9149bb0d8ca0842a.txt",
+    "source": "2b01cb2b03ae2b1f6309b61906a83a0c9f5d5992baeda1877cff800b3b3dad94",
+    "updated": "f7cad7d7478ab592e617cada34294aa24b21fcd93a8b21adc29924c524dad635"
+  },
+  "WoomyonWoods/TaoistVillage/Tao Village/9.txt": {
+    "resource": "quest-prose-757710044a27a5d1.txt",
+    "source": "e0869e005614d98b7cb10568c9eca158931c42db39068dac4b6b4b83270c18b4",
+    "updated": "ed0a6a54a1bf03d5272b7c0b3338e821fe6e172c4fd61be696482c19022032c8"
+  },
+  "WoomyonWoods/TaoistVillage/TreePath/1.txt": {
+    "resource": "quest-prose-b73477b178ae96c7.txt",
+    "source": "bb5e114ad0ea539521a19415a43648ce6d430b9dde9e2d7f741fd23fa9e7b4b6",
+    "updated": "120d4332f62f4b184227e19cadab62fc2d74ad2fcba14ce84a237ea869aeeec1"
+  },
+  "WoomyonWoods/TaoistVillage/TreePath/2.txt": {
+    "resource": "quest-prose-fee2d7d29173a64b.txt",
+    "source": "af08e692a726112829f138c18d330a6ba075e2681692601c020803cd6994aa68",
+    "updated": "267f782d96a263d48f8b64cd2321871750afccba50e121e03816e7a2190a9474"
+  },
+  "WoomyonWoods/TaoistVillage/WW Mines/1.txt": {
+    "resource": "quest-prose-196d513264826d10.txt",
+    "source": "d9970769efd56ac22abdf33e403229091f8a2c84e2a562032ec3d392979f6236",
+    "updated": "54e0aac9400d04605ecfb3391b60c0ad37ba003a17551adb5604630b236647db"
+  },
+  "WoomyonWoods/Wilderness/1.txt": {
+    "resource": "quest-prose-9c6f76c0e1eefeed.txt",
+    "source": "f7256a4b04540399dfbbca8e08b773942d91e2c9153a362a6d8f2bf2abb6be35",
+    "updated": "7c4e062d4c42edb3f2ce2796ba51755328cbfeb8efa8485309c9179baa8c8f88"
+  },
+  "WoomyonWoods/Wilderness/2.txt": {
+    "resource": "quest-prose-bafbd1557d173341.txt",
+    "source": "ba4610c390f586dbb9ecd440dd7931c46797e09aea94c9a80883f8f9a7396184",
+    "updated": "e57c8173c4e392561d2c60fb23d89dc72ea3e9cedb7a1c56d49da8e531bc5686"
+  },
+  "WoomyonWoods/Wilderness/3.txt": {
+    "resource": "quest-prose-f95c589e763d1722.txt",
+    "source": "ea6ebdc071559585af9e272d47305a4338a547bf2c70e1b11294e91165e6278c",
+    "updated": "eb9354c038ead3c4fc53dc16a886e53b40dcfb1c93658bfb34b01f6064d553a9"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/1.txt": {
+    "resource": "quest-prose-dbcb6534f8a4afbd.txt",
+    "source": "8ae4036a0f2f1fe9edacb8954f4d38e823c229ae49af94cf0f260657554b5bc2",
+    "updated": "caad2115e32d7d83b68bd02e562f785e30a71d500f02c64c17468b76fc91f37c"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/2.txt": {
+    "resource": "quest-prose-5aee774b1703ae50.txt",
+    "source": "bf03f850919d9b0c1cbf18cb82ffbc2ba811c90f4457a62608121da2ef666048",
+    "updated": "d1d7f2ffdfdb735dbcc1fca2a9b509d05e426022989045623b2c59a826350542"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/3.txt": {
+    "resource": "quest-prose-2b6d7a12c0df8a0a.txt",
+    "source": "6696be38eb60da22b01107b5abbb1bf3fd0a68c5ea57439a545b87e866ab8993",
+    "updated": "eb9570651e1b5bf1337db64ac220b97c41ed94f8a4b1fe54e11800c2109725ba"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/4.txt": {
+    "resource": "quest-prose-b9337e3a96d148d9.txt",
+    "source": "2596c29d29d24a553d3880c5b759a72e5c75d8c0678bff482a344ad1a326314d",
+    "updated": "d3f56ad687f40f9ba8977d1256c6766e39c278a2f8409f0d03caebfe8f9b641a"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/5.txt": {
+    "resource": "quest-prose-d41e59c534743bde.txt",
+    "source": "8b725dc440b94f2a4ad96619500c79d72cc3b163db4a76f8c6b832c3b8bbc139",
+    "updated": "fca78b36d30762200ed61b42805502922c183251ebcc76d9ede6503d7566ad5f"
+  },
+  "WoomyonWoods/Wilderness/InsectCave/6.txt": {
+    "resource": "quest-prose-b5315afae274df38.txt",
+    "source": "4cfa165945dcc5dba827ea73046ff11c4c1124ab16a85b40d71d61df1ea2083e",
+    "updated": "bdc552cf341f20f54718253681ae4b5aea68ef66aad75625a90a7b40bc005c0c"
+  }
+}

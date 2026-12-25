@@ -14,8 +14,8 @@ GOTO @Main-1
 Hold your wrist in the light. The links tell me more than the shine.
 I see you're wearing: {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Bracelets or Gloves.
+<View/@BuySell> stock.
+<Repair/@Repair> bracelets or gloves.
  
 <Close/@exit>
 
@@ -34,7 +34,7 @@ These are the items you can still buy back.
 
 [@Repair]
 #SAY
-You can repair various kinds of Bracelets and Gloves.
+Which bracelets or gloves need mending?
   
 <Back/@main>
 

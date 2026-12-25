@@ -16,13 +16,13 @@ Weapons have been my work for years.
 
 I see you're wearing: {<$WEAPON>/CORAL}
 
-<Special/@SRepair> Repair Weapon.
+<Special/@SRepair> repair for a weapon.
  
 <Close/@exit>
 
 [@SRepair]
 #SAY
-Traveller, You are lucky... We have the materials to do Special repairs.
+You're in luck. We have the materials for a special repair.
  
  
 <Close/@exit>

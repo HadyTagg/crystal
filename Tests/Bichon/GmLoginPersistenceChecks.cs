@@ -22,17 +22,17 @@ internal static class GmLoginPersistenceChecks
             var systems = Path.Combine(source, "SystemScripts", "00Default");
             foreach (var file in Directory.EnumerateFiles(systems, "*.txt", SearchOption.AllDirectories))
             {
-                // NPC scripts use Windows separators; preserve these exact
-                // relative operands on the Linux regression host as well.
-                var relative = Path.GetRelativePath(source, file).Replace('/', '\\');
+                // The parser normalises the operands to native paths without
+                // changing the stock script bytes.
+                var relative = Path.GetRelativePath(source, file);
                 var to = Path.Combine(Settings.EnvirPath, relative);
                 Directory.CreateDirectory(Path.GetDirectoryName(to)!);
                 File.Copy(file, to);
             }
 
             var root = Path.Combine(Settings.NPCPath, "00Default.txt");
-            var login = Path.Combine(Settings.EnvirPath, Login);
-            var r001 = Path.Combine(Settings.EnvirPath, R001);
+            var login = Path.Combine(Settings.EnvirPath, Login.Replace('\\', '/'));
+            var r001 = Path.Combine(Settings.EnvirPath, R001.Replace('\\', '/'));
             byte[] rootStock = File.ReadAllBytes(Path.Combine(source, "NPCs", "00Default.txt"));
             byte[] loginStock = File.ReadAllBytes(login);
             byte[] r001Stock = File.ReadAllBytes(r001);

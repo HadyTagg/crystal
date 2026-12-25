@@ -1,0 +1,31 @@
+[@main]
+#SAY
+
+<Use/@main-1> the teleporter to visit village shops.
+
+[@main-1]
+#SAY
+<Weapon shop/@weap>   <Armour shop/@cloth>
+<Reagent store/@pot>   <Accessory shop/@jewel>
+<Village chief's house/@chief>  
+
+[@jewel]
+#ACT
+MOVE B352
+
+[@cloth]
+#ACT
+MOVE B353
+
+[@weap]
+#ACT
+MOVE B351
+
+[@pot]
+#ACT
+MOVE 5 160 316
+
+[@chief]
+#ACT
+MOVE B354
+

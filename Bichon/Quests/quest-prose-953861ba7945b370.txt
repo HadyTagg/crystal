@@ -1,0 +1,32 @@
+[@Description]
+Creatures called {Oma/Crimson} lurk outside
+{BichonWall/Yellow} and the other towns.
+They're fierce, and they've
+been attacking merchants. Can you
+help us put an end to the danger?
+
+[@TaskDescription]
+Hunt {Omas/Crimson} and bring back 10
+{OmaTeeth/LightSteelBlue}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+OmaTeeth 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+BronzeShortSword
+BronzeHoaSword
+ElkWoodenBow
+
+[@ExpReward]
+300
+
+[@GoldReward]
+83

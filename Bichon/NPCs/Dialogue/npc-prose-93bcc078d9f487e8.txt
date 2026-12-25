@@ -2,7 +2,7 @@
 #SAY
 The monument bears an inscription: 
   
-"Those who dare enters will die"
+"Those who dare to enter will die."
 <Enter/@move1>
  
 <Close/@exit>
@@ -12,6 +12,6 @@ The monument bears an inscription:
 CHECKEXACTMON SinseokMiner >= 1 SnowCave_BOSS
 #ACT
 MOVE SnowCave_BOSS 30 37
-LocalMessage "[Sinseok Miner] Who Dares enter my Lair. You shall die with a painful death!" Shout
+LocalMessage "[Sinseok Miner] Who dares enter my lair? You will die in agony!" Shout
 #ELSEACT
 MOVE SnowCave_BOSS 30 37

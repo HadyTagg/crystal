@@ -13,7 +13,7 @@ GOTO @Main-1
 #SAY
 Which poison are you after? Say the name plainly.
  
-<Purchase/@Buy> Poison.
+<Purchase/@Buy> poison.
  
 <Close/@exit>
 

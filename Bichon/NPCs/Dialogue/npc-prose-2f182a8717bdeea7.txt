@@ -1,0 +1,31 @@
+[@MAIN]
+#IF
+CHECKPKPOINT > 199
+#SAY
+I won't sell poison to the likes of you.
+ 
+ 
+<Close/@exit>
+#ELSEACT
+GOTO @Main-1
+
+[@Main-1]
+#SAY
+Have you need of poison?
+ 
+<Purchase/@Buy> poison.
+ 
+<Close/@exit>
+
+[@Buy]
+#SAY
+Which poison would you like?
+ 
+<Close/@exit>
+ 
+[Types]
+13
+
+[Trade]
+GreenPoison
+RedPoison

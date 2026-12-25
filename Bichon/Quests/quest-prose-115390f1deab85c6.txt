@@ -1,0 +1,33 @@
+[@Description]
+Long ago, a villain stole our
+HolySword, the finest blade of this school.
+It was held so sacred that legend says
+one strike could summon storms and dragons.
+Who knows whether the tale is true? But
+if the sword still exists, its power is greater
+than any of us can measure.
+
+[@TaskDescription]
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@FlagTasks]
+527 "Speak with the TrainerTaoist"
+528 "Speak with the School's Owner"
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+
+[@GoldReward]
+
+// Pickup - Apprentice 11 179 309
+// Hand In - Master_Perry 1002 14 13

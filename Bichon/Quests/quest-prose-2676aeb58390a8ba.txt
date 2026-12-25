@@ -1,0 +1,29 @@
+[@Description]
+You'd like me to make {CanniTea/LightSteelBlue}? Hmm...
+I've run out of ingredients. Could you
+get me 10 {CannibalLeaf/LightSteelBlue} and 10 {CannibalSeed/LightSteelBlue}?
+
+[@TaskDescription]
+Collect 10 {CannibalLeaf/LightSteelBlue} and {CannibalSeeds/LightSteelBlue} from
+{CannibalPlants/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+CannibalLeaf 10
+CannibalSeed 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+
+[@GoldReward]
+
+// Pickup - CraftsLady_Alice 0 321 265
+// Hand In - CraftsLady_Alice 0 321 265

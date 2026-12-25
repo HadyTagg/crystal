@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Let's see your wrists. What are you looking for?
+Let's see those wrists. What are you looking for?
 I see you're wearing: {L: <$BRACELET_L> R: <$BRACELET_R>/CORAL}
 
 <View/@BuySell> stock.

@@ -1,0 +1,32 @@
+[@Description]
+You've done well.
+But dangerous monsters still lurk
+in {RedCave/Yellow}. The {DreamDevourer/Crimson}
+and {DarkSoulDevourer/Crimson} still roam there.
+Their powers have been tormenting our people,
+leaving them unable to move.
+Will you rid the cave of these horrors?
+
+[@TaskDescription]
+Travel to {RedCave/Yellow} and eliminate 3 {DreamDevourer/Crimson}
+and {DarkSoulDevourer/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+DreamDevourer 3
+DarkDevouer 3
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+BoxofHolyWater(1)
+
+[@SelectRewards]
+
+[@ExpReward]
+105000
+[@GoldReward]
+60000

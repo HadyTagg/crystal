@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Made it in safe, then.
+Back from the road in one piece, then.
 I've supplies for your tiger.
 Your mount: {<$MOUNT>/CORAL}
 Mount loyalty: {<$MOUNTLOYALTY>/CORAL}

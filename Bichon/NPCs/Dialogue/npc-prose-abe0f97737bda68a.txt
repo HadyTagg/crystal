@@ -28,7 +28,7 @@ don't expect much for it.
 
 [@Meathelp]
 #SAY
-{Meat/LightSteelBlue} can be gained from {Hens/Crimson}, {Deer/Crimson}, {Sheep/Crimson}, and {Wolves/Crimson}.
+{Meat/LightSteelBlue} can be collected from {Hens/Crimson}, {Deer/Crimson}, {Sheep/Crimson} and {Wolves/Crimson}.
 You have to kill the animal first.
 Then hold the ALT button and left-click
 its carcass for a few seconds.

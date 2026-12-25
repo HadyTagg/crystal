@@ -1,0 +1,30 @@
+[@Description]
+Well met, traveller. Have you heard of the
+Assassin Instructor in this region?
+He is the master of all Assassins. I hear
+he's looking for a new disciple.
+It may only be a rumour.
+
+[@TaskDescription]
+Speak with {Cloud/LimeGreen} at coordinates 101:411.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+48
+
+[@GoldReward]
+60
+
+// Pickup - Assistant_Jane 0 284 606
+// Hand In - HighAssassin_Cloud 0 101 411

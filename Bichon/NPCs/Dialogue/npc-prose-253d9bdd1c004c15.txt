@@ -18,7 +18,7 @@ GOTO @Main-1
  <ask/@ask1> about the local legend
  <ask/@ask2> about the monsters
  <ask/@ask3> about the Bottomless Pit
- <move outside/@Tmove>
+ <Move outside/@Tmove>
  <close/@exit>
 
 [@ask1]

@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-Come in. Looking for a book or a little guidance?
+Come in. A book or a little hard-earned wisdom?
  
 <View/@BuySell> stock.
 Ask for an <explanation/@helpbooks> of the skills.
@@ -83,7 +83,7 @@ Level 32: TurnUndead
 [@Wiz3]
 #SAY
 Level 33: Vampirism
-Level 35: IceStrom
+Level 35: IceStorm
 Level 38: FlameDisruptor
 Level 41: Mirroring
 Level 42: FlameField
@@ -98,7 +98,7 @@ Level  7: Healing
 Level  9: SpiritSword
 Level 14: Poisoning
 Level 18: SoulFireBall
-Level 19: SummonSkeletonton
+Level 19: SummonSkeleton
 Level 20: Hiding
 <More/@Tao2> <Back/@helpbooks>
 
@@ -147,7 +147,7 @@ Level 38: MPEater
 Level 40: SwiftFeet
 Level 46: DarkBody
 Level 47: Hemorrhage
-Level 50: CresentSlash
+Level 50: CrescentSlash
 <Back/@helpBooks>
 
 

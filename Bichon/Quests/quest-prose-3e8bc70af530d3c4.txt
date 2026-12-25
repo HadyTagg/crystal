@@ -1,0 +1,26 @@
+[@Description]
+I'm afraid we've sold out of {SnakeWine/LightSteelBlue}.
+I can make some, but you'll have to bring
+me the ingredients.
+
+[@TaskDescription]
+Collect 10 {SnakeBodies/LightSteelBlue} from snakes.
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+SnakeBody 10
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+800
+
+[@GoldReward]
+800

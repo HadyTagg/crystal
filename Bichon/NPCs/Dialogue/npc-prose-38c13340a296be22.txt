@@ -11,7 +11,7 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-What potions do you need?
+What potions will keep you standing?
  
 <View/@BuySell> stock.
  
@@ -20,7 +20,7 @@ What potions do you need?
 [@BuySell]
 #SAY
 What would you like to buy or sell?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

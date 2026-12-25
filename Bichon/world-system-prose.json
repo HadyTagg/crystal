@@ -1,0 +1,62 @@
+{
+  "Envir/SystemScripts/00Default/CustomCommands.txt": {
+    "resource": "Dialogue/npc-prose-ac652af3baf0f5e1.txt",
+    "source": "a744a19835e3942c0aac82975964917fec6192eae176d8601cd9c2d14e8c2125",
+    "updated": "6e6caaf4e7d6e96ecfe7dba9b38ce2a7b86da091defb5cdf0253aa3d65a11f81"
+  },
+  "Envir/SystemScripts/00Default/DungeonScroll.txt": {
+    "resource": "Dialogue/npc-prose-515a51b3a2945d44.txt",
+    "source": "ce6df5b2068177528842cfc0fb6577bbbb757cbf821b78a72ada5076cdea9a70",
+    "updated": "71a674844a2064cc407d5447909ad8ba7e52044265e3ba2cf6c403c9d224ec7d"
+  },
+  "Envir/SystemScripts/00Default/GuardsHelp.txt": {
+    "resource": "Dialogue/npc-prose-d47d911cabb50b2e.txt",
+    "source": "8cbf7ae77cdd0453258f339ab294dc175c2846a3efa05fff3d09b470d8450bda",
+    "updated": "71be5caa978c0f8e21481f561f49fab724b89a51acfcd0d84ef75847401ca3f1"
+  },
+  "Envir/SystemScripts/00Default/LevelUp.txt": {
+    "resource": "Dialogue/npc-prose-652796fb14a826e4.txt",
+    "source": "9ee6e006cf660571dbd11e5ceb9dc3a89346e3a0259ae8b59c7f95aaa5e01528",
+    "updated": "d00bc41dd9b4c8cb920db24c0469f749b7639c7d625f69408e9542a4dd0fd4ef"
+  },
+  "Envir/SystemScripts/00Default/MapCoords/BichonPalace.txt": {
+    "resource": "Dialogue/npc-prose-aaff9252755b1f25.txt",
+    "source": "39f41f192260c6eacda554a64b7bd62ec351a37d05cddcaa4eb0457a70a4f9e9",
+    "updated": "17ef4eaa3788ce42c0393ea34940223b717eed3c97e832950e3c9b6414a94d2f"
+  },
+  "Envir/SystemScripts/00Default/MapCoords/DogYoArena.txt": {
+    "resource": "Dialogue/npc-prose-9e8aa1a754cb9f55.txt",
+    "source": "9d3ed129a3f70bd4e3b47eb247d565035bf11f3d326b21b5c2e4bc6c3054b811",
+    "updated": "e99cf50389e713f399ddb98ccfc818e5c4c4f1ddea5cbec93c445ed8cb35821a"
+  },
+  "Envir/SystemScripts/00Default/MapCoords/PenalCavern.txt": {
+    "resource": "Dialogue/npc-prose-a7b337cff57c90af.txt",
+    "source": "64f9919a4be9b4ec8e8a800254c28ccdfcb091cb5a1deab2830a866771efa7ae",
+    "updated": "b5aa11f7446a9d0bc0dc489230e99638c4bbb70e860e5e37980201ee4848f8b1"
+  },
+  "Envir/SystemScripts/00Default/OnAcceptQuests.txt": {
+    "resource": "Dialogue/npc-prose-cbc38a75a18ff4e6.txt",
+    "source": "bd88a786dc02d04c2dad1dfc0c6c7e237fe335bd4fe77de247f492b885239055",
+    "updated": "4c1ee61d25ff2c9f712a0dd7b04c3f768bd0417b333b24b5e97256c6cddaf017"
+  },
+  "Envir/SystemScripts/00Default/TestServerScroll.txt": {
+    "resource": "Dialogue/npc-prose-5049024fa315abd7.txt",
+    "source": "70c4da9cc041246658db8a25a6e28b711ab14154172df6406db8169d2f6c7ab5",
+    "updated": "9dcf9ed291b9cfea08963ff1431db44023d449cd91b06ea17ba014b42fc3a512"
+  },
+  "Envir/SystemScripts/00Default/TownScroll.txt": {
+    "resource": "Dialogue/npc-prose-6984c2448172a0f0.txt",
+    "source": "a0630c47e3043e5e4db82f68d7b2738f00f0e5b00fb214b62841e8ba3cd4d6e3",
+    "updated": "d7bd86bff5d16ef6ec4a6351c2d58e5ea970a9009cff430d38840298f2d25368"
+  },
+  "Envir/SystemScripts/00Default/UseItems.txt": {
+    "resource": "Dialogue/npc-prose-54ab16ebab6c100e.txt",
+    "source": "ae049c416d665fd0ea4e616eb6d2682f804b9615166fee2fe14534213ddcedd0",
+    "updated": "00b6ca51762d5a9ddbb382f694047583fc9b0a972d7c9360bd3cc42e7a8df6b7"
+  },
+  "Envir/SystemScripts/SharedNPCS/Tavern.txt": {
+    "resource": "Dialogue/npc-prose-e3a1a27b220de583.txt",
+    "source": "9614231ec03663d899f36835e61c99a69b4eccdc98570ba4b42a2c6d613336ea",
+    "updated": "dc6d12aef761a86ec1a7dcbb4e294133b432ada84b51b3482ed83cce938f3cfb"
+  }
+}

@@ -1,0 +1,28 @@
+[@Description]
+Traveller! I'm in desperate need of your
+help. I've just received word of a
+rare creature in the {SerpentDeadMines/Yellow}:
+the {WhiteSerpent/Crimson}. It sounds remarkable,
+doesn't it?
+
+[@TaskDescription]
+Eliminate {WhiteSerpent/Crimson} in {SerpentDeadMine/Yellow}.
+
+[@Completion]
+
+[@KillTasks]
+WhiteSerpent 1
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+
+[@ExpReward]
+5900
+
+[@GoldReward]
+5900

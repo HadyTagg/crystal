@@ -18,9 +18,9 @@ Optimise server allocation, startup, idle work and multiplayer dispatch without 
 
 Prioritise gaps observed in connected play. Check trade interruptions, shared loot and harvesting, full inventories, settlement and eligibility with ordinary player permissions. Verify quest prerequisites and territory access against the actual server clock and saved state. Consult [connected evidence](https://github.com/HadyTagg/mir/blob/test/docs/crystal-live.md) before treating an untested case as a defect.
 
-## Bichon dialogue and labels
+## World dialogue and labels
 
-Crystal supplies [Bichon dialogue](../Bichon/README.md#bichon-dialogue), item identities and actor names. Godot owns wrapping and readable labels. Do not change server IDs, names or dialogue action keys to improve display. Recheck the [paired verifier](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) when reviewed dialogue bytes change.
+Crystal supplies [world NPC and quest dialogue](../Bichon/README.md#bichon-dialogue), item identities and actor names. All stock NPC placements and active quests are reviewed in British English for distinct role-appropriate voices and gritty fantasy tone; administrative tools stay clear, and memorial quotations and operator-authored files stay protected. Godot owns wrapping and readable labels. Do not change server IDs, names or dialogue action keys to improve display. Recheck the [paired verifier](https://github.com/HadyTagg/mir/blob/test/docs/install-bichon.md#verify-the-server-data) when reviewed dialogue bytes change.
 
 ## Appearance and item data
 

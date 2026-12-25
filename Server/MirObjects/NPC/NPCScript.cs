@@ -327,12 +327,12 @@ namespace Server.MirObjects
 
                 if (split.Length < 2) continue;
 
-                string path = Path.Combine(Settings.EnvirPath, split[1].Substring(1, split[1].Length - 2));
+                string path = Path.Combine(Settings.EnvirPath, split[1].Substring(1, split[1].Length - 2).Replace('\\', '/'));
 
                 if (!File.Exists(path))
                     MessageQueue.Enqueue(GameLanguage.ServerTextMap.GetLocalization((ServerTextKeys.InsertScriptNotFound), path));
                 else
-                    newLines = stockDefaultPlayer ? BichonPatches.ReadDefaultPlayerInsert(path) : File.ReadAllLines(path).ToList();
+                    newLines = stockDefaultPlayer ? BichonPatches.ReadDefaultPlayerInsert(path) : BichonPatches.ReadNpcDependency(path);
 
                 lines.AddRange(newLines);
             }
@@ -352,7 +352,7 @@ namespace Server.MirObjects
 
                 string[] split = lines[i].Split(' ');
 
-                string path = Path.Combine(Settings.EnvirPath, split[1].Substring(1, split[1].Length - 2));
+                string path = Path.Combine(Settings.EnvirPath, split[1].Substring(1, split[1].Length - 2).Replace('\\', '/'));
                 string page = ("[" + split[2] + "]").ToUpper();
 
                 bool start = false, finish = false;
@@ -365,7 +365,7 @@ namespace Server.MirObjects
                     return parsedLines;
                 }
 
-                IList<string> extLines = File.ReadAllLines(path);
+                IList<string> extLines = BichonPatches.ReadNpcDependency(path);
 
                 for (int j = 0; j < extLines.Count; j++)
                 {

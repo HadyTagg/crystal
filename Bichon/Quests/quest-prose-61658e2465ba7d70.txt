@@ -1,0 +1,29 @@
+[@Description]
+Welcome to {Border Village/Yellow}, young traveller.
+Before you take to the road,
+would you do me a small favour?
+
+[@TaskDescription]
+Transport {CannibalLeaves/LightSteelBlue} to {CraftLady/LimeGreen}
+
+[@Completion]
+
+[@KillTasks]
+
+[@ItemTasks]
+
+[@CarryItems]
+CannibalLeaves 5
+
+[@FixedRewards]
+(HP)DrugSmall
+
+[@SelectRewards]
+
+[@ExpReward]
+10
+
+[@GoldReward]
+
+// Pickup - Assistant_Jane 0 284 606
+// Hand In - CraftsLady_Jude 0 294 619

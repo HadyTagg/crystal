@@ -3,21 +3,21 @@
  We sail to several ports. We're nearly ready to cast off.
  If you're coming aboard, do it now.
  
- <To Bichon Province/@wvmove> Pay 10,000 {Gold/Gold} and Board.
- <To Prajna Island/@wvmove1> Pay 12,000 {Gold/Gold} and Board.
- <Talk/@talk> about each frontiers.
+ <To Bichon Province/@wvmove> Pay 10,000 {Gold/Gold} and board.
+ <To Prajna Island/@wvmove1> Pay 12,000 {Gold/Gold} and board.
+ <Talk/@talk> about the frontiers.
  
 [@talk]
 #SAY
- Which frontier do you want to talk about?
+ Which frontier would you hear of?
 
  <Prajna Island/@talkPI> 
  <Back/@main>
 
 [@talkPI]
  Prajna Island is full of rampaging monsters.
- Some braves may take this opportunity to boost and raise
- their reputation and fame but for the locals,it ain't nothing but just hell.
+ Some brave souls go there to make a name,
+ but to the locals it's nothing short of hell.
 
  <Back/@talk>
 
@@ -30,8 +30,8 @@ TAKEGOLD 10000
 MOVE 0 253 673
 BREAK
 #ELSESAY
-You Dont Have enough {Gold/Gold} to use my Service!
-Be gone, don't waste my time again!
+You haven't enough {Gold/Gold} for passage.
+Clear the gangplank and let others through.
  
 <Exit/@exit>
 
@@ -43,7 +43,7 @@ TAKEGOLD 12000
 Move 5 124 353
 break
 #ELSESAY
-You Dont Have enough {Gold/Gold} to use my Service!
-Be gone, don't waste my time again!
+You haven't enough {Gold/Gold} for passage.
+Clear the gangplank and let others through.
  
 <Exit/@exit>

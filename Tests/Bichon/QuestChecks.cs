@@ -76,7 +76,7 @@ internal static class QuestChecks
         var npcs = new Dictionary<int, NPCObject>();
         var maps = new Dictionary<int, Map>();
         foreach (int id in Routes.SelectMany(r => new[] { r.give, r.finish })
-            .Concat(new[] { 18, 105, 106, 107, 108, 109, 110, 111 }).Distinct())
+            .Concat(new[] { 18, 34, 160, 105, 106, 107, 108, 109, 110, 111 }).Distinct())
         {
             var info = world.NPCInfoList.Single(n => n.Index == id);
             if (!maps.TryGetValue(info.MapIndex, out var map))
@@ -126,6 +126,74 @@ internal static class QuestChecks
             npc.CheckVisible(player, true);
             if (close) player.CallNPC(npc.ObjectID, NPCScript.MainKey);
         }
+        // Exercise the actual native NPC call, conditional pages, random
+        // number selection and authoritative reply packets in a disposable
+        // player/account fixture. No live gambling or account data.
+        void FinishNpcActions()
+        {
+            for (int attempts = 0; attempts < 256; attempts++)
+            {
+                var action = player.ActionList.FirstOrDefault(a => a.Type == DelayedType.NPC && a.Time == -1);
+                if (action == null) return;
+                player.ActionList.Remove(action);
+                player.Process(action);
+            }
+            throw new InvalidOperationException("Unexpectedly long lottery NPC route.");
+        }
+        string LastNpcText() => string.Join(" ", player.Packets.OfType<S.NPCResponse>().Last().Page);
+        int DrawnNumber()
+        {
+            int number = int.Parse(player.NPCVar.Single(v => v.Key.Equals("B3", StringComparison.OrdinalIgnoreCase)).Value);
+            check(number is >= 1 and <= 8, "Native lottery chooses one of the eight original numbers");
+            return number;
+        }
+        var savedGold = player.Account.Gold;
+        var savedPK = player.Info.PKPoints;
+        foreach (var (id, greeting) in new[] { (34, "Luck at a price"), (160, "Mud Wall swallows fortunes") })
+        {
+            player.Info.PKPoints = 0;
+            player.Account.Gold = 10000;
+            Visit(id);
+            FinishNpcActions();
+            var opening = LastNpcText();
+            check(opening.Contains(greeting) && opening.Contains("100,000") && opening.Contains("10,000"),
+                $"Lottery NPC {id} serves its own reviewed greeting and unchanged wager on the actual player route");
+            int winning = DrawnNumber();
+            player.CallNPC(npcs[id].ObjectID, "[@PLAY]");
+            FinishNpcActions();
+            check(LastNpcText().Contains("[ 1 ]") && LastNpcText().Contains("[ 8 ]"), "Native lottery offers all original number choices");
+            player.CallNPC(npcs[id].ObjectID, $"[@Guess({winning})]");
+            FinishNpcActions();
+            check(player.Account.Gold == 110000 && LastNpcText().Contains("100,000"), "Winning lottery credits exactly 100,000 gold and returns the reviewed result");
+            player.Account.Gold = 20000;
+            Visit(id);
+            FinishNpcActions();
+            winning = DrawnNumber();
+            player.CallNPC(npcs[id].ObjectID, "[@PLAY]");
+            FinishNpcActions();
+            player.CallNPC(npcs[id].ObjectID, $"[@Guess({winning % 8 + 1})]");
+            FinishNpcActions();
+            check(player.Account.Gold == 10000 && (LastNpcText().Contains("lost") || LastNpcText().Contains("house takes")),
+                "Losing lottery takes exactly 10,000 gold with the reviewed result");
+            player.Account.Gold = 9999;
+            Visit(id);
+            FinishNpcActions();
+            winning = DrawnNumber();
+            player.CallNPC(npcs[id].ObjectID, "[@PLAY]");
+            FinishNpcActions();
+            player.CallNPC(npcs[id].ObjectID, $"[@Guess({winning})]");
+            FinishNpcActions();
+            check(player.Account.Gold == 9999 && LastNpcText().Contains("10,000"), "Insufficient-gold route remains unchanged");
+            player.Info.PKPoints = 100;
+            Visit(id);
+            FinishNpcActions();
+            check(LastNpcText().Contains("PK points") && player.Account.Gold == 9999, "Original PK condition still refuses the wager");
+        }
+        player.Info.PKPoints = savedPK;
+        player.Account.Gold = savedGold;
+        check(world.GetQuestInfo(26).CreateClientQuestInfo().Description.Any(line => line.Contains("increasing numbers")),
+            "Actual loaded quest packet carries the reviewed antidote dialogue");
+
         bool Active(int id) => player.CurrentQuests.Any(q => q.Index == id);
         int AccountItems() => player.Info.Inventory.Where(x => x != null).Sum(x => x.Count);
 

@@ -16,8 +16,8 @@ steel. Let's see what's left.
 
 I see you're wearing: {<$WEAPON>/CORAL}
 
-<View/@BuySell> Store.
-<Repair/@Repair> Weapon.
+<View/@BuySell> stock.
+<Repair/@Repair> a weapon.
  
 <Close/@exit>
 

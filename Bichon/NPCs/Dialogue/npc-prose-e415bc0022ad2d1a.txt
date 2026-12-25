@@ -13,14 +13,14 @@ GOTO @Main-1
 #SAY
 Look at me a moment. The island's fog leaves more than a cough.
  
-<View/@BuySell> Store. 
+<View/@BuySell> stock.
  
 <Close/@exit>
 
 [@BuySell]
 #SAY
 What are you buying or selling?
-<BuyBack/@BuyBack>
+<Buy back/@BuyBack>
  
 <Back/@Main>
 

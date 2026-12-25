@@ -1,0 +1,34 @@
+[@Description]
+A monster-hunting order has been issued.
+Carry it out.
+
+[@TaskDescription]
+Eliminate 4 {GangSpider/Crimson}, {RootSpider/Crimson} and 5
+{LureSpider/Crimson} and {GreatSpiders/Crimson}.
+
+[@Completion]
+
+[@KillTasks]
+GangSpider 4
+RootSpider 5
+LureSpider 5
+GreatSpider 5
+
+[@ItemTasks]
+
+[@CarryItems]
+
+[@FixedRewards]
+
+[@SelectRewards]
+ThickArmour
+FireMagicRobe
+TaoArmour
+SpiritRobe
+LeatherArmour
+
+[@ExpReward]
+7100
+
+[@GoldReward]
+7100

@@ -421,9 +421,15 @@ internal static partial class BichonPatches
         info.Index == 1 && info.FileName == "0" &&
         Matches(SHA256.HashData(bytes), OriginalTownMap);
 
-    private record Script(string Source, string Updated, string Resource);
+    private record Script(string Source, string Updated, string Resource, string[] Previous = null)
+    {
+        internal bool RecognizesPrevious(byte[] hash) =>
+            Previous != null && Previous.Any(previous => Matches(hash, previous));
+    }
     private static readonly Dictionary<string, Script> Scripts = LoadScripts();
-    private static readonly Dictionary<string, Script> ProseScripts = LoadProseScripts();
+    private static readonly Dictionary<string, Script> ProseScripts = LoadProseScripts("world-prose.json", "Dialogue/", false);
+    private static readonly Dictionary<string, Script> SystemProse = LoadProseScripts("world-system-prose.json", "Dialogue/", true);
+    private static readonly Dictionary<string, Script> QuestProse = LoadProseScripts("world-quest-prose.json", "", false, quest: true);
 
     private static Stream Resource(string name) =>
         typeof(BichonPatches).Assembly.GetManifestResourceStream("Bichon." + name)
@@ -455,11 +461,11 @@ internal static partial class BichonPatches
         return scripts;
     }
 
-    private static Dictionary<string, Script> LoadProseScripts()
+    private static Dictionary<string, Script> LoadProseScripts(string manifestName, string resourcePrefix, bool system, bool quest = false)
     {
         var scripts = new Dictionary<string, Script>(StringComparer.OrdinalIgnoreCase);
         var resources = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        using var manifest = Resource("world-prose.json");
+        using var manifest = Resource(manifestName);
         using var document = JsonDocument.Parse(manifest);
         foreach (var entry in document.RootElement.EnumerateObject())
         {
@@ -467,23 +473,29 @@ internal static partial class BichonPatches
             var updated = entry.Value.GetProperty("updated").GetString();
             var relative = entry.Value.GetProperty("resource").GetString();
             var resource = Path.GetFileName(relative);
+            var previous = entry.Value.TryGetProperty("previous", out var prior)
+                ? prior.EnumerateArray().Select(value => value.GetString()).ToArray() : Array.Empty<string>();
             // Existing repairs compose with the prose overlay. A wording
             // revision cannot declare stock to be the repaired baseline.
-            if (relative != "Dialogue/" + resource || !resource.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
+            if (relative != resourcePrefix + resource || !resource.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)
                 || !resources.Add(resource)
+                || (quest && !resource.StartsWith("quest-prose-", StringComparison.Ordinal))
                 || Scripts.Values.Any(existing => string.Equals(existing.Resource, resource, StringComparison.OrdinalIgnoreCase))
-                || entry.Name.StartsWith("GM/", StringComparison.OrdinalIgnoreCase)
-                || entry.Name.Contains("/GTTeleporter-", StringComparison.OrdinalIgnoreCase)
+                || entry.Name.Contains("..", StringComparison.Ordinal)
+                || (system != entry.Name.StartsWith("Envir/SystemScripts/", StringComparison.OrdinalIgnoreCase))
                 || entry.Name.EndsWith("/IcemanStatue.txt", StringComparison.OrdinalIgnoreCase)
                 || entry.Name.EndsWith("/LukeStatue.txt", StringComparison.OrdinalIgnoreCase)
-                || !ValidSha(source) || !ValidSha(updated)
-                || (Scripts.TryGetValue(entry.Name, out var repair)
+                || !ValidSha(source) || !ValidSha(updated) || previous.Any(value => !ValidSha(value))
+                || previous.Distinct(StringComparer.OrdinalIgnoreCase).Count() != previous.Length
+                || previous.Any(value => value.Equals(source, StringComparison.OrdinalIgnoreCase) ||
+                    value.Equals(updated, StringComparison.OrdinalIgnoreCase))
+                || (!quest && Scripts.TryGetValue(entry.Name, out var repair)
                     && !string.Equals(source, repair.Updated, StringComparison.OrdinalIgnoreCase)))
             {
                 throw new InvalidDataException($"Invalid embedded NPC prose entry {entry.Name}");
             }
 
-            scripts.Add(entry.Name, new Script(source, updated, resource));
+            scripts.Add(entry.Name, new Script(source, updated, resource, previous));
         }
         return scripts;
     }
@@ -500,7 +512,7 @@ internal static partial class BichonPatches
         var hash = SHA256.HashData(File.ReadAllBytes(path));
         return Matches(hash, stockHash) || BichonNpcRoutes.IsKnownOpening(path, hash)
             || (Scripts.TryGetValue(name, out var repair) && (Matches(hash, repair.Source) || Matches(hash, repair.Updated)))
-            || (ProseScripts.TryGetValue(name, out var prose) && (Matches(hash, prose.Source) || Matches(hash, prose.Updated)));
+            || (ProseScripts.TryGetValue(name, out var prose) && (Matches(hash, prose.Source) || Matches(hash, prose.Updated) || prose.RecognizesPrevious(hash)));
     }
 
     internal static List<string> ReadNpc(string path, NPCInfo identity = null)
@@ -527,11 +539,48 @@ internal static partial class BichonPatches
                 : ReadLines(originalRepair);
         }
 
-        if (hasProse && Matches(hash, prose.Source))
+        if (hasProse && (Matches(hash, prose.Source) || prose.RecognizesPrevious(hash)))
             return ReadProse(name, prose);
         if (!hasRepair || !Matches(hash, repair.Updated))
             MessageQueue.Instance.Enqueue($"Bichon: keeping custom NPC script {name}.");
         return ReadLines(file);
+    }
+
+    // The shared include/insert is a separate source file. Apply its copy
+    // review only to exact approved bytes; an operator's custom file wins.
+    internal static List<string> ReadNpcDependency(string path)
+    {
+        var name = "Envir/" + Path.GetRelativePath(Settings.EnvirPath, path).Replace('\\', '/');
+        if (!SystemProse.TryGetValue(name, out var prose)) return File.ReadAllLines(path).ToList();
+        using var file = File.OpenRead(path);
+        var hash = SHA256.HashData(file);
+        if (Matches(hash, prose.Updated)) return ReadLines(file);
+        if (Matches(hash, prose.Source) || prose.RecognizesPrevious(hash)) return ReadProse(name, prose);
+        return ReadLines(file);
+    }
+
+    internal static List<string> ReadQuestProse(string path)
+    {
+        var name = Path.GetRelativePath(Settings.QuestPath, path).Replace('\\', '/');
+        if (!QuestProse.TryGetValue(name, out var prose)) return File.ReadAllLines(path).ToList();
+        using var file = File.OpenRead(path);
+        var hash = SHA256.HashData(file);
+        if (Matches(hash, prose.Updated)) return ReadLines(file);
+        if (Matches(hash, prose.Source) || prose.RecognizesPrevious(hash)) return ReadProse(name, prose);
+        return ReadLines(file);
+    }
+
+    // An exact installed prose copy remains the same stock quest for the
+    // existing route-identity guards; a custom quest is never recognised.
+    internal static bool IsRecognizedQuestProse(string path, string stockHash)
+    {
+        if (!File.Exists(path)) return false;
+        var hash = SHA256.HashData(File.ReadAllBytes(path));
+        if (Matches(hash, stockHash)) return true;
+        var name = Path.GetRelativePath(Settings.QuestPath, path).Replace('\\', '/');
+        return QuestProse.TryGetValue(name, out var prose) &&
+            prose.Source.Equals(stockHash, StringComparison.OrdinalIgnoreCase) &&
+            (Matches(hash, prose.Updated) || prose.RecognizesPrevious(hash));
     }
 
     private static List<string> ReadProse(string name, Script script)

@@ -11,13 +11,13 @@ GOTO @Main-1
 
 [@Main-1]
 #SAY
-I'm the Commission Merchant.
+I am the Commission Merchant.
 We have merchants in
 Bichon Province, Mongchon Province, Tao Village,
 Prajna Island and Past Bichon.
 All five share one list.
  
-<View Market/@Market>
+<View market/@Market>
 
 
 

@@ -46,7 +46,7 @@ Rumours have sharp teeth. What did you hear?
 "You studied an ancient <Language/@Lang>."
 "They say you're a crazy old <fool/@Fool>."
 "I'd rather not. Have you seen it <before?/@Before1>"
-"Never <Mind/@exit>
+"Never <mind/@exit>."
 #ELSESAY
 I've no tale for you today.
  
@@ -74,7 +74,7 @@ I'll give them tales to tell.
 #ACT
 SET [537] 1
 #SAY
-Oh yes. I spent years studying 
+Oh yes. I spent years studying
 that tongue. See Emperor Far at the palace.
 He knows more of it than most.
 <Close/@exit>
