@@ -194,6 +194,127 @@ void Exact(PlayerObject player, S.EffectiveAttributes packet, string label)
     Exact(next, relog, "Fresh character on same connection sends new initial");
     Check(relog.ObjectID != initial.ObjectID, "No departed identity reused");
 }
+// Skill is a non-stacking binary equipment mode. Its infinite client buff
+// advertises x3 but must never be added again as +3, including stale markers.
+{
+    var f = Fixture(true);
+    var player = f.Player;
+    var initialSkill = Drain(f);
+    Exact(player, initialSkill, "Initial skill multiplier");
+    Check(V(initialSkill, Stat.SkillGainMultiplier) == 1, "Normal skill gain x1");
+    var random = (ThreadLocal<Random>)typeof(RandomProvider).GetField("RandomWrapper",
+        BindingFlags.Static | BindingFlags.NonPublic)!.GetValue(null)!;
+    var originalRandom = random.Value;
+    var magic = new UserMagic(Spell.Fencing) { Info = new MagicInfo { Spell = Spell.Fencing,
+        Name = "Disposable skill", Level1 = 1, Need1 = ushort.MaxValue } };
+    void NativeGrant(int expectedRate, int seed, string label)
+    {
+        int roll = new Random(seed).Next(3) + 1;
+        random.Value = new Random(seed);
+        magic.Experience = 0;
+        player.LevelMagic(magic);
+        ushort expected = (ushort)Math.Min(byte.MaxValue, roll * expectedRate);
+        var receipt = f.Queue.OfType<S.MagicLeveled>().Single();
+        Check(magic.Experience == expected && receipt.Experience == expected && receipt.Level == 0,
+            label + " exact skill XP and native owner receipt");
+        Check(Drain(f) == null, "Skill training without rank change does not invent a stat update");
+    }
+    void RefreshRate(int expected, string label)
+    {
+        int previous = player.Stats[Stat.SkillGainMultiplier];
+        player.RefreshStats();
+        Check(player.Stats[Stat.SkillGainMultiplier] == expected, label + " effective total");
+        var packet = Drain(f);
+        if (previous != expected)
+        {
+            Exact(player, packet, label + " owner attributes");
+            Check(V(packet, Stat.SkillGainMultiplier) == expected, label + " exact wire value");
+        }
+        else Check(packet == null, label + " no duplicate stat frame");
+    }
+    try
+    {
+        int seed = Enumerable.Range(0, 100).First(n => new Random(n).Next(3) == 2);
+        NativeGrant(1, seed, "Base skill gain");
+        var skillRing = new UserItem(new ItemInfo { Type = ItemType.Ring, Name = "Skill fixture ring",
+            Unique = SpecialItemMode.Skill, Durability = 100 }) { CurrentDura = 100 };
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = skillRing;
+        RefreshRate(3, "Usable equipment grants x3 before buff processing");
+        NativeGrant(3, seed, "Equipment skill gain x3");
+        typeof(HumanObject).GetMethod("ProcessBuffs", flags)!.Invoke(player, null);
+        var marker = f.Queue.OfType<S.AddBuff>().Single(x => x.Buff.Type == BuffType.Skill);
+        Check(marker.Buff.Infinite && marker.Buff.Stats[Stat.SkillGainMultiplier] == 3,
+            "Native infinite Skill indicator advertises x3");
+        Check(Drain(f) == null, "Indicator does not publish a false additive stat");
+        RefreshRate(3, "Refreshing with active indicator does not double apply");
+        NativeGrant(3, seed, "Indicator and equipment remain x3");
+
+        var socket = new UserItem(new ItemInfo { Type = ItemType.Gem, Name = "Skill fixture socket",
+            Unique = SpecialItemMode.Skill, Durability = 100 }) { CurrentDura = 100 };
+        var holder = new UserItem(new ItemInfo { Type = ItemType.Ring, Name = "Fixture holder", Slots = 1,
+            Durability = 100 }) { CurrentDura = 100 };
+        holder.Slots[0] = socket;
+        player.Info.Equipment[(int)EquipmentSlot.RingR] = holder;
+        RefreshRate(3, "Equipment plus socket share one special mode");
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = null;
+        RefreshRate(3, "Socket-only skill mode x3");
+        NativeGrant(3, seed, "Socket-only actual x3");
+        socket.CurrentDura = 0;
+        RefreshRate(1, "Broken socket immediately loses bonus despite stale indicator");
+        NativeGrant(1, seed, "Broken socket restores base XP");
+        var indicator = player.Buffs.Single(b => b.Type == BuffType.Skill);
+        indicator.NextTime = 0;
+        typeof(HumanObject).GetMethod("ProcessBuffs", flags)!.Invoke(player, null);
+        Check(f.Queue.OfType<S.RemoveBuff>().Any(x => x.Type == BuffType.Skill) && !player.HasBuff(BuffType.Skill),
+            "Native buff tick retires stale equipment marker");
+        Check(Drain(f) == null, "Marker retirement does not change already correct stat");
+
+        socket.CurrentDura = 100;
+        RefreshRate(3, "Repaired socket re-enables skill mode");
+        holder.CurrentDura = 0;
+        RefreshRate(1, "Broken holder excludes socket mode");
+        holder.CurrentDura = 100;
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = skillRing;
+        RefreshRate(3, "Repaired holder and ring still one mode");
+        // The two independent additive sources must survive slot order.
+        skillRing.Info.Stats[Stat.SkillGainMultiplier] = 1;
+        var guild = new GuildObject(new GuildInfo(player, "Disposable skill guild"));
+        guild.BuffList.Add(new GuildBuff { Active = true, Info = new GuildBuffInfo {
+            Stats = new Stats { [Stat.SkillGainMultiplier] = 1 } } });
+        player.MyGuild = guild;
+        RefreshRate(5, "Equipment x3 plus independent item and guild modifiers");
+        NativeGrant(5, seed, "Combined legitimate actual gain");
+        player.Info.Equipment[(int)EquipmentSlot.RingR] = skillRing;
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = holder;
+        RefreshRate(5, "Changing slot order preserves independent stats");
+        skillRing.CurrentDura = 0;
+        RefreshRate(4, "Broken special item drops its independent stat; socket remains");
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = null;
+        RefreshRate(2, "Removing last special mode preserves guild modifier");
+        player.Info.Equipment[(int)EquipmentSlot.RingR] = null;
+        RefreshRate(2, "Removing broken gear does not alter independent guild modifier");
+        player.MyGuild = null;
+        Envir.Main.Guilds.Remove(guild);
+        RefreshRate(1, "No equipment or guild bonus restores baseline");
+        // High combined rate used to wrap the byte grant. Cap the effective
+        // stat to its protocol limit and the actual byte grant before conversion.
+        skillRing.CurrentDura = 100;
+        skillRing.Info.Stats[Stat.SkillGainMultiplier] = 250;
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = skillRing;
+        RefreshRate(253, "Large legitimate combined multiplier");
+        NativeGrant(253, seed, "High combined rate saturates instead of wrapping");
+        skillRing.Info.Stats[Stat.SkillGainMultiplier] = 1000;
+        RefreshRate(255, "Effective multiplier cap matches native grant limit");
+        NativeGrant(255, seed, "Capped high rate");
+        skillRing.Info.Stats[Stat.SkillGainMultiplier] = -1000;
+        RefreshRate(0, "Negative custom combined rate cannot wrap to positive");
+        NativeGrant(0, seed, "Zero effective gain");
+        player.Info.Equipment[(int)EquipmentSlot.RingL] = null;
+        RefreshRate(1, "Final unequip restores x1");
+    }
+    finally { random.Value = originalRandom; }
+}
+
 Packet.IsServer = true;
 var version = new C.ClientVersion { VersionHash = new byte[] { 1, 2, 3 }, ProtocolVersion = C.ClientVersion.CurrentProtocolVersion };
 var bytesVersion = version.GetPacketBytes().ToArray();

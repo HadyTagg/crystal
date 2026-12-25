@@ -133,7 +133,11 @@ Benchmark timing is reported rather than used as a flaky CI threshold.
 native RefreshStats path, caps/rates, active and expired/paused buffs, debuffs,
 broken and equipped gear, passive skills, paired set, level growth, character
 replacement, owner-only packets, signed sparse serialization, duplicate and
-burst coalescing. The optional five-run median benchmark runs 120 simulated
+burst coalescing. Skill gain fixtures cover the native `LevelMagic` call and
+owner `MagicLeveled` receipts with deterministic base rolls at ×1 and ×3,
+non-stacking equipment and socket modes, slot order, broken items/holders,
+stale indicator and native removal, independent item/guild modifiers,
+unequip, combined-rate cap and byte grant saturation. The optional five-run median benchmark runs 120 simulated
 one-second rounds with 100/200 players, comparing native refresh with no publisher (baseline seam)
 against mandatory protocol-3 refresh and real snapshot serialization; it does not
 include socket delay or live player behavior. Normal mode changes one buff

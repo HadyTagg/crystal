@@ -91,6 +91,13 @@ value rows. Omitted rows are zero. This is the entire final authoritative
 `HumanObject.Stats` table after skills, equipment, sockets, sets, personal/guild
 buffs, rate modifiers and caps; HP, MP, bag/hand/wear capacities are values from
 the same table. It is not a damage prediction or a source-specific delta.
+Stat 107 is the effective skill training multiplier. Usable equipment or
+sockets carrying the binary Skill mode supply +2 once over the normal ×1
+baseline, for ×3; independent item/guild modifiers remain additive. The
+infinite Skill Bonus indicator advertises ×3 but is non-additive, even while
+its native removal tick is pending. `LevelMagic` uses the same final rate
+and caps the byte experience grant before conversion. No packet or protocol
+change is needed.
 The first snapshot follows the owner's UserInformation, including after
 relog. The connection checks the queued marker still belongs to the current
 player; observers never get it. A client accepts only the current identity

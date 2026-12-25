@@ -1928,6 +1928,12 @@ namespace Server.MirObjects
                 }
             }
 
+            // SpecialItemMode.Skill is a binary equipment mode, never a
+            // stacking buff. The baseline is one; grant two more once for
+            // all usable equipment and sockets, preserving ordinary stats.
+            if (SpecialMode.HasFlag(SpecialItemMode.Skill))
+                Stats[Stat.SkillGainMultiplier] += 2;
+
             AddTempSkills(skillsToAdd);
             RemoveTempSkills(skillsToRemove.Except(skillsToAdd));
 
@@ -1984,8 +1990,6 @@ namespace Server.MirObjects
                 if (RealItem.Unique != SpecialItemMode.None)
                 {
                     SpecialMode |= RealItem.Unique;
-
-                    if (RealItem.Unique.HasFlag(SpecialItemMode.Skill)) Stats[Stat.SkillGainMultiplier] = 3;
 
                     if (RealItem.Unique.HasFlag(SpecialItemMode.Flame)) skillsToAdd.Add(Settings.FireRing);
                     if (RealItem.Unique.HasFlag(SpecialItemMode.Healing)) skillsToAdd.Add(Settings.HealRing);
@@ -2250,6 +2254,7 @@ namespace Server.MirObjects
 
             Stats[Stat.HP] = Math.Max(0, Stats[Stat.HP]);
             Stats[Stat.MP] = Math.Max(0, Stats[Stat.MP]);
+            Stats[Stat.SkillGainMultiplier] = Math.Clamp(Stats[Stat.SkillGainMultiplier], 0, byte.MaxValue);
 
             Stats[Stat.MinAC] = Math.Max(0, Stats[Stat.MinAC]);
             Stats[Stat.MaxAC] = Math.Max(0, Stats[Stat.MaxAC]);
@@ -2344,7 +2349,17 @@ namespace Server.MirObjects
 
                 if (buff.Paused) continue;
 
-                Stats.Add(buff.Stats);
+                // The infinite Skill indicator advertises the equipment
+                // mode's x3 multiplier. It is not an additive +3 stat and
+                // can outlive eligibility until the normal buff tick.
+                if (buff.Type == BuffType.Skill)
+                {
+                    foreach (var pair in buff.Stats.Values)
+                        if (pair.Key != Stat.SkillGainMultiplier)
+                            Stats[pair.Key] += pair.Value;
+                }
+                else
+                    Stats.Add(buff.Stats);
 
                 if (buff.Values != null && buff.Values.Length > 0)
                 {
@@ -6981,7 +6996,9 @@ namespace Server.MirObjects
                 }
             }
 
-            exp *= (byte)Math.Min(byte.MaxValue, Stats[Stat.SkillGainMultiplier]);
+            // Do the multiplication as an int before the byte grant cap.
+            // Independent legitimate multipliers can exceed a byte product.
+            exp = (byte)Math.Min(byte.MaxValue, exp * Math.Clamp(Stats[Stat.SkillGainMultiplier], 0, byte.MaxValue));
 
             if (Level == ushort.MaxValue) exp = byte.MaxValue;
 
