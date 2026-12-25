@@ -119,6 +119,30 @@ The client may show an active mode only from the matching native owner
 receipt, independently of finite recast timers. Invalid, dead or unlearned
 actions must not produce a fabricated confirmation.
 
+### Prepared skill state
+
+The additional native owner S138 receipts report the actual transient
+Twin Drake Blade, Counter Attack, Flaming Sword and Slaying booleans.
+The login, death and both revive paths send these four snapshots in that
+order, including false rows for unlearned spells even if a native boolean
+is stale. A stale unlearned Slaying swing clears preparation and falls back
+to ordinary melee without dereferencing a removed skill. Twin and Counter are
+new S138 states and indicate support for this behaviour; Flame and Slaying
+were already partially reported. Do not infer preparation merely from a
+successful request or a generic attack receipt. Flame and Twin only clear
+inside the actual eligible target processing path, not after an accepted
+empty swing; Slaying follows its native swing consumption, cancellation and
+immediate reproc order. Counter reports the real proc or expiry independently
+of its defence buff and recast gate. Death/revive do not change native
+booleans: the client hides unusable prepared modes while dead.
+
+Only actual transitions and lifecycle snapshots add receipts. New entries
+are sent to the owning connection, not heroes or spectators; historic
+Flame/Slaying spectator notifications and hero virtual Enqueue call sites
+remain unchanged. No polling, new
+opcodes, data fields, action gates or damage changes. Deploy matching Mir
+and Crystal builds together; the client retains an explicit legacy fallback.
+
 ## Reliability and recovery
 
 NPC collision and access must use the actor's current visibility and per-player

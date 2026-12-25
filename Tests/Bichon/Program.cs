@@ -64,6 +64,7 @@ try
             File.Copy(Path.Combine(jev, "Maps", file.ToLowerInvariant()), Path.Combine("Maps", file));
         PassageChecks.CopyMaps(jev);
         DoorwayWidthChecks.CopyWidthMaps(jev);
+        SingleBuildingEntranceChecks.CopyMaps(jev);
     }
     Settings.Load();
     if (questsOnly)
@@ -84,11 +85,12 @@ try
         PassageChecks.Verify(env, Check);
         DoorwayWidthChecks.Verify(env, Check);
         TavernRouteChecks.Verify(env, Check);
+        SingleBuildingEntranceChecks.Verify(env, Check);
         var castle = env.MapInfoList.Single(m => m.Index == 77);
         var down = env.MapInfoList.Single(m => m.Index == 344).Movements.Single();
         var up = env.MapInfoList.Single(m => m.Index == 345).Movements;
         Check(!castle.Movements.Any(m => m.MapIndex == 388) &&
-              env.MapInfoList.Sum(m => m.Movements.Count) == 2015, "Keep the exact stock transfer count after the approved repairs");
+              env.MapInfoList.Sum(m => m.Movements.Count) == 1979, "Keep the exact stock transfer count after the approved entrance reduction and repairs");
         Check(down.Source == new Point(284, 281) && down.MapIndex == 345 &&
               down.Destination == new Point(14, 386) && down.ShowOnBigMap && down.Icon == 34,
               "Restore the stock HellFire landing and keep the entrance icon");
@@ -103,26 +105,22 @@ try
                 !route.NeedMove && !route.NeedHole && route.ConquestIndex == 0 && !route.ShowOnBigMap && route.Icon == 0),
             "All three Library staircase strips land on the stock exterior apron");
         Check(province.Movements.Where(route => route.MapIndex == 29).Select(route => (route.Source, route.Destination))
-            .SequenceEqual(new[] { (new Point(283, 636), new Point(13, 15)), (new Point(282, 636), new Point(14, 15)),
-                (new Point(282, 635), new Point(15, 14)), (new Point(283, 635), new Point(14, 15)) }),
-            "Keep the three original Library entrances and add the verified fourth strip");
+            .SequenceEqual(new[] { (new Point(283, 636), new Point(13, 15)) }),
+            "Keep one verified exterior Library stair trigger and preserve all returns");
         foreach (var (id, x, y) in new[] { (20, 399, 225), (21, 403, 221) })
         {
-            Check(province.Movements.Count(m => m.MapIndex == id) == 2 &&
+            Check(province.Movements.Count(m => m.MapIndex == id) == 1 &&
                   !province.Movements.Any(m => m.Source == new Point(x, y)) &&
                   province.Movements.Count(m => m.Source == new Point(x + 2, y) && m.MapIndex == id &&
                       m.Destination == new Point(10, 16) && !m.NeedHole && !m.NeedMove &&
                       m.ConquestIndex == 0 && !m.ShowOnBigMap && m.Icon == 0) == 1 &&
-                  province.Movements.Count(m => m.Source == new Point(x + 1, y) && m.MapIndex == id &&
-                      m.Destination == new Point(11, 15)) == 1,
+                  !province.Movements.Any(m => m.Source == new Point(x + 1, y)),
                   $"Move just the secondary Academy {id} route");
         }
     }
 
     var wideEntrances = new[]
     {
-        (From: 1, Source: new Point(323, 247), To: 6, Landing: new Point(4, 10), Group: 0),
-        (From: 1, Source: new Point(305, 275), To: 11, Landing: new Point(20, 11), Group: 0),
         (From: 93, Source: new Point(18, 21), To: 94, Landing: new Point(287, 279), Group: 2),
         (From: 93, Source: new Point(17, 22), To: 94, Landing: new Point(287, 279), Group: 2),
         (From: 96, Source: new Point(17, 22), To: 97, Landing: new Point(81, 84), Group: 2),
@@ -160,9 +158,8 @@ try
         var accessory = env.MapInfoList.Single(map => map.Index == 11);
         Check(province.Movements.Where(route => route.MapIndex == 11)
             .Select(route => (route.Source, route.Destination)).SequenceEqual(new[] {
-                (new Point(295,284), new Point(8,23)), (new Point(295,285), new Point(8,23)),
-                (new Point(305,276), new Point(20,11)), (new Point(305,275), new Point(20,11))
-            }), "Both actual stairs are fully wired, and no other apron tile is a trigger");
+                (new Point(295,285), new Point(8,23)), (new Point(305,276), new Point(20,11))
+            }), "Each actual stair has one trigger; returns and floor remain unchanged");
         Check(accessory.Movements.Select(route => (route.Source, route.Destination)).SequenceEqual(new[] {
                 (new Point(9,25), new Point(295,286)), (new Point(9,24), new Point(296,286)),
                 (new Point(21,12), new Point(306,276)), (new Point(21,13), new Point(306,277))
@@ -199,6 +196,9 @@ try
         LandingChecks.VerifyGeometry(world, Check);
         PassageChecks.Verify(world, Check, true);
         DoorwayWidthChecks.Verify(world, Check, true);
+        SingleBuildingEntranceChecks.Verify(world, Check, true);
+        SingleBuildingEntranceChecks.VerifyNativeMovement(world, Check);
+        SingleBuildingEntranceChecks.UpgradeAndGuards(world, Check);
         TavernRouteChecks.Verify(world, Check, true);
         PlacementChecks.Run(world, jev, Check);
     }
@@ -425,6 +425,7 @@ try
         BichonPatches.ApplyWorld(world);
         Check(academy.Source == academySource, "Do not move the stock trigger with different room bytes");
         File.Copy(Path.Combine(jev, "Maps", "0111.map"), "Maps/0111.map", true);
+        SingleBuildingEntranceChecks.RestoreFormerLanes(world, 1, 29, new Point(283, 635));
         var library = world.MapInfoList.Single(m => m.Index == 29);
         var south = library.Movements.Single(route => route.Source == new Point(14, 16));
         var centre = library.Movements.Single(route => route.Source == new Point(15, 15));
@@ -495,10 +496,12 @@ try
 
         foreach (var (from, source, _, _, _) in wideEntrances)
             world.MapInfoList.Single(map => map.Index == from).Movements.RemoveAll(move => move.Source == source);
+        SingleBuildingEntranceChecks.RestoreFormerLanes(world, 172, 175);
         LandingChecks.StageOldRowsAndCheckGuards(world, jev, Check);
         PassageChecks.CheckCustomGuards(world, jev, Check);
         DoorwayWidthChecks.CheckCustomGuards(world, Check);
         TavernRouteChecks.StageOldRowsAndCheckGuards(world, jev, Check);
+        SingleBuildingEntranceChecks.RestoreFormerLanes(world, 172, 175);
         // Save the old rows in the current database format before the runtime loads them.
     }
     border.StartPoint = true;

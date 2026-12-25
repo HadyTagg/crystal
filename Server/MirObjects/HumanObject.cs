@@ -270,16 +270,7 @@ namespace Server.MirObjects
 
             if (Sneaking) CheckSneakRadius();
 
-            if (FlamingSword && Envir.Time >= FlamingSwordTime)
-            {
-                FlamingSword = false;
-                Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.FlamingSword, CanUse = false });
-            }
-
-            if (CounterAttack && Envir.Time >= CounterAttackTime)
-            {
-                CounterAttack = false;
-            }
+            ExpirePreparedSpells(Envir.Time);
 
             if (ReincarnationReady && Envir.Time >= ReincarnationExpireTime)
             {
@@ -1729,6 +1720,7 @@ namespace Server.MirObjects
             });
 
             Enqueue(new S.Revived());
+            SendPreparedSpellSnapshot();
             Broadcast(new S.ObjectRevived { ObjectID = ObjectID, Effect = effect });
         }
 
@@ -2900,9 +2892,11 @@ namespace Server.MirObjects
                 switch (spell)
                 {
                     case Spell.Slaying:
-                        if (requestID != 0 && Slaying)
-                            Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.Slaying, CanUse = false });
-                        Slaying = false;
+                        if (Slaying)
+                        {
+                            Slaying = false;
+                            ConfirmPreparedSpell(Spell.Slaying, false, requestID != 0);
+                        }
                         break;
                 }
 
@@ -2946,10 +2940,20 @@ namespace Server.MirObjects
                     else
                     {
                         magic = GetMagic(Spell.Slaying);
-                        level = magic.Level;
+                        // A prepared temporary/GM skill may have been removed
+                        // since the previous swing. Fall back to ordinary
+                        // melee; clear the stale preparation below.
+                        if (magic == null) spell = Spell.None;
+                        else level = magic.Level;
                     }
 
-                    Slaying = false;
+                    if (Slaying)
+                    {
+                        Slaying = false;
+                        // Before an immediate reproc: the two transitions must
+                        // arrive in their native order, not collapse to false.
+                        ConfirmPreparedSpell(Spell.Slaying, false);
+                    }
                     break;
                 case Spell.DoubleSlash:
                     magic = GetMagic(spell);
@@ -3005,7 +3009,7 @@ namespace Server.MirObjects
                 if (magic != null && Envir.Random.Next(12) <= magic.Level)
                 {
                     Slaying = true;
-                    Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.Slaying, CanUse = Slaying });
+                    ConfirmPreparedSpell(Spell.Slaying, true, legacyObservable: true);
                 }
             }
 
@@ -3222,7 +3226,11 @@ namespace Server.MirObjects
                     case Spell.TwinDrakeBlade:
                         magic = GetMagic(Spell.TwinDrakeBlade);
                         damageFinal = magic.GetDamage(damageBase);
-                        TwinDrakeBlade = false;
+                        if (TwinDrakeBlade)
+                        {
+                            TwinDrakeBlade = false;
+                            ConfirmPreparedSpell(Spell.TwinDrakeBlade, false);
+                        }
                         action = new DelayedAction(DelayedType.Damage, Envir.Time + 400,
                             ob,                     //Object (Target)
                             damageFinal,            //Damage
@@ -3236,7 +3244,11 @@ namespace Server.MirObjects
                     case Spell.FlamingSword:
                         magic = GetMagic(Spell.FlamingSword);
                         damageFinal = magic.GetDamage(damageBase);
-                        FlamingSword = false;
+                        if (FlamingSword)
+                        {
+                            FlamingSword = false;
+                            ConfirmPreparedSpell(Spell.FlamingSword, false);
+                        }
                         defence = DefenceType.AC;
                         //action = new DelayedAction(DelayedType.Damage, Envir.Time + 400, ob, damage, DefenceType.Agility, true);
                         //ActionList.Add(action);
@@ -5278,6 +5290,7 @@ namespace Server.MirObjects
             ActionList.Add(action);
             LevelMagic(magic);
             CounterAttack = false;
+            ConfirmPreparedSpell(Spell.CounterAttack, false);
         }
         #endregion
 
@@ -8624,9 +8637,53 @@ namespace Server.MirObjects
             Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = spell, CanUse = canUse });
         }
 
+        // Prepared states are runtime booleans, independent of timed recast
+        // gates. Notify only the owning player at the actual transition.
+        private void ConfirmPreparedSpell(Spell spell, bool active, bool legacyObservable = false)
+        {
+            // The original virtual Enqueue calls also ran for heroes. Keep
+            // that exact path for legacy notifications; restrict only new
+            // owner-only packets to player connections.
+            if (!legacyObservable && Race != ObjectType.Player) return;
+            var receipt = new S.SpellToggle { ObjectID = ObjectID, Spell = spell, CanUse = active };
+            // Preserve prior Flame/Slaying spectator notifications, but never
+            // mirror the new support snapshot or new owner state changes.
+            if (legacyObservable) Enqueue(receipt);
+            else Connection?.EnqueueOwner(receipt);
+        }
+
+        internal void SendPreparedSpellSnapshot()
+        {
+            if (Race != ObjectType.Player) return;
+            // Twin and Counter never had native S138 receipts before this
+            // implementation, so even their unlearned false rows are an
+            // unambiguous snapshot marker; then send Flame and Slaying.
+            ConfirmPreparedSpell(Spell.TwinDrakeBlade, TwinDrakeBlade && GetMagic(Spell.TwinDrakeBlade) != null);
+            ConfirmPreparedSpell(Spell.CounterAttack, CounterAttack && GetMagic(Spell.CounterAttack) != null);
+            ConfirmPreparedSpell(Spell.FlamingSword, FlamingSword && GetMagic(Spell.FlamingSword) != null);
+            ConfirmPreparedSpell(Spell.Slaying, Slaying && GetMagic(Spell.Slaying) != null);
+        }
+
+        internal void ExpirePreparedSpells(long now)
+        {
+            if (FlamingSword && now >= FlamingSwordTime)
+            {
+                FlamingSword = false;
+                ConfirmPreparedSpell(Spell.FlamingSword, false, legacyObservable: true);
+            }
+            if (CounterAttack && now >= CounterAttackTime)
+            {
+                CounterAttack = false;
+                ConfirmPreparedSpell(Spell.CounterAttack, false);
+            }
+        }
+
         public void SpellToggle(Spell spell, SpellToggleState state)
         {
             if (Dead) return;
+            if (Race == ObjectType.Player &&
+                spell is (Spell.TwinDrakeBlade or Spell.FlamingSword or Spell.CounterAttack) &&
+                state is not (SpellToggleState.False or SpellToggleState.True)) return;
 
             UserMagic magic;
             bool use = Convert.ToBoolean(state);
@@ -8661,6 +8718,7 @@ namespace Server.MirObjects
                     if (cost >= MP) return;
 
                     TwinDrakeBlade = true;
+                    ConfirmPreparedSpell(Spell.TwinDrakeBlade, true);
                     ChangeMP(-cost);
 
                     Enqueue(new S.ObjectMagic { ObjectID = ObjectID, Direction = Direction, Location = CurrentLocation, Spell = spell });
@@ -8674,7 +8732,7 @@ namespace Server.MirObjects
 
                     FlamingSword = true;
                     FlamingSwordTime = Envir.Time + 10000;
-                    Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.FlamingSword, CanUse = true });
+                    ConfirmPreparedSpell(Spell.FlamingSword, true, legacyObservable: true);
                     ChangeMP(-cost);
                     break;
                 case Spell.CounterAttack:
@@ -8696,6 +8754,7 @@ namespace Server.MirObjects
                     };
 
                     AddBuff(BuffType.CounterAttack, this, Settings.Second * 7, stats);
+                    ConfirmPreparedSpell(Spell.CounterAttack, true);
                     ChangeMP(-cost);
                     break;
                 case Spell.MentalState:

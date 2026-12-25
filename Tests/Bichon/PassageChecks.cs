@@ -38,15 +38,14 @@ internal static class PassageChecks
             (262, 48, "3de1f0cc34452d651bb942513a3500f03f43508c484ca1c2c0401b24a73f6fad"),
             (263, 48, "5da8592807b022c570dbd3965ee6c4bff093790a578ba9440e43a4dce1842695"),
             (265, 48, "e8574f8abe7f7e001935dc2a5277bebf2fe233f49e955b469875b02ea0ad0142"),
-            (440, 20, "e2c8c43ed70a788732220c1d7ec419647a5856088325edcbcf67b62117468f06"),
+            (440, 12, "11d85712977538b40266f83694b413e7fcc6357f3b9d556645e3a15286ff214b"),
             (448, 3, "f1c4fa5e63b706ae0c9ae35bc86874a2d0c01b26dbc2fba9e0a0508fce42ea74"),
         })
         {
             var map = maps[id];
             using var input = new MemoryStream();
             using var writer = new BinaryWriter(input);
-            // The Pharmacy's later, independent width addition has its own exact checks.
-            var passageRows = map.Movements.Where(row => id != 440 || row.Source != new Point(442, 279)).ToArray();
+            var passageRows = map.Movements.ToArray();
             foreach (var row in passageRows) row.Save(writer);
             check(passageRows.Length == expectedCount &&
                 Convert.ToHexString(SHA256.HashData(input.ToArray())).Equals(expectedHash, StringComparison.OrdinalIgnoreCase),

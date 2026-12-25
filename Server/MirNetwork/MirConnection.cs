@@ -488,6 +488,13 @@ namespace Server.MirNetwork
             }
         }
 
+        // Prepared state additions belong only to the owning connection.
+        // Existing observable packets keep the observer replication path.
+        internal void EnqueueOwner(Packet p)
+        {
+            if (p != null) QueueOutbound(p);
+        }
+
         public void Enqueue(Packet p)
         {
             if (p == null) return;

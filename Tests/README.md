@@ -40,13 +40,20 @@ No change to the native quest task data, action keys, packet wire or seed.
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,
-real accounts or an opened game socket. Its 93 checks cover the real request
+real accounts or an opened game socket. Its 339 checks cover the real request
 dispatcher with unknown map metadata, invalid hero selection, unsupported
 ranking categories and negative or overflowing market-page requests; ordinary
 map, hero, ranking and two-page market replies are also checked. The owner
 C69 requests for the four persistent modes (Thrusting, Half Moon, Cross Half
 Moon and Double Slash) verify exact S138 on/off state, duplicate-state
-acknowledgements, and no false receipt for dead or unlearned players. Synthetic
+acknowledgements, and no false receipt for dead or unlearned players.
+Prepared-state checks use the actual owner C69/C14 dispatcher with native
+empty and occupied map cells, Counter buff/cast/expiry, Slaying cancellation
+and immediate reproc order, invalid values, stale unlearned Slaying
+fallback, legacy hero notifications, and owner snapshot/observer isolation. A deterministic random fixture restores the thread RNG after testing.
+The 200-independent-owner check frames 1,200 receipts (12,000 bytes), then
+runs 200,000 idle expiry checks with zero packets; it is a synthetic
+packet-production bound, not a live-player or world-capacity result. Synthetic
 monster workers exercise two healthy cycles, stop while parked, an injected
 worker exception, bounded cycle and join timeouts, and restart refusal when
 shutdown is unsafe. Temporary account files exercise snapshot identity, same-second
@@ -363,7 +370,7 @@ The bundled Bichon run includes [helmet checks](Bichon/HelmetChecks.cs) for the 
 
 ## Stock route checks
 
-Run the Bichon suite without an external Jev argument to exercise the stock route adjustments. It loads the seed, saves and reloads the corrected world, then loads an upgraded database containing the previous stock exits. It also checks repeat application, a custom map 388, edited flags and landings, changed maps and the actual HF2 collision grid. The stock world has 463 maps and 2,001 movement records after loading. Width checks cover four precise additions, safe non-trigger landings, and preservation of custom conflicts, gate profiles and room hashes. Library checks preserve all six staircase/entry records and only redirect two blocked landing tiles to the third strip’s original walkable apron. Edited rows, occupied destinations and customized room layouts are left untouched. Academy checks preserve the record count, relocate only the two stock secondary thresholds, verify same-group walkability and the adjacent room returns, and retain a custom conflicting source, requirement or room layout.
+Run the Bichon suite without an external Jev argument to exercise the stock route adjustments. It loads the seed, saves and reloads the corrected world, then loads an upgraded database containing the previous stock exits. It also checks repeat application, a custom map 388, edited flags and landings, changed maps and the actual HF2 collision grid. The stock world has 463 maps and 1,979 movement records after loading. Width checks cover three precise dungeon additions, safe non-trigger landings, and preservation of custom conflicts, gate profiles and room hashes. Library checks retain its single entrance, preserve all three return rows, and redirect two blocked landing tiles to the third strip’s original walkable apron. Edited rows, occupied destinations and customized room layouts are left untouched. Academy checks retain one trigger per exterior door, use the two corrected secondary thresholds, verify same-group walkability and the adjacent room returns, and retain a custom conflicting source, requirement or room layout.
 
 Tavern checks confirm the two stock entry landings correspond to their unchanged exterior-facing stair exits, preserve the harmless duplicate lower entry, test the Kitchen directions, and guard custom routes, flags and nonstock map bytes. The native grids and repeat/save/reload paths are checked.
 
@@ -396,8 +403,10 @@ The Windows host is the installation target. A Linux lab also needs case and pat
 
 The quest-mode suite also exercises the actual Board action, a refreshed roster, Steven's spellbooks, and Fire Bounce's native cast and bounce. It verifies Andy's unchanged stock, all 105 original GameShop entries and the six relocated eggs, payment restrictions, mail and parcel collection, hatch, custom catalogue and purchase-history guards, and persistence without duplicate offers. The fixture uses the existing stock GameShop rows, a disposable database and a loopback-backed connection; it never touches a live server or an existing account.
 
-The Accessories East check verifies both entrance treads, both interior returns on each side, unchanged solid edges, and no addition on a customized row or room layout.
+The Accessories East check verifies both walkable treads with only one transfer, both interior returns on each side, unchanged solid edges, and preservation of customized rows or room layouts.
 
-The thirteen additional physical-width checks, including the Angled Stone Tomb, Mongchon and D618 sites, preserve each original route and its reverse. They verify the same layout, that no added strip was another route’s landing, and that an ordinary one-step approach and the existing safe landing both remain open. The guard checks exercise a customized reverse, a pending landing conflict and changed layout bytes. The disconnected D713 reciprocal and the Ancient variant are not widened, and the Woomyon native door is not bypassed.
+The eleven remaining additional physical-width checks, including the Angled Stone Tomb, Mongchon and D618 sites, preserve each original route and its reverse. They verify the same layout, that no added strip was another route’s landing, and that an ordinary one-step approach and the existing safe landing both remain open. The guard checks exercise a customized reverse, a pending landing conflict and changed layout bytes. The disconnected D713 reciprocal and the Ancient variant are not widened, and the Woomyon native door is not bypassed.
 
 The passage regressions check the effective ordered stock tables and all 31 approved source/landing pairs against native collision, including a non-trigger cardinal approach and departure. They preserve row count and flags across save/reload, check the Viper reciprocal, and reject changed layouts, operator NPCs and customized routes.
+
+[SingleBuildingEntranceChecks](Bichon/SingleBuildingEntranceChecks.cs) verifies 31 retained ordinary exterior building entrances and 36 removed trigger siblings on the exact native grids, including fresh, repeated and prior-width profiles. It checks the formerly triggered cells remain walkable, the selected landing remains valid, an adjacent clear approach still exists, and edited gates/reciprocal routes/map bytes are left unchanged. The native post-Walk CheckMovement path uses a disposable in-memory player on 31 actual maps and stubs packet delivery only. All 31 retained entries emit the correct MapChanged and move to the native landing; all 36 removed cells remain ordinary floor with no MapChanged; all 65 distinct ordinary reciprocal exits retain their precise destination. Paired graphical client testing and a socket-driven walk remain independent acceptance steps.

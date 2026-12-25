@@ -667,6 +667,7 @@ namespace Server.MirObjects
             BrownTime = Envir.Time;
 
             Enqueue(new S.Death { Direction = Direction, Location = CurrentLocation });
+            SendPreparedSpellSnapshot();
             Broadcast(new S.ObjectDied { ObjectID = ObjectID, Direction = Direction, Location = CurrentLocation });
 
             for (int i = 0; i < Buffs.Count; i++)
@@ -1249,6 +1250,7 @@ namespace Server.MirObjects
             Enqueue(new S.GuildBuffList() { GuildBuffs = Settings.Guild_BuffList });
             RequestedGuildBuffInfo = true;
 
+            SendPreparedSpellSnapshot();
             if (Info.Thrusting) Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.Thrusting, CanUse = true });
             if (Info.HalfMoon) Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.HalfMoon, CanUse = true });
             if (Info.CrossHalfMoon) Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = Spell.CrossHalfMoon, CanUse = true });
@@ -1466,6 +1468,7 @@ namespace Server.MirObjects
 
             GetObjects();
             Enqueue(new S.Revived());
+            SendPreparedSpellSnapshot();
             Broadcast(new S.ObjectRevived { ObjectID = ObjectID, Effect = true });
 
             InSafeZone = true;

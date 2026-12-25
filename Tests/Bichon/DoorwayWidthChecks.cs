@@ -7,12 +7,10 @@ internal static class DoorwayWidthChecks
 {
     private static readonly (int Id, Point Lane, Point Approach, int Target, Point Landing, int Group,
         Point OldLane, Point Reverse, Point ReverseLanding)[] Strips = [
-        (440, new(442, 279), new(443, 280), 442, new(13, 10), 12, new(441, 279), new(14, 11), new(442, 280)),
         (28, new(3, 20), new(3, 19), 1, new(294, 650), 0, new(2, 20), new(295, 649), new(3, 19)),
         (33, new(16, 21), new(16, 20), 1, new(315, 476), 0, new(17, 21), new(314, 474), new(17, 21)),
         (25, new(13, 17), new(13, 16), 1, new(311, 601), 0, new(14, 17), new(310, 600), new(14, 16)),
-        (19, new(12, 15), new(11, 14), 1, new(397, 230), 0, new(11, 16), new(396, 230), new(11, 15)),
-        (1, new(283, 635), new(284, 636), 29, new(14, 15), 32, new(282, 636), new(14, 16), new(284, 638)),
+        (19, new(12, 15), new(11, 14), 1, new(397, 230), 0, new(11, 16), new(396, 229), new(11, 15)),
         (200, new(363, 229), new(363, 230), 201, new(364, 226), 0, new(364, 229), new(363, 227), new(363, 230)),
         (201, new(30, 193), new(30, 194), 202, new(31, 191), 0, new(31, 193), new(30, 192), new(30, 194)),
         (203, new(15, 200), new(15, 201), 204, new(29, 344), 0, new(16, 200), new(28, 345), new(16, 201)),
