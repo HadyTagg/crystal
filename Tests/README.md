@@ -223,6 +223,10 @@ spell result; paired request IDs are future work, not part of this change.
   the baseline checkout and compare identical runs on an otherwise quiet host.
   The fixture deliberately bypasses normal listener limits and uses no real
   accounts. This measures connection handling, not 200 active player capacity.
+- [GameplayScale](GameplayScale/README.md): disposable full-world native
+  protocol benchmark with 100/200 synthetic characters, real movement and
+  collision, nearby broadcasts, authoritative final-position parity and
+  paced/over-paced stress measurements. Follow its disposable-world guardrails.
 
 ### Networking measurements (25 December 2026)
 
