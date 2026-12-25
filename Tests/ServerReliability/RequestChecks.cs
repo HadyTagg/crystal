@@ -124,6 +124,48 @@ internal static class RequestChecks
         var secondPage = packets.OfType<S.NPCMarketPage>().Single();
         Check(secondPage.Listings.Count == 1 && secondPage.Listings[0].AuctionID == 11
             && p.PageSent == 1, "Second market page changed");
+        Drain();
+        // Every learned persistent player toggle uses the existing native
+        // owner S138 result, including duplicate requests with the same state.
+        // The client must not invent on/off status from a successful send.
+        var togglePlayer = new PlayerObject
+        {
+            Info = new CharacterInfo { Index = 2, Name = "ToggleFixture" },
+            Connection = con
+        };
+        con.Player = togglePlayer;
+        var modes = new[] { Spell.Thrusting, Spell.HalfMoon, Spell.CrossHalfMoon, Spell.DoubleSlash };
+        foreach (var spell in modes)
+        {
+            Envir.Main.MagicInfoList.Add(new MagicInfo { Spell = spell });
+            togglePlayer.Info.Magics.Add(new UserMagic(spell));
+        }
+        bool Mode(Spell spell) => spell switch
+        {
+            Spell.Thrusting => togglePlayer.Info.Thrusting,
+            Spell.HalfMoon => togglePlayer.Info.HalfMoon,
+            Spell.CrossHalfMoon => togglePlayer.Info.CrossHalfMoon,
+            Spell.DoubleSlash => togglePlayer.Info.DoubleSlash,
+            _ => false
+        };
+        foreach (var spell in modes)
+        foreach (var active in new[] { true, true, false, false })
+        {
+            Request(new C.SpellToggle { Spell = spell, CanUse = active });
+            Check(Mode(spell) == active && packets.Count == 1 &&
+                packets.TryPeek(out var ack) && ack is S.SpellToggle receipt &&
+                receipt.ObjectID == togglePlayer.ObjectID && receipt.Spell == spell &&
+                receipt.CanUse == active, "Persistent toggle lacks matching native S138 owner state");
+            Drain();
+        }
+        togglePlayer.Dead = true;
+        Request(new C.SpellToggle { Spell = Spell.HalfMoon, CanUse = true });
+        Check(packets.IsEmpty && !togglePlayer.Info.HalfMoon, "Dead player cannot claim a persistent toggle");
+        togglePlayer.Dead = false;
+        togglePlayer.Info.Magics.RemoveAll(m => m.Spell == Spell.HalfMoon);
+        Request(new C.SpellToggle { Spell = Spell.HalfMoon, CanUse = true });
+        Check(packets.IsEmpty && !togglePlayer.Info.HalfMoon, "Unlearned toggle has no false acknowledgement");
+
         return checks;
     }
 }

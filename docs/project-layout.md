@@ -108,6 +108,17 @@ as additive post-cap totals. Gameplay rates, attack timing and save format
 are unchanged. Deploy matching Mir and Crystal builds together.
 
 
+## Confirmed persistent skill modes
+
+The player C69 handler confirms the assigned saved state of Thrusting,
+Half Moon, Cross Half Moon or Double Slash using the existing owner S138
+SpellToggle packet, including idempotent on/off requests. Login already
+sent these states; live changes now do too. No extra request, polling,
+database field, network protocol revision or hero receipt is introduced.
+The client may show an active mode only from the matching native owner
+receipt, independently of finite recast timers. Invalid, dead or unlearned
+actions must not produce a fabricated confirmation.
+
 ## Reliability and recovery
 
 NPC collision and access must use the actor's current visibility and per-player

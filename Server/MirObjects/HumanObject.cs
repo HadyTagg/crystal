@@ -8615,6 +8615,15 @@ namespace Server.MirObjects
             c.Enqueue(p);
         }
 
+        // Persistent owner mode changes previously had no response after C69.
+        // Reuse the login S138 state packet to confirm the actual assigned mode;
+        // never generate an owner receipt for a hero or malformed toggle state.
+        private void ConfirmPersistentSpellToggle(Spell spell, bool canUse, SpellToggleState state)
+        {
+            if (Race != ObjectType.Player || state is not (SpellToggleState.False or SpellToggleState.True)) return;
+            Enqueue(new S.SpellToggle { ObjectID = ObjectID, Spell = spell, CanUse = canUse });
+        }
+
         public void SpellToggle(Spell spell, SpellToggleState state)
         {
             if (Dead) return;
@@ -8630,15 +8639,19 @@ namespace Server.MirObjects
             {
                 case Spell.Thrusting:
                     Info.Thrusting = state == SpellToggleState.None ? !Info.Thrusting : use;
+                    ConfirmPersistentSpellToggle(spell, Info.Thrusting, state);
                     break;
                 case Spell.HalfMoon:
                     Info.HalfMoon = state == SpellToggleState.None ? !Info.HalfMoon : use;
+                    ConfirmPersistentSpellToggle(spell, Info.HalfMoon, state);
                     break;
                 case Spell.CrossHalfMoon:
                     Info.CrossHalfMoon = state == SpellToggleState.None ? !Info.CrossHalfMoon : use;
+                    ConfirmPersistentSpellToggle(spell, Info.CrossHalfMoon, state);
                     break;
                 case Spell.DoubleSlash:
                     Info.DoubleSlash = state == SpellToggleState.None ? !Info.DoubleSlash : use;
+                    ConfirmPersistentSpellToggle(spell, Info.DoubleSlash, state);
                     break;
                 case Spell.TwinDrakeBlade:
                     if (TwinDrakeBlade) return;

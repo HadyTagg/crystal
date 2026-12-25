@@ -40,10 +40,13 @@ No change to the native quest task data, action keys, packet wire or seed.
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,
-real accounts or an opened game socket. Its 75 checks cover the real request
+real accounts or an opened game socket. Its 93 checks cover the real request
 dispatcher with unknown map metadata, invalid hero selection, unsupported
 ranking categories and negative or overflowing market-page requests; ordinary
-map, hero, ranking and two-page market replies are also checked. Synthetic
+map, hero, ranking and two-page market replies are also checked. The owner
+C69 requests for the four persistent modes (Thrusting, Half Moon, Cross Half
+Moon and Double Slash) verify exact S138 on/off state, duplicate-state
+acknowledgements, and no false receipt for dead or unlearned players. Synthetic
 monster workers exercise two healthy cycles, stop while parked, an injected
 worker exception, bounded cycle and join timeouts, and restart refusal when
 shutdown is unsafe. Temporary account files exercise snapshot identity, same-second
