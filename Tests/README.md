@@ -9,6 +9,7 @@ dotnet run -c Release --project Tests/ItemSecurity
 dotnet run -c Release --project Tests/ServerReliability
 dotnet run -c Release --project Tests/CellStorage
 dotnet run -c Release --project Tests/SpawnSelection
+dotnet run -c Release --project Tests/DoorIndex
 dotnet run -c Release --project Tests/NetworkPerformance
 dotnet run -c Release --project Tests/SpatialQueries
 dotnet run -c Release --project Tests/IdlePerformance
@@ -22,7 +23,7 @@ dotnet publish Server.MirForms/Server.csproj -c Release -r win-x64 --self-contai
 ## Server reliability
 
 [ServerReliability](ServerReliability/Program.cs) runs without a live world,
-real accounts or an opened game socket. Its 62 checks cover the real request
+real accounts or an opened game socket. Its 74 checks cover the real request
 dispatcher with unknown map metadata, invalid hero selection, unsupported
 ranking categories and negative or overflowing market-page requests; ordinary
 map, hero, ranking and two-page market replies are also checked. Synthetic
@@ -32,7 +33,8 @@ shutdown is unsafe. Temporary account files exercise snapshot identity, same-sec
 backups, staging/backup/serialization failures, retry and shutdown sequencing,
 normal account loading and missing-primary recovery refusal. The idle worker
 gate is also exercised with login/status connections, a player and return to
-zero sessions.
+zero sessions. Newly due deadlines, worker ownership changes, atomic schedule
+revision and real monitor wakeups are checked before idle parking.
 
 See [reliability and recovery](../docs/project-layout.md#reliability-and-recovery)
 for the operational behavior. Run these checks alongside the Bichon, guild
@@ -54,8 +56,14 @@ Benchmark timing is reported rather than used as a flaky CI threshold.
   checkout for the equivalent benchmark (benchmark mode only).
 - [SpawnSelection](SpawnSelection/Program.cs) compares the old full-list filter
   to the actual cached-grid selection on three bundled maps and synthetic
-  cases, preserving inclusive bounds, exact order and seeded choices. It
-  prints both timings in the same process.
+  cases, preserving inclusive bounds, exact order, every indexed entry and
+  seeded choices. It now compares the original materialized candidate lists
+  with compact source slices, including retained array payload, construction
+  allocation, and random selection cost.
+- [DoorIndex](DoorIndex/Program.cs) compares dense and sparse native door
+  indexes over all bundled maps and synthetic versions of all nine decoders.
+  Exact indexed cells, shared family identity, invalid coordinates, group
+  opening/timed closing and random/hot-map lookup costs are checked.
 - [NetworkPerformance](NetworkPerformance/Program.cs) compares bytes with the
   original framing, test-receives split headers and bodies, checks real loopback
   version negotiation, ordered keepalives, maximum-size frames and malformed
@@ -111,6 +119,57 @@ whole-world idle CPU reduction in these short samples. Crowded-map benchmarks
 measure dispatch and query work, not live player capacity. Do not add or
 multiply the individual percentages. Test real connected players and a longer
 soak before promotion.
+
+### Second optimisation round (25 December 2026)
+
+Baseline `a7d4dc4e`. The full-world inventory found 84,973,439 respawn candidate
+points backed by capacity for 122,081,512 points (976,652,096 bytes of Point
+array payload) and 22,182,917 dense door reference slots (177,463,336 bytes),
+although only 3,785 cells actually contain doors. The candidate retains the
+same 84,973,439 possible points in 529,617 ordered slices (4,236,936 bytes) plus
+294,264 bytes of shared column indexes. All 3,785 door cells are retained with
+zero dense door slots. These are payload/slot counts, not total heap sizes.
+
+| Workload | Baseline | Candidate | Change |
+| --- | ---: | ---: | ---: |
+| Three native maps, spawn candidate construction | 140.76 ms | 7.01 ms | 20.1× faster |
+| Three native maps, retained candidate array payload | 185.00 MB | 0.57 MB | 99.69% lower |
+| Three native maps, construction allocations | 370.18 MB | 2.29 MB | 99.38% lower |
+| All bundled maps, native dense/sparse door index allocation | 190.35 MB | 0.38 MB | 99.80% lower |
+| All bundled maps, 1M scattered door queries | 30.96 ms | 3.91 ms | 87.4% less time |
+| All bundled maps, 1M hot-map door queries | 1.58 ms | 3.60 ms | +2 ns/query |
+| 76,000 synthetic idle monsters, average 3 s CPU | 4,680 ms | 2,520 ms | 46% lower |
+
+Individual random spawn lookup adds approximately 35–48 ns (binary slice
+lookup) but preserves the same random index, candidate order and coordinate.
+Door lookup for concentrated accesses costs about 2 ns more per lookup, a
+trade-off against the substantially lower memory. Source stage microbenchmarks
+are not player latency measurements.
+
+Same host, .NET 8.0.428, 463-map disposable worlds with two repetitions per
+build, 5s settling and 15s idle measurement. Spawn/door counts were identical;
+settled monster count varied slightly (76,222–76,227) with native randomness.
+
+| Full-world metric | Baseline a7d4dc4e | Combined round two |
+| --- | ---: | ---: |
+| Startup wall time | 8.51 s (5.99–11.03) | 6.07 s (5.79–6.34) |
+| Startup managed allocation | 3.97 GB | 1.86 GB |
+| Working set (RSS) after settling | 2.48 GB | 1.44 GB |
+| CPU during 15s idle sample | 18.62 s (18.20–19.04) | 16.91 s (16.62–17.20) |
+
+Approximately 1.04 GB (42%) less resident memory, 53.2% less startup managed
+allocation, 29% less startup wall time and 9% less idle CPU in these two-run
+lab samples. Scheduler savings are larger in the synthetic isolated workload
+than in the full world. A final run after the atomic revision increment and
+connected-path proof-check bypass confirmed the exact same storage counts:
+7.40 s startup, 1.86 GB startup allocation, 1.50 GB RSS, 16.65 s idle CPU
+over 15 s. In three pinned alternating active synthetic 76,000-monster runs,
+median CPU was 5.960→5.950 s per 3 s sample, both 271 cycles and 51 ms
+median peak lateness; action counts differed by under 1%. One contended run
+was noisier. All 74 reliability checks passed. No result implies better connected-player latency or
+long-term live stability. No protocol, visibility, spawn or native game action
+interval changes. Test actual connected sessions and a longer soak before
+promotion.
 
 ## GM login persistence
 

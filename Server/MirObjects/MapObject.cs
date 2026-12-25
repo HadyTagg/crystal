@@ -148,12 +148,30 @@ namespace Server.MirObjects
         protected MapObject master;
         public virtual MapObject Master
         {
-            get { return master; }
-            set { master = value; }
+            get { return Volatile.Read(ref master); }
+            set
+            {
+                bool becameWorkerOwned = value == null && NodeThreaded != null;
+                Volatile.Write(ref master, value);
+                if (becameWorkerOwned) Envir.NotifyIdleMonsterScheduleChanged();
+            }
         }
 
         public MapObject LastHitter, EXPOwner, Owner;
-        public long ExpireTime, OwnerTime, OperateTime;
+        public long ExpireTime, OwnerTime;
+        private long _operateTime;
+        public long OperateTime
+        {
+            get => Volatile.Read(ref _operateTime);
+            set
+            {
+                // Signal every due write, even when another writer changed the
+                // previous value concurrently; a cached comparison could miss it.
+                bool becameDue = NodeThreaded != null && value < Envir.Time;
+                Volatile.Write(ref _operateTime, value);
+                if (becameDue) Envir.NotifyIdleMonsterScheduleChanged();
+            }
+        }
         public int OperateDelay = 100;
 
         public Stats Stats;
@@ -351,6 +369,7 @@ namespace Server.MirObjects
             }
 
             OperateTime = Envir.Time + Envir.Random.Next(OperateDelay);
+            if (NodeThreaded != null) Envir.NotifyIdleMonsterScheduleChanged();
 
             BroadcastInfo();
             BroadcastHealthChange();
@@ -367,6 +386,7 @@ namespace Server.MirObjects
             if (Settings.Multithreaded && (Race == ObjectType.Monster))
             {
                 Envir.MobThreads[SpawnThread].ObjectsList.Remove(NodeThreaded);
+                Envir.NotifyIdleMonsterScheduleChanged();
             }
 
             ActionList.Clear();

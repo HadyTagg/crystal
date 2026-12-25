@@ -62,12 +62,121 @@ internal static class MonsterWorkerChecks
     private static bool Stop(Envir world, int timeout = 2000) =>
         (bool)StopWorkers.Invoke(world, new object[] { timeout });
 
+    private static void CheckIdleWakeups(Action<bool, string> check)
+    {
+        // Use Main here because spawned MapObjects are always owned by Main in
+        // the server, rather than the isolated Envir instances above.
+        var world = Envir.Main;
+        var idle = typeof(Envir).GetField("_idleMonsterSlice", PrivateInstance);
+        var revision = typeof(Envir).GetField("_idleMonsterRevision", PrivateInstance);
+        var locker = typeof(Envir).GetField("_locker", PrivateInstance).GetValue(world);
+        var time = typeof(Envir).GetProperty(nameof(Envir.Time));
+        long oldTime = world.Time;
+        bool oldIdle = (bool)idle.GetValue(world);
+        long Revision() => (long)revision.GetValue(world);
+        var probe = new ProbeMonster { OperateTime = long.MaxValue };
+        var objects = new LinkedList<MapObject>();
+        probe.NodeThreaded = objects.AddLast(probe);
+        try
+        {
+            time.SetValue(world, 100L);
+            idle.SetValue(world, true);
+
+            long before = Revision();
+            probe.OperateTime = 100;
+            check(Revision() == before, "Deadline equal to frozen Time is not due and need not wake idle workers");
+            probe.OperateTime = 99;
+            check(Revision() == before + 1, "Newly due deadline publishes a scheduler revision");
+            probe.OperateTime = 99;
+            check(Revision() == before + 2, "Repeated due deadline still publishes, avoiding a concurrent stale comparison");
+
+            // Exercise the actual proof: a complete unchanged scan is necessary,
+            // and either a newly due mutation or a still-due step invalidates it.
+            var passType = typeof(Envir).GetNestedType("IdleMonsterPass", BindingFlags.NonPublic);
+            var finishPass = typeof(Envir).GetMethod("FinishedIdleMonsterPass", PrivateInstance);
+            var partition = new MobThread();
+            typeof(MobThread).GetField("ThrottleIdle", PrivateInstance).SetValue(partition, true);
+            partition.ObjectsList.AddLast(probe);
+            partition.ObjectsList.AddLast(new ProbeMonster());
+            object NewPass()
+            {
+                var pass = Activator.CreateInstance(passType);
+                passType.GetField("Revision").SetValue(pass, Revision());
+                return pass;
+            }
+            bool Finish(bool remainsDue, ref object pass)
+            {
+                var parameters = new object[] { partition, remainsDue, pass, 0L };
+                bool settled = (bool)finishPass.Invoke(world, parameters);
+                pass = parameters[2];
+                return settled;
+            }
+            object proof = NewPass();
+            check(!Finish(false, ref proof) && Finish(false, ref proof),
+                "Idle proof settles only after an entire unchanged pass");
+            proof = NewPass();
+            bool firstStep = Finish(false, ref proof);
+            probe.OperateTime = 0;
+            check(!firstStep && !Finish(false, ref proof),
+                "A due write during the scan invalidates its idle proof");
+            proof = NewPass();
+            check(!Finish(true, ref proof) && !Finish(false, ref proof),
+                "An object remaining due invalidates the entire scan");
+            typeof(MobThread).GetField("ThrottleIdle", PrivateInstance).SetValue(partition, false);
+            proof = NewPass();
+            check(!Finish(false, ref proof) && !Finish(false, ref proof),
+                "Connected sessions never use an idle proof");
+
+            // Preserve native cursor handling, but a detached cursor must never
+            // count as evidence that all live nodes were visited.
+            typeof(MobThread).GetField("ThrottleIdle", PrivateInstance).SetValue(partition, true);
+            var detached = partition.ObjectsList.AddLast(new ProbeMonster { OperateTime = long.MaxValue });
+            partition.ObjectsList.Remove(detached);
+            partition._current = detached;
+            check((bool)typeof(Envir).GetMethod("ProcessMonsterStep", PrivateInstance).Invoke(world, new object[] { partition }),
+                "Detached cursor is conservative invalid evidence for an idle proof");
+
+            probe.Master = new ProbeMonster();
+            long owned = Revision();
+            probe.Master = null;
+            check(Revision() == owned + 1, "A monster becoming worker-owned invalidates the idle pass");
+
+            // Verify the due-time setter wakes a waiter on the real worker
+            // monitor, not merely changes a number polled later.
+            using var waiting = new ManualResetEventSlim();
+            bool pulsed = false;
+            var waiter = new Thread(() =>
+            {
+                lock (locker)
+                {
+                    waiting.Set();
+                    pulsed = Monitor.Wait(locker, 2000);
+                }
+            }) { IsBackground = true };
+            waiter.Start();
+            check(waiting.Wait(2000), "Idle wakeup test reaches the real scheduler monitor");
+            probe.OperateTime = 0;
+            check(waiter.Join(3000) && pulsed, "A newly due monster pulses parked workers");
+            idle.SetValue(world, false);
+            long inactive = Revision();
+            probe.OperateTime = 0;
+            check(Revision() == inactive, "Connected/non-idle slices do not publish idle wakeup revisions");
+        }
+        finally
+        {
+            idle.SetValue(world, oldIdle);
+            time.SetValue(world, oldTime);
+            probe.NodeThreaded = null;
+        }
+    }
+
     internal static void Run(Action<bool, string> check)
     {
         int originalLimit = Settings.ThreadLimit;
         try
         {
             Settings.ThreadLimit = 2;
+            CheckIdleWakeups(check);
 
             // Actual background thread must park before dispatch, process both
             // partitions exactly once and cooperate with stop while waiting.

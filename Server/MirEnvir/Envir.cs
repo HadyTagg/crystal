@@ -163,6 +163,8 @@ namespace Server.MirEnvir
         readonly object _locker = new object();
         private const int MonsterWorkerTimeoutMilliseconds = 10000;
         private Exception _monsterWorkerFailure;
+        private long _idleMonsterRevision;
+        private volatile bool _idleMonsterSlice;
         private volatile bool _monsterWorkerShutdownFailed;
         public MobThread[] MobThreads = new MobThread[Settings.ThreadLimit];
         private readonly Thread[] MobThreading = new Thread[Settings.ThreadLimit];
@@ -2256,6 +2258,9 @@ namespace Server.MirEnvir
                 if (info._current == null) return false;
             }
 
+            // A detached cursor is not proof that a live node was checked.
+            // Preserve native traversal/processing; only invalidate idle proof.
+            bool remainsDue = info.ThrottleIdle && info._current.List != info.ObjectsList;
             var next = info._current.Next;
             if (info._current == info.ObjectsList.Last)
             {
@@ -2266,11 +2271,14 @@ namespace Server.MirEnvir
             bool processed = Time > info._current.Value.OperateTime && info._current.Value.Master == null;
             if (processed)
             {
-                info._current.Value.Process();
-                info._current.Value.SetOperateTime();
+                var obj = info._current.Value;
+                obj.Process();
+                obj.SetOperateTime();
+                if (info.ThrottleIdle)
+                    remainsDue |= Time > obj.OperateTime && obj.Master == null;
             }
             info._current = next;
-            return processed;
+            return remainsDue;
         }
 
         private bool HasGameActivity()
@@ -2282,19 +2290,49 @@ namespace Server.MirEnvir
                 return StatusConnections.Count != 0;
         }
 
-        // Time is fixed throughout a monster slice. When there are no sessions,
-        // yield briefly only after an entire pass found nothing due. A subsequent
-        // pass can still observe targets or spawns awakened by another partition.
-        private static bool FinishedIdleMonsterPass(MobThread info, bool processed, ref int idleSteps)
+        // These wakeups are required only during a disconnected slice. The game
+        // thread freezes Time for that slice, so a complete native-order scan
+        // proves there is nothing due until an eligibility/deadline change.
+        internal void NotifyIdleMonsterScheduleChanged()
         {
-            if (!info.ThrottleIdle || processed)
+            if (!_idleMonsterSlice) return;
+            lock (_locker)
             {
-                idleSteps = 0;
-                return false;
+                if (!_idleMonsterSlice) return;
+                Interlocked.Increment(ref _idleMonsterRevision);
+                Monitor.PulseAll(_locker);
             }
-            if (++idleSteps < Math.Max(1, info.ObjectsList.Count)) return false;
-            idleSteps = 0;
-            return true;
+        }
+
+        private struct IdleMonsterPass
+        {
+            public long Revision;
+            public int Steps;
+            public bool MayBeDue;
+        }
+
+        private bool FinishedIdleMonsterPass(MobThread info, bool remainsDue, ref IdleMonsterPass pass, out long revision)
+        {
+            revision = pass.Revision;
+            if (!info.ThrottleIdle) return false;
+            pass.MayBeDue |= remainsDue;
+            if (++pass.Steps < Math.Max(1, info.ObjectsList.Count)) return false;
+            long currentRevision = Volatile.Read(ref _idleMonsterRevision);
+            bool settled = !pass.MayBeDue && revision == currentRevision;
+            pass = new IdleMonsterPass { Revision = currentRevision };
+            return settled;
+        }
+
+        // The caller holds the monitor. Spawns, removals, ownership changes,
+        // and newly due deadlines publish a revision and pulse this same monitor.
+        // A completion/fault/stop pulse also returns control to the native barrier.
+        private void WaitForIdleMonsterChange(long revision, long deadline)
+        {
+            if (!Running || Volatile.Read(ref _monsterWorkerFailure) != null ||
+                revision != _idleMonsterRevision) return;
+
+            int remaining = (int)Math.Clamp(deadline - Stopwatch.ElapsedMilliseconds, 0, 10);
+            if (remaining != 0) Monitor.Wait(_locker, remaining);
         }
 
         private void ThrowIfMonsterWorkerFailed()
@@ -2306,8 +2344,15 @@ namespace Server.MirEnvir
 
         private void RunMonsterCycle(int timeoutMilliseconds = MonsterWorkerTimeoutMilliseconds)
         {
-            var deadline = Stopwatch.ElapsedMilliseconds + timeoutMilliseconds;
             bool throttleIdle = !HasGameActivity();
+            _idleMonsterSlice = throttleIdle;
+            try { RunMonsterCycleCore(timeoutMilliseconds, throttleIdle); }
+            finally { _idleMonsterSlice = false; }
+        }
+
+        private void RunMonsterCycleCore(int timeoutMilliseconds, bool throttleIdle)
+        {
+            var deadline = Stopwatch.ElapsedMilliseconds + timeoutMilliseconds;
             lock (_locker)
             {
                 ThrowIfMonsterWorkerFailed();
@@ -2328,12 +2373,12 @@ namespace Server.MirEnvir
             // The main thread owns partition zero. Other world operations must
             // not begin until every background partition has completed.
             var primary = MobThreads[0];
-            int idleSteps = 0;
+            var pass = new IdleMonsterPass { Revision = Volatile.Read(ref _idleMonsterRevision) };
             while (Running)
             {
                 ThrowIfMonsterWorkerFailed();
-                bool processed = ProcessMonsterStep(primary);
-                bool idlePass = FinishedIdleMonsterPass(primary, processed, ref idleSteps);
+                bool remainsDue = ProcessMonsterStep(primary);
+                bool idlePass = FinishedIdleMonsterPass(primary, remainsDue, ref pass, out long revision);
                 lock (_locker)
                 {
                     ThrowIfMonsterWorkerFailed();
@@ -2345,7 +2390,9 @@ namespace Server.MirEnvir
                         throw new TimeoutException("Monster workers did not complete their scheduled slice.");
                     // Preserve the existing empty-partition wait. Also avoid a
                     // hot spin after an entire no-work pass when nobody is connected.
-                    if (primary._current == null || idlePass)
+                    if (idlePass && Stopwatch.ElapsedMilliseconds < Time + 10)
+                        WaitForIdleMonsterChange(revision, Math.Min(deadline, Time + 10));
+                    else if (primary._current == null)
                         Monitor.Wait(_locker, 1);
                 }
             }
@@ -2364,18 +2411,14 @@ namespace Server.MirEnvir
                         if (!Running || Volatile.Read(ref _monsterWorkerFailure) != null) return;
                     }
 
-                    int idleSteps = 0;
+                    var pass = new IdleMonsterPass { Revision = Volatile.Read(ref _idleMonsterRevision) };
                     do
                     {
-                        bool processed = ProcessMonsterStep(info);
-                        if (FinishedIdleMonsterPass(info, processed, ref idleSteps))
+                        bool remainsDue = ProcessMonsterStep(info);
+                        if (FinishedIdleMonsterPass(info, remainsDue, ref pass, out long revision))
                         {
                             lock (_locker)
-                            {
-                                if (Running && Volatile.Read(ref _monsterWorkerFailure) == null &&
-                                    Stopwatch.ElapsedMilliseconds < info.EndTime)
-                                    Monitor.Wait(_locker, 1);
-                            }
+                                WaitForIdleMonsterChange(revision, info.EndTime);
                         }
                     } while (Running && Volatile.Read(ref _monsterWorkerFailure) == null &&
                              Stopwatch.ElapsedMilliseconds <= info.EndTime);

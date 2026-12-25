@@ -107,11 +107,20 @@ not character travel. There is no login-teleport checkbox.
   churn. Collision, ordering and diagnostics remain unchanged. Memory savings
   depend on occupancy and diminish as more cells have been visited.
 - Spawn-area selection searches the original x-major/y-minor cached walkable
-  list by bounds, rather than filtering the entire map for each respawn. It
-  retains the exact inclusive candidates and ordering for native RNG choices.
+  list by cached column bounds. Each respawn shares compact source slices
+  rather than another array of Point values. Logical indexing and enumeration
+  retain the exact inclusive candidates and ordering for native RNG choices.
+- [DoorCellIndex](../Server/MirEnvir/DoorCellIndex.cs) stores only populated
+  door tiles, with a cheap untouched-column path. All map parsers initialise
+  the index; bounds, shared door group identity, movement and close timing
+  are preserved.
 - The hardened monster scheduler briefly waits after an entire no-work pass
   only when no players, game connections or status connections are present.
-  Existing operate deadlines and worker fault/stop barriers remain in force;
+  After a confirmed complete pass with no currently due work, an idle worker
+  may park until the existing slice deadline. A newly due deadline, monster
+  ownership change, spawn or despawn increments a revision and wakes parked
+  workers, so an idle proof is never reused across a schedule change. Existing
+  operate deadlines and worker fault/stop barriers remain in force;
   connected-player scheduling is unthrottled. No AI or respawn interval is changed.
 - [MapPlayerCollection](../Server/MirEnvir/MapPlayerCollection.cs) maintains map
   join order and activates 32-tile spatial buckets at 64 players (drops them

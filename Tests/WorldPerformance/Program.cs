@@ -84,6 +84,35 @@ try
     long idleAlloc = GC.GetTotalAllocatedBytes(true) - idleAllocationStart;
     Drain();
     if (!envir.Running || envir.PlayerCount != 0) throw new InvalidOperationException("Idle workload interrupted.");
+    // Record map-cache storage separately after timing so diagnostics do not
+    // alter the startup or idle sample. Reflection also works when this harness
+    // is copied to a pre-compact-storage baseline checkout.
+    long respawnCandidateCount = 0, spawnSlicePayloadBytes = 0, spawnPointArrayCapacityBytes = 0, columnIndexPayloadBytes = 0, indexedDoorCells = 0, denseDoorReferenceSlots = 0;
+    foreach (var map in envir.MapList)
+    {
+        if (typeof(Map).GetField("_walkableColumnStarts", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(map) is int[] columns)
+            columnIndexPayloadBytes += sizeof(int) * (long)columns.Length;
+        object doors = map.DoorIndex;
+        if (doors is Array dense)
+        {
+            denseDoorReferenceSlots += dense.LongLength;
+            foreach (object door in dense)
+                if (door != null) indexedDoorCells++;
+        }
+        else if (doors?.GetType().GetProperty("Count", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(doors) is int count)
+            indexedDoorCells += count;
+        foreach (var respawn in map.Respawns)
+        {
+            var candidates = respawn.WalkableCells;
+            if (candidates == null) continue;
+            respawnCandidateCount += candidates.Count;
+            if (candidates is List<System.Drawing.Point> points)
+                spawnPointArrayCapacityBytes += 8L * points.Capacity;
+            if (candidates.GetType().GetProperty("SliceCount", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(candidates) is int slices)
+                spawnSlicePayloadBytes += 8L * slices;
+        }
+    }
+    Console.WriteLine(JsonSerializer.Serialize(new { respawnCandidateCount, spawnPointArrayCapacityBytes, spawnSlicePayloadBytes, columnIndexPayloadBytes, indexedDoorCells, denseDoorReferenceSlots }));
     Console.WriteLine(JsonSerializer.Serialize(new { maps = envir.MapList.Count, tiles = envir.MapList.Sum(m => (long)m.Width * m.Height), respawns = envir.MapList.Sum(m => m.Respawns.Count), monsters = envir.MonsterCount, startupMs, startupCpuMs, startupAllocated, memoryBefore, rssBefore, idleMs, idleCpuMs, idleAlloc, logicalCores = Environment.ProcessorCount }));
 }
 finally { envir.Stop(); }

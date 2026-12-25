@@ -24,8 +24,10 @@ namespace Server.MirEnvir
 
         public int Width, Height;
         public Cell[,] Cells;
-        public List<Point> WalkableCells;
-        public Door[,] DoorIndex;
+        private List<Point> _walkableCells;
+        private int[] _walkableColumnStarts;
+        public IReadOnlyList<Point> WalkableCells { get; private set; }
+        public DoorCellIndex DoorIndex;
         public List<Door> Doors = new List<Door>();
         private Dictionary<Door, List<Point>> _sharedTownDoorCells;
         public MineSpot[,] Mine;
@@ -118,7 +120,7 @@ namespace Server.MirEnvir
             offSet += 2;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 52;
 
@@ -181,7 +183,7 @@ namespace Server.MirEnvir
             Width = w ^ xor;
             Height = h ^ xor;
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 54;
 
@@ -217,7 +219,7 @@ namespace Server.MirEnvir
             offSet += 2;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 52;
 
@@ -258,7 +260,7 @@ namespace Server.MirEnvir
             offSet += 2;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 52;
 
@@ -302,7 +304,7 @@ namespace Server.MirEnvir
             Width = w ^ xor;
             Height = h ^ xor;
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 64;
 
@@ -331,7 +333,7 @@ namespace Server.MirEnvir
             offSet += 2;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 28 + (3 * ((Width / 2) + (Width % 2)) * (Height / 2));
             for (int x = 0; x < Width; x++)
@@ -359,7 +361,7 @@ namespace Server.MirEnvir
             offSet += 2;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 40;
 
@@ -383,7 +385,7 @@ namespace Server.MirEnvir
             offSet += 4;
             Height = BitConverter.ToInt16(fileBytes, offSet);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offSet = 54;
 
@@ -419,7 +421,7 @@ namespace Server.MirEnvir
             offset += 2;
             Height = BitConverter.ToInt16(Bytes, offset);
             Cells = new Cell[Width, Height];
-            DoorIndex = new Door[Width, Height];
+            DoorIndex = new DoorCellIndex(Width, Height);
 
             offset = 8;
 
@@ -530,60 +532,74 @@ namespace Server.MirEnvir
 
         public void GetWalkableCells()
         {
-            if (WalkableCells == null)
-            {
-                WalkableCells = new List<Point>();
+            if (_walkableCells != null) return;
 
-                for (int x = 0; x < Width; x++)
-                    for (int y = 0; y < Height; y++)
-                        if (Cells[x, y].Attribute == CellAttribute.Walk)
-                            WalkableCells.Add(new Point(x, y));
+            // Each respawn retains slices of this ordered cache. Build it once
+            // and expose a read-only view so its indices stay stable.
+            var cells = new List<Point>();
+            var columns = new int[Width + 1];
+            for (int x = 0; x < Width; x++)
+            {
+                columns[x] = cells.Count;
+                for (int y = 0; y < Height; y++)
+                    if (Cells[x, y].Attribute == CellAttribute.Walk)
+                        cells.Add(new Point(x, y));
             }
+            columns[Width] = cells.Count;
+
+            _walkableCells = cells;
+            _walkableColumnStarts = columns;
+            WalkableCells = cells.AsReadOnly();
         }
 
-        // GetWalkableCells constructs the cached list in x-major, y-minor order.
-        // Search that same list so the spawn candidates (including their order)
-        // are identical to the previous full-list filter and seeded choices.
-        internal List<Point> GetRespawnWalkableCells(Point location, ushort spread)
+        // Compact views preserve all candidates and their x-major/y-minor
+        // order, including the random index used by native monster spawning.
+        internal IReadOnlyList<Point> GetRespawnWalkableCells(Point location, ushort spread)
         {
-            // Preserve the previous inclusive int bounds even for invalid data
-            // whose centre is close to the integer limits.
             int minX = unchecked(location.X - spread), maxX = unchecked(location.X + spread);
             int minY = unchecked(location.Y - spread), maxY = unchecked(location.Y + spread);
-            var result = new List<Point>();
-            if (minX > maxX || minY > maxY) return result;
+            if (minX > maxX || minY > maxY) return Array.Empty<Point>();
 
-            int index = LowerBoundWalkableCell(0, minX, minY);
-            while (index < WalkableCells.Count)
+            // Clamp to the original cached columns, not the potentially
+            // replaced map grid (GetWalkableCells has always cached once).
+            minX = Math.Max(0, minX);
+            maxX = Math.Min(_walkableColumnStarts.Length - 2, maxX);
+            if (minX > maxX) return Array.Empty<Point>();
+
+            var slices = new List<SpawnCandidateList.Slice>();
+            int count = 0, previousEnd = -1;
+            for (int x = minX; x <= maxX; x++)
             {
-                Point cell = WalkableCells[index];
-                if (cell.X > maxX) break;
-                if (cell.Y < minY)
-                {
-                    index = LowerBoundWalkableCell(index + 1, cell.X, minY);
-                    continue;
-                }
-                if (cell.Y > maxY)
-                {
-                    if (cell.X == maxX) break;
-                    index = LowerBoundWalkableCell(index + 1, cell.X + 1, minY);
-                    continue;
-                }
+                int start = _walkableColumnStarts[x], end = _walkableColumnStarts[x + 1];
+                if (start == end) continue;
 
-                result.Add(cell);
-                index++;
+                // Points in one column are sorted by Y. Completely included
+                // columns need no search; partial columns use two bounds.
+                if (_walkableCells[start].Y < minY)
+                    start = BoundWalkableY(start, end, minY, false);
+                if (start == end) continue;
+                if (_walkableCells[end - 1].Y > maxY)
+                    end = BoundWalkableY(start, end, maxY, true);
+                if (start == end) continue;
+
+                // Consecutive source ranges (even across columns) are one
+                // slice, not copied into another list.
+                if (start != previousEnd)
+                    slices.Add(new SpawnCandidateList.Slice(start, count));
+                count += end - start;
+                previousEnd = end;
             }
-            return result;
+
+            return count == 0 ? Array.Empty<Point>() : new SpawnCandidateList(_walkableCells, slices.ToArray(), count);
         }
 
-        private int LowerBoundWalkableCell(int first, int x, int y)
+        private int BoundWalkableY(int first, int last, int y, bool upper)
         {
-            int last = WalkableCells.Count;
             while (first < last)
             {
                 int mid = first + (last - first) / 2;
-                Point cell = WalkableCells[mid];
-                if (cell.X < x || (cell.X == x && cell.Y < y)) first = mid + 1;
+                int value = _walkableCells[mid].Y;
+                if (value < y || (upper && value == y)) first = mid + 1;
                 else last = mid;
             }
             return first;
@@ -708,9 +724,8 @@ namespace Server.MirEnvir
 
         public bool CheckDoorOpen(Point location)
         {
-            if (DoorIndex[location.X, location.Y] == null) return true;
-            if (DoorIndex[location.X, location.Y].DoorState != DoorState.Open) return false;
-            return true;
+            var door = DoorIndex[location.X, location.Y];
+            return door == null || door.DoorState == DoorState.Open;
         }
 
         private void BroadcastDoorClose(Door door)
@@ -2671,7 +2686,7 @@ namespace Server.MirEnvir
         public byte ErrorCount = 0;
 
         public List<RouteInfo> Route;
-        public List<Point> WalkableCells;
+        public IReadOnlyList<Point> WalkableCells;
 
         public MapRespawn(RespawnInfo info)
         {
